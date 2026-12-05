@@ -1,0 +1,329 @@
+/* viz */
+.viz {
+  position: relative;
+  background: var(--sunk);
+  border-radius: 16px;
+  padding: 10px;
+}
+.viz svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.viz .tx {
+  fill: var(--fg);
+  font: 600 11px var(--body);
+}
+.viz .tm {
+  fill: var(--muted);
+  font: 500 10px var(--body);
+}
+.viz .tb {
+  fill: var(--fg);
+  font: 800 18px var(--display);
+}
+.fc {
+  fill: var(--c);
+}
+.fs {
+  fill: var(--signal);
+}
+.fm {
+  fill: var(--muted);
+}
+.fl {
+  fill: var(--line);
+}
+.fsurf {
+  fill: var(--surface);
+}
+.sc {
+  stroke: var(--c);
+}
+.ss {
+  stroke: var(--signal);
+}
+.sm {
+  stroke: var(--muted);
+}
+.sl {
+  stroke: var(--line);
+}
+.nf {
+  fill: none;
+}
+.pause {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  opacity: 0.85;
+}
+.pause svg {
+  width: 12px;
+  height: 12px;
+}
+.draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: draw 4.5s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+@keyframes draw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  40%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+.grow {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: grow 4.5s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  animation-delay: var(--d, 0s);
+}
+@keyframes grow {
+  0% {
+    transform: scaleY(0);
+  }
+  30%,
+  100% {
+    transform: scaleY(1);
+  }
+}
+.growx {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  animation: growx 4.5s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  animation-delay: var(--d, 0s);
+}
+@keyframes growx {
+  0% {
+    transform: scaleX(0);
+  }
+  30%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+.pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pop 4.5s ease-out infinite;
+  animation-delay: var(--d, 0s);
+}
+@keyframes pop {
+  0% {
+    transform: scale(0);
+  }
+  15%,
+  100% {
+    transform: scale(1);
+  }
+}
+.pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse 2.2s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+@keyframes pulse {
+  50% {
+    transform: scale(1.14);
+    opacity: 0.65;
+  }
+}
+.glow {
+  animation: glow 2.2s ease-in-out infinite;
+}
+@keyframes glow {
+  50% {
+    opacity: 0.35;
+  }
+}
+.slideR {
+  animation: slideR 4.5s ease-in-out infinite;
+}
+@keyframes slideR {
+  0% {
+    transform: translateX(70px);
+  }
+  40%,
+  100% {
+    transform: none;
+  }
+}
+.slideL {
+  animation: slideL 4.5s ease-in-out infinite;
+}
+@keyframes slideL {
+  0% {
+    transform: translateX(-70px);
+  }
+  40%,
+  100% {
+    transform: none;
+  }
+}
+.rock {
+  transform-box: view-box;
+  transform-origin: 160px 132px;
+  animation: rock 4.5s ease-in-out infinite;
+}
+@keyframes rock {
+  0% {
+    transform: rotate(-7deg);
+  }
+  25% {
+    transform: rotate(5deg);
+  }
+  45%,
+  100% {
+    transform: none;
+  }
+}
+.arc {
+  fill: none;
+  stroke-width: 26;
+  stroke-dasharray: var(--len) 1;
+  animation: arc 4.5s ease-out infinite;
+}
+@keyframes arc {
+  0% {
+    stroke-dasharray: 0 1;
+  }
+  40%,
+  100% {
+    stroke-dasharray: var(--len) 1;
+  }
+}
+.viz.paused *,
+.viz.paused {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .viz * {
+    animation: none !important;
+  }
+  .pause {
+    display: none;
+  }
+}
+
+/* Delay and size classes for the visuals (replace inline style attributes). */
+.viz .d8 {
+  --d: 0.08s;
+}
+.viz .d10 {
+  --d: 0.1s;
+}
+.viz .d15 {
+  --d: 0.15s;
+}
+.viz .d16 {
+  --d: 0.16s;
+}
+.viz .d18 {
+  --d: 0.18s;
+}
+.viz .d20 {
+  --d: 0.2s;
+}
+.viz .d24 {
+  --d: 0.24s;
+}
+.viz .d30 {
+  --d: 0.3s;
+}
+.viz .d32 {
+  --d: 0.32s;
+}
+.viz .d35 {
+  --d: 0.35s;
+}
+.viz .d36 {
+  --d: 0.36s;
+}
+.viz .d40 {
+  --d: 0.4s;
+}
+.viz .d45 {
+  --d: 0.45s;
+}
+.viz .d48 {
+  --d: 0.48s;
+}
+.viz .d50 {
+  --d: 0.5s;
+}
+.viz .d54 {
+  --d: 0.54s;
+}
+.viz .d56 {
+  --d: 0.56s;
+}
+.viz .d60 {
+  --d: 0.6s;
+}
+.viz .d64 {
+  --d: 0.64s;
+}
+.viz .d70 {
+  --d: 0.7s;
+}
+.viz .d72 {
+  --d: 0.72s;
+}
+.viz .d75 {
+  --d: 0.75s;
+}
+.viz .d80 {
+  --d: 0.8s;
+}
+.viz .d88 {
+  --d: 0.88s;
+}
+.viz .d90 {
+  --d: 0.9s;
+}
+.viz .d96 {
+  --d: 0.96s;
+}
+.viz .d100 {
+  --d: 1s;
+}
+.viz .d104 {
+  --d: 1.04s;
+}
+.viz .d105 {
+  --d: 1.05s;
+}
+.viz .d112 {
+  --d: 1.12s;
+}
+.viz .d120 {
+  --d: 1.2s;
+}
+.viz .d130 {
+  --d: 1.3s;
+}
+.viz .len60 {
+  --len: 0.6;
+}
+.viz .len40 {
+  --len: 0.4;
+}
+.viz .grow.from-top {
+  transform-origin: 50% 0;
+}

@@ -1,0 +1,148 @@
+---
+import ConceptItem from '../../components/ConceptItem.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import WaLink from '../../components/WaLink.astro';
+import Base from '../../layouts/Base.astro';
+import { AREA_NAMES } from '../../lib/areas';
+import { allTopics, guideCount, loadContent } from '../../lib/data';
+import { subjectMessage } from '../../lib/messages';
+import type { Subject } from '../../lib/schemas';
+import { withBase } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const { subjects } = await loadContent();
+  return subjects.map((subject) => ({ params: { slug: subject.slug }, props: { subject } }));
+}
+
+interface Props {
+  subject: Subject;
+}
+const { subject } = Astro.props;
+const topics = allTopics(subject);
+const guides = guideCount(subject);
+const entries = subject.stages.flatMap((stage, stageIndex) =>
+  stage.topics.map((topic, topicIndex) => ({
+    topic,
+    stageIndex,
+    stageName: stage.name,
+    key: `${stageIndex}-${topicIndex}`,
+  })),
+);
+const home = withBase('/');
+const message = subjectMessage(subject.name);
+---
+
+<Base
+  title={`${subject.name} roadmap · m4u`}
+  description={`${subject.name}: ${subject.overview}`}
+  path={`/subjects/${subject.slug}/`}
+  ogImage={`subject-${subject.slug}`}
+  inSubjects
+>
+  <div class="wrap">
+    <div class="page" data-area={subject.area} data-subject={subject.slug}>
+      <div class="sp-head">
+        <Crumbs trail={[['Home', home], ['Subjects', `${home}#subjects`], [subject.name]]} />
+        <span class="meta">
+          <span class="dot"></span>
+          {AREA_NAMES[subject.area]} · {subject.type}
+          {subject.mostRequested && <span class="star inline">Most requested</span>}
+        </span>
+        <h1 class="h-subject">{subject.name}</h1>
+        <p class="lede">{subject.overview}</p>
+        <div class="stats">
+          <span>
+            <b>{subject.stages.length}</b> stages
+          </span>
+          <span>
+            <b>{topics.length}</b> topics
+          </span>
+          <span>
+            <b>{guides}</b> free guides
+          </span>
+        </div>
+        <div class="progress js-only">
+          <span class="fine" id="progTxt" role="status">
+            Tap a topic to start. Mark each one when it clicks.
+          </span>
+          <div class="bar" aria-hidden="true">
+            <i id="progBar"></i>
+          </div>
+        </div>
+        <div class="row">
+          <WaLink class="btn btn-wa" message={message}>
+            Get 1:1 tutoring in {subject.name}
+          </WaLink>
+        </div>
+      </div>
+
+      <div class="sp-grid">
+        <div>
+          <h2 class="sr-only">{subject.name} roadmap</h2>
+          <ol class="road">
+            {subject.stages.map((stage, stageIndex) => (
+              <li class="stage">
+                <span class="stage-n" aria-hidden="true">
+                  {stageIndex + 1}
+                </span>
+                <div class="stage-body">
+                  <p class="kicker">Stage {stageIndex + 1}</p>
+                  <h3>{stage.name}</h3>
+                  <div class="nodes">
+                    {stage.topics.map((topic, topicIndex) => (
+                      <a
+                        class="node"
+                        href={`#${topic.id}`}
+                        data-key={`${stageIndex}-${topicIndex}`}
+                        aria-current={stageIndex === 0 && topicIndex === 0 ? 'true' : 'false'}
+                      >
+                        <span class="tick" aria-hidden="true" />
+                        <span class="nname">
+                          {topic.name}
+                          <span class="sr-only state"></span>
+                        </span>
+                        {topic.visual && <span class="ntag">Visual</span>}
+                        {topic.guide && <span class="ntag g">Free guide</span>}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div class="panel" id="panel" aria-live="polite">
+          {entries.map((entry, i) => (
+            <ConceptItem
+              subject={subject}
+              topic={entry.topic}
+              stageIndex={entry.stageIndex}
+              stageName={entry.stageName}
+              topicKey={entry.key}
+              next={
+                entries[i + 1] && { key: entries[i + 1]!.key, name: entries[i + 1]!.topic.name }
+              }
+              active={i === 0}
+            />
+          ))}
+        </div>
+      </div>
+
+      <div class="cta-band">
+        <div>
+          <h2>Work through this roadmap 1:1</h2>
+          <p>
+            Amit can take you through every stage at your pace, starting from where you're stuck.
+          </p>
+        </div>
+        <WaLink class="btn btn-wa" message={message}>
+          Message Amit
+        </WaLink>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import '../../scripts/roadmap';
+</script>

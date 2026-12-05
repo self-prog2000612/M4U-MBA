@@ -1,0 +1,354 @@
+/*
+ * Everything that differs from the prototype's CSS lives here, with the rule that requires it.
+ * Loaded last, so it wins over the ported styles at equal specificity.
+ */
+
+/* --- Foundations --------------------------------------------------------- */
+body {
+  margin: 0;
+}
+[hidden] {
+  display: none !important; /* several components set display, which would override [hidden] */
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+h1,
+h2,
+h3,
+p,
+li,
+.btn,
+.node,
+.chip {
+  overflow-wrap: break-word;
+}
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+/* Controls that only work with JavaScript are not shown without it (progressive enhancement). */
+html:not(.js) .js-only {
+  display: none !important;
+}
+
+/* --- Tap targets: 44px for controls, 24px for everything else ------------ */
+.btn-sm {
+  min-height: 44px;
+}
+.chip {
+  min-height: 44px;
+}
+.iconbtn {
+  width: 44px;
+  height: 44px;
+}
+.logo {
+  min-height: 44px;
+  align-items: center;
+}
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.dots {
+  flex-wrap: wrap;
+}
+.dots button {
+  width: 44px;
+  height: 44px;
+}
+.sc-foot {
+  flex-wrap: wrap;
+}
+.sc-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.linkbtn,
+.walink {
+  min-height: 44px;
+}
+.crumbs {
+  align-items: center;
+}
+.crumbs a,
+footer nav a,
+.toc a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+.toc a {
+  justify-content: flex-start;
+}
+.textlink {
+  display: inline-block;
+  min-height: 24px;
+  justify-self: start;
+}
+
+/* --- Header on very narrow screens (no sideways scroll at 320px) ---------- */
+@media (max-width: 400px) {
+  .logo small {
+    display: none;
+  }
+  header.top .wrap {
+    gap: 10px;
+  }
+}
+
+/* --- Filter chips: one scrolling row as designed; wrap where a mouse is likely --- */
+.chips {
+  min-width: 0;
+  padding: 5px;
+  margin: -5px;
+}
+.subj-tools {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 921px) {
+  .chips {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
+
+/* --- Grids never wider than the screen ----------------------------------- */
+.subjects {
+  grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr));
+}
+.hero .wrap > *,
+.mentor > *,
+.builder > *,
+.topic > *,
+.cta-band > *,
+.sec > *,
+.page > * {
+  min-width: 0;
+}
+.sec,
+.page {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (max-width: 920px) {
+  .hero .wrap,
+  .sp-grid,
+  .topic {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 860px) {
+  .mentor,
+  .builder {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .formats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 420px) {
+  .fields,
+  .out {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .final {
+    padding: 40px 20px;
+  }
+}
+
+/* --- Visual pause button: 44px target around the prototype's 32px circle -- */
+.pause {
+  top: 4px;
+  right: 4px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+.pause .face {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+}
+@media (max-width: 560px) {
+  .js .viz {
+    padding-top: 40px; /* keeps the button clear of the drawing's title on narrow screens */
+  }
+}
+.pause .i-play,
+.viz.paused .pause .i-pause {
+  display: none;
+}
+.viz.paused .pause .i-play {
+  display: block;
+}
+
+/* --- Replacements for the prototype's inline style attributes ------------- */
+.hero-copy {
+  display: grid;
+  gap: 22px;
+  min-width: 0;
+}
+.hero .kicker {
+  color: var(--signal);
+}
+.mpoints .sec-head {
+  gap: 8px;
+}
+.builder-form {
+  display: grid;
+  gap: 22px;
+  align-content: start;
+}
+.final-wrap {
+  padding-block: 8px 80px;
+}
+.page-head {
+  display: grid;
+  gap: 14px;
+}
+.h-subject {
+  font-size: clamp(2rem, 4.8vw, 3.3rem);
+}
+.h-guide {
+  font-size: clamp(1.9rem, 4.4vw, 3rem);
+}
+.h-page {
+  font-size: clamp(2rem, 4.6vw, 3rem);
+}
+.meta .star.inline {
+  margin-left: 4px;
+}
+.cta-band h2 {
+  font-size: 1.6rem;
+}
+.start {
+  justify-self: start;
+}
+footer b {
+  color: var(--fg);
+}
+.verdict {
+  --vc: var(--good);
+}
+.verdict[data-tone='warn'] {
+  --vc: var(--warn);
+}
+.verdict[data-tone='bad'] {
+  --vc: var(--bad);
+}
+
+/* --- Showcase: slides share one grid cell so rotating never shifts the layout --- */
+.slides {
+  display: grid;
+}
+.slide {
+  grid-area: 1 / 1;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-width: 0;
+}
+.slide[hidden] {
+  display: grid !important;
+  visibility: hidden;
+}
+.sc-head {
+  flex-wrap: wrap;
+}
+
+/* --- Roadmap: without JavaScript every concept is listed; with it, one at a time --- */
+.node {
+  text-decoration: none;
+}
+.panel {
+  scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 84px);
+}
+.concept-item {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 84px);
+}
+.concept-item > * {
+  min-width: 0;
+}
+html:not(.js) .panel {
+  position: static;
+  gap: 32px;
+}
+html:not(.js) .concept-item + .concept-item {
+  border-top: 1px solid var(--line);
+  padding-top: 32px;
+}
+.js .concept-item:not(.active) {
+  display: none;
+}
+/* A sticky panel taller than the window must scroll on its own, or its foot is unreachable. */
+@media (min-width: 921px) {
+  .js .panel {
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+  }
+}
+
+/* --- Guide prose --------------------------------------------------------- */
+.prose > * {
+  min-width: 0;
+}
+.prose {
+  grid-template-columns: minmax(0, 1fr);
+}
+.prose p,
+.prose li {
+  margin-block: 0;
+}
+
+/* --- Motion -------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  /* Moving dots are decoration; at rest they would pile up in a corner. */
+  .viz .mdot {
+    display: none;
+  }
+  .bar i {
+    transition: none;
+  }
+}
+
+/* --- Theme button icon --------------------------------------------------- */
+.iconbtn .i-sun,
+.iconbtn[data-icon='sun'] .i-moon {
+  display: none;
+}
+.iconbtn[data-icon='sun'] .i-sun {
+  display: block;
+}
+
+/* The "Still stuck?" box title is an h2 for correct heading order, styled as the prototype's h3. */
+.box .side-title {
+  font-size: 1.12rem;
+  font-weight: 600;
+  margin: 0;
+}
+/* Subject card names are headings; keep them looking like the prototype's span. */
+.subject .sname {
+  margin: 0;
+}

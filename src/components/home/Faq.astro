@@ -1,0 +1,51 @@
+---
+import { WA_MESSAGES } from '../../lib/messages';
+import WaLink from '../WaLink.astro';
+
+const questions = [
+  [
+    'Is m4u connected to my school?',
+    "No. m4u is an independent mentoring service and isn't affiliated with any university, business school or educational institution.",
+  ],
+  [
+    'Are the roadmaps and guides free?',
+    'Yes. Use them as much as you like. Message us when you want 1:1 help.',
+  ],
+  ['How quickly will I hear back?', 'Messages are usually answered within a few hours.'],
+  [
+    'How do sessions work?',
+    'Live and one-to-one over a video call, with a shared whiteboard or spreadsheet. Times are arranged on WhatsApp in your time zone.',
+  ],
+  [
+    'Will you do my assignment?',
+    "No. We teach the concept and practise with similar problems so you can do your own work with confidence. We don't complete graded work or help during exams.",
+  ],
+] as const;
+---
+
+<section class="wrap sec" id="faq">
+  <div class="sec-head">
+    <p class="kicker">FAQ</p>
+    <h2>Before you message</h2>
+  </div>
+  <div class="faq">
+    {questions.map(([q, a]) => (
+      <details>
+        <summary>{q}</summary>
+        <p>{a}</p>
+      </details>
+    ))}
+  </div>
+</section>
+
+<section class="wrap final-wrap">
+  <div class="final">
+    <h2>
+      Stuck on something? <em>Talk it through 1:1.</em>
+    </h2>
+    <p>Send the subject and what's confusing you. You'll get a reply with a plan.</p>
+    <WaLink class="btn btn-wa" message={WA_MESSAGES.final}>
+      Message on WhatsApp
+    </WaLink>
+  </div>
+</section>

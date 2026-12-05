@@ -1,0 +1,74 @@
+---
+import { site } from '../../config/site';
+import { loadContent } from '../../lib/data';
+import {
+  builderMessage,
+  DEFAULT_SUBJECT,
+  DEFAULT_WHEN,
+  SOMETHING_ELSE,
+  WHEN_OPTIONS,
+} from '../../lib/messages';
+import WaLink from '../WaLink.astro';
+
+const { subjects } = await loadContent();
+const initial = builderMessage(DEFAULT_SUBJECT, '', DEFAULT_WHEN);
+---
+
+<section class="wrap sec" id="message">
+  <div class="sec-head">
+    <p class="kicker">Start here</p>
+    <h2>Tell us what you need. We'll write the message for you.</h2>
+  </div>
+  <div class="builder">
+    <form id="builder" class="builder-form" novalidate data-wa-number={site.whatsappNumber}>
+      <label class="field" for="bSubject">
+        <span>Subject</span>
+        <select id="bSubject">
+          {subjects.map((s) => (
+            <option selected={s.name === DEFAULT_SUBJECT}>{s.name}</option>
+          ))}
+          <option>{SOMETHING_ELSE}</option>
+        </select>
+      </label>
+      <label class="field" for="bTopic">
+        <span>
+          Topic <small class="fine">(optional)</small>
+        </span>
+        <input
+          id="bTopic"
+          type="text"
+          maxlength="40"
+          placeholder="e.g. WACC, regression, ABC costing"
+        />
+      </label>
+      <div class="field">
+        <span>When do you need help?</span>
+        <div class="wchips" role="group" aria-label="When do you need help" id="bWhen">
+          {WHEN_OPTIONS.map((option) => (
+            <button
+              type="button"
+              class="chip"
+              aria-pressed={option === DEFAULT_WHEN ? 'true' : 'false'}
+            >
+              {option}
+            </button>
+          ))}
+        </div>
+      </div>
+    </form>
+    <div class="preview">
+      <p class="kicker">Your message</p>
+      <div class="bubble" id="bPreview" aria-live="polite">
+        {initial}
+      </div>
+      <WaLink id="bSend" class="btn btn-wa" message={initial}>
+        Send on WhatsApp
+      </WaLink>
+      <p class="fine">WhatsApp opens with this message ready. Edit it if you like, then send.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/builder';
+</script>

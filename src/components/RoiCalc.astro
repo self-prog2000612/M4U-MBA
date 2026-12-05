@@ -1,0 +1,69 @@
+---
+import { ROI_DEFAULTS as d, roiVsRi } from '../lib/calculators';
+
+const start = roiVsRi(
+  {
+    divisionIncome: d.dInc,
+    divisionCapital: d.dCap,
+    projectIncome: d.pInc,
+    projectCapital: d.pCap,
+    hurdle: d.hurdle / 100,
+  },
+  'en-US',
+);
+---
+
+<h2>Try it</h2>
+<div class="calc" data-calc="roi-ri">
+  <p class="fine">
+    Example figures in $000: a division earns 300 on 1,500 of capital and is offered a project
+    earning 90 on 600. The company's hurdle rate is 12%.
+  </p>
+  <div class="fields">
+    <label for="dInc">
+      Division income
+      <input id="dInc" type="number" value={d.dInc} step="10" />
+    </label>
+    <label for="dCap">
+      Division capital
+      <input id="dCap" type="number" value={d.dCap} step="50" />
+    </label>
+    <label for="pInc">
+      Project income
+      <input id="pInc" type="number" value={d.pInc} step="5" />
+    </label>
+    <label for="pCap">
+      Project capital
+      <input id="pCap" type="number" value={d.pCap} step="50" />
+    </label>
+    <label for="hurdle">
+      Hurdle rate (%)
+      <input id="hurdle" type="number" value={d.hurdle} step="0.5" />
+    </label>
+  </div>
+  <div class="out">
+    <div>
+      <span>ROI before → after</span>
+      <b id="roiOut">{start.outputs.roiOut}</b>
+    </div>
+    <div>
+      <span>RI before → after</span>
+      <b id="riOut">{start.outputs.riOut}</b>
+    </div>
+    <div>
+      <span>Project ROI</span>
+      <b id="projRoi">{start.outputs.projRoi}</b>
+    </div>
+    <div>
+      <span>Project RI</span>
+      <b id="projRi">{start.outputs.projRi}</b>
+    </div>
+  </div>
+  <p class="verdict" role="status" data-tone={start.tone}>
+    {start.verdict}
+  </p>
+</div>
+
+<script>
+  import '../scripts/calculators';
+</script>

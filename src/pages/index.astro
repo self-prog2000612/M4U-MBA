@@ -1,0 +1,22 @@
+---
+import Faq from '../components/home/Faq.astro';
+import Hero from '../components/home/Hero.astro';
+import Mentor from '../components/home/Mentor.astro';
+import MessageBuilder from '../components/home/MessageBuilder.astro';
+import Sessions from '../components/home/Sessions.astro';
+import SubjectGrid from '../components/home/SubjectGrid.astro';
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="m4u · mentor 4 u"
+  description="1:1 MBA mentoring by Amit Kumar Mohanty. Subject roadmaps, animated concept explainers and free guides for every core MBA subject."
+  path="/"
+>
+  <Hero />
+  <SubjectGrid />
+  <Sessions />
+  <Mentor />
+  <MessageBuilder />
+  <Faq />
+</Base>

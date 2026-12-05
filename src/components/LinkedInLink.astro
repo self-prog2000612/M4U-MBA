@@ -1,0 +1,18 @@
+---
+/** Renders nothing when no LinkedIn URL is configured. */
+import { site } from '../config/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  class?: string;
+  icon?: boolean;
+}
+const { class: className, icon = false } = Astro.props;
+---
+
+{site.linkedinUrl && (
+  <a class={className} href={site.linkedinUrl} target="_blank" rel="noopener noreferrer">
+    {icon && <Icon name="li" />}
+    <slot />
+  </a>
+)}

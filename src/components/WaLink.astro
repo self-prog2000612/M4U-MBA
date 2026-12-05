@@ -1,0 +1,24 @@
+---
+/** Every WhatsApp link on the site: pre-filled, safe to open in a new tab. */
+import { site } from '../config/site';
+import { waLink } from '../lib/wa';
+import Icon from './Icon.astro';
+
+interface Props {
+  message: string;
+  class?: string;
+  id?: string;
+}
+const { message, class: className, id } = Astro.props;
+---
+
+<a
+  id={id}
+  class={className}
+  href={waLink(message, site.whatsappNumber)}
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  <Icon name="wa" />
+  <slot />
+</a>

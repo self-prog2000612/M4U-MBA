@@ -1,0 +1,25 @@
+---
+/** An animated concept visual with its pause button. */
+import type { AreaKey } from '../lib/areas';
+import { renderViz } from '../lib/viz';
+import Icon from './Icon.astro';
+
+interface Props {
+  name: string;
+  area: AreaKey;
+}
+const { name, area } = Astro.props;
+const drawing = renderViz(name);
+if (!drawing) throw new Error(`Unknown visual "${name}"`);
+---
+
+<div class="viz" data-area={area} data-viz={name}>
+  <button class="pause js-only" type="button" aria-label="Pause animation">
+    <span class="face">
+      <Icon name="pauseI" class="i-pause" />
+      <Icon name="playI" class="i-play" />
+    </span>
+  </button>
+  <!-- Trusted markup generated at build time from lib/viz; never contains user input. -->
+  <Fragment set:html={drawing} />
+</div>

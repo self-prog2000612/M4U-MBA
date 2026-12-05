@@ -1,0 +1,49 @@
+---
+import { loadContent } from '../../lib/data';
+import { SHOWCASE } from '../../lib/showcase';
+import { withBase } from '../../lib/url';
+import Viz from '../Viz.astro';
+
+const { subjects } = await loadContent();
+const slides = SHOWCASE.map(([visual, title, slug]) => {
+  const subject = subjects.find((s) => s.slug === slug);
+  if (!subject) throw new Error(`Showcase points to missing subject "${slug}"`);
+  return { visual, title, subject };
+});
+---
+
+<div class="showcase" id="showcase">
+  <div class="slides" id="slides" aria-live="off">
+    {slides.map(({ visual, title, subject }, i) => (
+      <div class="slide" hidden={i > 0}>
+        <div class="sc-head">
+          <b>{title}</b>
+          <span>{subject.name}</span>
+        </div>
+        <Viz name={visual} area={subject.area} />
+      </div>
+    ))}
+  </div>
+  <div class="sc-foot">
+    <div class="dots js-only" id="scDots" role="group" aria-label="Choose a concept">
+      {slides.map(({ title }, i) => (
+        <button
+          type="button"
+          aria-label={`Show ${title}`}
+          aria-current={i === 0 ? 'true' : 'false'}
+        />
+      ))}
+    </div>
+    {slides.map(({ title, subject }, i) => (
+      <a class="sc-link" hidden={i > 0} href={withBase(`/subjects/${subject.slug}/`)}>
+        <span>
+          Open roadmap<span class="sr-only"> for {title}</span> →
+        </span>
+      </a>
+    ))}
+  </div>
+</div>
+
+<script>
+  import '../../scripts/showcase';
+</script>

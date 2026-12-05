@@ -1,0 +1,12 @@
+{
+  "name": "m4u · mentor 4 u",
+  "short_name": "m4u",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#121a2e",
+  "theme_color": "#121a2e",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
