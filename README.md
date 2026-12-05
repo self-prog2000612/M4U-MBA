@@ -85,17 +85,18 @@ intentionally move away from the prototype, and add every new worked-example num
 Build command `npm run build`, output folder `dist`, and set the three `PUBLIC_*` variables in the
 host's settings. None of these configs has been deployed from this repository yet.
 
-| Host                       | Steps                                                                                                                                                             |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Cloudflare Pages           | Connect the repo with the settings above. `dist/_headers` is included automatically. Or: `npm run build` then `npx wrangler pages deploy dist --project-name m4u` |
-| Netlify                    | Same settings; `_headers` is read automatically                                                                                                                   |
-| Vercel                     | Copy `deploy/vercel.json` to the repository root, then import the repo                                                                                            |
-| Azure Static Web Apps      | Copy `deploy/staticwebapp.config.json` into `public/`; app location `/`, output `dist`                                                                            |
-| Firebase                   | Copy `deploy/firebase.json` to the root, then `npm run build && npx firebase-tools deploy --only hosting`                                                         |
-| AWS S3 + CloudFront        | Follow `deploy/aws-cloudfront-headers.md`                                                                                                                         |
-| Google Cloud Storage + CDN | Upload `dist/` to a bucket behind a load balancer; add the headers from `deploy/_headers` as custom response headers                                              |
-| Docker / any server        | `docker build -f deploy/Dockerfile -t m4u .` then `docker run -p 8080:8080 m4u`, or use `deploy/nginx.conf`                                                       |
-| GitHub Pages               | Copy `deploy/github-pages.yml` to `.github/workflows/`. **GitHub Pages cannot set security headers.**                                                             |
+| Host                       | Steps                                                                                                                                                                                                            |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cloudflare Workers         | Connect the repo; build command `npm run build`, deploy command `npx wrangler deploy` (reads `wrangler.jsonc`). Set the `PUBLIC_*` values as **build** variables. The repository must use SHA-1 object IDs (D34) |
+| Cloudflare Pages           | Connect the repo with the settings above. `dist/_headers` is included automatically. Or: `npm run build` then `npx wrangler pages deploy dist --project-name m4u`                                                |
+| Netlify                    | Same settings; `_headers` is read automatically                                                                                                                                                                  |
+| Vercel                     | Copy `deploy/vercel.json` to the repository root, then import the repo                                                                                                                                           |
+| Azure Static Web Apps      | Copy `deploy/staticwebapp.config.json` into `public/`; app location `/`, output `dist`                                                                                                                           |
+| Firebase                   | Copy `deploy/firebase.json` to the root, then `npm run build && npx firebase-tools deploy --only hosting`                                                                                                        |
+| AWS S3 + CloudFront        | Follow `deploy/aws-cloudfront-headers.md`                                                                                                                                                                        |
+| Google Cloud Storage + CDN | Upload `dist/` to a bucket behind a load balancer; add the headers from `deploy/_headers` as custom response headers                                                                                             |
+| Docker / any server        | `docker build -f deploy/Dockerfile -t m4u .` then `docker run -p 8080:8080 m4u`, or use `deploy/nginx.conf`                                                                                                      |
+| GitHub Pages               | Copy `deploy/github-pages.yml` to `.github/workflows/`. **GitHub Pages cannot set security headers.**                                                                                                            |
 
 ## Reading test results
 

@@ -1,6 +1,7 @@
 node_modules/
 dist/
 dist-m4u/
+.wrangler/
 .astro/
 test-results/
 playwright-report/

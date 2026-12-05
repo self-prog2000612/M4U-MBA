@@ -9,6 +9,7 @@ export default ts.config(
       'dist/',
       'dist-m4u/',
       '.astro/',
+      '.wrangler/',
       'references/',
       'test-results/',
       'playwright-report/',

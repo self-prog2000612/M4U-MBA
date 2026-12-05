@@ -1,0 +1,11 @@
+// Cloudflare Workers static-assets deploy (decision D33). Build first: npm run build.
+// dist/_headers (security headers and caching) is applied by Cloudflare automatically.
+{
+  "name": "m4u-mba",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+  },
+}
