@@ -28,9 +28,11 @@
   --good: #11734f;
   --warn: #9a5b00;
   --bad: #b3261e;
-  --display: 'Bricolage Grotesque Variable', 'Segoe UI', system-ui, sans-serif;
-  --body: 'Instrument Sans Variable', 'Segoe UI', system-ui, sans-serif;
-  --mono: 'JetBrains Mono Variable', ui-monospace, Consolas, monospace;
+  --display:
+    'Bricolage Grotesque Variable', 'Bricolage Grotesque Fallback', 'Segoe UI', system-ui,
+    sans-serif;
+  --body: 'Instrument Sans Variable', 'Instrument Sans Fallback', 'Segoe UI', system-ui, sans-serif;
+  --mono: 'JetBrains Mono Variable', 'JetBrains Mono Fallback', ui-monospace, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {

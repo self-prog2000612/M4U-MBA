@@ -271,6 +271,10 @@ footer b {
   display: grid !important;
   visibility: hidden;
 }
+/* Invisible slides keep their space but must not animate: 26 of 28 home animations were hidden. */
+.slide[hidden] .viz * {
+  animation: none !important;
+}
 .sc-head {
   flex-wrap: wrap;
 }
@@ -368,4 +372,17 @@ html:not(.js) .concept-item + .concept-item {
 }
 .nname {
   flex: 1 1 9rem;
+}
+
+/* --- Short labels: a fallback measured on labels, so they wrap the same before and after
+       the web font arrives (breadcrumbs wrapping late caused a 0.25 layout shift). --- */
+.crumbs,
+.nav,
+footer nav,
+.btn,
+.chip,
+.meta,
+.toc {
+  font-family:
+    'Instrument Sans Variable', 'Instrument Sans Labels', 'Segoe UI', system-ui, sans-serif;
 }

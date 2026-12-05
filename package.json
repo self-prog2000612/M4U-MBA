@@ -52,6 +52,7 @@
     "test:lighthouse": "node scripts/lighthouse.mjs",
     "verify": "node scripts/verify.mjs",
     "extract": "node scripts/extract-prototype.mjs && prettier --write src/content/subjects",
-    "icons": "node scripts/make-icons.mjs"
+    "icons": "node scripts/make-icons.mjs",
+    "fallbacks": "node scripts/font-fallbacks.mjs && prettier --write src/styles/font-fallbacks.css"
   }
 }

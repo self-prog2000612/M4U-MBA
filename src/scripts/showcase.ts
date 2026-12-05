@@ -17,8 +17,13 @@ if (showcase) {
     slides.forEach((slide, i) => (slide.hidden = i !== next));
     links.forEach((link, i) => (link.hidden = i !== next));
     dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === next)));
-    const viz = $('.viz', slides[next]);
-    if (viz) setPaused(viz, paused);
+    slides.forEach((slide, i) => {
+      const viz = $('.viz', slide);
+      if (!viz) return;
+      // Hidden slides stop their SVG motion too; the visible one follows the pause button.
+      if (i === next) setPaused(viz, paused);
+      else $<SVGSVGElement>('svg[viewBox="0 0 320 200"]', viz)?.pauseAnimations();
+    });
   };
 
   dots.forEach((dot, i) =>
@@ -32,6 +37,8 @@ if (showcase) {
   showcase.addEventListener('viz:toggle', (event) => {
     paused = (event as CustomEvent<{ paused: boolean }>).detail.paused;
   });
+
+  show(0);
 
   if (!reducedMotion()) {
     setInterval(() => {
