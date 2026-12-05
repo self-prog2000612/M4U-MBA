@@ -36,6 +36,8 @@ One line of choice, one line of why. Assumptions are in [ASSUMPTIONS.md](ASSUMPT
 | D30 | Generated fallback faces (`size-adjust`, ascent/descent overrides) over Arial, Liberation Sans, Courier New | The architecture guide asks for matching fallback metrics, to limit shifts when web fonts swap in.                                                                                                        |
 | D31 | Short labels (breadcrumbs, nav, buttons, chips) use a fallback measured on labels                           | Capital-heavy labels are 2–4% wider than running text in Instrument Sans.                                                                                                                                 |
 | D32 | The body font (Instrument Sans) is preloaded as well as the heading font                                    | Developer chose "as per the design": of the three options, only this keeps the designed fonts on screen and meets Performance 90. **Deviation from "preload only the hero heading font".** Guide 88 → 99. |
+| D33 | `wrangler.jsonc` deploys `dist/` as Workers static assets with the site's 404 page                          | The Cloudflare project is a Workers project whose deploy command is `npx wrangler deploy`; without a config Wrangler has nothing to upload. `_headers` is honoured (checked with `wrangler dev`).         |
+| D34 | The repository uses SHA-1 object IDs, not SHA-256                                                           | Cloudflare's build system failed at "Fetching repository" on the SHA-256 repository; history was re-imported into SHA-1 with identical files.                                                             |
 
 ## Worked-example numbers
 
