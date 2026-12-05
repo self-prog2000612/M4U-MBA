@@ -1,0 +1,1102 @@
+<title>m4u · mentor 4 u</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="1:1 MBA mentoring by Amit Kumar Mohanty. Subject roadmaps, animated concept explainers and free guides for every core MBA subject.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: home (hero with rotating animated concepts + mentor chip → subject cards → sessions → mentor → message builder → FAQ → CTA),
+   subject roadmap pages (#s-*), guide pages (#g-*), policies. Light/dark via system or the header toggle.
+   Colour roles: ink = brand surfaces, amber signal = highlights, green = WhatsApp only, one colour per discipline. */
+:root{
+  --bg:#f7f7f3; --surface:#ffffff; --sunk:#efefe9; --line:#e0e0d8;
+  --fg:#141b2b; --muted:#5d6474;
+  --ink:#121a2e; --ink-2:#1d2742; --on-ink:#f3f1ea; --on-ink-muted:#aab1c4;
+  --signal:#e89a00; --signal-soft:#fbe7bd; --signal-ink:#1a1204;
+  --wa:#16803f; --wa-ink:#ffffff;
+  --acc:#0d7a62; --fin:#2f5fb0; --quant:#5050b4; --econ:#b3364c; --ops:#0f7486; --mkt:#a83f78; --strat:#8a6400; --people:#7048b8; --career:#3d6b1f;
+  --good:#11734f; --warn:#9a5b00; --bad:#b3261e;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Instrument Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c111c; --surface:#131a29; --sunk:#1a2234; --line:#263049;
+  --fg:#ebeef5; --muted:#a2abbf;
+  --ink:#0a0f1a; --ink-2:#18213a; --on-ink:#f3f1ea; --on-ink-muted:#a2abbf;
+  --signal:#ffbb3d; --signal-soft:#3d2f10; --signal-ink:#1a1204;
+  --wa:#2fcf6e; --wa-ink:#04210f;
+  --acc:#45c59f; --fin:#7aa3ec; --quant:#a0a0f2; --econ:#f07f93; --ops:#4fc3d6; --mkt:#ea8cc0; --strat:#e0b341; --people:#b49bea; --career:#8fcf63;
+  --good:#4cc58f; --warn:#e0a84a; --bad:#f08077; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c111c; --surface:#131a29; --sunk:#1a2234; --line:#263049;
+  --fg:#ebeef5; --muted:#a2abbf;
+  --ink:#0a0f1a; --ink-2:#18213a; --on-ink:#f3f1ea; --on-ink-muted:#a2abbf;
+  --signal:#ffbb3d; --signal-soft:#3d2f10; --signal-ink:#1a1204;
+  --wa:#2fcf6e; --wa-ink:#04210f;
+  --acc:#45c59f; --fin:#7aa3ec; --quant:#a0a0f2; --econ:#f07f93; --ops:#4fc3d6; --mkt:#ea8cc0; --strat:#e0b341; --people:#b49bea; --career:#8fcf63;
+  --good:#4cc58f; --warn:#e0a84a; --bad:#f08077; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-padding-top:84px}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--ink)}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.narrow{max-width:760px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.1;margin:0}
+h1{font-size:clamp(2.3rem,5.4vw,3.9rem);font-weight:800;letter-spacing:-.025em}
+h2{font-size:clamp(1.7rem,3.2vw,2.4rem);font-weight:800;letter-spacing:-.015em}
+h3{font-size:1.12rem;font-weight:600}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--signal);outline-offset:2px;border-radius:8px}
+.kicker{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.lede{color:var(--muted);max-width:60ch;font-size:1.06rem}
+.fine{font-size:.86rem;color:var(--muted)}
+.sec{padding-block:80px;display:grid;gap:36px}
+.sec + .sec{border-top:1px solid var(--line)}
+.sec-head{display:grid;gap:10px;max-width:720px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:inherit;font-weight:700;font-size:1rem;text-decoration:none;cursor:pointer;border:1.5px solid transparent;background:none;color:inherit;text-align:center;line-height:1.25;padding-block:10px;max-width:100%}
+header .btn,.dots button{white-space:nowrap}
+.sp-head > *,.page > *,.sp-grid > *,.stage-body > *{min-width:0}
+.btn-wa{background:var(--wa);color:var(--wa-ink)}
+.btn-line{border-color:color-mix(in srgb, currentColor 35%, transparent)}
+.btn-sm{min-height:40px;padding:0 16px;font-size:.92rem}
+.btn svg{width:20px;height:20px;flex:none}
+.textlink{font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:15;background:var(--ink);color:var(--on-ink)}
+header.top .wrap{display:flex;align-items:center;gap:14px;min-height:64px}
+.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--on-ink)}
+.logo b{font-family:var(--display);font-weight:800;font-size:1.6rem;letter-spacing:-.04em;line-height:1}
+.logo b span{color:var(--signal)}
+.logo small{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--on-ink-muted)}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{color:var(--on-ink-muted);text-decoration:none;font-size:.93rem;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.nav a:hover,.nav a[aria-current="page"]{color:var(--on-ink);background:var(--ink-2)}
+.iconbtn{width:40px;height:40px;border-radius:50%;border:1.5px solid color-mix(in srgb, var(--on-ink) 25%, transparent);background:transparent;color:var(--on-ink);display:grid;place-items:center;cursor:pointer;flex:none}
+.iconbtn svg{width:18px;height:18px}
+@media (max-width:860px){.nav{display:none}.iconbtn{margin-left:auto}}
+@media (max-width:420px){.top .long{display:none}}
+
+/* hero */
+.hero{background:var(--ink);color:var(--on-ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center;padding-block:60px 76px}
+@media (max-width:920px){.hero .wrap{grid-template-columns:1fr;gap:40px;padding-block:44px 60px}}
+.hero h1 em{font-style:normal;color:var(--signal)}
+.hero .lede{color:var(--on-ink-muted);font-size:1.12rem}
+.hero .btn-line{color:var(--on-ink)}
+.mentor-chip{display:flex;align-items:center;gap:12px;padding-top:6px}
+.avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--signal),#f06a2f);color:var(--signal-ink);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1rem;flex:none}
+.mentor-chip b{display:block;font-size:.98rem}
+.mentor-chip span{font-size:.85rem;color:var(--on-ink-muted)}
+.mentor-chip a{color:var(--on-ink)}
+.showcase{background:var(--ink-2);border:1px solid color-mix(in srgb, var(--on-ink) 10%, transparent);border-radius:24px;padding:18px;display:grid;gap:12px;
+  --surface:#121a2f;--sunk:#0e1528;--fg:var(--on-ink);--muted:var(--on-ink-muted);--line:#33405e}
+.showcase .sc-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.showcase .sc-head b{font-family:var(--display);font-size:1.2rem}
+.showcase .sc-head span{font-size:.82rem;color:var(--on-ink-muted)}
+.sc-foot{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.dots{display:flex;gap:2px}
+.dots button{width:30px;height:30px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.dots button::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--on-ink-muted);opacity:.5}
+.dots button[aria-current="true"]::after{background:var(--signal);opacity:1;width:20px;border-radius:4px}
+.sc-foot a{color:var(--signal);font-weight:600;font-size:.9rem}
+
+/* viz */
+.viz{position:relative;background:var(--sunk);border-radius:16px;padding:10px;--c:var(--acc)}
+.viz svg{width:100%;height:auto;display:block;overflow:visible}
+.viz .tx{fill:var(--fg);font:600 11px var(--body)}
+.viz .tm{fill:var(--muted);font:500 10px var(--body)}
+.viz .tb{fill:var(--fg);font:800 18px var(--display)}
+.fc{fill:var(--c)} .fs{fill:var(--signal)} .fm{fill:var(--muted)} .fl{fill:var(--line)} .fsurf{fill:var(--surface)}
+.sc{stroke:var(--c)} .ss{stroke:var(--signal)} .sm{stroke:var(--muted)} .sl{stroke:var(--line)}
+.nf{fill:none}
+.pause{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;display:grid;place-items:center;opacity:.85}
+.pause svg{width:12px;height:12px}
+.draw{stroke-dasharray:1;stroke-dashoffset:0;animation:draw 4.5s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes draw{0%{stroke-dashoffset:1}40%,100%{stroke-dashoffset:0}}
+.grow{transform-box:fill-box;transform-origin:50% 100%;animation:grow 4.5s cubic-bezier(.2,.8,.2,1) infinite;animation-delay:var(--d,0s)}
+@keyframes grow{0%{transform:scaleY(0)}30%,100%{transform:scaleY(1)}}
+.growx{transform-box:fill-box;transform-origin:0 50%;animation:growx 4.5s cubic-bezier(.2,.8,.2,1) infinite;animation-delay:var(--d,0s)}
+@keyframes growx{0%{transform:scaleX(0)}30%,100%{transform:scaleX(1)}}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop 4.5s ease-out infinite;animation-delay:var(--d,0s)}
+@keyframes pop{0%{transform:scale(0)}15%,100%{transform:scale(1)}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes pulse{50%{transform:scale(1.14);opacity:.65}}
+.glow{animation:glow 2.2s ease-in-out infinite}
+@keyframes glow{50%{opacity:.35}}
+.slideR{animation:slideR 4.5s ease-in-out infinite}
+@keyframes slideR{0%{transform:translateX(70px)}40%,100%{transform:none}}
+.slideL{animation:slideL 4.5s ease-in-out infinite}
+@keyframes slideL{0%{transform:translateX(-70px)}40%,100%{transform:none}}
+.rock{transform-box:view-box;transform-origin:160px 132px;animation:rock 4.5s ease-in-out infinite}
+@keyframes rock{0%{transform:rotate(-7deg)}25%{transform:rotate(5deg)}45%,100%{transform:none}}
+.arc{fill:none;stroke-width:26;stroke-dasharray:var(--len) 1;animation:arc 4.5s ease-out infinite}
+@keyframes arc{0%{stroke-dasharray:0 1}40%,100%{stroke-dasharray:var(--len) 1}}
+.viz.paused *,.viz.paused{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.viz *{animation:none!important}.pause{display:none}}
+
+/* subjects grid */
+.subj-tools{display:grid;gap:14px}
+.search{font:inherit;font-size:1rem;padding:12px 18px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--fg);min-height:50px;width:100%;max-width:440px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{font:inherit;font-size:.9rem;font-weight:600;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);padding:0 14px;border-radius:999px;cursor:pointer;min-height:40px;white-space:nowrap;flex:none}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.subjects{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.subject{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:20px;min-width:0;transition:border-color .2s ease, transform .2s ease}
+.subject:hover{border-color:var(--c);transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){.subject{transition:none}.subject:hover{transform:none}}
+.meta{display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--muted);flex-wrap:wrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.star{margin-left:auto;font-size:.72rem;font-weight:700;color:var(--signal-ink);background:var(--signal);padding:2px 8px;border-radius:999px}
+.subject .sname{font-family:var(--display);font-weight:800;font-size:clamp(1.3rem,2.2vw,1.5rem);line-height:1.15;letter-spacing:-.01em}
+.subject .sover{font-size:.9rem;color:var(--muted);line-height:1.5}
+.mini{display:flex;align-items:center;margin-top:auto;padding-top:8px}
+.mini i{width:10px;height:10px;border-radius:50%;border:2px solid var(--c);background:var(--surface);flex:none}
+.mini i:first-child{background:var(--c)}
+.mini b{height:2px;flex:1;background:color-mix(in srgb, var(--c) 40%, transparent)}
+.sfoot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.84rem;color:var(--muted)}
+.gbadge{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--signal-soft);color:var(--fg)}
+.subject .go{font-weight:700;color:var(--c);font-size:.92rem;border-top:1px solid var(--line);padding-top:12px}
+.empty{color:var(--muted)}
+
+/* sessions */
+.formats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:960px){.formats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.formats{grid-template-columns:1fr}}
+.format{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:22px;display:grid;grid-template-rows:auto auto 1fr auto;gap:10px}
+.format p{color:var(--muted);font-size:.94rem}
+.format ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:.9rem;color:var(--muted)}
+.format ul li::before{content:"—";color:var(--signal);margin-right:8px}
+.format .len{font-family:var(--mono);font-size:.78rem;color:var(--fg);border-top:1px solid var(--line);padding-top:12px}
+
+/* mentor */
+.mentor{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center}
+@media (max-width:860px){.mentor{grid-template-columns:1fr}}
+.mcard{background:var(--ink);color:var(--on-ink);border-radius:24px;padding:28px;display:grid;gap:16px;justify-items:start}
+.mcard .avatar{width:84px;height:84px;font-size:1.6rem}
+.mcard h3{font-size:1.5rem;font-weight:800}
+.mcard p{color:var(--on-ink-muted);font-size:.95rem}
+.mcard .btn-line{color:var(--on-ink)}
+.mpoints{display:grid;gap:18px}
+.mpoints > div:not(.sec-head){display:grid;gap:4px;border-left:3px solid var(--signal);padding-left:16px}
+.mpoints p{color:var(--muted);font-size:.95rem}
+
+/* builder */
+.builder{background:var(--surface);border:1.5px solid var(--line);border-radius:22px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:32px}
+@media (max-width:860px){.builder{grid-template-columns:1fr;padding:20px}}
+.field{display:grid;gap:8px}
+.field > span{font-weight:600;font-size:.95rem}
+.field select,.field input{font:inherit;font-size:1rem;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);min-height:50px;width:100%;min-width:0}
+.wchips{display:flex;flex-wrap:wrap;gap:8px}
+.preview{background:var(--sunk);border-radius:16px;padding:18px;display:grid;gap:14px;align-content:start}
+.bubble{background:color-mix(in srgb, var(--wa) 18%, var(--surface));border-radius:12px;border-top-right-radius:4px;padding:10px 14px;font-size:.95rem;justify-self:end}
+
+/* faq + final */
+.faq{display:grid;max-width:780px;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono);color:var(--muted);font-size:1.2rem;line-height:1}
+details[open] summary::after{content:"−"}
+details p{padding-bottom:18px;color:var(--muted);max-width:64ch}
+.final{background:var(--ink);color:var(--on-ink);border-radius:28px;padding:56px 32px;display:grid;gap:18px;justify-items:center;text-align:center}
+.final h2 em{font-style:normal;color:var(--signal)}
+.final p{color:var(--on-ink-muted);max-width:52ch}
+
+/* subject page */
+.page{padding-block:36px 110px;display:grid;gap:36px}
+.crumbs{font-size:.88rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px}
+.crumbs a{color:var(--muted)}
+.sp-head{display:grid;gap:14px}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.92rem;color:var(--muted)}
+.stats b{color:var(--fg)}
+.progress{display:grid;gap:6px;max-width:440px}
+.bar{height:8px;border-radius:999px;background:var(--sunk);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c);border-radius:999px;width:0;transition:width .4s ease}
+.sp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:36px;align-items:start}
+@media (max-width:920px){.sp-grid{grid-template-columns:1fr}}
+.road{list-style:none;margin:0;padding:0;display:grid}
+.stage{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;position:relative;padding-bottom:28px}
+.stage::before{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:color-mix(in srgb, var(--c) 30%, transparent)}
+.stage:last-child::before{display:none}
+.stage-n{width:44px;height:44px;border-radius:50%;background:var(--c);color:var(--surface);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.1rem}
+.stage-body{display:grid;gap:10px;padding-top:2px}
+.stage-body h3{font-size:1.2rem}
+.nodes{display:grid;gap:8px}
+.node{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;font-size:.96rem;color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;min-height:48px}
+.node:hover{border-color:var(--c)}
+.node[aria-current="true"]{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb, var(--c) 18%, transparent)}
+.tick{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:.7rem;color:var(--surface)}
+.node.done .tick{background:var(--c);border-color:var(--c)}
+.node.done .tick::after{content:"✓";font-weight:800}
+.nname{flex:1;min-width:0}
+.ntag{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--sunk);color:var(--muted);white-space:nowrap}
+.ntag.g{background:var(--signal-soft);color:var(--fg)}
+.panel{position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px);background:var(--surface);border:1.5px solid var(--line);border-radius:22px;padding:22px;display:grid;gap:16px}
+@media (max-width:920px){.panel{position:static}}
+.panel h2{font-size:1.6rem}
+.panel .concept{font-size:1.02rem;line-height:1.65}
+.check{display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer;min-height:44px}
+.check input{width:20px;height:20px;accent-color:var(--c)}
+.panel-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
+.linkbtn{font:inherit;font-weight:700;background:none;border:0;color:var(--fg);cursor:pointer;padding:8px 0;text-decoration:underline;text-underline-offset:4px;text-align:left}
+.walink{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--wa);text-decoration:none;min-height:40px}
+.walink svg{width:18px;height:18px}
+.cta-band{background:var(--ink);color:var(--on-ink);border-radius:24px;padding:32px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.cta-band p{color:var(--on-ink-muted)}
+@media (max-width:720px){.cta-band{grid-template-columns:1fr}}
+
+/* guide page */
+.topic{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:40px;align-items:start}
+@media (max-width:920px){.topic{grid-template-columns:1fr}}
+.prose{display:grid;gap:16px;max-width:66ch}
+.prose h2{font-size:1.35rem;margin-top:10px}
+.prose ul,.prose ol{margin:0;padding-left:20px;display:grid;gap:8px}
+.formula{background:var(--surface);border:1.5px solid var(--line);border-left:5px solid var(--c);border-radius:12px;padding:14px 16px;font-family:var(--mono);font-size:.9rem;overflow-x:auto}
+.tablebox{overflow-x:auto;background:var(--surface);border:1.5px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+tr.total td{font-weight:700;background:var(--sunk)}
+aside.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px);display:grid;gap:12px}
+@media (max-width:920px){aside.side{position:static}}
+.box{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:12px}
+.box.ink{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.box.ink p{color:var(--on-ink-muted);font-size:.93rem}
+.toc{display:grid;gap:2px;font-size:.92rem}
+.toc a{color:var(--muted);text-decoration:none;padding:4px 0}
+.toc a[aria-current="true"]{color:var(--fg);font-weight:700}
+.calc{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:14px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fields label{display:grid;gap:4px;font-size:.82rem;color:var(--muted)}
+.fields input,.fields select{font:inherit;font-family:var(--mono);font-size:.92rem;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);width:100%;min-width:0;min-height:44px}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.out div{background:var(--sunk);border-radius:10px;padding:10px 12px}
+.out span{display:block;font-size:.76rem;color:var(--muted)}
+.out b{font-family:var(--mono);font-size:1.02rem;font-variant-numeric:tabular-nums}
+.verdict{font-size:.93rem;padding:10px 12px;border-radius:10px;border-left:4px solid var(--vc);background:var(--sunk)}
+.policy{display:grid;gap:10px}
+.policy p{color:var(--muted)}
+
+/* mobile bar + footer */
+.mbar{display:none}
+@media (max-width:640px){
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:14;background:var(--surface);border-top:1px solid var(--line);
+    padding:10px max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+  .mbar .btn{flex:1}
+}
+footer{border-top:1px solid var(--line);padding-block:32px 110px;color:var(--muted);font-size:.88rem}
+footer .wrap{display:grid;gap:12px}
+footer nav{display:flex;flex-wrap:wrap;gap:16px}
+footer a{color:var(--muted)}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.2h.01c5.46 0 9.91-4.45 9.91-9.91A9.9 9.9 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></symbol>
+  <symbol id="li" viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11.25H3V9.75Zm6.5 0h3.8v1.54h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.07c0-1.21-.02-2.77-1.69-2.77-1.69 0-1.95 1.32-1.95 2.68V21h-4V9.75Z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path fill="currentColor" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z"/></symbol>
+  <symbol id="pauseI" viewBox="0 0 12 12"><rect x="2" y="1" width="3" height="10" rx="1" fill="currentColor"/><rect x="7" y="1" width="3" height="10" rx="1" fill="currentColor"/></symbol>
+  <symbol id="playI" viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="m4u home"><b>m<span>4</span>u</b><small>mentor 4 u</small></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#subjects">Subjects</a>
+      <a href="#sessions">Sessions</a>
+      <a href="#mentor">Your mentor</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="iconbtn" id="themeBtn" type="button" aria-label="Switch colour theme"><svg><use href="#moon"/></svg></button>
+    <a class="btn btn-wa btn-sm" data-wa="general" href="#"><svg><use href="#wa"/></svg><span>Chat<span class="long"> on WhatsApp</span></span></a>
+  </div>
+</header>
+
+<main>
+<div class="view" data-view="home">
+
+  <section class="hero">
+    <div class="wrap">
+      <div style="display:grid;gap:22px">
+        <p class="kicker" style="color:var(--signal)">1:1 MBA mentoring</p>
+        <h1>Your MBA, <em>one-to-one</em>.</h1>
+        <p class="lede">A clear roadmap for every MBA subject, quick visual explainers for the tricky concepts, and a personal mentor when you're stuck.</p>
+        <div class="row">
+          <a class="btn btn-wa" data-wa="hero" href="#"><svg><use href="#wa"/></svg>Message on WhatsApp</a>
+          <a class="btn btn-line" href="#subjects">Explore roadmaps</a>
+        </div>
+        <div class="mentor-chip">
+          <div class="avatar" aria-hidden="true">AK</div>
+          <div><b>Amit Kumar Mohanty</b><span>Founder &amp; mentor, m4u · <a href="#mentor">About</a><span data-li-wrap> · <a data-li href="#" target="_blank" rel="noopener">LinkedIn</a></span></span></div>
+        </div>
+      </div>
+      <div class="showcase" id="showcase" aria-live="polite">
+        <div class="sc-head"><b id="scTitle">…</b><span id="scSub"></span></div>
+        <div id="scViz"></div>
+        <div class="sc-foot"><div class="dots" id="scDots" role="group" aria-label="Choose a concept"></div><a id="scLink" href="#subjects">Open roadmap →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="subjects">
+    <div class="sec-head">
+      <p class="kicker">Subject roadmaps</p>
+      <h2>Pick a subject. Follow the roadmap.</h2>
+      <p class="lede"><span id="subjCount">24</span> MBA subjects, each broken into stages and topics, with animated concept explainers and free guides where students need them most.</p>
+    </div>
+    <div class="subj-tools">
+      <input class="search" id="subSearch" type="search" placeholder="Search a subject or topic, e.g. WACC" aria-label="Search subjects and topics">
+      <div class="chips" id="subFilters" role="group" aria-label="Filter by area"></div>
+    </div>
+    <div class="subjects" id="subjectList"></div>
+    <p class="empty" id="subEmpty" hidden>Nothing matches that. If it's on an MBA syllabus, message us anyway.</p>
+  </section>
+
+  <section class="wrap sec" id="sessions">
+    <div class="sec-head">
+      <p class="kicker">Sessions</p>
+      <h2>What we prepare you for</h2>
+      <p class="lede">Every session is live, online and one-to-one.</p>
+    </div>
+    <div class="formats">
+      <div class="format"><h3>Doubt clearing</h3><p>One topic that won't click, fixed in a single sitting.</p><ul><li>Your own problem</li><li>Step-by-step rebuild</li><li>One-page summary</li></ul><span class="len">45–60 min · one session</span></div>
+      <div class="format"><h3>Exam sprint</h3><p>A whole course reviewed in the days before the final.</p><ul><li>Topic priorities</li><li>Timed practice</li><li>Common exam traps</li></ul><span class="len">3–4 sessions · exam week</span></div>
+      <div class="format"><h3>Course mentoring</h3><p>A weekly slot that keeps pace with your class.</p><ul><li>Prepare the week's cases</li><li>Check-ins between sessions</li><li>Revision plan</li></ul><span class="len">Weekly · whole term</span></div>
+      <div class="format"><h3>Interview prep</h3><p>Finance technicals and case interviews, practised out loud.</p><ul><li>DCF and LBO walk-throughs</li><li>Case structure and maths</li><li>Mock interviews</li></ul><span class="len">Flexible · recruiting season</span></div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="mentor">
+    <div class="mentor">
+      <div class="mcard">
+        <div class="avatar" aria-hidden="true">AK</div>
+        <div><h3>Amit Kumar Mohanty</h3><p>Founder &amp; mentor, m4u</p></div>
+        <p>Amit mentors MBA students one-to-one, starting from the quantitative core. Every session rebuilds the idea from first principles, then moves to exam-style practice until you can solve new problems on your own.</p>
+        <div class="row">
+          <a class="btn btn-line btn-sm" data-li href="#" target="_blank" rel="noopener"><svg><use href="#li"/></svg>View LinkedIn</a>
+          <a class="btn btn-wa btn-sm" data-wa="mentor" href="#"><svg><use href="#wa"/></svg>Message Amit</a>
+        </div>
+      </div>
+      <div class="mpoints">
+        <div class="sec-head" style="gap:8px"><p class="kicker">Your mentor</p><h2>One mentor who knows your progress</h2></div>
+        <div><h3>Concept first</h3><p>Why a method works comes before the formula, so it sticks in the exam.</p></div>
+        <div><h3>Built around your class</h3><p>Sessions follow the topics you're covering this week, in your time zone.</p></div>
+        <div><h3>Honest about scope</h3><p>Practice problems only. Never graded work. <a href="#policies">Read the policy</a>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="message">
+    <div class="sec-head">
+      <p class="kicker">Start here</p>
+      <h2>Tell us what you need. We'll write the message for you.</h2>
+    </div>
+    <div class="builder">
+      <form id="builder" style="display:grid;gap:22px" novalidate>
+        <label class="field" for="bSubject"><span>Subject</span><select id="bSubject"></select></label>
+        <label class="field" for="bTopic"><span>Topic <small class="fine">(optional)</small></span><input id="bTopic" type="text" maxlength="40" placeholder="e.g. WACC, regression, ABC costing"></label>
+        <div class="field"><span>When do you need help?</span>
+          <div class="wchips" role="group" aria-label="When do you need help" id="bWhen">
+            <button type="button" class="chip" id="w-today" aria-pressed="false">Today</button>
+            <button type="button" class="chip" id="w-week" aria-pressed="true">This week</button>
+            <button type="button" class="chip" id="w-exam" aria-pressed="false">Before my exam</button>
+            <button type="button" class="chip" id="w-ongoing" aria-pressed="false">Ongoing mentoring</button>
+          </div>
+        </div>
+      </form>
+      <div class="preview">
+        <p class="kicker">Your message</p>
+        <div class="bubble" id="bPreview">…</div>
+        <a class="btn btn-wa" id="bSend" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Send on WhatsApp</a>
+        <p class="fine">WhatsApp opens with this message ready. Edit it if you like, then send.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="faq">
+    <div class="sec-head"><p class="kicker">FAQ</p><h2>Before you message</h2></div>
+    <div class="faq">
+      <details><summary>Is m4u connected to my school?</summary><p>No. m4u is an independent mentoring service and isn't affiliated with any university, business school or educational institution.</p></details>
+      <details><summary>Are the roadmaps and guides free?</summary><p>Yes. Use them as much as you like. Message us when you want 1:1 help.</p></details>
+      <details><summary>How quickly will I hear back?</summary><p>Messages are usually answered within a few hours.</p></details>
+      <details><summary>How do sessions work?</summary><p>Live and one-to-one over a video call, with a shared whiteboard or spreadsheet. Times are arranged on WhatsApp in your time zone.</p></details>
+      <details><summary>Will you do my assignment?</summary><p>No. We teach the concept and practise with similar problems so you can do your own work with confidence. We don't complete graded work or help during exams.</p></details>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-block:8px 80px">
+    <div class="final">
+      <h2>Stuck on something? <em>Talk it through 1:1.</em></h2>
+      <p>Send the subject and what's confusing you. You'll get a reply with a plan.</p>
+      <a class="btn btn-wa" data-wa="final" href="#"><svg><use href="#wa"/></svg>Message on WhatsApp</a>
+    </div>
+  </section>
+</div>
+
+<div class="view wrap" data-view="subject" hidden><div class="page" id="subjectPage"></div></div>
+<div class="view wrap" data-view="guide" hidden><div class="page" id="guidePage"></div></div>
+
+<div class="view wrap narrow" data-view="policies" hidden>
+  <div class="page">
+    <div style="display:grid;gap:14px">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a><span>/</span><span>Policies</span></nav>
+      <h1 style="font-size:clamp(2rem,4.6vw,3rem)">Policies</h1>
+    </div>
+    <div class="policy"><h2>Independence</h2><p>m4u is an independent mentoring service run by Amit Kumar Mohanty. It isn't affiliated with, endorsed by or connected to any university, business school or educational institution. Subject names describe the topics we teach and don't refer to any particular programme.</p></div>
+    <div class="policy"><h2>Academic integrity</h2><p>We teach concepts and methods with practice problems. We don't write, solve or review graded work, and we don't help during any exam or assessment.</p></div>
+    <div class="policy"><h2>Privacy</h2><p>This website collects no personal data. Your roadmap progress is saved only in your own browser. Anything you share with us on WhatsApp is used only to help you and is never shared or published.</p></div>
+  </div>
+</div>
+</main>
+
+<div class="mbar"><a class="btn btn-wa" data-wa="mbar" href="#"><svg><use href="#wa"/></svg>Chat with your mentor</a></div>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Footer"><a href="#subjects">Subjects</a><a href="#sessions">Sessions</a><a href="#mentor">Your mentor</a><a href="#faq">FAQ</a><a href="#policies">Policies</a><a data-li href="#" target="_blank" rel="noopener">LinkedIn</a></nav>
+    <p><b style="color:var(--fg)">m4u · mentor 4 u</b> by Amit Kumar Mohanty. An independent 1:1 mentoring service, not affiliated with any educational institution.</p>
+  </div>
+</footer>
+
+<script>
+/* ======================= Your details (edit, then republish) ======================= */
+const WHATSAPP_NUMBER = "";   // digits with country code, e.g. "6591234567"
+const LINKEDIN_URL = "";      // e.g. "https://www.linkedin.com/in/your-profile"
+/* =================================================================================== */
+
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const waLink = t => (WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}` : "https://wa.me/") + "?text=" + encodeURIComponent(t);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const slug = s => s.toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const WA_ICON = `<svg><use href="#wa"/></svg>`;
+const store = { get(k,d){ try{ const v=localStorage.getItem(k); const p=v?JSON.parse(v):d; return (p && typeof p==="object" && !Array.isArray(p)) || typeof p==="string" ? p : d; }catch(_){ return d; } }, set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(_){} } };
+
+/* theme toggle */
+const themeBtn = document.getElementById("themeBtn");
+function curTheme(){ return document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); }
+function paintThemeBtn(){ const d = curTheme()==="dark"; themeBtn.innerHTML = `<svg><use href="#${d?"sun":"moon"}"/></svg>`; themeBtn.setAttribute("aria-label", d?"Switch to light theme":"Switch to dark theme"); }
+const savedTheme = store.get("m4u-theme", null); if (savedTheme==="dark"||savedTheme==="light") document.documentElement.dataset.theme = savedTheme;
+themeBtn.addEventListener("click", () => { const n = curTheme()==="dark"?"light":"dark"; document.documentElement.dataset.theme = n; store.set("m4u-theme", n); paintThemeBtn(); });
+paintThemeBtn();
+
+/* links */
+const WA_MSG = {
+  general:"Hi Amit, I'm an MBA student and I'd like 1:1 help.",
+  hero:"Hi Amit, I'm an MBA student and I'd like 1:1 help with a subject.",
+  mentor:"Hi Amit, I found m4u and I'd like to talk about 1:1 mentoring.",
+  final:"Hi Amit, I'd like to talk about 1:1 coaching for my MBA.",
+  mbar:"Hi Amit, I'm an MBA student and I'd like 1:1 help."
+};
+function wire(root=document){
+  root.querySelectorAll("[data-wa]").forEach(a => { a.href = waLink(WA_MSG[a.dataset.wa] || WA_MSG.general); a.target="_blank"; a.rel="noopener"; });
+  root.querySelectorAll("[data-li]").forEach(a => { if (LINKEDIN_URL) a.href = LINKEDIN_URL; else a.hidden = true; });
+  if (!LINKEDIN_URL) root.querySelectorAll("[data-li-wrap]").forEach(e => e.hidden = true);
+}
+
+/* =================== Animated concept visuals (SVG, 320×200) =================== */
+const T=(x,y,s,c="tx",a="middle")=>`<text x="${x}" y="${y}" class="${c}" text-anchor="${a}">${s}</text>`;
+const svg = inner => `<svg viewBox="0 0 320 200" role="img" aria-hidden="true">${inner}</svg>`;
+const dotMove = (path,dur,begin,cls="fs",r=4) => `<circle r="${r}" class="${cls}"><animateMotion dur="${dur}s" begin="${begin}s" repeatCount="indefinite" path="${path}"/></circle>`;
+const VIZ = {
+  compound(){ let s="", pts=[]; [40,50,62,78,98,122].forEach((h,i)=>{const x=40+i*46; s+=`<rect class="fc grow" style="--d:${i*.18}s" x="${x}" y="${170-h}" width="28" height="${h}" rx="5"/>`+T(x+14,188,"Y"+i,"tm"); pts.push(`${x+14},${170-h-8}`);});
+    return svg(T(160,18,"Money grows when it compounds")+s+`<polyline points="${pts.join(" ")}" pathLength="1" class="ss nf draw" stroke-width="2.5" style="--d:.6s"/>`); },
+  discount(){ let s=""; [100,91,83,75,68].forEach((h,i)=>{const x=110+i*42; s+=`<rect class="fl" x="${x}" y="60" width="26" height="110" rx="5"/><rect class="fc grow" style="--d:${i*.18}s" x="${x}" y="${170-h}" width="26" height="${h}" rx="5"/>`+T(x+13,188,"Y"+(i+1),"tm");});
+    return svg(T(160,18,"Each future $110 is worth less today")+`<rect class="fs pulse" x="34" y="78" width="40" height="92" rx="6"/>`+T(54,188,"Today")+s+T(196,50,"Grey = cash promised · colour = value today","tm")); },
+  donut(){ return svg(`<g transform="rotate(-90 95 105)"><circle cx="95" cy="105" r="62" pathLength="1" class="arc sc" style="--len:.6"/><circle cx="95" cy="105" r="62" pathLength="1" class="arc ss" style="--len:.4;stroke-dashoffset:-.6"/></g>`+
+    T(95,100,"WACC","tm")+T(95,124,"9.0%","tb")+`<rect x="186" y="52" width="12" height="12" rx="3" class="fc"/>`+T(204,62,"Equity 60% × 12%","tx","start")+`<rect x="186" y="86" width="12" height="12" rx="3" class="fs"/>`+T(204,96,"Debt 40% × 6% × (1 − 25%)","tx","start")+
+    `<line x1="186" y1="118" x2="312" y2="118" class="sl" stroke-width="1.5"/>`+T(186,140,"7.2% + 1.8% = 9.0%","tx","start")+T(186,160,"Debt is cheaper after tax","tm","start")); },
+  statements(){ const box=(x,y,l)=>`<rect x="${x}" y="${y}" width="112" height="44" rx="10" class="fsurf sc" stroke-width="2"/>`+T(x+56,y+27,l);
+    const p1="M132,52 L188,52", p2="M244,74 Q244,152 216,152", p3="M76,74 Q76,152 104,152";
+    return svg(box(20,30,"Income statement")+box(188,30,"Cash flow")+box(104,130,"Balance sheet")+
+      [p1,p2,p3].map((p,i)=>`<path d="${p}" pathLength="1" class="sm nf draw" stroke-width="2" style="--d:${i*.3}s"/>`).join("")+
+      dotMove(p1,2.4,0)+dotMove(p2,2.4,.8)+dotMove(p3,2.4,1.6)+T(160,22,"Net income","tm")+T(290,120,"Ending cash","tm")+T(30,120,"Retained","tm","start")+T(30,132,"earnings","tm","start")); },
+  balance(){ return svg(`<path d="M160,132 L146,170 L174,170 Z" class="fm"/><g class="rock"><rect x="36" y="128" width="248" height="8" rx="4" class="fc"/><rect x="30" y="86" width="96" height="40" rx="10" class="fsurf sc" stroke-width="2"/>`+T(78,111,"Assets")+
+    `<rect x="186" y="86" width="110" height="40" rx="10" class="fsurf ss" stroke-width="2"/>`+T(241,104,"Liabilities")+T(241,118,"+ Equity")+`</g>`+T(160,40,"Every transaction keeps both sides equal")+T(160,190,"Assets = Liabilities + Equity","tm")); },
+  allocation(){ const a="M160,52 C160,96 85,96 85,138", b="M160,52 C160,96 235,96 235,138"; let d="";
+    [0,1.5].forEach(t=>d+=dotMove(a,3,t,"fc",4)); [0,.5,1,1.5,2,2.5].forEach(t=>d+=dotMove(b,3,t,"fs",4));
+    return svg(`<rect x="104" y="12" width="112" height="40" rx="10" class="fsurf sm" stroke-width="2"/>`+T(160,37,"Overhead pool")+`<path d="${a}" class="sl nf" stroke-width="2"/><path d="${b}" class="sl nf" stroke-width="2"/>`+d+
+      `<rect x="28" y="138" width="114" height="40" rx="10" class="fsurf sc" stroke-width="2"/>`+T(85,163,"Standard: $11/unit")+`<rect x="178" y="138" width="114" height="40" rx="10" class="fsurf ss" stroke-width="2"/>`+T(235,163,"Custom: $110/unit")+T(160,196,"Setups pull most overhead to the complex product","tm")); },
+  capacity(){ const seg=[[186.7,"fc",1],[25.7,"fc",.7],[43.8,"fc",.45],[23.8,"fs",1]]; let x=20, s="";
+    seg.forEach(([w,c,o],i)=>{ s+=`<rect x="${x}" y="78" width="${w}" height="44" class="${c} growx" style="--d:${i*.35}s;opacity:${o}"/>`; x+=w; });
+    return svg(T(160,30,"480,000 practical minutes at $1.20 each")+`<rect x="20" y="78" width="280" height="44" rx="8" class="fl"/>`+s+T(113,148,"Orders 320k min","tm")+T(220,148,"Inquiries","tm")+T(252,166,"Credit checks","tm")+T(288,148,"Idle","tm")+T(160,190,"Unused time shows as its own cost: $49,200")); },
+  range(o){ o=Object.assign({t:"Seller's minimum vs buyer's maximum",a:"Seller needs at least $40",b:"Buyer pays at most $65",z:"Deal zone"},o||{});
+    return svg(T(160,22,o.t)+`<line x1="20" y1="170" x2="300" y2="170" class="sl" stroke-width="2"/><rect x="110" y="48" width="120" height="96" rx="10" class="fs glow" style="opacity:.18"/>`+
+      `<g class="slideR"><rect x="110" y="60" width="190" height="24" rx="12" class="fc"/>`+T(205,76,o.a,"tx")+`</g>`+
+      `<g class="slideL"><rect x="20" y="104" width="210" height="24" rx="12" class="fm"/>`+T(125,120,o.b,"tx")+`</g>`+
+      `<line x1="110" y1="44" x2="110" y2="170" class="ss" stroke-width="2" stroke-dasharray="4 4"/><line x1="230" y1="44" x2="230" y2="170" class="ss" stroke-width="2" stroke-dasharray="4 4"/>`+T(170,188,o.z)); },
+  compare(o){ const g=o.g, w=280/g.length; let s="", n=0;
+    g.forEach(([lab,bars],gi)=>{ const cx=20+w*gi+w/2, bw=Math.min(36,(w-24)/bars.length);
+      bars.forEach(([h,l,cl],bi)=>{ const x=cx-(bars.length*bw+(bars.length-1)*8)/2+bi*(bw+8);
+        s+=`<rect x="${x}" y="${160-h}" width="${bw}" height="${h}" rx="5" class="${cl||(bi?"fc":"fm")} grow" style="--d:${(n++)*.2}s"/>`+T(x+bw/2,152-h,l,"tm"); });
+      s+=T(cx,182,lab); });
+    return svg(T(160,20,o.t)+`<line x1="20" y1="160" x2="300" y2="160" class="sl" stroke-width="2"/>`+s); },
+  pm(){ return svg(T(160,20,"Change in profit from the special order")+`<line x1="20" y1="100" x2="300" y2="100" class="sm" stroke-width="2"/>`+
+      `<rect x="70" y="52" width="60" height="48" rx="5" class="fc grow"/>`+T(100,44,"+$16,000")+T(100,118,"Spare capacity","tm")+
+      `<rect x="190" y="100" width="60" height="72" rx="5" class="fs grow" style="transform-origin:50% 0;--d:.4s"/>`+T(220,188,"−$24,000")+T(220,90,"Running full","tm")); },
+  bell(o){ o=Object.assign({t:"How surprising is the result if nothing is going on?",tail:true,marker:"Test statistic",zone:"Reject"},o||{}); let p="";
+    for(let x=20;x<=300;x+=4){const z=(x-160)/44; p+=(x===20?"M":"L")+x+","+(168-118*Math.exp(-z*z/2)).toFixed(1);}
+    let tail=""; if(o.tail){ let q="M248,168"; for(let x=248;x<=300;x+=4){const z=(x-160)/44; q+="L"+x+","+(168-118*Math.exp(-z*z/2)).toFixed(1);} tail=`<path d="${q} L300,168 Z" class="fs glow"/>`+T(284,128,o.zone,"tm"); }
+    return svg(T(160,20,o.t)+`<line x1="20" y1="168" x2="300" y2="168" class="sl" stroke-width="2"/>`+tail+`<path d="${p}" pathLength="1" class="sc nf draw" stroke-width="3"/>`+
+      (o.marker?`<g class="slideL"><line x1="262" y1="60" x2="262" y2="168" class="ss" stroke-width="2.5"/>`+T(262,54,o.marker)+`</g>`:"")+T(160,188,"Mean","tm")); },
+  scatter(o){ o=Object.assign({t:"Fit the line that best predicts y from x",x:"x",y:"y"},o||{}); const pts=[[40,150],[58,140],[72,146],[90,128],[104,132],[120,116],[136,120],[150,104],[168,108],[184,92],[200,96],[218,80],[236,84],[252,70],[270,64],[286,58]];
+    return svg(T(160,20,o.t)+`<path d="M30,172 L30,36 M30,172 L300,172" class="sl nf" stroke-width="2"/>`+pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" class="fc pop" style="--d:${i*.08}s"/>`).join("")+
+      `<path d="M34,158 L296,52" pathLength="1" class="ss nf draw" stroke-width="3" style="--d:1.3s"/>`+T(300,190,o.x,"tm","end")+T(24,40,o.y,"tm","end")); },
+  scurve(){ return svg(T(160,20,"Probability of yes, between 0 and 1")+`<path d="M30,172 L300,172 M30,40 L300,40" class="sl nf" stroke-width="1.5" stroke-dasharray="4 4"/>`+
+    `<path d="M30,166 C150,166 170,46 300,46" pathLength="1" class="sc nf draw" stroke-width="3"/>`+[50,80,110,140].map((x,i)=>`<circle cx="${x}" cy="172" r="5" class="fm pop" style="--d:${i*.1}s"/>`).join("")+[180,210,240,270].map((x,i)=>`<circle cx="${x}" cy="40" r="5" class="fs pop" style="--d:${.4+i*.1}s"/>`).join("")+T(308,44,"1","tm","start")+T(308,176,"0","tm","start")); },
+  tree(o){ o=Object.assign({root:"Decide",mids:["Option A","Option B"],leaves:[["High 60%","Low 40%"],["High 30%","Low 70%"]]},o||{});
+    const n=o.mids.length, my=i=>24+(152/n)*(i+.5); let s="", k=0;
+    o.mids.forEach((m,i)=>{ const y=my(i); s+=`<path d="M58,100 C90,100 90,${y} 124,${y}" pathLength="1" class="sc nf draw" stroke-width="2.5" style="--d:${i*.2}s"/>`;
+      const L=o.leaves[i]||[]; L.forEach((l,j)=>{ const ly=y+(j-(L.length-1)/2)*Math.min(36,152/n/Math.max(L.length,1)); s+=`<path d="M196,${y} C214,${y} 214,${ly} 232,${ly}" pathLength="1" class="sm nf draw" stroke-width="2" style="--d:${.6+k*.15}s"/>`+T(238,ly+4,l,"tm","start"); k++; });
+      s+=`<rect x="124" y="${y-15}" width="72" height="30" rx="8" class="fsurf sc" stroke-width="2"/>`+T(160,y+4,m); });
+    return svg(s+`<circle cx="38" cy="100" r="22" class="fs pulse"/>`+T(38,104,o.root)); },
+  curves(o){ o=Object.assign({t:"Where demand meets supply",a:"Demand",b:"Supply",dot:"Equilibrium",x:"Quantity",y:"Price"},o||{});
+    return svg(T(160,20,o.t)+`<path d="M40,30 L40,172 L300,172" class="sl nf" stroke-width="2"/><path d="M50,46 C120,80 200,140 290,160" pathLength="1" class="sc nf draw" stroke-width="3"/><path d="M50,160 C130,140 200,90 290,44" pathLength="1" class="ss nf draw" stroke-width="3" style="--d:.3s"/>`+
+      `<circle cx="168" cy="118" r="8" class="fs pulse"/>`+T(168,102,o.dot)+T(290,150,o.a,"tm","end")+T(290,38,o.b,"tm","end")+T(300,190,o.x,"tm","end")+T(34,36,o.y,"tm","end")); },
+  matrix(){ const cells=[["2, 2",1],["5, 0",0],["0, 5",0],["4, 4",0]]; let s="";
+    cells.forEach(([v,nash],i)=>{ const x=110+(i%2)*95, y=46+Math.floor(i/2)*62; s+=`<rect x="${x}" y="${y}" width="90" height="56" rx="10" class="${nash?"fs glow":"fsurf sl"}" stroke-width="2"/>`+T(x+45,y+33,v); });
+    return svg(T(160,20,"Price war: neither gains by switching alone")+T(155,40,"B cuts","tm")+T(250,40,"B holds","tm")+T(100,78,"A cuts","tm","end")+T(100,140,"A holds","tm","end")+s+T(160,190,"Nash equilibrium: both cut")); },
+  flow(){ const p="M10,100 L310,100"; let d=""; [0,.6,1.2,1.8,2.4].forEach(t=>d+=dotMove(p,3,t,"fc",5));
+    return svg(T(160,24,"The slowest step sets the pace")+`<path d="${p}" class="sl nf" stroke-width="2"/>`+d+
+      `<rect x="30" y="72" width="70" height="56" rx="10" class="fsurf sm" stroke-width="2"/>`+T(65,104,"Step 1")+`<rect x="138" y="86" width="50" height="28" rx="8" class="fs glow"/>`+T(163,104,"Step 2")+
+      `<rect x="226" y="72" width="70" height="56" rx="10" class="fsurf sm" stroke-width="2"/>`+T(261,104,"Step 3")+[110,120,130].map((x,i)=>`<circle cx="${x}" cy="140" r="5" class="fs pulse" style="--d:${i*.2}s"/>`).join("")+T(120,160,"Queue","tm")+T(160,188,"Inventory = Throughput × Flow time","tm")); },
+  wave(o){ o=Object.assign({t:"Small demand swings grow up the chain",rows:["Retailer","Wholesaler","Factory"]},o||{}); let s="";
+    o.rows.forEach((l,i)=>{ const yc=58+i*52, amp=6+i*11; let p=""; for(let x=100;x<=300;x+=5){ p+=(x===100?"M":"L")+x+","+(yc-amp*Math.sin((x-100)/16)).toFixed(1); }
+      s+=`<path d="${p}" pathLength="1" class="${i===2?"ss":"sc"} nf draw" stroke-width="2.5" style="--d:${i*.3}s"/>`+T(90,yc+4,l,"tx","end"); });
+    return svg(T(160,20,o.t)+s); },
+  sml(){ return svg(T(160,20,"Expected return rises with beta")+`<path d="M40,30 L40,172 L300,172" class="sl nf" stroke-width="2"/><path d="M40,140 L290,52" pathLength="1" class="sc nf draw" stroke-width="3"/>`+
+    [[90,122],[165,96],[240,70]].map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="6" class="fc pop" style="--d:${.8+i*.2}s"/>`).join("")+`<circle cx="190" cy="66" r="7" class="fs pulse"/>`+T(198,56,"Positive alpha","tx","start")+T(46,134,"Risk-free","tm","start")+T(300,190,"Beta","tm","end")+T(34,36,"Return","tm","end")); },
+  hockey(){ return svg(T(160,20,"A call pays nothing below K, then rises")+`<path d="M30,150 L300,150 M30,30 L30,172" class="sl nf" stroke-width="2"/><path d="M30,150 L160,150 L290,44" pathLength="1" class="sc nf draw" stroke-width="3.5"/>`+
+    `<circle cx="160" cy="150" r="7" class="fs pulse"/>`+T(160,172,"K (strike)")+T(300,190,"Share price at expiry","tm","end")+T(36,36,"Payoff","tm","start")); },
+  stack(){ const cols=[[110,40,"Entry"],[70,85,"Year 3"],[30,140,"Exit"]]; let s="";
+    cols.forEach(([d,e,l],i)=>{ const x=50+i*85; s+=`<rect x="${x}" y="${172-d}" width="54" height="${d}" rx="4" class="fm grow" style="--d:${i*.3}s"/><rect x="${x}" y="${172-d-e}" width="54" height="${e}" rx="4" class="fc grow" style="--d:${i*.3+.15}s"/>`+T(x+27,190,l); });
+    return svg(T(140,18,"Debt is paid down, equity value grows")+s+`<rect x="276" y="40" width="10" height="10" class="fc"/>`+T(290,49,"Equity","tm","start")+`<rect x="276" y="58" width="10" height="10" class="fm"/>`+T(290,67,"Debt","tm","start")); },
+  forces(){ const out=[[160,30,"New entrants"],[160,172,"Substitutes"],[56,100,"Suppliers"],[264,100,"Buyers"]]; let s="";
+    out.forEach(([x,y,l],i)=>{ const dx=160-x, dy=100-y, len=Math.hypot(dx,dy), ux=dx/len, uy=dy/len;
+      s+=`<path d="M${x+ux*50},${y+uy*15} L${160-ux*36},${100-uy*36}" pathLength="1" class="sm nf draw" stroke-width="2.5" style="--d:${i*.2}s"/>`+
+        `<rect x="${x-50}" y="${y-15}" width="100" height="30" rx="15" class="fsurf sc pulse" stroke-width="2" style="--d:${i*.4}s"/>`+T(x,y+4,l); });
+    return svg(s+`<circle cx="160" cy="100" r="34" class="fs"/>`+T(160,104,"Rivalry")); },
+  funnel(o){ o=Object.assign({rows:["Segment","Target","Position"],t:"From the whole market to your customer"},o||{});
+    const L=[[30,290],[70,250],[110,210]]; let s="";
+    L.forEach(([a,b],i)=>{ const y=36+i*48; s+=`<path d="M${a},${y} L${b},${y} L${b-20},${y+42} L${a+20},${y+42} Z" class="fc" style="opacity:${.3+i*.25}"/>`+T(160,y+26,o.rows[i]); });
+    let d=""; [[150,0],[170,.7],[160,1.4]].forEach(([x,t])=>d+=dotMove(`M${x},30 L160,186`,2.1,t,"fs",4));
+    return svg(T(160,20,o.t)+s+d); },
+  dcf(){ let s=""; [42,50,58,64,70].forEach((h,i)=>{const x=30+i*40; s+=`<rect x="${x}" y="${168-h}" width="28" height="${h}" rx="5" class="fc grow" style="--d:${i*.15}s"/>`+T(x+14,186,"Y"+(i+1),"tm");});
+    return svg(T(160,18,"Forecast cash flows + terminal value")+s+`<rect x="240" y="48" width="48" height="120" rx="6" class="fs grow" style="--d:.9s"/>`+T(264,186,"TV")+T(130,62,"Discount all of it to today","tm")); }
+};
+const VIZV = {
+  "range-tp":()=>VIZ.range(),
+  "range-zopa":()=>VIZ.range({t:"The zone of possible agreement",a:"Seller's walk-away",b:"Buyer's walk-away",z:"ZOPA"}),
+  "range-ff":()=>VIZ.range({t:"Value ranges from each method",a:"Trading comps",b:"DCF range",z:"Overlap = sensible value"}),
+  "range-irp":()=>VIZ.range({t:"Higher interest is offset by currency moves",a:"Earn more interest",b:"Lose on the currency",z:"No free lunch"}),
+  "cmp-roi":()=>VIZ.compare({t:"ROI falls but residual income rises",g:[["ROI",[[100,"20%"],[93,"18.6%"]]],["Residual income ($000)",[[96,"120"],[110,"138"]]]]}),
+  "cmp-var":()=>VIZ.compare({t:"Actual cost vs standard cost",g:[["Standard",[[110,"$10,000"]]],["Price",[[30,"−$440 F","fc"]]],["Efficiency",[[70,"+$1,000 U","fs"]]],["Actual",[[116,"$10,560","fm"]]]]}),
+  "cmp-ltv":()=>VIZ.compare({t:"Lifetime value should beat acquisition cost",g:[["Cost to acquire",[[40,"$300","fm"]]],["Lifetime value",[[120,"$900","fc"]]]]}),
+  "cmp-eq":()=>VIZ.compare({t:"Profit vs cash: watch the gap",g:[["Net income",[[110,"$100m","fc"]]],["Operating cash flow",[[50,"$45m","fs"]]]]}),
+  "cmp-conj":()=>VIZ.compare({t:"What customers value most",g:[["Battery",[[110,"High","fc"]]],["Camera",[[70,"Medium","fc"]]],["Colour",[[25,"Low","fm"]]]]}),
+  "cmp-ab":()=>VIZ.compare({t:"Version B converts better",g:[["Version A",[[70,"3.1%","fm"]]],["Version B",[[100,"4.4%","fc"]]]]}),
+  "pm-relevant":()=>VIZ.pm(),
+  "bell-test":()=>VIZ.bell(),
+  "bell-dist":()=>VIZ.bell({t:"Most outcomes cluster near the average",tail:false,marker:""}),
+  "bell-samp":()=>VIZ.bell({t:"Sample means cluster around the true mean",tail:false,marker:"Your sample"}),
+  "bell-mc":()=>VIZ.bell({t:"10,000 simulated outcomes",zone:"Loss",marker:""}),
+  "tree-dec":()=>VIZ.tree(),
+  "tree-prob":()=>VIZ.tree({root:"Test",mids:["Sick 1%","Healthy"],leaves:[["Positive 95%","Negative 5%"],["Positive 5%","Negative 95%"]]}),
+  "tree-case":()=>VIZ.tree({root:"Profit",mids:["Revenue","Costs"],leaves:[["Price","Volume"],["Fixed","Variable"]]}),
+  "tree-dupont":()=>VIZ.tree({root:"ROE",mids:["Margin","Turnover","Leverage"],leaves:[["Profit ÷ Sales"],["Sales ÷ Assets"],["Assets ÷ Equity"]]}),
+  "tree-binom":()=>VIZ.tree({root:"$100",mids:["Up $120","Down $85"],leaves:[["$144","$102"],["$102","$72"]]}),
+  "curves-sd":()=>VIZ.curves(),
+  "curves-el":()=>VIZ.curves({t:"Price up, quantity down: by how much?",a:"Demand",b:"Supply",dot:"Current price"}),
+  "curves-eoq":()=>VIZ.curves({t:"Balance ordering and holding costs",a:"Ordering cost",b:"Holding cost",dot:"EOQ",x:"Order size",y:"Cost"}),
+  "curves-lp":()=>VIZ.curves({t:"The best answer sits at a corner",a:"Constraint 1",b:"Constraint 2",dot:"Optimum",x:"Product A",y:"Product B"}),
+  "curves-mrmc":()=>VIZ.curves({t:"Produce where MR = MC",a:"Marginal revenue",b:"Marginal cost",dot:"Best output"}),
+  "wave-macro":()=>VIZ.wave({t:"Rate changes ripple through the economy",rows:["Rates","Demand","Output"]}),
+  "scatter-reg":()=>VIZ.scatter(),
+  "scatter-multi":()=>VIZ.scatter({t:"Each coefficient: one variable's effect",x:"Ad spend",y:"Sales"}),
+  "cmp-div":()=>VIZ.compare({t:"Portfolio risk falls as you add stocks",g:[["1 stock",[[120,"40%","fm"]]],["5",[[75,"25%","fc"]]],["20",[[54,"18%","fc"]]],["50",[[48,"16%","fc"]]]]})
+};
+function vizHTML(key, c){ const f = (Object.hasOwn(VIZ,key) && VIZ[key]) || (Object.hasOwn(VIZV,key) && VIZV[key]); if (!f) return ""; return `<div class="viz" style="--c:${c}"><button class="pause" type="button" aria-label="Pause animation"><svg><use href="#pauseI"/></svg></button>${f()}</div>`; }
+function initViz(root){ root.querySelectorAll(".viz svg[viewBox]").forEach(s => { if (RM && s.pauseAnimations) s.pauseAnimations(); }); }
+let scPaused = RM;
+document.addEventListener("click", e => {
+  const b = e.target.closest(".pause"); if (!b) return;
+  const v = b.closest(".viz"), s = v.querySelector("svg[viewBox]"), p = !v.classList.contains("paused");
+  v.classList.toggle("paused", p); if (s && s.pauseAnimations) p ? s.pauseAnimations() : s.unpauseAnimations();
+  b.innerHTML = `<svg><use href="#${p?"playI":"pauseI"}"/></svg>`; b.setAttribute("aria-label", p?"Play animation":"Pause animation");
+  if (b.closest("#showcase")) scPaused = p;
+});
+
+/* ============================ Subjects + roadmaps ============================ */
+/* topic: [name, concept, visual?, guide?] */
+const CATS = {
+  fin:{n:"Finance",c:"var(--fin)"}, acc:{n:"Accounting",c:"var(--acc)"}, quant:{n:"Statistics & analytics",c:"var(--quant)"},
+  econ:{n:"Economics",c:"var(--econ)"}, ops:{n:"Operations",c:"var(--ops)"}, mkt:{n:"Marketing",c:"var(--mkt)"},
+  strat:{n:"Strategy",c:"var(--strat)"}, people:{n:"Leadership",c:"var(--people)"}, career:{n:"Interview prep",c:"var(--career)"}
+};
+const SUBJECTS = [
+ {k:"fin",n:"Corporate Finance",ty:"Core",hot:1,o:"How companies decide what to invest in and how to pay for it.",st:[
+  ["Value of money",[["Time value of money","A dollar today is worth more than a dollar later because it can earn a return. Compounding grows money forward; discounting brings future cash back to today.","compound"],["Annuities and perpetuities","Shortcut formulas for valuing a stream of equal payments, either for a fixed number of years or forever."]]],
+  ["Investment decisions",[["NPV and IRR","NPV adds up today's value of every cash flow. Positive NPV means the project earns more than investors require. IRR is the rate that makes NPV zero.","discount","npv-irr"],["Free cash flow","The cash a project actually generates after tax, capital spending and working capital. It is not the same as accounting profit."],["Working capital","Cash tied up in inventory and receivables, minus payables. Freeing it releases cash without new financing."],["Capital budgeting pitfalls","Ignore sunk costs, include opportunity costs, and treat inflation the same way in cash flows and discount rates."]]],
+  ["Cost of capital",[["Risk, return and beta","Investors are only paid for risk they can't diversify away. Beta measures that risk against the market.","sml"],["WACC","The blended return a company must earn for both lenders and shareholders, using the after-tax cost of debt.","donut","wacc"]]],
+  ["Financing and payout",[["Capital structure","Debt adds a tax shield but raises the risk of financial distress. The best mix balances the two."],["Modigliani-Miller","Without taxes or distress costs, financing doesn't change firm value. Add taxes and debt becomes valuable through the tax shield."],["Payout policy","Dividends and buybacks both return cash. Buybacks are more flexible because they don't set an expectation."],["M&A basics","An acquisition creates value for the buyer only if the synergies are worth more than the premium paid."]]]]},
+ {k:"fin",n:"Valuation & Financial Modelling",ty:"Elective",hot:1,o:"Putting a number on a business and building the model behind it.",st:[
+  ["Model foundations",[["Three-statement model","The income statement, balance sheet and cash flow statement linked so one change flows through all three.","statements"],["Forecast drivers","Revenue growth, margins, capex and working capital assumptions drive every output, so justify each one."]]],
+  ["Intrinsic value",[["DCF valuation","Value equals the present value of forecast free cash flows plus a terminal value.","dcf"],["Terminal value","Usually most of the total value, so small changes in long-run growth or exit multiple move the answer a lot."],["Enterprise to equity value","Subtract net debt and other claims from enterprise value to get what shareholders own, then divide by diluted shares."]]],
+  ["Relative value",[["Trading comparables","Value a company from what similar listed companies trade at, such as EV/EBITDA."],["Precedent transactions","Value from prices paid in past acquisitions, which usually include a control premium."]]],
+  ["Stress-testing",[["Sensitivity tables","Show how value moves when two key assumptions change together."],["Football field","Line up the value ranges from each method on one chart to find a sensible range.","range-ff"]]]]},
+ {k:"acc",n:"Financial Accounting",ty:"Core",hot:1,o:"Reading and judging a company's financial statements.",st:[
+  ["The system",[["Accounting equation","Assets always equal liabilities plus equity. Every transaction changes at least two accounts and keeps the balance.","balance"],["How the three statements link","Net income flows into retained earnings on the balance sheet and starts the cash flow statement, which ends with the cash balance.","statements"]]],
+  ["Recognition",[["Accruals","Revenue and costs are recorded when they're earned or incurred, not when cash moves."],["Revenue recognition","Revenue is recognised when control of goods or services passes to the customer."],["Cash flow statement","The indirect method starts from net income and adjusts for non-cash items and changes in working capital."]]],
+  ["Assets and liabilities",[["Inventory methods","FIFO and weighted average give different cost of goods sold and profit when prices change."],["Depreciation","Spreads an asset's cost over its useful life instead of expensing it all at once."],["Leases","Most leases now sit on the balance sheet as a right-of-use asset and a lease liability."],["Deferred tax","Arises when accounting profit and taxable profit recognise the same item in different years."],["Goodwill and intangibles","Goodwill arises when an acquirer pays more than the fair value of net assets. It is tested for impairment rather than amortised."]]],
+  ["Analysis",[["Ratio analysis and DuPont","Return on equity breaks into profit margin, asset turnover and leverage, which shows where returns come from.","tree-dupont"],["Liquidity and solvency ratios","Current ratio, interest cover and debt-to-equity show whether a company can pay its bills and its debt."]]]]},
+ {k:"acc",n:"Managerial & Cost Accounting",ty:"Core",hot:1,o:"How managers use cost and performance numbers inside the company.",st:[
+  ["Costing",[["Cost behaviour","Fixed costs stay flat, variable costs move with volume. Contribution margin is what each unit leaves to cover fixed costs."],["Cost-volume-profit analysis","Break-even units = fixed costs ÷ contribution margin per unit. CVP shows how profit moves with volume, price and cost."],["Activity-based costing","Charges overhead to products by the activities they actually use, so complex low-volume products stop being undercosted.","allocation","allocation-abc"],["Time-driven ABC","Prices capacity per minute and shows unused capacity as its own cost.","capacity","tdabc"]]],
+  ["Decisions",[["Relevant costs","Only future costs that differ between options matter. Sunk costs never do; opportunity costs often decide the answer.","pm-relevant","relevant-costs"],["Cost management","Target costing and lean start from what a product must cost, then design to hit it."]]],
+  ["Performance",[["Responsibility centres","Cost, revenue, profit and investment centres. Judge managers only on what they control."],["Transfer pricing","Prices between divisions. The deal works when the seller's minimum is below the buyer's maximum.","range-tp","transfer-pricing"],["ROI vs residual income","ROI can make managers reject good projects. Residual income fixes that.","cmp-roi","roi-ri"],["EVA","Residual income with after-tax profit, a WACC capital charge and accounting adjustments.",null,"eva"],["Balanced scorecard","Measures performance on financial, customer, internal-process and learning goals, not just profit."]]],
+  ["Control",[["Variances","Split a cost overrun into a price part and an efficiency part, then ask what caused each.","cmp-var","variances"],["Budgets and internal controls","Budgets set targets; controls make sure numbers and assets are protected and reliable."]]]]},
+ {k:"quant",n:"Business Statistics",ty:"Core",hot:1,o:"Making decisions with data when outcomes are uncertain.",st:[
+  ["Probability",[["Descriptive statistics","Mean, median, standard deviation and percentiles summarise data before any modelling."],["Expected value and variance","The probability-weighted average outcome, and how widely outcomes spread around it."],["Probability rules","And, or and conditional probability. Bayes' rule flips P(A given B) into P(B given A).","tree-prob"],["Distributions","Normal, binomial and Poisson describe how outcomes spread around the average.","bell-dist"]]],
+  ["Sampling",[["Sampling distributions","Sample means cluster around the true mean, and the spread shrinks as the sample gets bigger.","bell-samp"],["Confidence intervals","An estimate plus or minus a margin of error, such as the mean ± 1.96 standard errors for 95%."]]],
+  ["Testing",[["Hypothesis tests","Ask how surprising your data would be if nothing were going on. Very surprising means reject the null.","bell-test","hypothesis"],["p-values and errors","A Type I error is a false alarm. A Type II error is missing a real effect."]]],
+  ["Relationships",[["Correlation","Measures straight-line association from −1 to 1. Correlation isn't causation."],["Simple regression","Fits the line that best predicts y from x and tells you how strong the link is.","scatter-reg"]]]]},
+ {k:"quant",n:"Data Analytics & Regression",ty:"Core",o:"Building and reading models that explain and predict business outcomes.",st:[
+  ["Regression basics",[["Multiple regression","Each coefficient is the effect of one variable while the others are held fixed.","scatter-multi"],["Reading the output","Coefficients, standard errors, t-statistics and R² tell you size, confidence and fit."]]],
+  ["Model building",[["Dummy variables","Turn categories into 0/1 columns and leave one out as the baseline."],["Interaction terms","Let the effect of one variable depend on the level of another."],["Regression diagnostics","Check residuals, multicollinearity and outliers before trusting the coefficients."]]],
+  ["Beyond straight lines",[["Logistic regression","Predicts the probability of a yes/no outcome, always between 0 and 1.","scurve"],["Forecasting","Trend, seasonality and moving averages for data over time."]]],
+  ["In practice",[["Excel, R or Python","The same model in different tools. Use the one your course uses."],["Overfitting","A model that fits old data perfectly can fail on new data. Always test on data it hasn't seen."],["Data visualisation","Pick the chart that answers the question and label it so the insight is obvious."]]]]},
+ {k:"quant",n:"Decision Models & Optimisation",ty:"Core",o:"Structuring decisions and finding the best answer under constraints.",st:[
+  ["Decisions under uncertainty",[["Decision trees","Map your choices and the chance events, then roll back expected values to pick the best path.","tree-dec"],["Value of information","The most you should pay to learn the outcome before deciding."],["Risk attitude","Expected value picks the best average; a risk-averse decision maker may prefer a safer option with a lower average."]]],
+  ["Simulation",[["Monte Carlo simulation","Run thousands of random scenarios to see the full range of outcomes, not just the average.","bell-mc"],["Risk profiles","Compare options by their chance of loss as well as their expected value."]]],
+  ["Optimisation",[["Linear programming","Maximise or minimise an objective subject to constraints. The best answer sits at a corner of the feasible region.","curves-lp"],["Excel Solver","Set the objective cell, the decision cells and the constraints, then solve."],["Shadow prices","How much the objective improves if a constraint is relaxed by one unit."]]]]},
+ {k:"econ",n:"Microeconomics & Game Theory",ty:"Core",o:"How prices are set and how firms compete.",st:[
+  ["Demand and cost",[["Supply and demand","Price settles where the quantity buyers want equals what sellers offer.","curves-sd"],["Elasticity","How much quantity responds to price. With elastic demand, raising price cuts revenue.","curves-el"],["Cost curves","Marginal cost, not average cost, drives the output decision."]]],
+  ["Pricing",[["Profit-maximising output","Produce where marginal revenue equals marginal cost.","curves-mrmc"],["Price discrimination","Charge different customers different prices based on what they're willing to pay."]]],
+  ["Strategic interaction",[["Nash equilibrium","A set of choices where no player can do better by changing strategy alone.","matrix"],["Cournot and Bertrand","Competing on quantity keeps prices above cost. Competing on price can push them down to cost."]]],
+  ["Market structure",[["Entry and deterrence","Incumbents use capacity, pricing and reputation to keep entrants out."],["Competition vs monopoly","Competition pushes price toward marginal cost. A monopolist restricts output to raise price."],["Externalities","Costs or benefits that fall on others, such as pollution, which markets don't price on their own."]]]]},
+ {k:"econ",n:"Macroeconomics",ty:"Core",o:"How the whole economy, policy and currencies affect business.",st:[
+  ["Measuring the economy",[["GDP and growth","Total output. It grows with more labour, more capital and higher productivity."],["Inflation","A general rise in prices. Many central banks target around 2%, though some emerging economies aim higher."],["Unemployment","The share of the labour force looking for work. Very low unemployment can push up wages and inflation."]]],
+  ["Policy",[["Monetary policy","Central banks raise rates to cool demand and cut them to support it.","wave-macro"],["Fiscal policy","Government spending and taxes. Deficits add demand now but add debt."]]],
+  ["Open economy",[["Exchange rates","Move with interest rates, inflation, growth and capital flows."],["Interest rate parity","Higher interest in one currency is offset by the forward rate (covered parity) or by expected depreciation (uncovered parity).","range-irp"],["Balance of payments","A current-account deficit is matched by inflows on the capital and financial accounts."]]],
+  ["Cycles and crises",[["Business cycles","Expansions and recessions, and the indicators that signal turns."],["Financial crises","Too much debt plus a shock can turn into a bank run and a deep recession."]]]]},
+ {k:"fin",n:"Investments & Portfolio Management",ty:"Elective",o:"Building portfolios and pricing risk in markets.",st:[
+  ["Risk and return",[["Diversification","Combining assets that don't move together cuts risk without cutting expected return.","cmp-div"],["Efficient frontier","The best possible return for each level of risk."],["Efficient markets","Prices quickly reflect available information, so beating the market consistently is hard."]]],
+  ["Pricing risk",[["CAPM","Expected return equals the risk-free rate plus beta times the market risk premium.","sml"],["Factor models","Size, value and momentum explain returns that market beta misses."]]],
+  ["Fixed income",[["Bond pricing","When yields rise, bond prices fall."],["Duration","How sensitive a bond's price is to a change in interest rates."],["Yield curve","Yields across maturities. An inverted curve has often come before recessions."]]],
+  ["Evaluation",[["Sharpe ratio and alpha","Return per unit of risk, and return beyond what beta explains."]]]]},
+ {k:"fin",n:"Options, Derivatives & Risk",ty:"Elective",o:"Contracts that transfer risk, and how to value them.",st:[
+  ["Forwards and futures",[["Forwards and futures","Agree a price today for delivery later."],["Hedging","Take an offsetting position so a price move doesn't hurt you."]]],
+  ["Options",[["Payoff diagrams","A call pays the share price minus the strike, or nothing. A put is the mirror image.","hockey"],["Put-call parity","Ties call, put, share and bond prices together, so mispricing creates an arbitrage."]]],
+  ["Pricing",[["Binomial pricing","Model the share going up or down each step and build a riskless hedge.","tree-binom"],["Black-Scholes intuition","Option value rises with volatility and time to expiry."],["The Greeks","Delta, gamma, vega and theta show how an option's value changes with price, volatility and time."]]],
+  ["Applications",[["Real options","The flexibility to expand, delay or abandon a project has value."],["Swaps","Exchange fixed for floating payments, or one currency for another."]]]]},
+ {k:"fin",n:"Private Equity & LBOs",ty:"Elective",o:"How buyout funds buy, improve and sell companies.",st:[
+  ["Deal basics",[["How an LBO works","Buy a company mostly with debt, repay the debt from its cash flow, then sell.","stack"],["Sources and uses","Where the money comes from and where it goes. Both columns must match."],["Fund structure","Limited partners provide the capital; the general partner manages it and earns fees and carried interest."],["Due diligence","Checking the business, financials, legal and commercial risks before signing."]]],
+  ["The model",[["Debt schedule","Tracks each loan's interest and repayment year by year."],["IRR and MOIC","MOIC is the money multiple. IRR adds how long it took."]]],
+  ["Value creation",[["Value creation levers","EBITDA growth, multiple expansion and debt paydown."],["Exit options","Sale to a strategic buyer, sale to another fund, or an IPO."]]]]},
+ {k:"acc",n:"Financial Statement Analysis",ty:"Elective",o:"Finding what the numbers really say about performance.",st:[
+  ["Profitability",[["DuPont analysis","Return on equity split into margin, turnover and leverage.","tree-dupont"],["Margin analysis","Compare gross, operating and net margins over time and against peers."]]],
+  ["Quality",[["Earnings quality","Compare profit with operating cash flow. A widening gap is a warning sign.","cmp-eq"],["Red flags","Rising receivables, capitalised costs and frequent one-off items."]]],
+  ["Cash and forecasting",[["Cash flow analysis","Operating, investing and financing cash flows tell the real story."],["Forecasting statements","Project the three statements from a few key drivers."],["Credit analysis","Leverage, interest cover and cash flow tell lenders whether debt will be repaid."]]]]},
+ {k:"ops",n:"Operations Management",ty:"Core",o:"Making processes faster, cheaper and more reliable.",st:[
+  ["Process analysis",[["Process flow","Map the steps, the flow units and where work waits."],["Bottlenecks","The slowest step sets the capacity of the whole process.","flow"]]],
+  ["Variability",[["Little's Law","Inventory equals throughput times flow time, for any stable process."],["Queues","Waiting time explodes as utilisation gets close to 100%."]]],
+  ["Inventory",[["EOQ","Order the quantity that balances ordering cost against holding cost.","curves-eoq"],["Safety stock","Extra stock that protects against uncertain demand and lead times."]]],
+  ["Improvement",[["Lean","Remove waste, cut batch sizes and make problems visible."],["Quality","Fix the process so defects can't happen, rather than inspecting them out."],["Six Sigma and process capability","Cut variation so nearly every output falls inside the specification."],["Project management","The critical path is the longest chain of dependent tasks. A delay there delays the whole project."]]]]},
+ {k:"ops",n:"Supply Chain Management",ty:"Elective",o:"Coordinating stock, suppliers and demand across companies.",st:[
+  ["Demand",[["Bullwhip effect","Small swings in customer demand get bigger at every step up the chain.","wave"],["Demand forecasting","Better shared forecasts reduce stock at every level."]]],
+  ["Inventory decisions",[["Newsvendor model","Order up to the quantity where the chance demand is at or below it equals the critical ratio: underage cost ÷ (underage + overage cost)."],["Risk pooling","Holding stock centrally needs less safety stock than holding it in many places."]]],
+  ["Network",[["Network design","Choose where to put plants and warehouses to balance cost and speed."],["Supply contracts","Buy-back and revenue-sharing contracts align supplier and retailer."],["Sourcing and procurement","Choose suppliers on total cost, risk and reliability, not just unit price."],["Sustainable supply chains","Measure and reduce emissions and labour risks across the supplier base."]]]]},
+ {k:"mkt",n:"Marketing Management",ty:"Core",o:"Creating value for the right customers, profitably.",st:[
+  ["Customers",[["Segmentation, targeting, positioning","Split the market, pick who to serve, and decide how you want them to see you.","funnel"],["Customer insight","Understand the job customers want done and what stops them buying."]]],
+  ["Value",[["Customer lifetime value","The present value of profit from a customer over the whole relationship.","cmp-ltv"],["Brand","A brand lets you charge more and keeps customers loyal."]]],
+  ["Marketing mix",[["The 4Ps","Product, price, place and promotion, designed to fit together."],["Pricing","Price on value to the customer, not just cost."],["Digital marketing","Search, social and email channels, judged on cost per acquisition and conversion."]]],
+  ["Plan",[["Marketing plan","Objective, target, positioning, mix and how you'll measure success."]]]]},
+ {k:"mkt",n:"Pricing & Marketing Analytics",ty:"Elective",o:"Using data to set prices and measure marketing.",st:[
+  ["Pricing",[["Price elasticity","Measure how sales respond to price before you change it.","curves-el"],["Price testing","Run controlled tests across regions or customers."]]],
+  ["Customer preferences",[["Conjoint analysis","Shows how much customers value each feature and what they'd pay for it.","cmp-conj"]]],
+  ["Measurement",[["A/B testing","Show two versions to random groups and test if the difference is real.","cmp-ab"],["Attribution","Work out which channels really drove the sale."],["Marketing mix modelling","Uses past data to estimate how much each channel and spend level drives sales."]]]]},
+ {k:"strat",n:"Strategy",ty:"Core",o:"Where to compete and how to win.",st:[
+  ["Industry",[["Five forces","Rivalry, buyers, suppliers, new entrants and substitutes decide how profitable an industry is.","forces"],["Industry evolution","How industries change as they mature and as technology shifts."]]],
+  ["Firm",[["Value chain","The activities a firm performs and where it creates value."],["Resources and VRIO","Advantage lasts when resources are valuable, rare, hard to imitate and well organised."],["Cost vs differentiation","Win by being cheapest or by being worth paying more for."]]],
+  ["Corporate",[["Diversification","Owning several businesses pays only if the parent adds value."],["Vertical integration","Make or buy, depending on cost and control."],["Platforms and network effects","A platform grows more valuable as more users join, which can create winner-take-most markets."],["Global strategy","Balance the benefits of global scale against the need to adapt to local markets."]]],
+  ["Case writing",[["Structuring a case answer","Lead with the recommendation, then give supporting reasons with evidence.","tree-case"]]]]},
+ {k:"strat",n:"Entrepreneurship & Venture Finance",ty:"Elective",o:"Building a new venture and funding it.",st:[
+  ["Business model",[["Customer discovery and MVP","Test your riskiest assumptions with real customers using the smallest possible product."],["Business model","Who pays, for what, and how the business makes money."],["Unit economics","Each customer must be worth more than it costs to acquire.","cmp-ltv"]]],
+  ["Funding",[["Cap tables and dilution","Each round sells part of the company, so founders own a smaller share of a bigger pie."],["Term sheets","Valuation, liquidation preference and control rights."],["Pre-money and post-money","Post-money = pre-money + new investment. The investor's stake = investment ÷ post-money."]]],
+  ["Pitch",[["Pitch deck","Problem, solution, market, traction, team and the ask."]]]]},
+ {k:"people",n:"Leadership & Negotiation",ty:"Core",o:"Organisational behaviour, leading people and getting good deals.",st:[
+  ["People",[["Motivation","Expectancy, goal-setting and self-determination theories explain what drives effort: clear goals, fair rewards, autonomy and purpose."],["Team dynamics","How teams form, handle conflict and make decisions."],["Organisational culture","Shared norms that shape how work gets done. Hard to change and easy to underestimate."]]],
+  ["Influence",[["Power and influence","Where power comes from and how to use it well."],["Leading change","Create urgency, build a coalition and show early wins so change sticks."]]],
+  ["Negotiation",[["BATNA and ZOPA","Know your walk-away option. A deal is possible only where both sides' ranges overlap.","range-zopa"],["Anchoring","The first number on the table pulls the final deal toward it."],["Multiparty negotiation","With more than two parties, coalitions and the order of talks matter."]]]]},
+ {k:"strat",n:"Digital Strategy & AI for Managers",ty:"Elective",o:"How digital technology and AI change business models and decisions.",st:[
+  ["Digital business",[["Platforms and ecosystems","Value comes from connecting users and partners, not just selling products."],["Data as an asset","Data that competitors can't copy can improve products and build advantage."]]],
+  ["AI for managers",[["How machine learning works","Models learn patterns from past data to make predictions. Their quality depends on the data.","scatter-reg"],["Generative AI use cases","Drafting, summarising, coding and customer service, with human review for accuracy."]]],
+  ["Making it work",[["Building the business case","Estimate value, cost and risk before scaling an AI project."],["Responsible AI","Bias, privacy and transparency risks need governance from the start."]]]]},
+ {k:"people",n:"Business Ethics & Society",ty:"Core",o:"How business decisions affect society, and how to make them responsibly.",st:[
+  ["Ethics",[["Ethical frameworks","Consequences, duties and character give different lenses on the same decision."],["Dilemmas at work","Spot pressure, conflicts of interest and rationalisations before they lead to bad decisions."]]],
+  ["Business and society",[["Stakeholders vs shareholders","Who a company should serve, and how the two views can align over the long run."],["Market failure","When prices don't reflect social costs, regulation or new markets may step in."]]],
+  ["Sustainability and governance",[["ESG","Environmental, social and governance factors investors use to judge long-term risk."],["Corporate governance","Boards, incentives and controls that keep managers accountable to owners."]]]]},
+ {k:"career",n:"Finance Interview Technicals",ty:"Recruiting",hot:1,o:"The technical questions banks and funds ask MBA candidates.",st:[
+  ["Accounting",[["Walk a change through the statements","For example, add $10 of depreciation and trace its effect on all three statements.","statements"]]],
+  ["Valuation",[["Walk me through a DCF","Forecast free cash flow, discount at WACC, add terminal value, then bridge to equity value.","dcf"],["Enterprise vs equity value","Enterprise value is equity value plus net debt."],["Comparable company analysis","Pick peers, calculate multiples such as EV/EBITDA and apply them to your company."]]],
+  ["Deals",[["LBO basics","Why debt boosts returns and what drives IRR.","stack"],["Accretion and dilution","Does the deal raise or lower the buyer's earnings per share?"]]],
+  ["Markets",[["Market questions","Have a view on rates, a stock you'd pitch and a recent deal."]]]]},
+ {k:"career",n:"Case Interview Prep",ty:"Recruiting",o:"Cracking consulting case interviews.",st:[
+  ["Structure",[["Frameworks and MECE","Break the problem into parts that don't overlap and cover everything.","tree-case"],["Profitability cases","Profit = revenue − costs. Break each side down to find what changed."],["Market entry cases","Assess the market, the competition, your capabilities and the economics of entering."]]],
+  ["Maths",[["Market sizing","Estimate step by step from a population down to buyers.","funnel"],["Case maths","Fast, clean mental maths with rounding you can explain."]]],
+  ["Communication",[["Reading charts","Say the one insight the chart shows before the details."],["Synthesis","Finish with a recommendation, the reasons and the next steps."]]]]}
+];
+SUBJECTS.forEach(s => { s.slug = slug(s.n); s.topics = s.st.reduce((a,st)=>a+st[1].length,0); s.guides = s.st.flatMap(st=>st[1]).filter(t=>t[3]).length; });
+const BY_SLUG = Object.assign(Object.create(null), Object.fromEntries(SUBJECTS.map(s=>[s.slug,s])));
+document.getElementById("subjCount").textContent = SUBJECTS.length;
+
+/* home subject cards */
+let cat = "all";
+const filterEl = document.getElementById("subFilters");
+filterEl.innerHTML = `<button type="button" class="chip" data-cat="all" aria-pressed="true">All</button>` + Object.entries(CATS).map(([k,v]) => `<button type="button" class="chip" data-cat="${k}" aria-pressed="false">${v.n}</button>`).join("");
+filterEl.addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (!b) return; cat = b.dataset.cat; filterEl.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x===b)); renderSubjects(); });
+document.getElementById("subSearch").addEventListener("input", renderSubjects);
+function renderSubjects(){
+  const q = document.getElementById("subSearch").value.trim().toLowerCase();
+  const prog = store.get("m4u-progress", {});
+  const list = SUBJECTS.filter(s => (cat==="all"||s.k===cat) && (!q || (s.n+" "+s.o+" "+s.st.map(st=>st[0]+" "+st[1].map(t=>t[0]).join(" ")).join(" ")).toLowerCase().includes(q)));
+  document.getElementById("subjectList").innerHTML = list.map(s => {
+    const done = (prog[s.slug]||[]).length;
+    return `<a class="subject" style="--c:${CATS[s.k].c}" href="#s-${s.slug}">
+      <span class="meta"><span class="dot"></span>${CATS[s.k].n} · ${s.ty}${s.hot?'<span class="star">Most requested</span>':""}</span>
+      <span class="sname">${esc(s.n)}</span>
+      <span class="sover">${esc(s.o)}</span>
+      <span class="mini" aria-hidden="true">${s.st.map(()=>"<i></i>").join("<b></b>")}</span>
+      <span class="sfoot">${s.st.length} stages · ${s.topics} topics${done?` · ${done} done`:""}${s.guides?`<span class="gbadge">${s.guides} free guide${s.guides>1?"s":""}</span>`:""}</span>
+      <span class="go">View roadmap →</span>
+    </a>`; }).join("");
+  document.getElementById("subEmpty").hidden = list.length>0;
+}
+
+/* hero showcase */
+const SHOW = [["donut","WACC","corporate-finance"],["range-tp","Transfer pricing","managerial-and-cost-accounting"],["scatter-reg","Simple regression","business-statistics"],["flow","Bottlenecks","operations-management"],["hockey","Option payoffs","options-derivatives-and-risk"]];
+let scI = 0;
+const scDots = document.getElementById("scDots");
+scDots.innerHTML = SHOW.map(s=>`<button type="button" aria-label="Show ${s[1]}"></button>`).join("");
+function showSc(i){ scI = i; const [k,t,sl] = SHOW[i], s = BY_SLUG[sl];
+  document.getElementById("scTitle").textContent = t; document.getElementById("scSub").textContent = s.n;
+  const host = document.getElementById("scViz"); host.innerHTML = vizHTML(k, CATS[s.k].c);
+  if (scPaused){ const v = host.querySelector(".viz"); v.classList.add("paused"); const sv=v.querySelector("svg[viewBox]"); if (sv.pauseAnimations) sv.pauseAnimations(); v.querySelector(".pause").innerHTML = `<svg><use href="#playI"/></svg>`; }
+  document.getElementById("scLink").href = "#s-"+sl;
+  scDots.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-current", j===i)); }
+scDots.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; showSc([...scDots.children].indexOf(b)); });
+setInterval(() => { if (!scPaused && !document.querySelector('[data-view="home"]').hidden) showSc((scI+1)%SHOW.length); }, 6500);
+showSc(0);
+
+/* ============================ Subject page ============================ */
+let cur = null;
+const topicAt = id => { const [a,b] = id.split("-").map(Number); return {si:a, ti:b, st:cur.s.st[a], t:cur.s.st[a][1][b]}; };
+const allIds = () => cur.s.st.flatMap((st,si)=>st[1].map((_,ti)=>`${si}-${ti}`));
+const doneList = () => store.get("m4u-progress", {})[cur.s.slug] || [];
+function subjectView(sl){
+  const s = BY_SLUG[sl], c = CATS[s.k].c; cur = {s, sel:"0-0"};
+  const msg = `Hi Amit, I'd like 1:1 tutoring in ${s.n}.`;
+  document.getElementById("subjectPage").innerHTML = `
+    <div class="sp-head" style="--c:${c}">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a><span>/</span><a href="#subjects">Subjects</a><span>/</span><span>${esc(s.n)}</span></nav>
+      <span class="meta"><span class="dot"></span>${CATS[s.k].n} · ${s.ty}${s.hot?'<span class="star" style="margin-left:4px">Most requested</span>':""}</span>
+      <h1 style="font-size:clamp(2rem,4.8vw,3.3rem)">${esc(s.n)}</h1>
+      <p class="lede">${esc(s.o)}</p>
+      <div class="stats"><span><b>${s.st.length}</b> stages</span><span><b>${s.topics}</b> topics</span><span><b>${s.guides}</b> free guides</span></div>
+      <div class="progress"><span class="fine" id="progTxt"></span><div class="bar"><i id="progBar"></i></div></div>
+      <div class="row"><a class="btn btn-wa" href="${waLink(msg)}" target="_blank" rel="noopener">${WA_ICON}Get 1:1 tutoring in ${esc(s.n)}</a></div>
+    </div>
+    <div class="sp-grid" style="--c:${c}">
+      <ol class="road" aria-label="${esc(s.n)} roadmap">${s.st.map((st,si)=>`
+        <li class="stage"><span class="stage-n" aria-hidden="true">${si+1}</span><div class="stage-body"><p class="kicker">Stage ${si+1}</p><h3>${esc(st[0])}</h3>
+          <div class="nodes">${st[1].map((t,ti)=>`<button type="button" class="node" data-t="${si}-${ti}"><span class="tick" aria-hidden="true"></span><span class="nname">${esc(t[0])}</span>${t[2]?'<span class="ntag">Visual</span>':""}${t[3]?'<span class="ntag g">Free guide</span>':""}</button>`).join("")}</div></div></li>`).join("")}
+      </ol>
+      <aside class="panel" id="panel" aria-live="polite"></aside>
+    </div>
+    <div class="cta-band"><div><h2 style="font-size:1.6rem">Work through this roadmap 1:1</h2><p>Amit can take you through every stage at your pace, starting from where you're stuck.</p></div><a class="btn btn-wa" href="${waLink(msg)}" target="_blank" rel="noopener">${WA_ICON}Message Amit</a></div>`;
+  selectTopic("0-0", false);
+}
+function paintNodes(){
+  const done = doneList();
+  document.querySelectorAll("#subjectPage .node").forEach(n => { const d = done.includes(n.dataset.t); n.classList.toggle("done", d); n.setAttribute("aria-current", n.dataset.t===cur.sel); n.setAttribute("aria-label", n.querySelector(".nname").textContent + (d?", understood":"")); });
+  const pct = Math.round(done.length / cur.s.topics * 100);
+  document.getElementById("progBar").style.width = pct + "%";
+  document.getElementById("progTxt").textContent = done.length ? `${done.length} of ${cur.s.topics} topics understood` : `Tap a topic to start. Mark each one when it clicks.`;
+}
+function selectTopic(id, scroll){
+  cur.sel = id; const {si, st, t} = topicAt(id), c = CATS[cur.s.k].c, ids = allIds(), next = ids[ids.indexOf(id)+1];
+  const done = doneList().includes(id);
+  const msg = `Hi Amit, I'm stuck on ${t[0]} (${cur.s.n}). Can you help 1:1?`;
+  const p = document.getElementById("panel");
+  p.innerHTML = `<p class="kicker">Stage ${si+1} · ${esc(st[0])}</p><h2>${esc(t[0])}</h2>
+    ${t[2] ? vizHTML(t[2], c) : ""}
+    <p class="concept">${esc(t[1])}</p>
+    ${t[3] ? `<a class="btn btn-line btn-sm" href="#g-${t[3]}" style="justify-self:start">Read the free guide →</a>` : ""}
+    <label class="check" for="understood"><input type="checkbox" id="understood" ${done?"checked":""}>I understand this topic</label>
+    <div class="panel-foot"><a class="walink" href="${waLink(msg)}" target="_blank" rel="noopener">${WA_ICON}Ask Amit about this</a>${next?`<button class="linkbtn" type="button" id="nextT">Next: ${esc(topicAt(next).t[0])} →</button>`:""}</div>`;
+  initViz(p);
+  document.getElementById("understood").addEventListener("change", e => {
+    const prog = store.get("m4u-progress", {}); let l = prog[cur.s.slug] || [];
+    l = e.target.checked ? [...new Set([...l, id])] : l.filter(x=>x!==id); prog[cur.s.slug] = l; store.set("m4u-progress", prog); paintNodes(); });
+  const nb = document.getElementById("nextT"); if (nb) nb.addEventListener("click", () => selectTopic(next, true));
+  paintNodes();
+  if (scroll && matchMedia("(max-width:920px)").matches) p.scrollIntoView({behavior: RM?"auto":"smooth", block:"start"});
+}
+document.getElementById("subjectPage").addEventListener("click", e => { const n = e.target.closest(".node"); if (n) selectTopic(n.dataset.t, true); });
+
+/* ============================ Free guides ============================ */
+const MA = "managerial-and-cost-accounting";
+const GUIDES = {
+"npv-irr":{s:"corporate-finance",v:"discount",t:"NPV and IRR",d:"Why a project that returns more cash can still destroy value",html:`
+<p>Money has a time value, so cash arriving later is worth less today. Net present value (NPV) discounts every future cash flow back to today at the investors' required return and subtracts the investment. If NPV is positive, the project earns more than investors require and creates value.</p>
+<p>The internal rate of return (IRR) is the discount rate that makes NPV exactly zero. Accept a project when its IRR beats the required return. When NPV and IRR disagree, for example when comparing projects of very different sizes, trust NPV.</p>
+<h2>Formula</h2>
+<div class="formula">NPV = −Investment + Σ Cash flowₜ ÷ (1 + r)ᵗ<br>IRR = the r at which NPV = 0</div>
+<h2>Worked example</h2>
+<p>A project costs $1,000 today and pays $400 a year for three years. The required return is 10%.</p>
+<div class="tablebox"><table><thead><tr><th>Year</th><th class="num">Cash flow</th><th class="num">Discount factor</th><th class="num">Present value</th></tr></thead><tbody>
+<tr><td>0</td><td class="num">−$1,000</td><td class="num">1.000</td><td class="num">−$1,000.0</td></tr>
+<tr><td>1</td><td class="num">$400</td><td class="num">0.909</td><td class="num">$363.6</td></tr>
+<tr><td>2</td><td class="num">$400</td><td class="num">0.826</td><td class="num">$330.6</td></tr>
+<tr><td>3</td><td class="num">$400</td><td class="num">0.751</td><td class="num">$300.5</td></tr>
+<tr class="total"><td>NPV</td><td class="num"></td><td class="num"></td><td class="num">−$5.3</td></tr>
+</tbody></table></div>
+<p>The project returns $1,200 in total, more than it costs, yet NPV is slightly negative. Its IRR is about 9.7%, just below the 10% investors require. Reject it.</p>
+<h2>Common mistakes</h2>
+<ol><li>Adding cash flows without discounting them.</li><li>Discounting accounting profit instead of free cash flow.</li><li>Choosing between mutually exclusive projects by IRR instead of NPV.</li></ol>`},
+"wacc":{s:"corporate-finance",v:"donut",t:"WACC",d:"The blended return a company must earn for all its investors",html:`
+<p>A company is funded by lenders and shareholders, and each expects a return. The weighted average cost of capital (WACC) blends the two, using market-value weights. It is the discount rate for projects with the same risk as the company.</p>
+<p>Debt gets a tax adjustment because interest is tax-deductible, which makes debt cheaper than its headline rate.</p>
+<h2>Formula</h2>
+<div class="formula">WACC = (E ÷ V) × Cost of equity + (D ÷ V) × Cost of debt × (1 − tax rate)<br>V = E + D, using market values</div>
+<h2>Worked example</h2>
+<p>A company has $600m of equity and $400m of debt. Shareholders require 12%, lenders charge 6%, and the tax rate is 25%.</p>
+<div class="tablebox"><table><thead><tr><th>Source</th><th class="num">Weight</th><th class="num">Cost</th><th class="num">Contribution</th></tr></thead><tbody>
+<tr><td>Equity</td><td class="num">60%</td><td class="num">12.0%</td><td class="num">7.2%</td></tr>
+<tr><td>Debt (after tax: 6% × 0.75)</td><td class="num">40%</td><td class="num">4.5%</td><td class="num">1.8%</td></tr>
+<tr class="total"><td>WACC</td><td class="num">100%</td><td class="num"></td><td class="num">9.0%</td></tr>
+</tbody></table></div>
+<h2>Common mistakes</h2>
+<ol><li>Using book values instead of market values for the weights.</li><li>Forgetting the tax shield on debt.</li><li>Using the company's WACC for a project that is much riskier than the company.</li></ol>`},
+"hypothesis":{s:"business-statistics",v:"bell-test",t:"Hypothesis testing",d:"Deciding whether a result is real or just noise",html:`
+<p>A hypothesis test starts by assuming nothing is going on: the null hypothesis. You then ask how likely your sample result would be if the null were true. If it would be very unlikely, you reject the null.</p>
+<p>The p-value is that likelihood. A common cut-off is 5%: if p is below 0.05, the result is called statistically significant.</p>
+<h2>Formula</h2>
+<div class="formula">Test statistic t = (Sample mean − Claimed mean) ÷ (s ÷ √n)<br>Reject the null if |t| is beyond the critical value (about 2 for 5%, two-sided)</div>
+<h2>Worked example</h2>
+<p>A delivery firm claims an average delivery time of 30 minutes. A sample of 36 deliveries averages 32.4 minutes with a standard deviation of 6.</p>
+<div class="tablebox"><table><tbody>
+<tr><td>Standard error: 6 ÷ √36</td><td class="num">1.0</td></tr>
+<tr><td>Test statistic: (32.4 − 30) ÷ 1.0</td><td class="num">2.4</td></tr>
+<tr class="total"><td>p-value (two-sided)</td><td class="num">≈ 0.02</td></tr>
+</tbody></table></div>
+<p>A result this far from 30 would happen only about 2% of the time if the claim were true. Reject the claim at the 5% level: deliveries take longer than 30 minutes.</p>
+<h2>Common mistakes</h2>
+<ol><li>Saying the null is proven true when you fail to reject it.</li><li>Confusing statistical significance with business importance.</li><li>Choosing one-sided or two-sided after seeing the data.</li></ol>`},
+"allocation-abc":{s:MA,v:"allocation",t:"Cost allocation vs activity-based costing",d:"Why low-volume products are often undercosted",html:`
+<p>Overhead (setups, quality checks, engineering) isn't caused by one product, so it has to be shared out. Traditional costing spreads it using one volume measure, usually labour or machine hours. That works when overhead really moves with volume. It fails when some products are small, complex batches.</p>
+<p>Activity-based costing (ABC) first splits overhead into activity pools, then charges each product for what it actually uses: number of setups, number of inspections, engineering hours. Complex, low-volume products soak up setups, so ABC usually gives them much higher costs.</p>
+<h2>Formula</h2>
+<div class="formula">Activity rate = Activity cost pool ÷ Total quantity of the cost driver<br>Overhead charged to a product = Σ (rate × driver quantity it uses)</div>
+<h2>Worked example</h2>
+<p>A firm makes 10,000 Standard units and 1,000 Custom units. Overhead is $220,000: $110,000 for setups and $110,000 for machining. Standard needs 5 setups and 20,000 labour hours. Custom needs 50 setups and 2,000 labour hours.</p>
+<div class="tablebox"><table><thead><tr><th></th><th class="num">Standard</th><th class="num">Custom</th></tr></thead><tbody>
+<tr><td>Traditional: $220,000 ÷ 22,000 hours = $10/hour</td><td class="num">$200,000</td><td class="num">$20,000</td></tr>
+<tr><td>Traditional cost per unit</td><td class="num">$20</td><td class="num">$20</td></tr>
+<tr><td>ABC setups: $110,000 ÷ 55 = $2,000/setup</td><td class="num">$10,000</td><td class="num">$100,000</td></tr>
+<tr><td>ABC machining: $110,000 ÷ 22,000 = $5/hour</td><td class="num">$100,000</td><td class="num">$10,000</td></tr>
+<tr class="total"><td>ABC cost per unit</td><td class="num">$11</td><td class="num">$110</td></tr>
+</tbody></table></div>
+<p>Traditional costing says both products cost $20 in overhead. ABC shows each Custom unit costs $110. If Custom sells for $60, it looks profitable under the old system and is actually losing money.</p>
+<h2>Common mistakes</h2>
+<ol><li>Using a volume driver (hours) for a batch cost (setups).</li><li>Forgetting that total overhead stays the same. ABC only moves it between products.</li><li>Treating ABC cost as the cost you'd save by dropping a product. Many activity costs are fixed in the short run.</li></ol>`},
+"tdabc":{s:MA,v:"capacity",t:"Time-driven activity-based costing",d:"Practical capacity and the cost of unused time",html:`
+<p>Classic ABC needs staff surveys about how they split their time, which is slow and usually adds up to 100% even when people are idle. Time-driven ABC (TDABC) asks just two questions: what does the capacity cost per minute, and how many minutes does each activity take?</p>
+<p>Because the rate is based on <b>practical capacity</b> (usually around 80% of theoretical time, after breaks and training), any capacity nobody uses shows up as a separate cost. Managers can then see and act on idle capacity instead of having it buried in product costs.</p>
+<h2>Formula</h2>
+<div class="formula">Capacity cost rate = Cost of capacity supplied ÷ Practical capacity (minutes)<br>Cost of an activity = Minutes required × Capacity cost rate</div>
+<h2>Worked example</h2>
+<p>A customer-service team of 10 costs $576,000 a quarter. Each person has 60,000 minutes a quarter, and practical capacity is 80%, so 48,000 minutes each and 480,000 minutes in total. The rate is $576,000 ÷ 480,000 = $1.20 per minute.</p>
+<div class="tablebox"><table><thead><tr><th>Activity</th><th class="num">Minutes each</th><th class="num">Volume</th><th class="num">Minutes</th><th class="num">Cost</th></tr></thead><tbody>
+<tr><td>Process order</td><td class="num">8</td><td class="num">40,000</td><td class="num">320,000</td><td class="num">$384,000</td></tr>
+<tr><td>Handle inquiry</td><td class="num">44</td><td class="num">1,000</td><td class="num">44,000</td><td class="num">$52,800</td></tr>
+<tr><td>Credit check</td><td class="num">50</td><td class="num">1,500</td><td class="num">75,000</td><td class="num">$90,000</td></tr>
+<tr><td>Unused capacity</td><td class="num"></td><td class="num"></td><td class="num">41,000</td><td class="num">$49,200</td></tr>
+<tr class="total"><td>Total</td><td class="num"></td><td class="num"></td><td class="num">480,000</td><td class="num">$576,000</td></tr>
+</tbody></table></div>
+<p>About 8.5% of the team's cost pays for idle time. That's a capacity decision for management, not a cost to load onto customers.</p>
+<h2>Common mistakes</h2>
+<ol><li>Dividing by theoretical instead of practical capacity, which makes the rate too low.</li><li>Spreading the unused-capacity cost back over products.</li><li>Forgetting that complex orders can take extra minutes. TDABC handles this with time equations, such as 8 minutes plus 5 more for an international order.</li></ol>`},
+"relevant-costs":{s:MA,v:"pm-relevant",t:"Relevant costs for decisions",d:"Sunk costs, opportunity costs and special orders",html:`
+<p>A cost is relevant to a decision only if it is in the <b>future</b> and <b>differs between the options</b>. Money already spent is sunk and never relevant, however painful. Allocated fixed costs that continue whatever you decide are also irrelevant.</p>
+<p>The cost that's easiest to miss is the <b>opportunity cost</b>: the contribution you give up from the next-best use of a scarce resource. It never appears in the accounts, but it decides many exam questions.</p>
+<h2>Formula</h2>
+<div class="formula">Incremental profit = Incremental revenue − Incremental costs − Opportunity cost</div>
+<h2>Worked example: special order</h2>
+<p>A firm sells a widget for $50. Variable cost is $30 and allocated fixed cost is $15 per unit, so "full cost" is $45. A new customer offers $38 each for 2,000 units.</p>
+<div class="tablebox"><table><thead><tr><th></th><th class="num">Spare capacity</th><th class="num">Running full</th></tr></thead><tbody>
+<tr><td>Extra revenue (2,000 × $38)</td><td class="num">$76,000</td><td class="num">$76,000</td></tr>
+<tr><td>Extra variable cost (2,000 × $30)</td><td class="num">−$60,000</td><td class="num">−$60,000</td></tr>
+<tr><td>Lost regular sales (2,000 × $20 contribution)</td><td class="num">$0</td><td class="num">−$40,000</td></tr>
+<tr class="total"><td>Change in profit</td><td class="num">+$16,000</td><td class="num">−$24,000</td></tr>
+</tbody></table></div>
+<p>With spare capacity, accept, even though $38 is below the $45 "full cost". The fixed costs are there either way. When the plant is full, reject, because each special unit displaces a regular sale worth $20 in contribution.</p>
+<h2>Common mistakes</h2>
+<ol><li>Comparing the offer price with full cost including allocated fixed cost.</li><li>Including sunk costs, such as equipment already bought.</li><li>Forgetting the opportunity cost when capacity is tight.</li></ol>`},
+"transfer-pricing":{s:MA,v:"range-tp",calc:"tp",t:"Transfer pricing",d:"Prices between divisions, with and without spare capacity",html:`
+<p>When one division sells to another inside the same company, the transfer price moves profit between them. It doesn't change company profit directly. What it does change is behaviour: a bad transfer price can make divisions turn down trades that would help the company, or accept trades that hurt it.</p>
+<p>The general rule gives a range. The <b>seller</b> needs at least its variable cost plus any contribution it gives up on outside sales. The <b>buyer</b> will pay at most what it would pay outside. If the seller's minimum is at or below the buyer's maximum, the trade helps the company, and any price inside that range leaves both sides no worse off.</p>
+<h2>Formula</h2>
+<div class="formula">Seller's minimum = Variable cost + Opportunity cost (lost contribution on outside sales)<br>Buyer's maximum = Buyer's best outside price</div>
+<h2>The three main methods</h2>
+<ul><li><b>Market-based:</b> best when a competitive outside market exists. Keeps divisions honest.</li><li><b>Cost-based</b> (variable or full cost, sometimes plus a markup): simple, but the seller has little reason to control costs, and full cost can block good trades.</li><li><b>Negotiated:</b> uses local knowledge, but takes time and depends on bargaining power.</li></ul>
+<h2>Common mistakes</h2>
+<ol><li>Ignoring capacity. With spare capacity there's no opportunity cost.</li><li>Using full cost as the minimum, which counts fixed costs that don't change.</li><li>Forgetting cross-border tax. Across countries, tax rules usually require an arm's-length price.</li></ol>`},
+"roi-ri":{s:MA,v:"cmp-roi",calc:"roi",t:"ROI vs residual income",d:"Why ROI can make managers turn down good projects",html:`
+<p>Investment-centre managers control profits <i>and</i> the capital they use, so they're judged on a return measure. Return on investment (ROI) is a ratio. Residual income (RI) is a dollar amount left after charging for capital.</p>
+<p>The classic problem: a manager whose division already earns a high ROI will reject a project that beats the company's cost of capital, because it lowers the division's average. RI fixes this. Any project earning above the hurdle rate adds to RI. The downside of RI is that bigger divisions naturally report bigger numbers, so it's harder to compare divisions of different sizes.</p>
+<h2>Formula</h2>
+<div class="formula">ROI = Operating income ÷ Invested capital  ( = margin × asset turnover )<br>Residual income = Operating income − (Hurdle rate × Invested capital)</div>
+<h2>Common mistakes</h2>
+<ol><li>Comparing a project's ROI with the division's ROI instead of with the cost of capital.</li><li>Mixing book and market values of capital in one calculation.</li><li>Forgetting that both measures look backward and can discourage long-term investment.</li></ol>`},
+"eva":{s:MA,t:"Economic Value Added (EVA)",d:"Residual income with accounting adjustments",html:`
+<p>EVA is residual income done carefully. It uses after-tax operating profit (NOPAT), charges for all capital at the weighted average cost of capital (WACC), and adjusts the accounts so they better show economic reality.</p>
+<p>The most common adjustment treats spending such as R&amp;D or brand advertising as an investment. Instead of expensing it all at once, you add it to capital and spread it over its useful life. Managers are then not punished for investing in the future.</p>
+<h2>Formula</h2>
+<div class="formula">NOPAT = Operating profit × (1 − tax rate)<br>EVA = NOPAT − (WACC × Invested capital)</div>
+<h2>Worked example</h2>
+<p>A division earns operating profit of $200,000 with a 25% tax rate, so NOPAT is $150,000. It uses $1,000,000 of capital and WACC is 10%, so the capital charge is $100,000. EVA = $150,000 − $100,000 = <b>$50,000</b>. The division created value above what investors require.</p>
+<h2>Common mistakes</h2>
+<ol><li>Using pre-tax profit with an after-tax WACC.</li><li>Subtracting interest expense from NOPAT. The capital charge already covers debt.</li><li>Making adjustments in profit but not in capital, or the other way round.</li></ol>`},
+"variances":{s:MA,v:"cmp-var",t:"Price and efficiency variances",d:"Splitting a cost overrun into its causes",html:`
+<p>A standard costing system sets what each unit should use and what each input should cost. When actual cost differs, variance analysis splits the gap into a <b>price</b> part, usually the purchasing manager's area, and an <b>efficiency</b> or quantity part, usually production's.</p>
+<h2>Formula</h2>
+<div class="formula">Price variance = (Actual price − Standard price) × Actual quantity<br>Efficiency variance = (Actual quantity − Standard quantity allowed) × Standard price<br>Positive = Unfavourable (cost more), Negative = Favourable</div>
+<h2>Worked example</h2>
+<p>The standard is 2 kg of material per unit at $5 per kg. The firm made 1,000 units, so the standard quantity allowed is 2,000 kg. It actually used 2,200 kg, bought at $4.80.</p>
+<div class="tablebox"><table><tbody>
+<tr><td>Price variance: ($4.80 − $5.00) × 2,200</td><td class="num">$440 F</td></tr>
+<tr><td>Efficiency variance: (2,200 − 2,000) × $5.00</td><td class="num">$1,000 U</td></tr>
+<tr class="total"><td>Total: $10,560 actual − $10,000 standard</td><td class="num">$560 U</td></tr>
+</tbody></table></div>
+<p>Cheaper material saved $440, but 200 extra kg cost $1,000. A good exam answer asks whether the cheap material was poor quality and caused the waste.</p>
+<h2>Common mistakes</h2>
+<ol><li>Using budgeted output instead of actual output to set the standard quantity.</li><li>Mixing up which quantity goes in which formula.</li><li>Reporting variances without explaining what might have caused them.</li></ol>`}
+};
+
+const TP_CALC = `<h2>Try it</h2><div class="calc">
+  <p class="fine">Example figures: the selling division makes a part for $40 in variable cost and could sell it outside for $70. The buying division can buy the part outside for $65.</p>
+  <div class="fields">
+    <label for="vc">Seller variable cost<input id="vc" type="number" value="40" step="1"></label>
+    <label for="mkt">Seller's outside price<input id="mkt" type="number" value="70" step="1"></label>
+    <label for="cap">Seller capacity<select id="cap"><option value="no" selected>Running full</option><option value="yes">Has spare capacity</option></select></label>
+    <label for="buy">Buyer's outside price<input id="buy" type="number" value="65" step="1"></label>
+  </div>
+  <div class="out"><div><span>Seller's minimum</span><b id="tpMin">–</b></div><div><span>Buyer's maximum</span><b id="tpMax">–</b></div></div>
+  <p class="verdict" id="tpVerdict" style="--vc:var(--good)">–</p></div>`;
+const ROI_CALC = `<h2>Try it</h2><div class="calc">
+  <p class="fine">Example figures in $000: a division earns 300 on 1,500 of capital and is offered a project earning 90 on 600. The company's hurdle rate is 12%.</p>
+  <div class="fields">
+    <label for="dInc">Division income<input id="dInc" type="number" value="300" step="10"></label>
+    <label for="dCap">Division capital<input id="dCap" type="number" value="1500" step="50"></label>
+    <label for="pInc">Project income<input id="pInc" type="number" value="90" step="5"></label>
+    <label for="pCap">Project capital<input id="pCap" type="number" value="600" step="50"></label>
+    <label for="hurdle">Hurdle rate (%)<input id="hurdle" type="number" value="12" step="0.5"></label>
+  </div>
+  <div class="out"><div><span>ROI before → after</span><b id="roiOut">–</b></div><div><span>RI before → after</span><b id="riOut">–</b></div><div><span>Project ROI</span><b id="projRoi">–</b></div><div><span>Project RI</span><b id="projRi">–</b></div></div>
+  <p class="verdict" id="roiVerdict" style="--vc:var(--good)">–</p></div>`;
+
+function guideView(id){
+  const g = GUIDES[id], s = BY_SLUG[g.s], c = CATS[s.k].c;
+  const others = Object.entries(GUIDES).filter(([k,v])=>v.s===g.s);
+  const msg = `Hi Amit, I read the ${g.t} guide and I'd like 1:1 help with it.`;
+  document.getElementById("guidePage").innerHTML = `
+    <div style="display:grid;gap:14px;--c:${c}">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a><span>/</span><a href="#s-${s.slug}">${esc(s.n)}</a><span>/</span><span>${esc(g.t)}</span></nav>
+      <span class="meta"><span class="dot"></span>${esc(s.n)} · Free guide</span>
+      <h1 style="font-size:clamp(1.9rem,4.4vw,3rem)">${esc(g.t)}</h1>
+      <p class="lede">${esc(g.d)}</p>
+    </div>
+    <div class="topic" style="--c:${c}">
+      <article class="prose">${g.v ? vizHTML(g.v, c) : ""}${g.html}${g.calc==="tp"?TP_CALC:g.calc==="roi"?ROI_CALC:""}
+        <a class="textlink" href="#s-${s.slug}">← Back to the ${esc(s.n)} roadmap</a></article>
+      <aside class="side">
+        <div class="box ink"><h3>Still stuck?</h3><p>Amit can walk you through it 1:1 with your own practice problem.</p><a class="btn btn-wa btn-sm" href="${waLink(msg)}" target="_blank" rel="noopener">${WA_ICON}Message Amit</a></div>
+        <div class="box"><p class="kicker">${esc(s.n)} guides</p><nav class="toc">${others.map(([k,v])=>`<a href="#g-${k}" ${k===id?'aria-current="true"':""}>${esc(v.t)}</a>`).join("")}</nav></div>
+      </aside>
+    </div>`;
+  initViz(document.getElementById("guidePage"));
+  if (g.calc==="tp") initTP(); if (g.calc==="roi") initROI();
+}
+const num = id => parseFloat(document.getElementById(id).value) || 0;
+const pct = x => isFinite(x) ? (x*100).toFixed(1)+"%" : "–";
+const fmt = x => (Math.round(x*10)/10).toLocaleString();
+function initTP(){
+  const run = () => {
+    const vc=num("vc"), mkt=num("mkt"), buy=num("buy"), spare=document.getElementById("cap").value==="yes";
+    const min = vc + (spare ? 0 : Math.max(0, mkt-vc));
+    document.getElementById("tpMin").textContent = fmt(min); document.getElementById("tpMax").textContent = fmt(buy);
+    const v = document.getElementById("tpVerdict");
+    if (min <= buy){ v.textContent = `Any price from ${fmt(min)} to ${fmt(buy)} works for both divisions, and the company gains ${fmt(buy-min)} per unit by trading inside. ` + (spare ? "The seller has spare capacity, so it loses no outside sales and its minimum is just variable cost." : "The seller is running full, so each internal unit costs it an outside sale, and that lost contribution is part of its minimum."); v.style.setProperty("--vc","var(--good)"); }
+    else { v.textContent = `No price works for both sides. The seller needs at least ${fmt(min)} but the buyer can buy outside for ${fmt(buy)}. The company does better if the buyer buys outside and the seller keeps its outside customers.`; v.style.setProperty("--vc","var(--bad)"); }
+  };
+  ["vc","mkt","buy","cap"].forEach(id => { const el=document.getElementById(id); el.addEventListener("input",run); el.addEventListener("change",run); }); run();
+}
+function initROI(){
+  const run = () => {
+    const di=num("dInc"), dc=num("dCap"), pi=num("pInc"), pc=num("pCap"), h=num("hurdle")/100;
+    const r0=di/dc, r1=(di+pi)/(dc+pc), ri0=di-h*dc, ri1=(di+pi)-h*(dc+pc);
+    document.getElementById("roiOut").textContent = pct(r0)+" → "+pct(r1); document.getElementById("riOut").textContent = fmt(ri0)+" → "+fmt(ri1);
+    document.getElementById("projRoi").textContent = pct(pi/pc); document.getElementById("projRi").textContent = fmt(pi-h*pc);
+    const v = document.getElementById("roiVerdict"), good = pi/pc > h, up = r1 >= r0; let m, c;
+    if (good && !up){ m="Goal conflict. The project beats the hurdle rate, so the company wants it. But it lowers the division's ROI, so a manager paid on ROI would turn it down. Residual income rises, so RI gets the decision right."; c="var(--warn)"; }
+    else if (!good && up){ m="Goal conflict the other way. The project earns less than the hurdle rate, so the company doesn't want it, but it lifts a low divisional ROI. Residual income falls, so RI gets the decision right."; c="var(--warn)"; }
+    else if (good){ m="Both measures agree. ROI and residual income both rise, so the manager and the company both want this project."; c="var(--good)"; }
+    else { m="Both measures agree. The project earns below the hurdle rate and both say reject it."; c="var(--bad)"; }
+    v.textContent = m; v.style.setProperty("--vc", c);
+  };
+  ["dInc","dCap","pInc","pCap","hurdle"].forEach(id => document.getElementById(id).addEventListener("input",run)); run();
+}
+
+/* ============================ Message builder ============================ */
+const sel = document.getElementById("bSubject");
+sel.innerHTML = SUBJECTS.map(s=>`<option>${esc(s.n)}</option>`).join("") + `<option>Something else</option>`;
+let when = "This week";
+document.getElementById("bWhen").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; when = b.textContent; document.querySelectorAll("#bWhen .chip").forEach(x => x.setAttribute("aria-pressed", x===b)); buildMsg(); });
+function buildMsg(){
+  const subj = sel.value, topic = document.getElementById("bTopic").value.trim();
+  const what = subj==="Something else" ? "an MBA subject" : subj;
+  const timing = when==="Ongoing mentoring" ? "I'm looking for ongoing mentoring." : `I need help ${when.toLowerCase()}.`;
+  const msg = `Hi Amit, I'm an MBA student and I'd like 1:1 help with ${what}${topic?` (${topic})`:""}. ${timing}`;
+  document.getElementById("bPreview").textContent = msg; document.getElementById("bSend").href = waLink(msg);
+}
+sel.addEventListener("change", buildMsg); document.getElementById("bTopic").addEventListener("input", buildMsg);
+document.getElementById("builder").addEventListener("submit", e => e.preventDefault());
+sel.value = "Corporate Finance"; buildMsg();
+
+/* ============================ Router ============================ */
+const HOME_SECTIONS = ["subjects","sessions","mentor","message","faq"];
+function route(){
+  const h = location.hash.replace("#","") || "home";
+  let view = "home", target = null;
+  if (h.startsWith("s-") && Object.hasOwn(BY_SLUG, h.slice(2))) { view = "subject"; subjectView(h.slice(2)); }
+  else if (h.startsWith("g-") && Object.hasOwn(GUIDES, h.slice(2))) { view = "guide"; guideView(h.slice(2)); }
+  else if (h==="policies") view = "policies";
+  else if (HOME_SECTIONS.includes(h)) target = h;
+  document.querySelectorAll(".view").forEach(v => v.hidden = v.dataset.view !== view);
+  if (view==="home") renderSubjects();
+  document.querySelectorAll(".nav a").forEach(a => { const k = a.getAttribute("href").slice(1); if (k===h || (k==="subjects" && (view==="subject"||view==="guide"))) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  if (target) requestAnimationFrame(() => document.getElementById(target).scrollIntoView({behavior: RM?"auto":"smooth"}));
+  else window.scrollTo(0,0);
+}
+addEventListener("hashchange", route);
+wire(); route();
+</script>
