@@ -28,6 +28,11 @@ li,
 .chip {
   overflow-wrap: break-word;
 }
+/* Astro places a component's script tag after its section, which breaks the prototype's
+   ".sec + .sec" divider (missing above Sessions and FAQ). */
+.sec + script + .sec {
+  border-top: 1px solid var(--line);
+}
 .sprite {
   position: absolute;
   width: 0;
@@ -100,11 +105,14 @@ footer nav a,
 
 /* --- Header on very narrow screens (no sideways scroll at 320px) ---------- */
 @media (max-width: 400px) {
-  .logo small {
-    display: none;
-  }
   header.top .wrap {
     gap: 10px;
+  }
+}
+/* The tagline fits on one line from 338px (measured); below 360px it would wrap or crowd. */
+@media (max-width: 359px) {
+  .logo small {
+    display: none;
   }
 }
 
@@ -352,9 +360,11 @@ html:not(.js) .concept-item + .concept-item {
   font-weight: 600;
   margin: 0;
 }
-/* Subject card names are headings; keep them looking like the prototype's span. */
+/* Subject card names are headings; keep them looking like the prototype's span, which wraps
+   normally (headings otherwise balance their lines and break names in other places). */
 .subject .sname {
   margin: 0;
+  text-wrap: wrap;
 }
 
 /* Builder labels sit beside their controls; styled like the prototype's field titles. */
