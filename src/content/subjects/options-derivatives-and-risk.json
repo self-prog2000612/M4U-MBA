@@ -1,0 +1,78 @@
+{
+  "slug": "options-derivatives-and-risk",
+  "order": 11,
+  "name": "Options, Derivatives & Risk",
+  "area": "fin",
+  "type": "Elective",
+  "mostRequested": false,
+  "overview": "Contracts that transfer risk, and how to value them.",
+  "stages": [
+    {
+      "name": "Forwards and futures",
+      "topics": [
+        {
+          "id": "t-forwards-and-futures",
+          "name": "Forwards and futures",
+          "concept": "Agree a price today for delivery later."
+        },
+        {
+          "id": "t-hedging",
+          "name": "Hedging",
+          "concept": "Take an offsetting position so a price move doesn't hurt you."
+        }
+      ]
+    },
+    {
+      "name": "Options",
+      "topics": [
+        {
+          "id": "t-payoff-diagrams",
+          "name": "Payoff diagrams",
+          "concept": "A call pays the share price minus the strike, or nothing. A put is the mirror image.",
+          "visual": "hockey"
+        },
+        {
+          "id": "t-put-call-parity",
+          "name": "Put-call parity",
+          "concept": "Ties call, put, share and bond prices together, so mispricing creates an arbitrage."
+        }
+      ]
+    },
+    {
+      "name": "Pricing",
+      "topics": [
+        {
+          "id": "t-binomial-pricing",
+          "name": "Binomial pricing",
+          "concept": "Model the share going up or down each step and build a riskless hedge.",
+          "visual": "tree-binom"
+        },
+        {
+          "id": "t-black-scholes-intuition",
+          "name": "Black-Scholes intuition",
+          "concept": "Option value rises with volatility and time to expiry."
+        },
+        {
+          "id": "t-the-greeks",
+          "name": "The Greeks",
+          "concept": "Delta, gamma, vega and theta show how an option's value changes with price, volatility and time."
+        }
+      ]
+    },
+    {
+      "name": "Applications",
+      "topics": [
+        {
+          "id": "t-real-options",
+          "name": "Real options",
+          "concept": "The flexibility to expand, delay or abandon a project has value."
+        },
+        {
+          "id": "t-swaps",
+          "name": "Swaps",
+          "concept": "Exchange fixed for floating payments, or one currency for another."
+        }
+      ]
+    }
+  ]
+}

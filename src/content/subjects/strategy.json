@@ -1,0 +1,83 @@
+{
+  "slug": "strategy",
+  "order": 18,
+  "name": "Strategy",
+  "area": "strat",
+  "type": "Core",
+  "mostRequested": false,
+  "overview": "Where to compete and how to win.",
+  "stages": [
+    {
+      "name": "Industry",
+      "topics": [
+        {
+          "id": "t-five-forces",
+          "name": "Five forces",
+          "concept": "Rivalry, buyers, suppliers, new entrants and substitutes decide how profitable an industry is.",
+          "visual": "forces"
+        },
+        {
+          "id": "t-industry-evolution",
+          "name": "Industry evolution",
+          "concept": "How industries change as they mature and as technology shifts."
+        }
+      ]
+    },
+    {
+      "name": "Firm",
+      "topics": [
+        {
+          "id": "t-value-chain",
+          "name": "Value chain",
+          "concept": "The activities a firm performs and where it creates value."
+        },
+        {
+          "id": "t-resources-and-vrio",
+          "name": "Resources and VRIO",
+          "concept": "Advantage lasts when resources are valuable, rare, hard to imitate and well organised."
+        },
+        {
+          "id": "t-cost-vs-differentiation",
+          "name": "Cost vs differentiation",
+          "concept": "Win by being cheapest or by being worth paying more for."
+        }
+      ]
+    },
+    {
+      "name": "Corporate",
+      "topics": [
+        {
+          "id": "t-diversification",
+          "name": "Diversification",
+          "concept": "Owning several businesses pays only if the parent adds value."
+        },
+        {
+          "id": "t-vertical-integration",
+          "name": "Vertical integration",
+          "concept": "Make or buy, depending on cost and control."
+        },
+        {
+          "id": "t-platforms-and-network-effects",
+          "name": "Platforms and network effects",
+          "concept": "A platform grows more valuable as more users join, which can create winner-take-most markets."
+        },
+        {
+          "id": "t-global-strategy",
+          "name": "Global strategy",
+          "concept": "Balance the benefits of global scale against the need to adapt to local markets."
+        }
+      ]
+    },
+    {
+      "name": "Case writing",
+      "topics": [
+        {
+          "id": "t-structuring-a-case-answer",
+          "name": "Structuring a case answer",
+          "concept": "Lead with the recommendation, then give supporting reasons with evidence.",
+          "visual": "tree-case"
+        }
+      ]
+    }
+  ]
+}

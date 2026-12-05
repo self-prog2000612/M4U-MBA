@@ -1,0 +1,69 @@
+{
+  "slug": "finance-interview-technicals",
+  "order": 23,
+  "name": "Finance Interview Technicals",
+  "area": "career",
+  "type": "Recruiting",
+  "mostRequested": true,
+  "overview": "The technical questions banks and funds ask MBA candidates.",
+  "stages": [
+    {
+      "name": "Accounting",
+      "topics": [
+        {
+          "id": "t-walk-a-change-through-the-statements",
+          "name": "Walk a change through the statements",
+          "concept": "For example, add $10 of depreciation and trace its effect on all three statements.",
+          "visual": "statements"
+        }
+      ]
+    },
+    {
+      "name": "Valuation",
+      "topics": [
+        {
+          "id": "t-walk-me-through-a-dcf",
+          "name": "Walk me through a DCF",
+          "concept": "Forecast free cash flow, discount at WACC, add terminal value, then bridge to equity value.",
+          "visual": "dcf"
+        },
+        {
+          "id": "t-enterprise-vs-equity-value",
+          "name": "Enterprise vs equity value",
+          "concept": "Enterprise value is equity value plus net debt."
+        },
+        {
+          "id": "t-comparable-company-analysis",
+          "name": "Comparable company analysis",
+          "concept": "Pick peers, calculate multiples such as EV/EBITDA and apply them to your company."
+        }
+      ]
+    },
+    {
+      "name": "Deals",
+      "topics": [
+        {
+          "id": "t-lbo-basics",
+          "name": "LBO basics",
+          "concept": "Why debt boosts returns and what drives IRR.",
+          "visual": "stack"
+        },
+        {
+          "id": "t-accretion-and-dilution",
+          "name": "Accretion and dilution",
+          "concept": "Does the deal raise or lower the buyer's earnings per share?"
+        }
+      ]
+    },
+    {
+      "name": "Markets",
+      "topics": [
+        {
+          "id": "t-market-questions",
+          "name": "Market questions",
+          "concept": "Have a view on rates, a stock you'd pitch and a recent deal."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "slug": "investments-and-portfolio-management",
+  "order": 10,
+  "name": "Investments & Portfolio Management",
+  "area": "fin",
+  "type": "Elective",
+  "mostRequested": false,
+  "overview": "Building portfolios and pricing risk in markets.",
+  "stages": [
+    {
+      "name": "Risk and return",
+      "topics": [
+        {
+          "id": "t-diversification",
+          "name": "Diversification",
+          "concept": "Combining assets that don't move together cuts risk without cutting expected return.",
+          "visual": "cmp-div"
+        },
+        {
+          "id": "t-efficient-frontier",
+          "name": "Efficient frontier",
+          "concept": "The best possible return for each level of risk."
+        },
+        {
+          "id": "t-efficient-markets",
+          "name": "Efficient markets",
+          "concept": "Prices quickly reflect available information, so beating the market consistently is hard."
+        }
+      ]
+    },
+    {
+      "name": "Pricing risk",
+      "topics": [
+        {
+          "id": "t-capm",
+          "name": "CAPM",
+          "concept": "Expected return equals the risk-free rate plus beta times the market risk premium.",
+          "visual": "sml"
+        },
+        {
+          "id": "t-factor-models",
+          "name": "Factor models",
+          "concept": "Size, value and momentum explain returns that market beta misses."
+        }
+      ]
+    },
+    {
+      "name": "Fixed income",
+      "topics": [
+        {
+          "id": "t-bond-pricing",
+          "name": "Bond pricing",
+          "concept": "When yields rise, bond prices fall."
+        },
+        {
+          "id": "t-duration",
+          "name": "Duration",
+          "concept": "How sensitive a bond's price is to a change in interest rates."
+        },
+        {
+          "id": "t-yield-curve",
+          "name": "Yield curve",
+          "concept": "Yields across maturities. An inverted curve has often come before recessions."
+        }
+      ]
+    },
+    {
+      "name": "Evaluation",
+      "topics": [
+        {
+          "id": "t-sharpe-ratio-and-alpha",
+          "name": "Sharpe ratio and alpha",
+          "concept": "Return per unit of risk, and return beyond what beta explains."
+        }
+      ]
+    }
+  ]
+}

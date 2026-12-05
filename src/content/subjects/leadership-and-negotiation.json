@@ -1,0 +1,67 @@
+{
+  "slug": "leadership-and-negotiation",
+  "order": 20,
+  "name": "Leadership & Negotiation",
+  "area": "people",
+  "type": "Core",
+  "mostRequested": false,
+  "overview": "Organisational behaviour, leading people and getting good deals.",
+  "stages": [
+    {
+      "name": "People",
+      "topics": [
+        {
+          "id": "t-motivation",
+          "name": "Motivation",
+          "concept": "Expectancy, goal-setting and self-determination theories explain what drives effort: clear goals, fair rewards, autonomy and purpose."
+        },
+        {
+          "id": "t-team-dynamics",
+          "name": "Team dynamics",
+          "concept": "How teams form, handle conflict and make decisions."
+        },
+        {
+          "id": "t-organisational-culture",
+          "name": "Organisational culture",
+          "concept": "Shared norms that shape how work gets done. Hard to change and easy to underestimate."
+        }
+      ]
+    },
+    {
+      "name": "Influence",
+      "topics": [
+        {
+          "id": "t-power-and-influence",
+          "name": "Power and influence",
+          "concept": "Where power comes from and how to use it well."
+        },
+        {
+          "id": "t-leading-change",
+          "name": "Leading change",
+          "concept": "Create urgency, build a coalition and show early wins so change sticks."
+        }
+      ]
+    },
+    {
+      "name": "Negotiation",
+      "topics": [
+        {
+          "id": "t-batna-and-zopa",
+          "name": "BATNA and ZOPA",
+          "concept": "Know your walk-away option. A deal is possible only where both sides' ranges overlap.",
+          "visual": "range-zopa"
+        },
+        {
+          "id": "t-anchoring",
+          "name": "Anchoring",
+          "concept": "The first number on the table pulls the final deal toward it."
+        },
+        {
+          "id": "t-multiparty-negotiation",
+          "name": "Multiparty negotiation",
+          "concept": "With more than two parties, coalitions and the order of talks matter."
+        }
+      ]
+    }
+  ]
+}

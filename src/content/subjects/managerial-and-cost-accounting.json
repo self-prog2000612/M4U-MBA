@@ -1,0 +1,109 @@
+{
+  "slug": "managerial-and-cost-accounting",
+  "order": 4,
+  "name": "Managerial & Cost Accounting",
+  "area": "acc",
+  "type": "Core",
+  "mostRequested": true,
+  "overview": "How managers use cost and performance numbers inside the company.",
+  "stages": [
+    {
+      "name": "Costing",
+      "topics": [
+        {
+          "id": "t-cost-behaviour",
+          "name": "Cost behaviour",
+          "concept": "Fixed costs stay flat, variable costs move with volume. Contribution margin is what each unit leaves to cover fixed costs."
+        },
+        {
+          "id": "t-cost-volume-profit-analysis",
+          "name": "Cost-volume-profit analysis",
+          "concept": "Break-even units = fixed costs ÷ contribution margin per unit. CVP shows how profit moves with volume, price and cost."
+        },
+        {
+          "id": "t-activity-based-costing",
+          "name": "Activity-based costing",
+          "concept": "Charges overhead to products by the activities they actually use, so complex low-volume products stop being undercosted.",
+          "visual": "allocation",
+          "guide": "allocation-abc"
+        },
+        {
+          "id": "t-time-driven-abc",
+          "name": "Time-driven ABC",
+          "concept": "Prices capacity per minute and shows unused capacity as its own cost.",
+          "visual": "capacity",
+          "guide": "tdabc"
+        }
+      ]
+    },
+    {
+      "name": "Decisions",
+      "topics": [
+        {
+          "id": "t-relevant-costs",
+          "name": "Relevant costs",
+          "concept": "Only future costs that differ between options matter. Sunk costs never do; opportunity costs often decide the answer.",
+          "visual": "pm-relevant",
+          "guide": "relevant-costs"
+        },
+        {
+          "id": "t-cost-management",
+          "name": "Cost management",
+          "concept": "Target costing and lean start from what a product must cost, then design to hit it."
+        }
+      ]
+    },
+    {
+      "name": "Performance",
+      "topics": [
+        {
+          "id": "t-responsibility-centres",
+          "name": "Responsibility centres",
+          "concept": "Cost, revenue, profit and investment centres. Judge managers only on what they control."
+        },
+        {
+          "id": "t-transfer-pricing",
+          "name": "Transfer pricing",
+          "concept": "Prices between divisions. The deal works when the seller's minimum is below the buyer's maximum.",
+          "visual": "range-tp",
+          "guide": "transfer-pricing"
+        },
+        {
+          "id": "t-roi-vs-residual-income",
+          "name": "ROI vs residual income",
+          "concept": "ROI can make managers reject good projects. Residual income fixes that.",
+          "visual": "cmp-roi",
+          "guide": "roi-ri"
+        },
+        {
+          "id": "t-eva",
+          "name": "EVA",
+          "concept": "Residual income with after-tax profit, a WACC capital charge and accounting adjustments.",
+          "guide": "eva"
+        },
+        {
+          "id": "t-balanced-scorecard",
+          "name": "Balanced scorecard",
+          "concept": "Measures performance on financial, customer, internal-process and learning goals, not just profit."
+        }
+      ]
+    },
+    {
+      "name": "Control",
+      "topics": [
+        {
+          "id": "t-variances",
+          "name": "Variances",
+          "concept": "Split a cost overrun into a price part and an efficiency part, then ask what caused each.",
+          "visual": "cmp-var",
+          "guide": "variances"
+        },
+        {
+          "id": "t-budgets-and-internal-controls",
+          "name": "Budgets and internal controls",
+          "concept": "Budgets set targets; controls make sure numbers and assets are protected and reliable."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "slug": "business-ethics-and-society",
+  "order": 22,
+  "name": "Business Ethics & Society",
+  "area": "people",
+  "type": "Core",
+  "mostRequested": false,
+  "overview": "How business decisions affect society, and how to make them responsibly.",
+  "stages": [
+    {
+      "name": "Ethics",
+      "topics": [
+        {
+          "id": "t-ethical-frameworks",
+          "name": "Ethical frameworks",
+          "concept": "Consequences, duties and character give different lenses on the same decision."
+        },
+        {
+          "id": "t-dilemmas-at-work",
+          "name": "Dilemmas at work",
+          "concept": "Spot pressure, conflicts of interest and rationalisations before they lead to bad decisions."
+        }
+      ]
+    },
+    {
+      "name": "Business and society",
+      "topics": [
+        {
+          "id": "t-stakeholders-vs-shareholders",
+          "name": "Stakeholders vs shareholders",
+          "concept": "Who a company should serve, and how the two views can align over the long run."
+        },
+        {
+          "id": "t-market-failure",
+          "name": "Market failure",
+          "concept": "When prices don't reflect social costs, regulation or new markets may step in."
+        }
+      ]
+    },
+    {
+      "name": "Sustainability and governance",
+      "topics": [
+        {
+          "id": "t-esg",
+          "name": "ESG",
+          "concept": "Environmental, social and governance factors investors use to judge long-term risk."
+        },
+        {
+          "id": "t-corporate-governance",
+          "name": "Corporate governance",
+          "concept": "Boards, incentives and controls that keep managers accountable to owners."
+        }
+      ]
+    }
+  ]
+}

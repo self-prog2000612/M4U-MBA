@@ -1,0 +1,85 @@
+{
+  "slug": "microeconomics-and-game-theory",
+  "order": 8,
+  "name": "Microeconomics & Game Theory",
+  "area": "econ",
+  "type": "Core",
+  "mostRequested": false,
+  "overview": "How prices are set and how firms compete.",
+  "stages": [
+    {
+      "name": "Demand and cost",
+      "topics": [
+        {
+          "id": "t-supply-and-demand",
+          "name": "Supply and demand",
+          "concept": "Price settles where the quantity buyers want equals what sellers offer.",
+          "visual": "curves-sd"
+        },
+        {
+          "id": "t-elasticity",
+          "name": "Elasticity",
+          "concept": "How much quantity responds to price. With elastic demand, raising price cuts revenue.",
+          "visual": "curves-el"
+        },
+        {
+          "id": "t-cost-curves",
+          "name": "Cost curves",
+          "concept": "Marginal cost, not average cost, drives the output decision."
+        }
+      ]
+    },
+    {
+      "name": "Pricing",
+      "topics": [
+        {
+          "id": "t-profit-maximising-output",
+          "name": "Profit-maximising output",
+          "concept": "Produce where marginal revenue equals marginal cost.",
+          "visual": "curves-mrmc"
+        },
+        {
+          "id": "t-price-discrimination",
+          "name": "Price discrimination",
+          "concept": "Charge different customers different prices based on what they're willing to pay."
+        }
+      ]
+    },
+    {
+      "name": "Strategic interaction",
+      "topics": [
+        {
+          "id": "t-nash-equilibrium",
+          "name": "Nash equilibrium",
+          "concept": "A set of choices where no player can do better by changing strategy alone.",
+          "visual": "matrix"
+        },
+        {
+          "id": "t-cournot-and-bertrand",
+          "name": "Cournot and Bertrand",
+          "concept": "Competing on quantity keeps prices above cost. Competing on price can push them down to cost."
+        }
+      ]
+    },
+    {
+      "name": "Market structure",
+      "topics": [
+        {
+          "id": "t-entry-and-deterrence",
+          "name": "Entry and deterrence",
+          "concept": "Incumbents use capacity, pricing and reputation to keep entrants out."
+        },
+        {
+          "id": "t-competition-vs-monopoly",
+          "name": "Competition vs monopoly",
+          "concept": "Competition pushes price toward marginal cost. A monopolist restricts output to raise price."
+        },
+        {
+          "id": "t-externalities",
+          "name": "Externalities",
+          "concept": "Costs or benefits that fall on others, such as pollution, which markets don't price on their own."
+        }
+      ]
+    }
+  ]
+}

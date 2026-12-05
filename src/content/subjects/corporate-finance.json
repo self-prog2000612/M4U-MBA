@@ -1,0 +1,97 @@
+{
+  "slug": "corporate-finance",
+  "order": 1,
+  "name": "Corporate Finance",
+  "area": "fin",
+  "type": "Core",
+  "mostRequested": true,
+  "overview": "How companies decide what to invest in and how to pay for it.",
+  "stages": [
+    {
+      "name": "Value of money",
+      "topics": [
+        {
+          "id": "t-time-value-of-money",
+          "name": "Time value of money",
+          "concept": "A dollar today is worth more than a dollar later because it can earn a return. Compounding grows money forward; discounting brings future cash back to today.",
+          "visual": "compound"
+        },
+        {
+          "id": "t-annuities-and-perpetuities",
+          "name": "Annuities and perpetuities",
+          "concept": "Shortcut formulas for valuing a stream of equal payments, either for a fixed number of years or forever."
+        }
+      ]
+    },
+    {
+      "name": "Investment decisions",
+      "topics": [
+        {
+          "id": "t-npv-and-irr",
+          "name": "NPV and IRR",
+          "concept": "NPV adds up today's value of every cash flow. Positive NPV means the project earns more than investors require. IRR is the rate that makes NPV zero.",
+          "visual": "discount",
+          "guide": "npv-irr"
+        },
+        {
+          "id": "t-free-cash-flow",
+          "name": "Free cash flow",
+          "concept": "The cash a project actually generates after tax, capital spending and working capital. It is not the same as accounting profit."
+        },
+        {
+          "id": "t-working-capital",
+          "name": "Working capital",
+          "concept": "Cash tied up in inventory and receivables, minus payables. Freeing it releases cash without new financing."
+        },
+        {
+          "id": "t-capital-budgeting-pitfalls",
+          "name": "Capital budgeting pitfalls",
+          "concept": "Ignore sunk costs, include opportunity costs, and treat inflation the same way in cash flows and discount rates."
+        }
+      ]
+    },
+    {
+      "name": "Cost of capital",
+      "topics": [
+        {
+          "id": "t-risk-return-and-beta",
+          "name": "Risk, return and beta",
+          "concept": "Investors are only paid for risk they can't diversify away. Beta measures that risk against the market.",
+          "visual": "sml"
+        },
+        {
+          "id": "t-wacc",
+          "name": "WACC",
+          "concept": "The blended return a company must earn for both lenders and shareholders, using the after-tax cost of debt.",
+          "visual": "donut",
+          "guide": "wacc"
+        }
+      ]
+    },
+    {
+      "name": "Financing and payout",
+      "topics": [
+        {
+          "id": "t-capital-structure",
+          "name": "Capital structure",
+          "concept": "Debt adds a tax shield but raises the risk of financial distress. The best mix balances the two."
+        },
+        {
+          "id": "t-modigliani-miller",
+          "name": "Modigliani-Miller",
+          "concept": "Without taxes or distress costs, financing doesn't change firm value. Add taxes and debt becomes valuable through the tax shield."
+        },
+        {
+          "id": "t-payout-policy",
+          "name": "Payout policy",
+          "concept": "Dividends and buybacks both return cash. Buybacks are more flexible because they don't set an expectation."
+        },
+        {
+          "id": "t-manda-basics",
+          "name": "M&A basics",
+          "concept": "An acquisition creates value for the buyer only if the synergies are worth more than the premium paid."
+        }
+      ]
+    }
+  ]
+}

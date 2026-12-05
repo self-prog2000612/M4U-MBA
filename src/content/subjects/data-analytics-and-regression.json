@@ -1,0 +1,83 @@
+{
+  "slug": "data-analytics-and-regression",
+  "order": 6,
+  "name": "Data Analytics & Regression",
+  "area": "quant",
+  "type": "Core",
+  "mostRequested": false,
+  "overview": "Building and reading models that explain and predict business outcomes.",
+  "stages": [
+    {
+      "name": "Regression basics",
+      "topics": [
+        {
+          "id": "t-multiple-regression",
+          "name": "Multiple regression",
+          "concept": "Each coefficient is the effect of one variable while the others are held fixed.",
+          "visual": "scatter-multi"
+        },
+        {
+          "id": "t-reading-the-output",
+          "name": "Reading the output",
+          "concept": "Coefficients, standard errors, t-statistics and R² tell you size, confidence and fit."
+        }
+      ]
+    },
+    {
+      "name": "Model building",
+      "topics": [
+        {
+          "id": "t-dummy-variables",
+          "name": "Dummy variables",
+          "concept": "Turn categories into 0/1 columns and leave one out as the baseline."
+        },
+        {
+          "id": "t-interaction-terms",
+          "name": "Interaction terms",
+          "concept": "Let the effect of one variable depend on the level of another."
+        },
+        {
+          "id": "t-regression-diagnostics",
+          "name": "Regression diagnostics",
+          "concept": "Check residuals, multicollinearity and outliers before trusting the coefficients."
+        }
+      ]
+    },
+    {
+      "name": "Beyond straight lines",
+      "topics": [
+        {
+          "id": "t-logistic-regression",
+          "name": "Logistic regression",
+          "concept": "Predicts the probability of a yes/no outcome, always between 0 and 1.",
+          "visual": "scurve"
+        },
+        {
+          "id": "t-forecasting",
+          "name": "Forecasting",
+          "concept": "Trend, seasonality and moving averages for data over time."
+        }
+      ]
+    },
+    {
+      "name": "In practice",
+      "topics": [
+        {
+          "id": "t-excel-r-or-python",
+          "name": "Excel, R or Python",
+          "concept": "The same model in different tools. Use the one your course uses."
+        },
+        {
+          "id": "t-overfitting",
+          "name": "Overfitting",
+          "concept": "A model that fits old data perfectly can fail on new data. Always test on data it hasn't seen."
+        },
+        {
+          "id": "t-data-visualisation",
+          "name": "Data visualisation",
+          "concept": "Pick the chart that answers the question and label it so the insight is obvious."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "slug": "supply-chain-management",
+  "order": 15,
+  "name": "Supply Chain Management",
+  "area": "ops",
+  "type": "Elective",
+  "mostRequested": false,
+  "overview": "Coordinating stock, suppliers and demand across companies.",
+  "stages": [
+    {
+      "name": "Demand",
+      "topics": [
+        {
+          "id": "t-bullwhip-effect",
+          "name": "Bullwhip effect",
+          "concept": "Small swings in customer demand get bigger at every step up the chain.",
+          "visual": "wave"
+        },
+        {
+          "id": "t-demand-forecasting",
+          "name": "Demand forecasting",
+          "concept": "Better shared forecasts reduce stock at every level."
+        }
+      ]
+    },
+    {
+      "name": "Inventory decisions",
+      "topics": [
+        {
+          "id": "t-newsvendor-model",
+          "name": "Newsvendor model",
+          "concept": "Order up to the quantity where the chance demand is at or below it equals the critical ratio: underage cost ÷ (underage + overage cost)."
+        },
+        {
+          "id": "t-risk-pooling",
+          "name": "Risk pooling",
+          "concept": "Holding stock centrally needs less safety stock than holding it in many places."
+        }
+      ]
+    },
+    {
+      "name": "Network",
+      "topics": [
+        {
+          "id": "t-network-design",
+          "name": "Network design",
+          "concept": "Choose where to put plants and warehouses to balance cost and speed."
+        },
+        {
+          "id": "t-supply-contracts",
+          "name": "Supply contracts",
+          "concept": "Buy-back and revenue-sharing contracts align supplier and retailer."
+        },
+        {
+          "id": "t-sourcing-and-procurement",
+          "name": "Sourcing and procurement",
+          "concept": "Choose suppliers on total cost, risk and reliability, not just unit price."
+        },
+        {
+          "id": "t-sustainable-supply-chains",
+          "name": "Sustainable supply chains",
+          "concept": "Measure and reduce emissions and labour risks across the supplier base."
+        }
+      ]
+    }
+  ]
+}

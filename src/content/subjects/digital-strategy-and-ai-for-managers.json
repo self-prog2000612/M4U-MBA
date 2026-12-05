@@ -1,0 +1,57 @@
+{
+  "slug": "digital-strategy-and-ai-for-managers",
+  "order": 21,
+  "name": "Digital Strategy & AI for Managers",
+  "area": "strat",
+  "type": "Elective",
+  "mostRequested": false,
+  "overview": "How digital technology and AI change business models and decisions.",
+  "stages": [
+    {
+      "name": "Digital business",
+      "topics": [
+        {
+          "id": "t-platforms-and-ecosystems",
+          "name": "Platforms and ecosystems",
+          "concept": "Value comes from connecting users and partners, not just selling products."
+        },
+        {
+          "id": "t-data-as-an-asset",
+          "name": "Data as an asset",
+          "concept": "Data that competitors can't copy can improve products and build advantage."
+        }
+      ]
+    },
+    {
+      "name": "AI for managers",
+      "topics": [
+        {
+          "id": "t-how-machine-learning-works",
+          "name": "How machine learning works",
+          "concept": "Models learn patterns from past data to make predictions. Their quality depends on the data.",
+          "visual": "scatter-reg"
+        },
+        {
+          "id": "t-generative-ai-use-cases",
+          "name": "Generative AI use cases",
+          "concept": "Drafting, summarising, coding and customer service, with human review for accuracy."
+        }
+      ]
+    },
+    {
+      "name": "Making it work",
+      "topics": [
+        {
+          "id": "t-building-the-business-case",
+          "name": "Building the business case",
+          "concept": "Estimate value, cost and risk before scaling an AI project."
+        },
+        {
+          "id": "t-responsible-ai",
+          "name": "Responsible AI",
+          "concept": "Bias, privacy and transparency risks need governance from the start."
+        }
+      ]
+    }
+  ]
+}

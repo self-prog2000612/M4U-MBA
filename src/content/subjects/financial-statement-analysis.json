@@ -1,0 +1,63 @@
+{
+  "slug": "financial-statement-analysis",
+  "order": 13,
+  "name": "Financial Statement Analysis",
+  "area": "acc",
+  "type": "Elective",
+  "mostRequested": false,
+  "overview": "Finding what the numbers really say about performance.",
+  "stages": [
+    {
+      "name": "Profitability",
+      "topics": [
+        {
+          "id": "t-dupont-analysis",
+          "name": "DuPont analysis",
+          "concept": "Return on equity split into margin, turnover and leverage.",
+          "visual": "tree-dupont"
+        },
+        {
+          "id": "t-margin-analysis",
+          "name": "Margin analysis",
+          "concept": "Compare gross, operating and net margins over time and against peers."
+        }
+      ]
+    },
+    {
+      "name": "Quality",
+      "topics": [
+        {
+          "id": "t-earnings-quality",
+          "name": "Earnings quality",
+          "concept": "Compare profit with operating cash flow. A widening gap is a warning sign.",
+          "visual": "cmp-eq"
+        },
+        {
+          "id": "t-red-flags",
+          "name": "Red flags",
+          "concept": "Rising receivables, capitalised costs and frequent one-off items."
+        }
+      ]
+    },
+    {
+      "name": "Cash and forecasting",
+      "topics": [
+        {
+          "id": "t-cash-flow-analysis",
+          "name": "Cash flow analysis",
+          "concept": "Operating, investing and financing cash flows tell the real story."
+        },
+        {
+          "id": "t-forecasting-statements",
+          "name": "Forecasting statements",
+          "concept": "Project the three statements from a few key drivers."
+        },
+        {
+          "id": "t-credit-analysis",
+          "name": "Credit analysis",
+          "concept": "Leverage, interest cover and cash flow tell lenders whether debt will be repaid."
+        }
+      ]
+    }
+  ]
+}
