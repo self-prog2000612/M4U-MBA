@@ -20,7 +20,7 @@ Activity-based costing (ABC) first splits overhead into activity pools, then cha
 A firm makes 10,000 Standard units and 1,000 Custom units. Overhead is $220,000: $110,000 for setups and $110,000 for machining. Standard needs 5 setups and 20,000 labour hours. Custom needs 50 setups and 2,000 labour hours.
 
 <section class="tablebox" tabindex="0" aria-label="Worked example table"><table><thead>
-<tr><td></td><th class="num">Standard</th><th class="num">Custom</th></tr></thead><tbody>
+<tr><td></td><th scope="col" class="num">Standard</th><th scope="col" class="num">Custom</th></tr></thead><tbody>
 <tr><td>Traditional: $220,000 ÷ 22,000 hours = $10/hour</td><td class="num">$200,000</td><td class="num">$20,000</td></tr>
 <tr><td>Traditional cost per unit</td><td class="num">$20</td><td class="num">$20</td></tr>
 <tr><td>ABC setups: $110,000 ÷ 55 = $2,000/setup</td><td class="num">$10,000</td><td class="num">$100,000</td></tr>

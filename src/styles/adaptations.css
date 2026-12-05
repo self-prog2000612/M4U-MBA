@@ -352,3 +352,20 @@ html:not(.js) .concept-item + .concept-item {
 .subject .sname {
   margin: 0;
 }
+
+/* Builder labels sit beside their controls; styled like the prototype's field titles. */
+.field > label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* --- Roadmap topics wrap their tags instead of widening a 320px screen ----- */
+.nodes {
+  grid-template-columns: minmax(0, 1fr);
+}
+.node {
+  flex-wrap: wrap;
+}
+.nname {
+  flex: 1 1 9rem;
+}

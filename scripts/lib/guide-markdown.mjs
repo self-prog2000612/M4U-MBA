@@ -27,7 +27,10 @@ export function guideToMarkdown(html) {
         return `<section class="formula" tabindex="0" aria-label="Formula">${body}</section>`;
       }
       // One row per line, with no blank lines: a blank line would end the Markdown HTML block.
-      const table = body.replaceAll('<th></th>', '<td></td>').replace(/\n*<tr/g, '\n<tr');
+      const table = body
+        .replaceAll('<th></th>', '<td></td>')
+        .replace(/\n*<tr/g, '\n<tr')
+        .replace(/<th(?=[ >])/g, '<th scope="col"');
       return `<section class="tablebox" tabindex="0" aria-label="Worked example table">${table}</section>`;
     })
     .join('\n\n');

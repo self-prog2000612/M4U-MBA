@@ -20,7 +20,7 @@ Because the rate is based on **practical capacity** (usually around 80% of theor
 A customer-service team of 10 costs $576,000 a quarter. Each person has 60,000 minutes a quarter, and practical capacity is 80%, so 48,000 minutes each and 480,000 minutes in total. The rate is $576,000 ÷ 480,000 = $1.20 per minute.
 
 <section class="tablebox" tabindex="0" aria-label="Worked example table"><table><thead>
-<tr><th>Activity</th><th class="num">Minutes each</th><th class="num">Volume</th><th class="num">Minutes</th><th class="num">Cost</th></tr></thead><tbody>
+<tr><th scope="col">Activity</th><th scope="col" class="num">Minutes each</th><th scope="col" class="num">Volume</th><th scope="col" class="num">Minutes</th><th scope="col" class="num">Cost</th></tr></thead><tbody>
 <tr><td>Process order</td><td class="num">8</td><td class="num">40,000</td><td class="num">320,000</td><td class="num">$384,000</td></tr>
 <tr><td>Handle inquiry</td><td class="num">44</td><td class="num">1,000</td><td class="num">44,000</td><td class="num">$52,800</td></tr>
 <tr><td>Credit check</td><td class="num">50</td><td class="num">1,500</td><td class="num">75,000</td><td class="num">$90,000</td></tr>

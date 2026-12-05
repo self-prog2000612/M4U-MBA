@@ -20,7 +20,7 @@ The internal rate of return (IRR) is the discount rate that makes NPV exactly ze
 A project costs $1,000 today and pays $400 a year for three years. The required return is 10%.
 
 <section class="tablebox" tabindex="0" aria-label="Worked example table"><table><thead>
-<tr><th>Year</th><th class="num">Cash flow</th><th class="num">Discount factor</th><th class="num">Present value</th></tr></thead><tbody>
+<tr><th scope="col">Year</th><th scope="col" class="num">Cash flow</th><th scope="col" class="num">Discount factor</th><th scope="col" class="num">Present value</th></tr></thead><tbody>
 <tr><td>0</td><td class="num">−$1,000</td><td class="num">1.000</td><td class="num">−$1,000.0</td></tr>
 <tr><td>1</td><td class="num">$400</td><td class="num">0.909</td><td class="num">$363.6</td></tr>
 <tr><td>2</td><td class="num">$400</td><td class="num">0.826</td><td class="num">$330.6</td></tr>

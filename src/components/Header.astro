@@ -20,11 +20,12 @@ const links = [
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href={withBase('/')} aria-label="m4u home (mentor 4 u)">
+    <a class="logo" href={withBase('/')}>
       <b>
         m<span>4</span>u
-      </b>
+      </b>{' '}
       <small>mentor 4 u</small>
+      <span class="sr-only">home</span>
     </a>
     <nav class="nav" aria-label="Main">
       {links.map(([id, label]) => (

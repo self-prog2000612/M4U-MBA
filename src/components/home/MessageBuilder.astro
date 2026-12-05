@@ -20,27 +20,27 @@ const initial = builderMessage(DEFAULT_SUBJECT, '', DEFAULT_WHEN);
     <h2>Tell us what you need. We'll write the message for you.</h2>
   </div>
   <div class="builder">
-    <form id="builder" class="builder-form" novalidate data-wa-number={site.whatsappNumber}>
-      <label class="field" for="bSubject">
-        <span>Subject</span>
+    <div id="builder" class="builder-form" data-wa-number={site.whatsappNumber}>
+      <div class="field">
+        <label for="bSubject">Subject</label>
         <select id="bSubject">
           {subjects.map((s) => (
             <option selected={s.name === DEFAULT_SUBJECT}>{s.name}</option>
           ))}
           <option>{SOMETHING_ELSE}</option>
         </select>
-      </label>
-      <label class="field" for="bTopic">
-        <span>
+      </div>
+      <div class="field">
+        <label for="bTopic">
           Topic <small class="fine">(optional)</small>
-        </span>
+        </label>
         <input
           id="bTopic"
           type="text"
           maxlength="40"
           placeholder="e.g. WACC, regression, ABC costing"
         />
-      </label>
+      </div>
       <div class="field">
         <span>When do you need help?</span>
         <div class="wchips" role="group" aria-label="When do you need help" id="bWhen">
@@ -55,7 +55,7 @@ const initial = builderMessage(DEFAULT_SUBJECT, '', DEFAULT_WHEN);
           ))}
         </div>
       </div>
-    </form>
+    </div>
     <div class="preview">
       <p class="kicker">Your message</p>
       <div class="bubble" id="bPreview" aria-live="polite">

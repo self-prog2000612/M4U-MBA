@@ -3,7 +3,7 @@ import { builderMessage, DEFAULT_WHEN } from '../lib/messages';
 import { waLink } from '../lib/wa';
 import { $, $$ } from './dom';
 
-const form = $<HTMLFormElement>('#builder');
+const form = $('#builder');
 const subject = $<HTMLSelectElement>('#bSubject');
 const topic = $<HTMLInputElement>('#bTopic');
 const preview = $('#bPreview');
@@ -30,6 +30,5 @@ if (form && subject && topic && preview && send) {
   }
   subject.addEventListener('change', build);
   topic.addEventListener('input', build);
-  form.addEventListener('submit', (event) => event.preventDefault());
   build(); // the browser may have restored earlier form values
 }
