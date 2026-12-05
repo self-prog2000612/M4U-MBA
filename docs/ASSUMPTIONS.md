@@ -11,6 +11,7 @@ assumption turns out to be wrong. "Confirmed" means the developer answered the q
 | C2  | The design's filter chips scroll sideways; the rules allow that only for tables, code and diagrams. | "Exactly as per design, keeping in mind it should suit all screen sizes." | One scrolling row up to 920px. Wrapped rows from 921px, where a mouse user could not swipe. The page itself never scrolls sideways. |
 | C3  | WhatsApp number and LinkedIn URL.                                                                   | "I'll add them to `.env`."                                                | `.env.example` documents the format. Empty values are safe.                                                                         |
 | C4  | Which host?                                                                                         | "Keep it independent."                                                    | Plain static `dist/`. Host files live only in `deploy/`. Site address is a placeholder.                                             |
+| C5  | Guide pages scored 88; fixing the font-swap shift needed a rule change.                             | "As per the design."                                                      | Read as: keep the designed fonts on screen. The body font is preloaded (D32), so it is not left replaced by a fallback.             |
 
 ## Made while building (please correct any that are wrong)
 
