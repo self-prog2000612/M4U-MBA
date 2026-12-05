@@ -1,0 +1,14 @@
+dist/
+dist-m4u/
+.astro/
+node_modules/
+test-results/
+playwright-report/
+.lighthouseci/
+package-lock.json
+# Source-of-truth documents supplied with the project: never reformatted.
+references/
+docs/ARCHITECTURE.md
+docs/BUILD-LOOP-PROMPT.md
+# Generated from the prototype; reformatting would change the HTML blocks.
+src/content/guides/

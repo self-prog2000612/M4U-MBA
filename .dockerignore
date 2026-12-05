@@ -1,0 +1,9 @@
+node_modules
+dist
+dist-m4u
+.git
+.env
+test-results
+playwright-report
+.lighthouseci
+.astro

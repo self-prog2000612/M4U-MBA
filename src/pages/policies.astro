@@ -1,0 +1,41 @@
+---
+import Crumbs from '../components/Crumbs.astro';
+import Base from '../layouts/Base.astro';
+import { withBase } from '../lib/url';
+
+const policies = [
+  [
+    'Independence',
+    "m4u is an independent mentoring service run by Amit Kumar Mohanty. It isn't affiliated with, endorsed by or connected to any university, business school or educational institution. Subject names describe the topics we teach and don't refer to any particular programme.",
+  ],
+  [
+    'Academic integrity',
+    "We teach concepts and methods with practice problems. We don't write, solve or review graded work, and we don't help during any exam or assessment.",
+  ],
+  [
+    'Privacy',
+    'This website collects no personal data. Your roadmap progress is saved only in your own browser. Anything you share with us on WhatsApp is used only to help you and is never shared or published.',
+  ],
+] as const;
+---
+
+<Base
+  title="Policies · m4u"
+  description="m4u policies: independence from any educational institution, academic integrity and privacy."
+  path="/policies/"
+>
+  <div class="wrap narrow">
+    <div class="page">
+      <div class="page-head">
+        <Crumbs trail={[['Home', withBase('/')], ['Policies']]} />
+        <h1 class="h-page">Policies</h1>
+      </div>
+      {policies.map(([title, body]) => (
+        <div class="policy">
+          <h2>{title}</h2>
+          <p>{body}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</Base>

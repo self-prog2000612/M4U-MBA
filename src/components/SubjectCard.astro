@@ -1,0 +1,48 @@
+---
+import { AREA_NAMES } from '../lib/areas';
+import { allTopics, guideCount, searchText } from '../lib/data';
+import type { Subject } from '../lib/schemas';
+import { withBase } from '../lib/url';
+
+interface Props {
+  subject: Subject;
+}
+const { subject } = Astro.props;
+const topics = allTopics(subject).length;
+const guides = guideCount(subject);
+---
+
+<a
+  class="subject"
+  data-area={subject.area}
+  data-slug={subject.slug}
+  data-search={searchText(subject)}
+  href={withBase(`/subjects/${subject.slug}/`)}
+>
+  <span class="meta">
+    <span class="dot"></span>
+    {AREA_NAMES[subject.area]} · {subject.type}
+    {subject.mostRequested && <span class="star">Most requested</span>}
+  </span>
+  <h3 class="sname">{subject.name}</h3>
+  <span class="sover">{subject.overview}</span>
+  <span class="mini" aria-hidden="true">
+    {subject.stages.map((_, i) => (
+      <>
+        {i > 0 && <b />}
+        <i />
+      </>
+    ))}
+  </span>
+  <span class="sfoot">
+    <span>
+      {subject.stages.length} stages · {topics} topics<span class="done-count"></span>
+    </span>
+    {guides > 0 && (
+      <span class="gbadge">
+        {guides} free guide{guides > 1 ? 's' : ''}
+      </span>
+    )}
+  </span>
+  <span class="go">View roadmap →</span>
+</a>

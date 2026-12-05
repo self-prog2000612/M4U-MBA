@@ -1,0 +1,127 @@
+/* Design tokens, ported from the prototype. */
+:root {
+  --bg: #f7f7f3;
+  --surface: #ffffff;
+  --sunk: #efefe9;
+  --line: #e0e0d8;
+  --fg: #141b2b;
+  --muted: #5d6474;
+  --ink: #121a2e;
+  --ink-2: #1d2742;
+  --on-ink: #f3f1ea;
+  --on-ink-muted: #aab1c4;
+  --signal: #e89a00;
+  --signal-soft: #fbe7bd;
+  --signal-ink: #1a1204;
+  --wa: #16803f;
+  --wa-ink: #ffffff;
+  --acc: #0d7a62;
+  --fin: #2f5fb0;
+  --quant: #5050b4;
+  --econ: #b3364c;
+  --ops: #0f7486;
+  --mkt: #a83f78;
+  --strat: #8a6400;
+  --people: #7048b8;
+  --career: #3d6b1f;
+  --c: var(--acc);
+  --good: #11734f;
+  --warn: #9a5b00;
+  --bad: #b3261e;
+  --display:
+    'Bricolage Grotesque Variable', 'Bricolage Grotesque Fallback', 'Segoe UI', system-ui,
+    sans-serif;
+  --body: 'Instrument Sans Variable', 'Instrument Sans Fallback', 'Segoe UI', system-ui, sans-serif;
+  --mono: 'JetBrains Mono Variable', 'JetBrains Mono Fallback', ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #0c111c;
+    --surface: #131a29;
+    --sunk: #1a2234;
+    --line: #263049;
+    --fg: #ebeef5;
+    --muted: #a2abbf;
+    --ink: #0a0f1a;
+    --ink-2: #18213a;
+    --on-ink: #f3f1ea;
+    --on-ink-muted: #a2abbf;
+    --signal: #ffbb3d;
+    --signal-soft: #3d2f10;
+    --signal-ink: #1a1204;
+    --wa: #2fcf6e;
+    --wa-ink: #04210f;
+    --acc: #45c59f;
+    --fin: #7aa3ec;
+    --quant: #a0a0f2;
+    --econ: #f07f93;
+    --ops: #4fc3d6;
+    --mkt: #ea8cc0;
+    --strat: #e0b341;
+    --people: #b49bea;
+    --career: #8fcf63;
+    --good: #4cc58f;
+    --warn: #e0a84a;
+    --bad: #f08077;
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --bg: #0c111c;
+  --surface: #131a29;
+  --sunk: #1a2234;
+  --line: #263049;
+  --fg: #ebeef5;
+  --muted: #a2abbf;
+  --ink: #0a0f1a;
+  --ink-2: #18213a;
+  --on-ink: #f3f1ea;
+  --on-ink-muted: #a2abbf;
+  --signal: #ffbb3d;
+  --signal-soft: #3d2f10;
+  --signal-ink: #1a1204;
+  --wa: #2fcf6e;
+  --wa-ink: #04210f;
+  --acc: #45c59f;
+  --fin: #7aa3ec;
+  --quant: #a0a0f2;
+  --econ: #f07f93;
+  --ops: #4fc3d6;
+  --mkt: #ea8cc0;
+  --strat: #e0b341;
+  --people: #b49bea;
+  --career: #8fcf63;
+  --good: #4cc58f;
+  --warn: #e0a84a;
+  --bad: #f08077;
+  color-scheme: dark;
+}
+
+/* One colour per discipline. */
+[data-area='fin'] {
+  --c: var(--fin);
+}
+[data-area='acc'] {
+  --c: var(--acc);
+}
+[data-area='quant'] {
+  --c: var(--quant);
+}
+[data-area='econ'] {
+  --c: var(--econ);
+}
+[data-area='ops'] {
+  --c: var(--ops);
+}
+[data-area='mkt'] {
+  --c: var(--mkt);
+}
+[data-area='strat'] {
+  --c: var(--strat);
+}
+[data-area='people'] {
+  --c: var(--people);
+}
+[data-area='career'] {
+  --c: var(--career);
+}

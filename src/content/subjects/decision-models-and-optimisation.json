@@ -1,0 +1,69 @@
+{
+  "slug": "decision-models-and-optimisation",
+  "order": 7,
+  "name": "Decision Models & Optimisation",
+  "area": "quant",
+  "type": "Core",
+  "mostRequested": false,
+  "overview": "Structuring decisions and finding the best answer under constraints.",
+  "stages": [
+    {
+      "name": "Decisions under uncertainty",
+      "topics": [
+        {
+          "id": "t-decision-trees",
+          "name": "Decision trees",
+          "concept": "Map your choices and the chance events, then roll back expected values to pick the best path.",
+          "visual": "tree-dec"
+        },
+        {
+          "id": "t-value-of-information",
+          "name": "Value of information",
+          "concept": "The most you should pay to learn the outcome before deciding."
+        },
+        {
+          "id": "t-risk-attitude",
+          "name": "Risk attitude",
+          "concept": "Expected value picks the best average; a risk-averse decision maker may prefer a safer option with a lower average."
+        }
+      ]
+    },
+    {
+      "name": "Simulation",
+      "topics": [
+        {
+          "id": "t-monte-carlo-simulation",
+          "name": "Monte Carlo simulation",
+          "concept": "Run thousands of random scenarios to see the full range of outcomes, not just the average.",
+          "visual": "bell-mc"
+        },
+        {
+          "id": "t-risk-profiles",
+          "name": "Risk profiles",
+          "concept": "Compare options by their chance of loss as well as their expected value."
+        }
+      ]
+    },
+    {
+      "name": "Optimisation",
+      "topics": [
+        {
+          "id": "t-linear-programming",
+          "name": "Linear programming",
+          "concept": "Maximise or minimise an objective subject to constraints. The best answer sits at a corner of the feasible region.",
+          "visual": "curves-lp"
+        },
+        {
+          "id": "t-excel-solver",
+          "name": "Excel Solver",
+          "concept": "Set the objective cell, the decision cells and the constraints, then solve."
+        },
+        {
+          "id": "t-shadow-prices",
+          "name": "Shadow prices",
+          "concept": "How much the objective improves if a constraint is relaxed by one unit."
+        }
+      ]
+    }
+  ]
+}

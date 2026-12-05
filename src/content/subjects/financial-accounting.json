@@ -1,0 +1,94 @@
+{
+  "slug": "financial-accounting",
+  "order": 3,
+  "name": "Financial Accounting",
+  "area": "acc",
+  "type": "Core",
+  "mostRequested": true,
+  "overview": "Reading and judging a company's financial statements.",
+  "stages": [
+    {
+      "name": "The system",
+      "topics": [
+        {
+          "id": "t-accounting-equation",
+          "name": "Accounting equation",
+          "concept": "Assets always equal liabilities plus equity. Every transaction changes at least two accounts and keeps the balance.",
+          "visual": "balance"
+        },
+        {
+          "id": "t-how-the-three-statements-link",
+          "name": "How the three statements link",
+          "concept": "Net income flows into retained earnings on the balance sheet and starts the cash flow statement, which ends with the cash balance.",
+          "visual": "statements"
+        }
+      ]
+    },
+    {
+      "name": "Recognition",
+      "topics": [
+        {
+          "id": "t-accruals",
+          "name": "Accruals",
+          "concept": "Revenue and costs are recorded when they're earned or incurred, not when cash moves."
+        },
+        {
+          "id": "t-revenue-recognition",
+          "name": "Revenue recognition",
+          "concept": "Revenue is recognised when control of goods or services passes to the customer."
+        },
+        {
+          "id": "t-cash-flow-statement",
+          "name": "Cash flow statement",
+          "concept": "The indirect method starts from net income and adjusts for non-cash items and changes in working capital."
+        }
+      ]
+    },
+    {
+      "name": "Assets and liabilities",
+      "topics": [
+        {
+          "id": "t-inventory-methods",
+          "name": "Inventory methods",
+          "concept": "FIFO and weighted average give different cost of goods sold and profit when prices change."
+        },
+        {
+          "id": "t-depreciation",
+          "name": "Depreciation",
+          "concept": "Spreads an asset's cost over its useful life instead of expensing it all at once."
+        },
+        {
+          "id": "t-leases",
+          "name": "Leases",
+          "concept": "Most leases now sit on the balance sheet as a right-of-use asset and a lease liability."
+        },
+        {
+          "id": "t-deferred-tax",
+          "name": "Deferred tax",
+          "concept": "Arises when accounting profit and taxable profit recognise the same item in different years."
+        },
+        {
+          "id": "t-goodwill-and-intangibles",
+          "name": "Goodwill and intangibles",
+          "concept": "Goodwill arises when an acquirer pays more than the fair value of net assets. It is tested for impairment rather than amortised."
+        }
+      ]
+    },
+    {
+      "name": "Analysis",
+      "topics": [
+        {
+          "id": "t-ratio-analysis-and-dupont",
+          "name": "Ratio analysis and DuPont",
+          "concept": "Return on equity breaks into profit margin, asset turnover and leverage, which shows where returns come from.",
+          "visual": "tree-dupont"
+        },
+        {
+          "id": "t-liquidity-and-solvency-ratios",
+          "name": "Liquidity and solvency ratios",
+          "concept": "Current ratio, interest cover and debt-to-equity show whether a company can pay its bills and its debt."
+        }
+      ]
+    }
+  ]
+}

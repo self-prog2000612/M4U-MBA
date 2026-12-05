@@ -1,0 +1,59 @@
+{
+  "slug": "pricing-and-marketing-analytics",
+  "order": 17,
+  "name": "Pricing & Marketing Analytics",
+  "area": "mkt",
+  "type": "Elective",
+  "mostRequested": false,
+  "overview": "Using data to set prices and measure marketing.",
+  "stages": [
+    {
+      "name": "Pricing",
+      "topics": [
+        {
+          "id": "t-price-elasticity",
+          "name": "Price elasticity",
+          "concept": "Measure how sales respond to price before you change it.",
+          "visual": "curves-el"
+        },
+        {
+          "id": "t-price-testing",
+          "name": "Price testing",
+          "concept": "Run controlled tests across regions or customers."
+        }
+      ]
+    },
+    {
+      "name": "Customer preferences",
+      "topics": [
+        {
+          "id": "t-conjoint-analysis",
+          "name": "Conjoint analysis",
+          "concept": "Shows how much customers value each feature and what they'd pay for it.",
+          "visual": "cmp-conj"
+        }
+      ]
+    },
+    {
+      "name": "Measurement",
+      "topics": [
+        {
+          "id": "t-a-b-testing",
+          "name": "A/B testing",
+          "concept": "Show two versions to random groups and test if the difference is real.",
+          "visual": "cmp-ab"
+        },
+        {
+          "id": "t-attribution",
+          "name": "Attribution",
+          "concept": "Work out which channels really drove the sale."
+        },
+        {
+          "id": "t-marketing-mix-modelling",
+          "name": "Marketing mix modelling",
+          "concept": "Uses past data to estimate how much each channel and spend level drives sales."
+        }
+      ]
+    }
+  ]
+}

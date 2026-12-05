@@ -1,0 +1,16 @@
+---
+interface Props {
+  /** [label, href]; the last entry is the current page and has no href. */
+  trail: Array<[string, string?]>;
+}
+const { trail } = Astro.props;
+---
+
+<nav class="crumbs" aria-label="Breadcrumb">
+  {trail.map(([label, href], i) => (
+    <>
+      {i > 0 && <span aria-hidden="true">/</span>}
+      {href ? <a href={href}>{label}</a> : <span aria-current="page">{label}</span>}
+    </>
+  ))}
+</nav>

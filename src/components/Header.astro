@@ -1,0 +1,51 @@
+---
+import { WA_MESSAGES } from '../lib/messages';
+import { withBase } from '../lib/url';
+import Icon from './Icon.astro';
+import WaLink from './WaLink.astro';
+
+interface Props {
+  /** True on subject and guide pages, which belong to the "Subjects" section. */
+  inSubjects?: boolean;
+}
+const { inSubjects = false } = Astro.props;
+
+const links = [
+  ['subjects', 'Subjects'],
+  ['sessions', 'Sessions'],
+  ['mentor', 'Your mentor'],
+  ['faq', 'FAQ'],
+] as const;
+---
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href={withBase('/')}>
+      <b>
+        m<span>4</span>u
+      </b>{' '}
+      <small>mentor 4 u</small>
+      <span class="sr-only">home</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      {links.map(([id, label]) => (
+        <a
+          href={`${withBase('/')}#${id}`}
+          data-section={id}
+          aria-current={inSubjects && id === 'subjects' ? 'page' : undefined}
+        >
+          {label}
+        </a>
+      ))}
+    </nav>
+    <button class="iconbtn js-only" id="themeBtn" type="button" aria-label="Switch colour theme">
+      <Icon name="moon" class="i-moon" />
+      <Icon name="sun" class="i-sun" />
+    </button>
+    <WaLink class="btn btn-wa btn-sm" message={WA_MESSAGES.general}>
+      <span>
+        Chat<span class="long"> on WhatsApp</span>
+      </span>
+    </WaLink>
+  </div>
+</header>

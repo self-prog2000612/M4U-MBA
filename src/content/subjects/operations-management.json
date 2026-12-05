@@ -1,0 +1,83 @@
+{
+  "slug": "operations-management",
+  "order": 14,
+  "name": "Operations Management",
+  "area": "ops",
+  "type": "Core",
+  "mostRequested": false,
+  "overview": "Making processes faster, cheaper and more reliable.",
+  "stages": [
+    {
+      "name": "Process analysis",
+      "topics": [
+        {
+          "id": "t-process-flow",
+          "name": "Process flow",
+          "concept": "Map the steps, the flow units and where work waits."
+        },
+        {
+          "id": "t-bottlenecks",
+          "name": "Bottlenecks",
+          "concept": "The slowest step sets the capacity of the whole process.",
+          "visual": "flow"
+        }
+      ]
+    },
+    {
+      "name": "Variability",
+      "topics": [
+        {
+          "id": "t-little-s-law",
+          "name": "Little's Law",
+          "concept": "Inventory equals throughput times flow time, for any stable process."
+        },
+        {
+          "id": "t-queues",
+          "name": "Queues",
+          "concept": "Waiting time explodes as utilisation gets close to 100%."
+        }
+      ]
+    },
+    {
+      "name": "Inventory",
+      "topics": [
+        {
+          "id": "t-eoq",
+          "name": "EOQ",
+          "concept": "Order the quantity that balances ordering cost against holding cost.",
+          "visual": "curves-eoq"
+        },
+        {
+          "id": "t-safety-stock",
+          "name": "Safety stock",
+          "concept": "Extra stock that protects against uncertain demand and lead times."
+        }
+      ]
+    },
+    {
+      "name": "Improvement",
+      "topics": [
+        {
+          "id": "t-lean",
+          "name": "Lean",
+          "concept": "Remove waste, cut batch sizes and make problems visible."
+        },
+        {
+          "id": "t-quality",
+          "name": "Quality",
+          "concept": "Fix the process so defects can't happen, rather than inspecting them out."
+        },
+        {
+          "id": "t-six-sigma-and-process-capability",
+          "name": "Six Sigma and process capability",
+          "concept": "Cut variation so nearly every output falls inside the specification."
+        },
+        {
+          "id": "t-project-management",
+          "name": "Project management",
+          "concept": "The critical path is the longest chain of dependent tasks. A delay there delays the whole project."
+        }
+      ]
+    }
+  ]
+}

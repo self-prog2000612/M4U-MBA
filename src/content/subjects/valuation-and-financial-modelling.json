@@ -1,0 +1,79 @@
+{
+  "slug": "valuation-and-financial-modelling",
+  "order": 2,
+  "name": "Valuation & Financial Modelling",
+  "area": "fin",
+  "type": "Elective",
+  "mostRequested": true,
+  "overview": "Putting a number on a business and building the model behind it.",
+  "stages": [
+    {
+      "name": "Model foundations",
+      "topics": [
+        {
+          "id": "t-three-statement-model",
+          "name": "Three-statement model",
+          "concept": "The income statement, balance sheet and cash flow statement linked so one change flows through all three.",
+          "visual": "statements"
+        },
+        {
+          "id": "t-forecast-drivers",
+          "name": "Forecast drivers",
+          "concept": "Revenue growth, margins, capex and working capital assumptions drive every output, so justify each one."
+        }
+      ]
+    },
+    {
+      "name": "Intrinsic value",
+      "topics": [
+        {
+          "id": "t-dcf-valuation",
+          "name": "DCF valuation",
+          "concept": "Value equals the present value of forecast free cash flows plus a terminal value.",
+          "visual": "dcf"
+        },
+        {
+          "id": "t-terminal-value",
+          "name": "Terminal value",
+          "concept": "Usually most of the total value, so small changes in long-run growth or exit multiple move the answer a lot."
+        },
+        {
+          "id": "t-enterprise-to-equity-value",
+          "name": "Enterprise to equity value",
+          "concept": "Subtract net debt and other claims from enterprise value to get what shareholders own, then divide by diluted shares."
+        }
+      ]
+    },
+    {
+      "name": "Relative value",
+      "topics": [
+        {
+          "id": "t-trading-comparables",
+          "name": "Trading comparables",
+          "concept": "Value a company from what similar listed companies trade at, such as EV/EBITDA."
+        },
+        {
+          "id": "t-precedent-transactions",
+          "name": "Precedent transactions",
+          "concept": "Value from prices paid in past acquisitions, which usually include a control premium."
+        }
+      ]
+    },
+    {
+      "name": "Stress-testing",
+      "topics": [
+        {
+          "id": "t-sensitivity-tables",
+          "name": "Sensitivity tables",
+          "concept": "Show how value moves when two key assumptions change together."
+        },
+        {
+          "id": "t-football-field",
+          "name": "Football field",
+          "concept": "Line up the value ranges from each method on one chart to find a sensible range.",
+          "visual": "range-ff"
+        }
+      ]
+    }
+  ]
+}

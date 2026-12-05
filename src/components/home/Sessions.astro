@@ -1,0 +1,50 @@
+---
+const formats = [
+  {
+    name: 'Doubt clearing',
+    summary: "One topic that won't click, fixed in a single sitting.",
+    points: ['Your own problem', 'Step-by-step rebuild', 'One-page summary'],
+    length: '45–60 min · one session',
+  },
+  {
+    name: 'Exam sprint',
+    summary: 'A whole course reviewed in the days before the final.',
+    points: ['Topic priorities', 'Timed practice', 'Common exam traps'],
+    length: '3–4 sessions · exam week',
+  },
+  {
+    name: 'Course mentoring',
+    summary: 'A weekly slot that keeps pace with your class.',
+    points: ["Prepare the week's cases", 'Check-ins between sessions', 'Revision plan'],
+    length: 'Weekly · whole term',
+  },
+  {
+    name: 'Interview prep',
+    summary: 'Finance technicals and case interviews, practised out loud.',
+    points: ['DCF and LBO walk-throughs', 'Case structure and maths', 'Mock interviews'],
+    length: 'Flexible · recruiting season',
+  },
+];
+---
+
+<section class="wrap sec" id="sessions">
+  <div class="sec-head">
+    <p class="kicker">Sessions</p>
+    <h2>What we prepare you for</h2>
+    <p class="lede">Every session is live, online and one-to-one.</p>
+  </div>
+  <div class="formats">
+    {formats.map((f) => (
+      <div class="format">
+        <h3>{f.name}</h3>
+        <p>{f.summary}</p>
+        <ul>
+          {f.points.map((point) => (
+            <li>{point}</li>
+          ))}
+        </ul>
+        <span class="len">{f.length}</span>
+      </div>
+    ))}
+  </div>
+</section>

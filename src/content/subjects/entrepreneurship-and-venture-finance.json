@@ -1,0 +1,62 @@
+{
+  "slug": "entrepreneurship-and-venture-finance",
+  "order": 19,
+  "name": "Entrepreneurship & Venture Finance",
+  "area": "strat",
+  "type": "Elective",
+  "mostRequested": false,
+  "overview": "Building a new venture and funding it.",
+  "stages": [
+    {
+      "name": "Business model",
+      "topics": [
+        {
+          "id": "t-customer-discovery-and-mvp",
+          "name": "Customer discovery and MVP",
+          "concept": "Test your riskiest assumptions with real customers using the smallest possible product."
+        },
+        {
+          "id": "t-business-model",
+          "name": "Business model",
+          "concept": "Who pays, for what, and how the business makes money."
+        },
+        {
+          "id": "t-unit-economics",
+          "name": "Unit economics",
+          "concept": "Each customer must be worth more than it costs to acquire.",
+          "visual": "cmp-ltv"
+        }
+      ]
+    },
+    {
+      "name": "Funding",
+      "topics": [
+        {
+          "id": "t-cap-tables-and-dilution",
+          "name": "Cap tables and dilution",
+          "concept": "Each round sells part of the company, so founders own a smaller share of a bigger pie."
+        },
+        {
+          "id": "t-term-sheets",
+          "name": "Term sheets",
+          "concept": "Valuation, liquidation preference and control rights."
+        },
+        {
+          "id": "t-pre-money-and-post-money",
+          "name": "Pre-money and post-money",
+          "concept": "Post-money = pre-money + new investment. The investor's stake = investment ÷ post-money."
+        }
+      ]
+    },
+    {
+      "name": "Pitch",
+      "topics": [
+        {
+          "id": "t-pitch-deck",
+          "name": "Pitch deck",
+          "concept": "Problem, solution, market, traction, team and the ask."
+        }
+      ]
+    }
+  ]
+}

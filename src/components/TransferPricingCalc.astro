@@ -1,0 +1,57 @@
+---
+import { TP_DEFAULTS as d, transferPricing } from '../lib/calculators';
+
+// Pre-computed so the example is readable without JavaScript.
+const start = transferPricing(
+  { variableCost: d.vc, outsidePrice: d.mkt, spareCapacity: false, buyerPrice: d.buy },
+  'en-US',
+);
+---
+
+<h2>Try it</h2>
+<div class="calc" data-calc="transfer-pricing">
+  <p class="fine">
+    Example figures: the selling division makes a part for $40 in variable cost and could sell it
+    outside for $70. The buying division can buy the part outside for $65.
+  </p>
+  <div class="fields">
+    <label>
+      Seller variable cost
+      <input id="vc" type="number" value={d.vc} step="1" />
+    </label>
+    <label>
+      Seller's outside price
+      <input id="mkt" type="number" value={d.mkt} step="1" />
+    </label>
+    <label>
+      Seller capacity
+      <select id="cap">
+        <option value="no" selected>
+          Running full
+        </option>
+        <option value="yes">Has spare capacity</option>
+      </select>
+    </label>
+    <label>
+      Buyer's outside price
+      <input id="buy" type="number" value={d.buy} step="1" />
+    </label>
+  </div>
+  <div class="out">
+    <div>
+      <span>Seller's minimum</span>
+      <b id="tpMin">{start.outputs.tpMin}</b>
+    </div>
+    <div>
+      <span>Buyer's maximum</span>
+      <b id="tpMax">{start.outputs.tpMax}</b>
+    </div>
+  </div>
+  <p class="verdict" role="status" data-tone={start.tone}>
+    {start.verdict}
+  </p>
+</div>
+
+<script>
+  import '../scripts/calculators';
+</script>

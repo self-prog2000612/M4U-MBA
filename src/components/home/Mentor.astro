@@ -1,0 +1,55 @@
+---
+import { site } from '../../config/site';
+import { WA_MESSAGES } from '../../lib/messages';
+import { withBase } from '../../lib/url';
+import LinkedInLink from '../LinkedInLink.astro';
+import WaLink from '../WaLink.astro';
+---
+
+<section class="wrap sec" id="mentor">
+  <div class="mentor">
+    <div class="mcard">
+      <div class="avatar" aria-hidden="true">
+        AK
+      </div>
+      <div>
+        <h3>{site.mentor}</h3>
+        <p>Founder &amp; mentor, m4u</p>
+      </div>
+      <p>
+        Amit mentors MBA students one-to-one, starting from the quantitative core. Every session
+        rebuilds the idea from first principles, then moves to exam-style practice until you can
+        solve new problems on your own.
+      </p>
+      <div class="row">
+        <LinkedInLink class="btn btn-line btn-sm" icon>
+          View LinkedIn
+        </LinkedInLink>
+        <WaLink class="btn btn-wa btn-sm" message={WA_MESSAGES.mentor}>
+          Message Amit
+        </WaLink>
+      </div>
+    </div>
+    <div class="mpoints">
+      <div class="sec-head">
+        <p class="kicker">Your mentor</p>
+        <h2>One mentor who knows your progress</h2>
+      </div>
+      <div>
+        <h3>Concept first</h3>
+        <p>Why a method works comes before the formula, so it sticks in the exam.</p>
+      </div>
+      <div>
+        <h3>Built around your class</h3>
+        <p>Sessions follow the topics you're covering this week, in your time zone.</p>
+      </div>
+      <div>
+        <h3>Honest about scope</h3>
+        <p>
+          Practice problems only. Never graded work.{' '}
+          <a href={withBase('/policies/')}>Read the policy</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

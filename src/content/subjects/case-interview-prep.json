@@ -1,0 +1,63 @@
+{
+  "slug": "case-interview-prep",
+  "order": 24,
+  "name": "Case Interview Prep",
+  "area": "career",
+  "type": "Recruiting",
+  "mostRequested": false,
+  "overview": "Cracking consulting case interviews.",
+  "stages": [
+    {
+      "name": "Structure",
+      "topics": [
+        {
+          "id": "t-frameworks-and-mece",
+          "name": "Frameworks and MECE",
+          "concept": "Break the problem into parts that don't overlap and cover everything.",
+          "visual": "tree-case"
+        },
+        {
+          "id": "t-profitability-cases",
+          "name": "Profitability cases",
+          "concept": "Profit = revenue − costs. Break each side down to find what changed."
+        },
+        {
+          "id": "t-market-entry-cases",
+          "name": "Market entry cases",
+          "concept": "Assess the market, the competition, your capabilities and the economics of entering."
+        }
+      ]
+    },
+    {
+      "name": "Maths",
+      "topics": [
+        {
+          "id": "t-market-sizing",
+          "name": "Market sizing",
+          "concept": "Estimate step by step from a population down to buyers.",
+          "visual": "funnel"
+        },
+        {
+          "id": "t-case-maths",
+          "name": "Case maths",
+          "concept": "Fast, clean mental maths with rounding you can explain."
+        }
+      ]
+    },
+    {
+      "name": "Communication",
+      "topics": [
+        {
+          "id": "t-reading-charts",
+          "name": "Reading charts",
+          "concept": "Say the one insight the chart shows before the details."
+        },
+        {
+          "id": "t-synthesis",
+          "name": "Synthesis",
+          "concept": "Finish with a recommendation, the reasons and the next steps."
+        }
+      ]
+    }
+  ]
+}

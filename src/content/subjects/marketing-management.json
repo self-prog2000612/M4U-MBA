@@ -1,0 +1,73 @@
+{
+  "slug": "marketing-management",
+  "order": 16,
+  "name": "Marketing Management",
+  "area": "mkt",
+  "type": "Core",
+  "mostRequested": false,
+  "overview": "Creating value for the right customers, profitably.",
+  "stages": [
+    {
+      "name": "Customers",
+      "topics": [
+        {
+          "id": "t-segmentation-targeting-positioning",
+          "name": "Segmentation, targeting, positioning",
+          "concept": "Split the market, pick who to serve, and decide how you want them to see you.",
+          "visual": "funnel"
+        },
+        {
+          "id": "t-customer-insight",
+          "name": "Customer insight",
+          "concept": "Understand the job customers want done and what stops them buying."
+        }
+      ]
+    },
+    {
+      "name": "Value",
+      "topics": [
+        {
+          "id": "t-customer-lifetime-value",
+          "name": "Customer lifetime value",
+          "concept": "The present value of profit from a customer over the whole relationship.",
+          "visual": "cmp-ltv"
+        },
+        {
+          "id": "t-brand",
+          "name": "Brand",
+          "concept": "A brand lets you charge more and keeps customers loyal."
+        }
+      ]
+    },
+    {
+      "name": "Marketing mix",
+      "topics": [
+        {
+          "id": "t-the-4ps",
+          "name": "The 4Ps",
+          "concept": "Product, price, place and promotion, designed to fit together."
+        },
+        {
+          "id": "t-pricing",
+          "name": "Pricing",
+          "concept": "Price on value to the customer, not just cost."
+        },
+        {
+          "id": "t-digital-marketing",
+          "name": "Digital marketing",
+          "concept": "Search, social and email channels, judged on cost per acquisition and conversion."
+        }
+      ]
+    },
+    {
+      "name": "Plan",
+      "topics": [
+        {
+          "id": "t-marketing-plan",
+          "name": "Marketing plan",
+          "concept": "Objective, target, positioning, mix and how you'll measure success."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "slug": "private-equity-and-lbos",
+  "order": 12,
+  "name": "Private Equity & LBOs",
+  "area": "fin",
+  "type": "Elective",
+  "mostRequested": false,
+  "overview": "How buyout funds buy, improve and sell companies.",
+  "stages": [
+    {
+      "name": "Deal basics",
+      "topics": [
+        {
+          "id": "t-how-an-lbo-works",
+          "name": "How an LBO works",
+          "concept": "Buy a company mostly with debt, repay the debt from its cash flow, then sell.",
+          "visual": "stack"
+        },
+        {
+          "id": "t-sources-and-uses",
+          "name": "Sources and uses",
+          "concept": "Where the money comes from and where it goes. Both columns must match."
+        },
+        {
+          "id": "t-fund-structure",
+          "name": "Fund structure",
+          "concept": "Limited partners provide the capital; the general partner manages it and earns fees and carried interest."
+        },
+        {
+          "id": "t-due-diligence",
+          "name": "Due diligence",
+          "concept": "Checking the business, financials, legal and commercial risks before signing."
+        }
+      ]
+    },
+    {
+      "name": "The model",
+      "topics": [
+        {
+          "id": "t-debt-schedule",
+          "name": "Debt schedule",
+          "concept": "Tracks each loan's interest and repayment year by year."
+        },
+        {
+          "id": "t-irr-and-moic",
+          "name": "IRR and MOIC",
+          "concept": "MOIC is the money multiple. IRR adds how long it took."
+        }
+      ]
+    },
+    {
+      "name": "Value creation",
+      "topics": [
+        {
+          "id": "t-value-creation-levers",
+          "name": "Value creation levers",
+          "concept": "EBITDA growth, multiple expansion and debt paydown."
+        },
+        {
+          "id": "t-exit-options",
+          "name": "Exit options",
+          "concept": "Sale to a strategic buyer, sale to another fund, or an IPO."
+        }
+      ]
+    }
+  ]
+}

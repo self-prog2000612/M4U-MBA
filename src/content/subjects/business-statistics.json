@@ -1,0 +1,87 @@
+{
+  "slug": "business-statistics",
+  "order": 5,
+  "name": "Business Statistics",
+  "area": "quant",
+  "type": "Core",
+  "mostRequested": true,
+  "overview": "Making decisions with data when outcomes are uncertain.",
+  "stages": [
+    {
+      "name": "Probability",
+      "topics": [
+        {
+          "id": "t-descriptive-statistics",
+          "name": "Descriptive statistics",
+          "concept": "Mean, median, standard deviation and percentiles summarise data before any modelling."
+        },
+        {
+          "id": "t-expected-value-and-variance",
+          "name": "Expected value and variance",
+          "concept": "The probability-weighted average outcome, and how widely outcomes spread around it."
+        },
+        {
+          "id": "t-probability-rules",
+          "name": "Probability rules",
+          "concept": "And, or and conditional probability. Bayes' rule flips P(A given B) into P(B given A).",
+          "visual": "tree-prob"
+        },
+        {
+          "id": "t-distributions",
+          "name": "Distributions",
+          "concept": "Normal, binomial and Poisson describe how outcomes spread around the average.",
+          "visual": "bell-dist"
+        }
+      ]
+    },
+    {
+      "name": "Sampling",
+      "topics": [
+        {
+          "id": "t-sampling-distributions",
+          "name": "Sampling distributions",
+          "concept": "Sample means cluster around the true mean, and the spread shrinks as the sample gets bigger.",
+          "visual": "bell-samp"
+        },
+        {
+          "id": "t-confidence-intervals",
+          "name": "Confidence intervals",
+          "concept": "An estimate plus or minus a margin of error, such as the mean ± 1.96 standard errors for 95%."
+        }
+      ]
+    },
+    {
+      "name": "Testing",
+      "topics": [
+        {
+          "id": "t-hypothesis-tests",
+          "name": "Hypothesis tests",
+          "concept": "Ask how surprising your data would be if nothing were going on. Very surprising means reject the null.",
+          "visual": "bell-test",
+          "guide": "hypothesis"
+        },
+        {
+          "id": "t-p-values-and-errors",
+          "name": "p-values and errors",
+          "concept": "A Type I error is a false alarm. A Type II error is missing a real effect."
+        }
+      ]
+    },
+    {
+      "name": "Relationships",
+      "topics": [
+        {
+          "id": "t-correlation",
+          "name": "Correlation",
+          "concept": "Measures straight-line association from −1 to 1. Correlation isn't causation."
+        },
+        {
+          "id": "t-simple-regression",
+          "name": "Simple regression",
+          "concept": "Fits the line that best predicts y from x and tells you how strong the link is.",
+          "visual": "scatter-reg"
+        }
+      ]
+    }
+  ]
+}

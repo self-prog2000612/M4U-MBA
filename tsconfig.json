@@ -1,0 +1,6 @@
+{
+  "extends": "astro/tsconfigs/strictest",
+  "compilerOptions": { "allowImportingTsExtensions": true, "noEmit": true },
+  "include": [".astro/types.d.ts", "src/**/*", "tests/**/*", "*.config.ts"],
+  "exclude": ["dist", "dist-m4u"]
+}

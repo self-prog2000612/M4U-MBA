@@ -1,0 +1,49 @@
+---
+import { site } from '../../config/site';
+import { WA_MESSAGES } from '../../lib/messages';
+import { withBase } from '../../lib/url';
+import LinkedInLink from '../LinkedInLink.astro';
+import WaLink from '../WaLink.astro';
+import Showcase from './Showcase.astro';
+---
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="kicker">1:1 MBA mentoring</p>
+      <h1>
+        Your MBA, <em>one-to-one</em>.
+      </h1>
+      <p class="lede">
+        A clear roadmap for every MBA subject, quick visual explainers for the tricky concepts, and
+        a personal mentor when you're stuck.
+      </p>
+      <div class="row">
+        <WaLink class="btn btn-wa" message={WA_MESSAGES.hero}>
+          Message on WhatsApp
+        </WaLink>
+        <a class="btn btn-line" href={`${withBase('/')}#subjects`}>
+          Explore roadmaps
+        </a>
+      </div>
+      <div class="mentor-chip">
+        <div class="avatar" aria-hidden="true">
+          AK
+        </div>
+        <div>
+          <b>{site.mentor}</b>
+          <span>
+            Founder &amp; mentor, m4u · <a href={`${withBase('/')}#mentor`}>About</a>
+            {site.linkedinUrl && (
+              <>
+                {' '}
+                · <LinkedInLink>LinkedIn</LinkedInLink>
+              </>
+            )}
+          </span>
+        </div>
+      </div>
+    </div>
+    <Showcase />
+  </div>
+</section>

@@ -1,0 +1,83 @@
+{
+  "slug": "macroeconomics",
+  "order": 9,
+  "name": "Macroeconomics",
+  "area": "econ",
+  "type": "Core",
+  "mostRequested": false,
+  "overview": "How the whole economy, policy and currencies affect business.",
+  "stages": [
+    {
+      "name": "Measuring the economy",
+      "topics": [
+        {
+          "id": "t-gdp-and-growth",
+          "name": "GDP and growth",
+          "concept": "Total output. It grows with more labour, more capital and higher productivity."
+        },
+        {
+          "id": "t-inflation",
+          "name": "Inflation",
+          "concept": "A general rise in prices. Many central banks target around 2%, though some emerging economies aim higher."
+        },
+        {
+          "id": "t-unemployment",
+          "name": "Unemployment",
+          "concept": "The share of the labour force looking for work. Very low unemployment can push up wages and inflation."
+        }
+      ]
+    },
+    {
+      "name": "Policy",
+      "topics": [
+        {
+          "id": "t-monetary-policy",
+          "name": "Monetary policy",
+          "concept": "Central banks raise rates to cool demand and cut them to support it.",
+          "visual": "wave-macro"
+        },
+        {
+          "id": "t-fiscal-policy",
+          "name": "Fiscal policy",
+          "concept": "Government spending and taxes. Deficits add demand now but add debt."
+        }
+      ]
+    },
+    {
+      "name": "Open economy",
+      "topics": [
+        {
+          "id": "t-exchange-rates",
+          "name": "Exchange rates",
+          "concept": "Move with interest rates, inflation, growth and capital flows."
+        },
+        {
+          "id": "t-interest-rate-parity",
+          "name": "Interest rate parity",
+          "concept": "Higher interest in one currency is offset by the forward rate (covered parity) or by expected depreciation (uncovered parity).",
+          "visual": "range-irp"
+        },
+        {
+          "id": "t-balance-of-payments",
+          "name": "Balance of payments",
+          "concept": "A current-account deficit is matched by inflows on the capital and financial accounts."
+        }
+      ]
+    },
+    {
+      "name": "Cycles and crises",
+      "topics": [
+        {
+          "id": "t-business-cycles",
+          "name": "Business cycles",
+          "concept": "Expansions and recessions, and the indicators that signal turns."
+        },
+        {
+          "id": "t-financial-crises",
+          "name": "Financial crises",
+          "concept": "Too much debt plus a shock can turn into a bank run and a deep recession."
+        }
+      ]
+    }
+  ]
+}

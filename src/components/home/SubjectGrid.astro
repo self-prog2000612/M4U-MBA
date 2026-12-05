@@ -1,0 +1,49 @@
+---
+import { AREA_KEYS, AREA_NAMES } from '../../lib/areas';
+import { loadContent } from '../../lib/data';
+import SubjectCard from '../SubjectCard.astro';
+
+const { subjects } = await loadContent();
+---
+
+<section class="wrap sec" id="subjects">
+  <div class="sec-head">
+    <p class="kicker">Subject roadmaps</p>
+    <h2>Pick a subject. Follow the roadmap.</h2>
+    <p class="lede">
+      {subjects.length} MBA subjects, each broken into stages and topics, with animated concept
+      explainers and free guides where students need them most.
+    </p>
+  </div>
+  <div class="subj-tools js-only">
+    <input
+      class="search"
+      id="subSearch"
+      type="search"
+      placeholder="Search a subject or topic, e.g. WACC"
+      aria-label="Search subjects and topics"
+    />
+    <div class="chips" id="subFilters" role="group" aria-label="Filter by area">
+      <button type="button" class="chip" data-cat="all" aria-pressed="true">
+        All
+      </button>
+      {AREA_KEYS.map((key) => (
+        <button type="button" class="chip" data-cat={key} aria-pressed="false">
+          {AREA_NAMES[key]}
+        </button>
+      ))}
+    </div>
+  </div>
+  <div class="subjects" id="subjectList">
+    {subjects.map((subject) => (
+      <SubjectCard subject={subject} />
+    ))}
+  </div>
+  <p class="empty" id="subEmpty" role="status" hidden>
+    Nothing matches that. If it's on an MBA syllabus, message us anyway.
+  </p>
+</section>
+
+<script>
+  import '../../scripts/subjects';
+</script>

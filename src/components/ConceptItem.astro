@@ -1,0 +1,47 @@
+---
+/** One topic's concept: visual, explanation, guide link, "understood" box and actions. */
+import { topicMessage } from '../lib/messages';
+import type { Subject, Topic } from '../lib/schemas';
+import { withBase } from '../lib/url';
+import Viz from './Viz.astro';
+import WaLink from './WaLink.astro';
+
+interface Props {
+  subject: Subject;
+  topic: Topic;
+  stageIndex: number;
+  stageName: string;
+  /** "<stage>-<index>", used for progress and deep links. */
+  topicKey: string;
+  next?: { key: string; name: string } | undefined;
+  active: boolean;
+}
+const { subject, topic, stageIndex, stageName, topicKey, next, active } = Astro.props;
+---
+
+<article class:list={['concept-item', { active }]} id={topic.id} data-key={topicKey}>
+  <p class="kicker">
+    Stage {stageIndex + 1} · {stageName}
+  </p>
+  <h2>{topic.name}</h2>
+  {topic.visual && <Viz name={topic.visual} area={subject.area} />}
+  <p class="concept">{topic.concept}</p>
+  {topic.guide && (
+    <a class="btn btn-line btn-sm start" href={withBase(`/guides/${topic.guide}/`)}>
+      Read the free guide →
+    </a>
+  )}
+  <label class="check js-only">
+    <input type="checkbox" id={`u-${topicKey}`} data-understood />I understand this topic
+  </label>
+  <div class="panel-foot">
+    <WaLink class="walink" message={topicMessage(topic.name, subject.name)}>
+      Ask Amit about this
+    </WaLink>
+    {next && (
+      <button class="linkbtn js-only" type="button" data-next={next.key}>
+        Next: {next.name} →
+      </button>
+    )}
+  </div>
+</article>

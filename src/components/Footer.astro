@@ -1,0 +1,24 @@
+---
+import { site } from '../config/site';
+import { withBase } from '../lib/url';
+import LinkedInLink from './LinkedInLink.astro';
+const home = withBase('/');
+---
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href={`${home}#subjects`}>Subjects</a>
+      <a href={`${home}#sessions`}>Sessions</a>
+      <a href={`${home}#mentor`}>Your mentor</a>
+      <a href={`${home}#faq`}>FAQ</a>
+      <a href={withBase('/policies/')}>Policies</a>
+      <LinkedInLink>LinkedIn</LinkedInLink>
+    </nav>
+    <p>
+      <b>{site.longName}</b> by {site.mentor}. An independent 1:1 mentoring service, not affiliated
+      with any educational institution.
+    </p>
+    <p>We teach concepts and methods with practice problems. Never graded work.</p>
+  </div>
+</footer>

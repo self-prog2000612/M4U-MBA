@@ -1,0 +1,90 @@
+---
+import { render } from 'astro:content';
+import Crumbs from '../../components/Crumbs.astro';
+import RoiCalc from '../../components/RoiCalc.astro';
+import TransferPricingCalc from '../../components/TransferPricingCalc.astro';
+import Viz from '../../components/Viz.astro';
+import WaLink from '../../components/WaLink.astro';
+import Base from '../../layouts/Base.astro';
+import { loadContent, type GuideEntry } from '../../lib/data';
+import { guideMessage } from '../../lib/messages';
+import type { Subject } from '../../lib/schemas';
+import { withBase } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const { subjects, guides } = await loadContent();
+  return guides.map((guide) => ({
+    params: { slug: guide.data.slug },
+    props: {
+      guide,
+      subject: subjects.find((s) => s.slug === guide.data.subject)!,
+      siblings: guides.filter((g) => g.data.subject === guide.data.subject),
+    },
+  }));
+}
+
+interface Props {
+  guide: GuideEntry;
+  subject: Subject;
+  siblings: GuideEntry[];
+}
+const { guide, subject, siblings } = Astro.props;
+const { slug, title, description, visual, calculator } = guide.data;
+const { Content } = await render(guide);
+const subjectHref = withBase(`/subjects/${subject.slug}/`);
+---
+
+<Base
+  title={`${title}: free guide · m4u`}
+  description={`${description}. A free ${subject.name} guide from m4u.`}
+  path={`/guides/${slug}/`}
+  ogImage={`guide-${slug}`}
+  inSubjects
+>
+  <div class="wrap">
+    <div class="page" data-area={subject.area}>
+      <div class="page-head">
+        <Crumbs trail={[['Home', withBase('/')], [subject.name, subjectHref], [title]]} />
+        <span class="meta">
+          <span class="dot"></span>
+          {subject.name} · Free guide
+        </span>
+        <h1 class="h-guide">{title}</h1>
+        <p class="lede">{description}</p>
+      </div>
+      <div class="topic">
+        <article class="prose">
+          {visual && <Viz name={visual} area={subject.area} />}
+          <Content />
+          {calculator === 'transfer-pricing' && <TransferPricingCalc />}
+          {calculator === 'roi-ri' && <RoiCalc />}
+          <a class="textlink" href={subjectHref}>
+            ← Back to the {subject.name} roadmap
+          </a>
+        </article>
+        <aside class="side" aria-label="More help">
+          <div class="box ink">
+            <h2 class="side-title">Still stuck?</h2>
+            <p>Amit can walk you through it 1:1 with your own practice problem.</p>
+            <WaLink class="btn btn-wa btn-sm" message={guideMessage(title)}>
+              Message Amit
+            </WaLink>
+          </div>
+          <div class="box">
+            <p class="kicker">{subject.name} guides</p>
+            <nav class="toc" aria-label={`${subject.name} guides`}>
+              {siblings.map((g) => (
+                <a
+                  href={withBase(`/guides/${g.data.slug}/`)}
+                  aria-current={g.data.slug === slug ? 'page' : undefined}
+                >
+                  {g.data.title}
+                </a>
+              ))}
+            </nav>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</Base>
