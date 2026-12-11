@@ -10,9 +10,21 @@ const visual = z.enum(VIZ_KEYS);
 export const topicSchema = z.strictObject({
   id: z.string().regex(/^t-[a-z0-9]+(-[a-z0-9]+)*$/, 'topic ids look like "t-some-topic"'),
   name: text,
+  /**
+   * Progress key of a topic that existed before the v2 syllabus: its old "<stage>-<index>"
+   * position, so ticks students already saved still count. Newer topics use "n-<topic>"; a
+   * renamed newer topic stores its old "n-<topic>" key here for the same reason.
+   */
+  key: z
+    .string()
+    .regex(/^(\d+-\d+|n-[a-z0-9]+(-[a-z0-9]+)*)$/)
+    .optional(),
   concept: z.string().trim().min(20),
+  /** Extra words students may search for that are not in the topic's name. */
+  aliases: text.optional(),
   visual: visual.optional(),
   guide: slug.optional(),
+  article: slug.optional(),
 });
 
 export const stageSchema = z.strictObject({
@@ -31,6 +43,8 @@ export const subjectSchema = z
     type: z.enum(['Core', 'Elective', 'Core / Elective', 'Recruiting']),
     mostRequested: z.boolean(),
     overview: text,
+    /** Placeholder of the topic search box, e.g. "Search topics, e.g. npv, wacc, beta". */
+    searchHint: text,
     stages: z.array(stageSchema).min(1),
   })
   .refine((s) => unique(s.stages.flatMap((st) => st.topics.map((t) => t.name))), {
@@ -38,6 +52,9 @@ export const subjectSchema = z
   })
   .refine((s) => unique(s.stages.flatMap((st) => st.topics.map((t) => t.id))), {
     message: 'topic ids must be unique within a subject',
+  })
+  .refine((s) => unique(s.stages.flatMap((st) => st.topics.flatMap((t) => t.key ?? []))), {
+    message: 'topic keys must be unique within a subject',
   });
 
 export const guideSchema = z.strictObject({

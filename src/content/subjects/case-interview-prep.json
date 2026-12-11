@@ -6,25 +6,56 @@
   "type": "Recruiting",
   "mostRequested": false,
   "overview": "Cracking consulting case interviews.",
+  "searchHint": "Search topics, e.g. MECE, issue tree, market sizing, breakeven",
   "stages": [
     {
       "name": "Structure",
       "topics": [
         {
+          "id": "t-what-a-case-interview-is",
+          "name": "What a case interview is",
+          "concept": "A case interview is a live business problem you solve with the interviewer, to show how you think, not what you have memorised. Firms test structure, numbers, judgement and communication. Some firms are interviewer-led (the interviewer asks a set of questions in turn); others are candidate-led (you choose what to explore next).",
+          "aliases": "case interview format interviewer led candidate led mckinsey bcg bain consulting interview skills tested"
+        },
+        {
+          "id": "t-clarifying-the-problem",
+          "name": "Clarifying the problem",
+          "concept": "Start by restating the question in your own words, then ask a few questions to pin down the objective (what does success look like, by when), the company and its context. Ask for a minute to organise your thoughts. A wrongly understood question wastes the whole case.",
+          "aliases": "clarifying questions restate objective understand question"
+        },
+        {
           "id": "t-frameworks-and-mece",
           "name": "Frameworks and MECE",
-          "concept": "Break the problem into parts that don't overlap and cover everything.",
+          "key": "0-0",
+          "concept": "Split the problem into parts that do not overlap and together cover everything. This is MECE: mutually exclusive, collectively exhaustive. Standard frameworks (profit = revenue minus cost; the 3Cs of customer, competitor and company) are starting points. Tailor them to the case instead of reciting a memorised template.",
+          "aliases": "mece mutually exclusive collectively exhaustive framework 3cs 4ps porter five forces",
           "visual": "tree-case"
+        },
+        {
+          "id": "t-issue-trees-and-hypotheses",
+          "name": "Issue trees and hypotheses",
+          "concept": "An issue tree breaks the main question into MECE branches, then into smaller ones, until each can be tested with data. Work hypothesis-first: state your best guess early (for example, profit has fallen because costs rose), then pick the analysis that would confirm or disprove it and focus on the biggest branches first.",
+          "aliases": "issue tree logic tree hypothesis driven hypothesis prioritise branches"
         },
         {
           "id": "t-profitability-cases",
           "name": "Profitability cases",
-          "concept": "Profit = revenue − costs. Break each side down to find what changed."
+          "key": "0-1",
+          "concept": "Profit = revenue − costs. Split revenue into price × volume (and by product or customer), and costs into fixed and variable. Find what changed, over time and against competitors, then ask whether the cause is internal (how the firm operates) or external (market, customers, competitors).",
+          "aliases": "profit decline profitability revenue cost fixed variable cost"
         },
         {
           "id": "t-market-entry-cases",
           "name": "Market entry cases",
-          "concept": "Assess the market, the competition, your capabilities and the economics of entering."
+          "key": "0-2",
+          "concept": "Should the client enter a new market? Check four things: how attractive the market is (size, growth, profit), the competition, the client's capabilities and the economics. Then consider how to enter (build, buy or partner) and what could go wrong. Close with whether the numbers justify the investment.",
+          "aliases": "market entry new market entry mode build buy partner attractiveness"
+        },
+        {
+          "id": "t-other-case-types",
+          "name": "Other case types: growth, pricing, M&A and operations",
+          "concept": "Spot the case type early because it picks the structure. Growth: where can revenue come from (existing customers, new products, new markets)? Pricing: costs, customer value and competitors. M&A: standalone value, synergies, price and fit. Operations: map the process, find the bottleneck and compare cost with benchmarks.",
+          "aliases": "growth pricing ma mna m&a merger acquisition acquisitions operations bottleneck"
         }
       ]
     },
@@ -32,15 +63,25 @@
       "name": "Maths",
       "topics": [
         {
-          "id": "t-market-sizing",
-          "name": "Market sizing",
-          "concept": "Estimate step by step from a population down to buyers.",
-          "visual": "funnel"
-        },
-        {
           "id": "t-case-maths",
           "name": "Case maths",
-          "concept": "Fast, clean mental maths with rounding you can explain."
+          "key": "1-1",
+          "concept": "Do calculations quickly and cleanly without a calculator. Round to numbers that are easy to work with (and say you are rounding), keep track of units and zeros, and use percentages, growth rates and fractions with confidence. Set up the calculation aloud before doing it, and check the answer is sensible.",
+          "aliases": "mental maths mental math rounding percentages arithmetic calculations without calculator"
+        },
+        {
+          "id": "t-business-maths-breakeven-margins-and-payback",
+          "name": "Business maths: margins, breakeven and payback",
+          "concept": "Know the basic formulas. Profit margin = profit divided by revenue. Breakeven volume = fixed costs divided by (price minus variable cost per unit). Payback period = investment divided by annual cash flow (if cash flow is steady). Return on investment = net gain (gain minus cost) divided by cost. Contribution margin (price minus variable cost) drives the breakeven calculation. Use them to judge whether a plan is worth doing.",
+          "aliases": "breakeven margin payback period roi return on investment formulas contribution margin cvp"
+        },
+        {
+          "id": "t-market-sizing",
+          "name": "Market sizing",
+          "key": "1-0",
+          "concept": "Estimate a number you do not know by breaking it into pieces you can reason about. Top-down starts with a large population and narrows it (population, then segment, then share who buy); bottom-up builds from units (outlets times sales per outlet). State clear assumptions, calculate, and sanity-check against another route.",
+          "aliases": "guesstimate estimation top down bottom up sizing market size fermi guesstimates",
+          "visual": "funnel"
         }
       ]
     },
@@ -48,14 +89,42 @@
       "name": "Communication",
       "topics": [
         {
+          "id": "t-thinking-aloud-and-signposting",
+          "name": "Thinking aloud and signposting",
+          "concept": "The interviewer cannot see your thinking, so say it. Lead with the answer, then give reasons; state how many points you will make, then make them; pause to summarise before moving on. Be concise, and when a hint arrives, take it.",
+          "aliases": "communication structured communication answer first signposting pyramid principle"
+        },
+        {
           "id": "t-reading-charts",
           "name": "Reading charts",
-          "concept": "Say the one insight the chart shows before the details."
+          "key": "2-0",
+          "concept": "Say the one insight the chart shows before the details. Check the title, axes, units and time period, then describe the trend, the biggest or most surprising item and what it means for the question. End with what you would look at next.",
+          "aliases": "chart interpretation exhibit graph data charts insight"
+        },
+        {
+          "id": "t-brainstorming-and-creativity",
+          "name": "Brainstorming and creative ideas",
+          "concept": "Some questions ask for ideas, such as ways to raise revenue or risks of a plan. Do not list at random: choose a structure (for example customers, products, channels, price) and give ideas under each, then say which you would pursue and why.",
+          "aliases": "brainstorm ideas creative ideas generation structured brainstorming"
         },
         {
           "id": "t-synthesis",
           "name": "Synthesis",
-          "concept": "Finish with a recommendation, the reasons and the next steps."
+          "key": "2-1",
+          "concept": "Finish with a recommendation, the reasons and the next steps. Start with the answer in one sentence, give two or three supporting reasons from the case, note the main risks and say what you would do next. Do not recap everything you did.",
+          "aliases": "recommendation conclusion summary next steps recap"
+        },
+        {
+          "id": "t-fit-and-experience-interviews",
+          "name": "Fit and experience interviews",
+          "concept": "Most firms also test fit: why consulting, why this firm, and examples of leadership, teamwork and handling difficulty. Prepare a few strong stories, told in a clear order (situation, what you did, result), with the lesson. Some firms, such as McKinsey, run a structured experience interview on a single story in depth.",
+          "aliases": "fit interview behavioural behavioral personal experience interview pei why consulting leadership story star method"
+        },
+        {
+          "id": "t-practice-and-mock-cases",
+          "name": "Practice and mock cases",
+          "concept": "Case skills improve with practice. Start with short drills (structuring, maths, charts), then full mock cases with a partner, ideally with someone who gives candid feedback. Review each case for what you missed and keep a log of your mistakes. Build up to realistic timing and both case styles.",
+          "aliases": "practice mock case drills case partner feedback preparation plan"
         }
       ]
     }

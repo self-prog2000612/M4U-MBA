@@ -1,0 +1,249 @@
+---
+/** Body of the valuing bonds article. */
+---
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    A bond is a loan you can buy and sell. Its price is the present value of the payments it
+    promises: a fixed coupon each year and the face value at the end, discounted at the return the
+    market now demands (the yield). When that yield rises, the price falls, and the other way round.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>A bond is a promise of fixed cash.</b> A $1,000 bond with a 5% coupon pays $50 a year and
+    then $1,000 back at maturity. Those amounts never change.
+  </li>
+  <li>
+    <b>Its value is what those payments are worth today.</b> Discount each one at the market’s
+    required return, the yield to maturity, and add them up: the same time value idea as any other
+    cash flow.
+  </li>
+  <li>
+    <b>Fixed payments, moving rate, so the price moves.</b> If new bonds pay 6%, nobody pays $1,000
+    for yours paying 5%. Its price falls until a buyer earns 6% on what they pay.
+  </li>
+  <li>
+    <b>Price and yield move in opposite directions.</b> Yield above the coupon: the bond trades
+    below face value (at a discount). Yield below the coupon: above face value (at a premium).
+  </li>
+  <li>
+    <b>Longer bonds move more.</b> The further away the payments, the more a change in the rate
+    changes their present value.
+  </li>
+  <li>
+    <b>Riskier borrowers pay higher yields.</b> A company bond’s yield is a government bond yield
+    plus a <em>credit spread</em> for the chance it is not paid in full. So its promised yield is
+    not the same as its expected return.
+  </li>
+</ol>
+<h3 id="formula">The formula</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Price = C ÷ (1 + y) + C ÷ (1 + y)² + … + (C + F) ÷ (1 + y)ⁿ
+  <br />
+  C = yearly coupon, F = face value, y = yield to maturity, n = years left
+  <br />
+  Current yield = C ÷ Price
+</section>
+<p>
+  The yield to maturity is the bond’s internal rate of return (IRR): the one rate that makes the
+  price equal the present value of its payments, if you hold it to the end and are paid in full.
+  There is no short formula for it; you find it by trial and error or with a calculator’s RATE or
+  YIELD function.
+</p>
+
+<h2 id="example">2. Example: the fixed-rent flat</h2>
+<p>
+  You own a flat let on a long lease at a fixed ₹20,000 a month. Then rents in the area rise to
+  ₹25,000. Your flat still brings in ₹20,000, so a buyer who wants the going return will pay less
+  for it than for a flat let at the new rent. If area rents fall to ₹15,000, your lease looks
+  generous and the flat is worth more.
+</p>
+<p>
+  A bond is that fixed lease. The coupon is fixed; the market rate moves; the price adjusts so the
+  buyer earns the market rate.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: one bond, two markets</h2>
+<p class="fine">Made-up figures, chosen so every step can be checked with a calculator.</p>
+
+<h3>Step 1 · Price at a 6% yield</h3>
+<p>A bond has a face value of $1,000, pays a 5% coupon ($50 a year) and matures in 3 years.</p>
+<section class="tablebox" tabindex="0" aria-label="Bond price at 6%">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Year</th>
+        <th scope="col" class="num">
+          Payment
+        </th>
+        <th scope="col" class="num">
+          ÷ 1.06ᵗ
+        </th>
+        <th scope="col" class="num">
+          Present value
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td class="num">$50</td>
+        <td class="num">1.0600</td>
+        <td class="num">$47.17</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td class="num">$50</td>
+        <td class="num">1.1236</td>
+        <td class="num">$44.50</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td class="num">$1,050</td>
+        <td class="num">1.1910</td>
+        <td class="num">$881.60</td>
+      </tr>
+      <tr class="total">
+        <td>Price</td>
+        <td class="num"></td>
+        <td class="num"></td>
+        <td class="num">$973.27</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  The market wants 6%, the bond pays 5%, so it sells at a discount: <b>$973.27</b>. The buyer earns
+  the $50 coupons plus a $26.73 gain at maturity, which together make 6% a year on the $973.27 paid.
+</p>
+
+<h3>Step 2 · Price at a 4% yield</h3>
+<section class="formula" tabindex="0" aria-label="Bond price at 4%">
+  $50 ÷ 1.04 + $50 ÷ 1.04² + $1,050 ÷ 1.04³ = $48.08 + $46.23 + $933.45 = $1,027.75
+</section>
+<p>
+  Now the coupon beats the market, so the bond sells at a premium: <b>$1,027.75</b>. At a yield of
+  exactly 5% it would sell at $1,000.
+</p>
+
+<h3>Step 3 · A longer bond moves more</h3>
+<section class="tablebox" tabindex="0" aria-label="Short and long bonds">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">5% coupon, $1,000 face</th>
+        <th scope="col" class="num">
+          Yield 4%
+        </th>
+        <th scope="col" class="num">
+          Yield 6%
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>3 years to maturity</td>
+        <td class="num">$1,027.75</td>
+        <td class="num">$973.27</td>
+      </tr>
+      <tr>
+        <td>30 years to maturity</td>
+        <td class="num">$1,172.92</td>
+        <td class="num">$862.35</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  The same one-point change in the yield moves the 3-year bond by under 3%, but the 30-year bond by
+  about 14% to 17%. That sensitivity is measured by <em>duration</em> (roughly, the average wait for
+  the bond’s cash): the longer the wait for the cash, the bigger the swing.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> compare the coupon with the yield. Coupon below yield, price below face; coupon
+  above yield, price above face. If your answer says otherwise, recheck the discounting.
+</p>
+
+<h2 id="real-company">4. Real company: Austria’s 100-year bond</h2>
+<p>
+  In June 2020, with interest rates near zero, the Republic of Austria issued a bond that matures in
+  2120. It is about as long as bonds get, which makes it a live demonstration of Step 3.
+</p>
+<ol>
+  <li>
+    <b>The terms.</b> A coupon of 0.85% a year, repaid on 30 June 2120. At issue, investors accepted
+    a yield of about 0.9%.
+  </li>
+  <li>
+    <b>Rates rose.</b> As the European Central Bank’s deposit rate went from −0.5% to 4%, the bond’s
+    price fell from a high of €139 to a low of €33 (per €100 of face value) in October 2023.
+  </li>
+  <li>
+    <b>The formula explains it.</b> In January 2024 the bond traded at about €42, yielding about
+    2.4%. Our check: a 0.85% coupon for 96 more years plus €100 at the end, discounted at 2.4%, is
+    worth about <b>€42</b>, the market price.
+  </li>
+  <li>
+    <b>Nothing went wrong with Austria.</b> The government still pays every coupon. Holders lost
+    money only because the yield the market demands rose, and with nearly a century of payments to
+    discount, a small rise in yield means a huge fall in price.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> a “safe” bond can still lose most of its price. Safety from default is not
+  safety from interest-rate risk, and the longer the bond, the larger that risk.
+</p>
+<p class="fine">
+  Sources:{' '}
+  <a
+    class="textlink"
+    href="https://www.oebfa.at/en/presse/presseuebersicht/2020/anleihe-neubegebung-100.html"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    {' '}
+    Austrian Treasury (OeBFA), new 100-year bond, 24 June 2020{' '}
+  </a>{' '}
+  ,{' '}
+  <a
+    class="textlink"
+    href="https://www.borsaitaliana.it/borsa/avvisi-negoziazione/mot/2020/19341.html?lang=en"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Borsa Italiana listing notice for the 0.85% notes due 2120, July 2020
+  </a>{' '}
+  and{' '}
+  <a
+    class="textlink"
+    href="https://www.home.saxo/en-gb/content/articles/bonds/the-most-infamous-bond-trade-18012024"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Saxo Bank, “The most infamous bond trade”, January 2024
+  </a>
+  . The €42 check is our own calculation.
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>A bond’s price is the present value of its coupons and face value at the market yield.</li>
+  <li>Price and yield move in opposite directions.</li>
+  <li>Coupon below the yield means a discount; coupon above the yield means a premium.</li>
+  <li>The longer the bond, the more its price moves when yields change.</li>
+  <li>The yield to maturity is the bond’s IRR, if it is held to the end and paid in full.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Discounting at the coupon rate instead of the market yield.</li>
+  <li>Forgetting the face value repaid at maturity.</li>
+  <li>Confusing the current yield (coupon ÷ price) with the yield to maturity.</li>
+  <li>Treating a government bond as riskless when its price can still fall with rates.</li>
+  <li>
+    Mixing periods: a bond paying twice a year needs half the coupon and half the yield per period.
+  </li>
+</ol>

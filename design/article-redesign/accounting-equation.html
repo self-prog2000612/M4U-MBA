@@ -1,0 +1,2052 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-palette="warm">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Accounting equation · article redesign prototype</title>
+    <style>
+      @font-face {
+        font-family: 'Bricolage Grotesque';
+        src: url('fonts/bricolage-grotesque-latin-wght-normal.woff2') format('woff2');
+        font-weight: 200 800;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Instrument Sans';
+        src: url('fonts/instrument-sans-latin-wght-normal.woff2') format('woff2');
+        font-weight: 400 700;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'JetBrains Mono';
+        src: url('fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
+        font-weight: 100 800;
+        font-display: swap;
+      }
+
+      /* ---------- Palettes: warm paper (recommended), cool grey, current navy ---------- */
+      :root {
+        --display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+        --body: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
+        --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+        --radius: 16px;
+      }
+      [data-theme='light'][data-palette='warm'] {
+        --bg: #f6f3ec;
+        --surface: #fffdf8;
+        --sunk: #efeadf;
+        --line: #e2dbcc;
+        --fg: #1f1d1a;
+        --muted: #6b665c;
+        --grid: rgba(120, 100, 60, 0.07);
+      }
+      [data-theme='dark'][data-palette='warm'] {
+        --bg: #141311;
+        --surface: #1c1b18;
+        --sunk: #24221e;
+        --line: #36332c;
+        --fg: #ede8df;
+        --muted: #a39d90;
+        --grid: rgba(255, 240, 210, 0.045);
+      }
+      [data-theme='light'][data-palette='cool'] {
+        --bg: #f4f5f7;
+        --surface: #ffffff;
+        --sunk: #eceef1;
+        --line: #dde1e6;
+        --fg: #15181d;
+        --muted: #5e6672;
+        --grid: rgba(40, 60, 90, 0.06);
+      }
+      [data-theme='dark'][data-palette='cool'] {
+        --bg: #121417;
+        --surface: #1a1d21;
+        --sunk: #22262b;
+        --line: #31363d;
+        --fg: #e8eaed;
+        --muted: #9ba3ae;
+        --grid: rgba(220, 230, 255, 0.045);
+      }
+      [data-theme='light'][data-palette='navy'] {
+        --bg: #f7f7f3;
+        --surface: #ffffff;
+        --sunk: #efefe9;
+        --line: #e0e0d8;
+        --fg: #141b2b;
+        --muted: #5d6474;
+        --grid: rgba(20, 27, 43, 0.06);
+      }
+      [data-theme='dark'][data-palette='navy'] {
+        --bg: #0c111c;
+        --surface: #131a29;
+        --sunk: #1a2234;
+        --line: #263049;
+        --fg: #ebeef5;
+        --muted: #a2abbf;
+        --grid: rgba(160, 190, 255, 0.05);
+      }
+      /* Meaning colours: identical in every palette, tuned per mode. */
+      [data-theme='light'] {
+        --assets: #0e7c66;
+        --assets-soft: #d7efe7;
+        --liab: #b86e00;
+        --liab-soft: #f8e6c6;
+        --equity: #6a4fc4;
+        --equity-soft: #e6e0f8;
+        --ok: #1d7a3e;
+        --bad: #b3261e;
+        --brand: #0d7a62;
+        --ink: #1b1a17;
+        --on-ink: #f6f3ec;
+        color-scheme: light;
+      }
+      [data-theme='dark'] {
+        --assets: #4cc9a6;
+        --assets-soft: #133a31;
+        --liab: #f0b04a;
+        --liab-soft: #3d2c10;
+        --equity: #b5a2f5;
+        --equity-soft: #2a2347;
+        --ok: #5bd28a;
+        --bad: #f08077;
+        --brand: #45c59f;
+        --ink: #0d0c0b;
+        --on-ink: #ede8df;
+        color-scheme: dark;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font: 18px/1.65 var(--body);
+        -webkit-font-smoothing: antialiased;
+        transition:
+          background 0.25s,
+          color 0.25s;
+      }
+      a {
+        color: inherit;
+      }
+      .mono {
+        font-family: var(--mono);
+        font-variant-numeric: tabular-nums;
+      }
+      .a {
+        color: var(--assets);
+      }
+      .l {
+        color: var(--liab);
+      }
+      .e {
+        color: var(--equity);
+      }
+
+      /* ---------- Prototype control bar ---------- */
+      .proto {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 18px;
+        align-items: center;
+        padding: 10px 24px;
+        background: var(--ink);
+        color: var(--on-ink);
+        font: 13px/1.3 var(--mono);
+      }
+      .proto b {
+        color: #e8b04a;
+        letter-spacing: 0.08em;
+      }
+      .seg {
+        display: inline-flex;
+        border: 1px solid #4a463d;
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      .seg button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        padding: 6px 12px;
+        cursor: pointer;
+      }
+      .seg button[aria-pressed='true'] {
+        background: #e8b04a;
+        color: #1a1204;
+      }
+      .progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        background: var(--brand);
+        z-index: 60;
+        width: 0;
+      }
+
+      /* ---------- Layout ---------- */
+      .wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      .hero {
+        padding: 48px 0 28px;
+      }
+      .crumbs {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .crumbs a {
+        text-underline-offset: 3px;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 18px 0 10px;
+      }
+      .chip {
+        font: 12px/1 var(--mono);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        padding: 7px 10px;
+        border-radius: 999px;
+        background: var(--sunk);
+        color: var(--muted);
+        border: 1px solid var(--line);
+      }
+      .chip.brand {
+        color: var(--brand);
+        border-color: color-mix(in srgb, var(--brand) 40%, var(--line));
+      }
+      h1 {
+        font: 700 clamp(38px, 5vw, 54px)/1.05 var(--display);
+        letter-spacing: -0.03em;
+        margin: 6px 0 12px;
+      }
+      .lede {
+        font-size: 21px;
+        color: var(--muted);
+        max-width: 62ch;
+        margin: 0;
+      }
+      .eqstrip {
+        margin-top: 26px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        font: 600 clamp(20px, 3vw, 30px)/1 var(--display);
+      }
+      .tok {
+        padding: 12px 18px;
+        border-radius: 12px;
+        border: 2px solid;
+      }
+      .tok.a {
+        background: var(--assets-soft);
+        border-color: var(--assets);
+      }
+      .tok.l {
+        background: var(--liab-soft);
+        border-color: var(--liab);
+      }
+      .tok.e {
+        background: var(--equity-soft);
+        border-color: var(--equity);
+      }
+      .op {
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 260px;
+        gap: 56px;
+        padding-bottom: 80px;
+      }
+      main {
+        min-width: 0;
+      }
+      aside {
+        position: sticky;
+        top: 76px;
+        align-self: start;
+      }
+      .toc {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 18px;
+      }
+      .toc p {
+        margin: 0 0 10px;
+        font: 12px var(--mono);
+        letter-spacing: 0.1em;
+        color: var(--muted);
+      }
+      .toc a {
+        display: block;
+        text-decoration: none;
+        padding: 7px 10px;
+        border-radius: 8px;
+        font-size: 15px;
+        color: var(--muted);
+        border-left: 3px solid transparent;
+      }
+      .toc a.on {
+        color: var(--fg);
+        background: var(--sunk);
+        border-left-color: var(--brand);
+        font-weight: 600;
+      }
+      .help {
+        margin-top: 14px;
+        padding: 18px;
+        border-radius: var(--radius);
+        background: var(--ink);
+        color: var(--on-ink);
+        font-size: 15px;
+      }
+      .help b {
+        font-family: var(--display);
+        font-size: 17px;
+        display: block;
+        margin-bottom: 4px;
+      }
+      @media (max-width: 960px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        aside {
+          display: none;
+        }
+      }
+
+      section.part {
+        padding-top: 40px;
+      }
+      h2 {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font: 700 30px/1.15 var(--display);
+        letter-spacing: -0.02em;
+        margin: 0 0 18px;
+      }
+      h2 .n {
+        font: 600 14px/1 var(--mono);
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        background: var(--fg);
+        color: var(--bg);
+        flex: none;
+      }
+      h3 {
+        font: 650 19px/1.3 var(--body);
+        margin: 28px 0 10px;
+      }
+      p {
+        max-width: 68ch;
+      }
+      .kicker {
+        font: 12px var(--mono);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin: 0 0 8px;
+      }
+
+      /* ---------- Cards ---------- */
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 22px 24px;
+      }
+      .idea {
+        border-left: 6px solid var(--brand);
+        font-size: 20px;
+        line-height: 1.55;
+      }
+      .idea p {
+        margin: 0;
+      }
+      .blocks {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .block {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 16px 18px;
+      }
+      .block .k {
+        font: 600 13px var(--mono);
+        color: var(--muted);
+      }
+      .block h4 {
+        font: 650 17px/1.3 var(--body);
+        margin: 4px 0 6px;
+      }
+      .block p {
+        margin: 0;
+        font-size: 16px;
+        color: var(--muted);
+      }
+      @media (max-width: 640px) {
+        .blocks {
+          grid-template-columns: 1fr;
+        }
+      }
+      .formula {
+        text-align: center;
+        padding: 22px;
+        border-radius: var(--radius);
+        background: var(--surface);
+        border: 1px dashed var(--line);
+        font: 600 22px/1.8 var(--mono);
+      }
+      .formula small {
+        display: block;
+        font: 500 15px var(--mono);
+        color: var(--muted);
+      }
+      .lesson {
+        margin-top: 18px;
+        padding: 16px 20px;
+        border-radius: 14px;
+        background: color-mix(in srgb, var(--brand) 9%, var(--surface));
+        border: 1px solid color-mix(in srgb, var(--brand) 30%, var(--line));
+        font-size: 16.5px;
+      }
+      .lesson .kicker {
+        color: var(--brand);
+        margin-bottom: 4px;
+      }
+      .lesson p {
+        margin: 0;
+      }
+
+      /* ---------- Worksheet (all calculations live here) ---------- */
+      .worksheet {
+        background-color: var(--sunk);
+        background-image:
+          linear-gradient(var(--grid) 1px, transparent 1px),
+          linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+        background-size: 24px 24px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 22px;
+      }
+      .ws-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+      .ws-head h3 {
+        margin: 0;
+      }
+      .tag {
+        font: 12px var(--mono);
+        color: var(--muted);
+      }
+
+      /* Balance chart: two stacked columns */
+      .balance {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 26px;
+        align-items: end;
+        height: 280px;
+        padding: 0 6px;
+      }
+      .col {
+        display: flex;
+        flex-direction: column-reverse;
+        height: 100%;
+      }
+      .col .stack {
+        display: flex;
+        flex-direction: column-reverse;
+        height: 0;
+        transition: height 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .sgm {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font: 600 13px/1.2 var(--mono);
+        overflow: hidden;
+        border-radius: 6px;
+        margin-top: 3px;
+        transition:
+          flex-grow 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+          outline-color 0.2s,
+          opacity 0.2s;
+        outline: 3px solid transparent;
+        outline-offset: 1px;
+        min-height: 0;
+      }
+      .sgm.a {
+        background: var(--assets-soft);
+        color: var(--assets);
+        border: 1.5px solid var(--assets);
+      }
+      .sgm.l {
+        background: var(--liab-soft);
+        color: var(--liab);
+        border: 1.5px solid var(--liab);
+      }
+      .sgm.e {
+        background: var(--equity-soft);
+        color: var(--equity);
+        border: 1.5px solid var(--equity);
+      }
+      .sgm.flash {
+        outline-color: var(--fg);
+      }
+      .sgm.dim {
+        opacity: 0.28;
+      }
+      .base {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 26px;
+        border-top: 2px solid var(--fg);
+        margin-top: 6px;
+        padding: 8px 6px 0;
+      }
+      .base div {
+        text-align: center;
+        font: 600 15px var(--mono);
+      }
+      .base small {
+        display: block;
+        color: var(--muted);
+        font: 500 12px var(--mono);
+      }
+
+      .check {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font: 600 15px var(--mono);
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: var(--surface);
+        border: 1.5px solid var(--ok);
+        color: var(--ok);
+      }
+      .check.bad {
+        border-color: var(--bad);
+        color: var(--bad);
+      }
+
+      /* Stepper */
+      .stepper {
+        display: grid;
+        grid-template-columns: 250px minmax(0, 1fr);
+        gap: 22px;
+      }
+      @media (max-width: 760px) {
+        .stepper {
+          grid-template-columns: 1fr;
+        }
+      }
+      .txlist {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 6px;
+      }
+      .txlist button {
+        width: 100%;
+        text-align: left;
+        font: 15px/1.35 var(--body);
+        color: var(--muted);
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 9px 12px;
+        cursor: pointer;
+      }
+      .txlist button .num {
+        font: 600 12px var(--mono);
+        margin-right: 6px;
+      }
+      .txlist button[aria-current='step'] {
+        color: var(--fg);
+        border-color: var(--fg);
+        box-shadow: 0 0 0 1px var(--fg);
+      }
+      .txlist button.done {
+        color: var(--fg);
+      }
+      .moved {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 14px 0 6px;
+        min-height: 34px;
+      }
+      .mv {
+        font: 600 13px var(--mono);
+        padding: 6px 10px;
+        border-radius: 8px;
+        border: 1.5px solid;
+      }
+      .mv.a {
+        color: var(--assets);
+        border-color: var(--assets);
+        background: var(--assets-soft);
+      }
+      .mv.l {
+        color: var(--liab);
+        border-color: var(--liab);
+        background: var(--liab-soft);
+      }
+      .mv.e {
+        color: var(--equity);
+        border-color: var(--equity);
+        background: var(--equity-soft);
+      }
+      .why {
+        font-size: 16px;
+        margin: 6px 0 12px;
+        min-height: 52px;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .btn {
+        font: 600 14px var(--body);
+        padding: 9px 16px;
+        border-radius: 999px;
+        cursor: pointer;
+        border: 1.5px solid var(--fg);
+        background: var(--fg);
+        color: var(--bg);
+      }
+      .btn.ghost {
+        background: transparent;
+        color: var(--fg);
+      }
+      .btn:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+      .btn:focus-visible,
+      button:focus-visible,
+      input:focus-visible,
+      tr:focus-visible,
+      [tabindex]:focus-visible {
+        outline: 3px solid var(--brand);
+        outline-offset: 2px;
+      }
+
+      /* Ledger table */
+      .tbl {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 15px;
+        background: var(--surface);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .tbl th {
+        font: 600 11.5px var(--mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        text-align: left;
+        padding: 10px 12px;
+        background: var(--sunk);
+        border-bottom: 1px solid var(--line);
+      }
+      .tbl td {
+        padding: 9px 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      .tbl .num {
+        text-align: right;
+        font-family: var(--mono);
+        font-variant-numeric: tabular-nums;
+      }
+      .tbl tr.on td {
+        background: color-mix(in srgb, var(--brand) 10%, var(--surface));
+      }
+      .tbl tr.sub td {
+        font-weight: 700;
+        background: var(--sunk);
+      }
+      .tbl tr.grp td {
+        font: 600 11.5px var(--mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        padding-top: 14px;
+      }
+      .scroll {
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+
+      /* Sandbox */
+      .sandbox {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 26px;
+      }
+      @media (max-width: 760px) {
+        .sandbox {
+          grid-template-columns: 1fr;
+        }
+      }
+      .slider {
+        margin-bottom: 14px;
+      }
+      .slider label {
+        display: flex;
+        justify-content: space-between;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .slider label span {
+        font-family: var(--mono);
+      }
+      .slider small {
+        display: block;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      input[type='range'] {
+        width: 100%;
+        accent-color: var(--fg);
+        height: 28px;
+      }
+      .liveeq {
+        font: 600 20px var(--mono);
+        text-align: center;
+        margin: 10px 0;
+      }
+
+      /* Case file */
+      .casehead {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px 18px;
+        padding: 16px 20px;
+        background: var(--ink);
+        color: var(--on-ink);
+        border-radius: 18px 18px 0 0;
+      }
+      .logo {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        flex: none;
+        background: #f6f3ec;
+        color: #1b1a17;
+        font: 700 11px/1.1 var(--mono);
+        text-align: center;
+        border: 2px dashed #8f8a7e;
+      }
+      .casehead .co {
+        font: 700 22px/1.1 var(--display);
+      }
+      .casehead .meta {
+        font: 12.5px var(--mono);
+        color: #b9b3a6;
+      }
+      .casehead .src {
+        margin-left: auto;
+        font: 600 12.5px var(--mono);
+        color: #1a1204;
+        background: #e8b04a;
+        padding: 7px 12px;
+        border-radius: 999px;
+        text-decoration: none;
+      }
+      .casebody {
+        border: 1px solid var(--line);
+        border-top: 0;
+        border-radius: 0 0 18px 18px;
+        padding: 20px;
+        background: var(--surface);
+      }
+      .explorer {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+        gap: 34px;
+      }
+      @media (max-width: 820px) {
+        .explorer {
+          grid-template-columns: 1fr;
+        }
+        .arrow {
+          display: none;
+        }
+      }
+      .explorer .tbl tr[data-k] {
+        cursor: pointer;
+      }
+      .arrow {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: visible;
+      }
+      .arrow path {
+        fill: none;
+        stroke: var(--fg);
+        stroke-width: 2;
+        stroke-dasharray: 5 4;
+      }
+      .twin {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        height: 430px;
+      }
+      .twin .stack {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .twin .sgm {
+        font-size: 11px;
+        border-radius: 4px;
+        margin: 0;
+      }
+      .twin-lbl {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        text-align: center;
+        font: 600 12px var(--mono);
+        color: var(--muted);
+        margin-top: 6px;
+      }
+      .explain {
+        margin-top: 14px;
+        min-height: 76px;
+        font-size: 15.5px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: var(--sunk);
+        border: 1px solid var(--line);
+      }
+      .explain b {
+        font-family: var(--mono);
+      }
+      .years {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 6px 0 14px;
+      }
+      .split {
+        display: flex;
+        height: 44px;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+      }
+      .split div {
+        display: flex;
+        align-items: center;
+        padding: 0 12px;
+        font: 600 13px var(--mono);
+        white-space: nowrap;
+        transition: flex-grow 0.5s;
+      }
+      .split .l {
+        background: var(--liab-soft);
+        color: var(--liab);
+      }
+      .split .e {
+        background: var(--equity-soft);
+        color: var(--equity);
+      }
+
+      /* Takeaways, myths, quiz */
+      .take {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 12px;
+      }
+      .take .card {
+        padding: 16px 18px;
+        font-size: 16px;
+      }
+      .take .card b {
+        display: block;
+        font: 600 13px var(--mono);
+        color: var(--brand);
+        margin-bottom: 4px;
+      }
+      .myths {
+        display: grid;
+        gap: 10px;
+      }
+      .myth {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+        font-size: 15.5px;
+      }
+      .myth div {
+        padding: 14px 16px;
+      }
+      .myth .no {
+        background: color-mix(in srgb, var(--bad) 7%, var(--surface));
+      }
+      .myth .no::before {
+        content: '✗ Myth';
+        display: block;
+        font: 600 12px var(--mono);
+        color: var(--bad);
+        margin-bottom: 4px;
+      }
+      .myth .yes {
+        background: color-mix(in srgb, var(--ok) 7%, var(--surface));
+      }
+      .myth .yes::before {
+        content: '✓ Fact';
+        display: block;
+        font: 600 12px var(--mono);
+        color: var(--ok);
+        margin-bottom: 4px;
+      }
+      @media (max-width: 640px) {
+        .myth {
+          grid-template-columns: 1fr;
+        }
+      }
+      .quiz fieldset {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 16px 18px;
+        margin: 0 0 12px;
+        background: var(--surface);
+      }
+      .quiz legend {
+        font-weight: 650;
+        padding: 0 6px;
+      }
+      .quiz label {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        padding: 8px 10px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+      .quiz label:hover {
+        background: var(--sunk);
+      }
+      .quiz label.right {
+        background: color-mix(in srgb, var(--ok) 12%, var(--surface));
+      }
+      .quiz label.wrong {
+        background: color-mix(in srgb, var(--bad) 12%, var(--surface));
+      }
+      .fb {
+        font-size: 15px;
+        margin: 6px 0 0;
+        min-height: 1em;
+      }
+      .score {
+        font: 600 15px var(--mono);
+      }
+      .fine {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="progress" id="progress"></div>
+
+    <!-- Prototype only: compare palettes and modes -->
+    <div class="proto" role="region" aria-label="Prototype controls">
+      <b>PROTOTYPE</b>
+      <span>Mode</span>
+      <span class="seg" id="mode">
+        <button type="button" data-v="light" aria-pressed="true">Light</button>
+        <button type="button" data-v="dark" aria-pressed="false">Dark</button>
+      </span>
+      <span>Background</span>
+      <span class="seg" id="palette">
+        <button type="button" data-v="warm" aria-pressed="true">Warm paper ★</button>
+        <button type="button" data-v="cool" aria-pressed="false">Cool grey</button>
+        <button type="button" data-v="navy" aria-pressed="false">Current navy</button>
+      </span>
+    </div>
+
+    <header class="wrap hero">
+      <div class="crumbs">
+        <a href="#">Home</a> / <a href="#">Financial Accounting</a> / Accounting equation
+      </div>
+      <div class="chips">
+        <span class="chip brand">Financial Accounting</span>
+        <span class="chip">Stage 1 · The system</span>
+        <span class="chip">8 min read</span>
+        <span class="chip">3 interactives</span>
+      </div>
+      <h1>Accounting equation</h1>
+      <p class="lede">
+        Everything a company has was paid for by someone. That is the whole equation.
+      </p>
+      <div class="eqstrip" aria-label="Assets equals liabilities plus equity">
+        <span class="tok a">Assets</span><span class="op">=</span>
+        <span class="tok l">Liabilities</span><span class="op">+</span>
+        <span class="tok e">Equity</span>
+      </div>
+    </header>
+
+    <div class="wrap grid">
+      <main>
+        <!-- 1. Definition -->
+        <section class="part" id="definition">
+          <h2><span class="n">1</span>Definition</h2>
+          <div class="card idea">
+            <p class="kicker">The one idea</p>
+            <p>
+              Everything a company has (its <b class="a">assets</b>) was paid for either by people
+              it owes (<b class="l">liabilities</b>) or by its owners (<b class="e">equity</b>).
+              Every transaction changes at least two items, so the two sides always stay equal.
+            </p>
+          </div>
+
+          <h3>Build it from first principles</h3>
+          <div class="blocks">
+            <div class="block">
+              <span class="k a">01 · WHAT IT HAS</span>
+              <h4>Assets</h4>
+              <p>
+                What the company controls and expects to benefit from: cash, stock, machines, money
+                customers owe it.
+              </p>
+            </div>
+            <div class="block">
+              <span class="k">02 · EVERY ASSET HAS A SOURCE</span>
+              <h4>Someone paid for it</h4>
+              <p>
+                Either someone lent the money or supplied goods on credit, or the owners provided
+                it.
+              </p>
+            </div>
+            <div class="block">
+              <span class="k l">03 · WHAT IT OWES</span>
+              <h4>Liabilities</h4>
+              <p>Bank loans, unpaid supplier bills, money customers paid in advance.</p>
+            </div>
+            <div class="block">
+              <span class="k e">04 · WHAT IS LEFT FOR OWNERS</span>
+              <h4>Equity</h4>
+              <p>
+                Assets minus liabilities. It grows with money owners put in and profit kept; it
+                falls with dividends and losses.
+              </p>
+            </div>
+          </div>
+
+          <h3>The formula</h3>
+          <div class="formula">
+            <span class="a">Assets</span> = <span class="l">Liabilities</span> +
+            <span class="e">Equity</span>
+            <small>Equity = Share capital + Retained earnings (profits kept)</small>
+          </div>
+        </section>
+
+        <!-- 2. Example -->
+        <section class="part" id="example">
+          <h2><span class="n">2</span>Example: your own finances</h2>
+          <p>
+            You own a scooter worth ₹80,000 and have ₹20,000 in the bank. You still owe ₹30,000 on
+            the scooter loan. What is truly yours is what is left: ₹70,000.
+          </p>
+          <div class="worksheet">
+            <div class="ws-head">
+              <h3>Your balance sheet</h3>
+              <button class="btn ghost" type="button" id="repay" aria-pressed="false">
+                Repay ₹10,000 of the loan
+              </button>
+            </div>
+            <div class="balance" style="height: 200px" id="miniChart"></div>
+            <div class="base" id="miniBase"></div>
+            <p class="why" id="miniWhy" aria-live="polite" style="margin-top: 12px">
+              ₹1,00,000 = ₹30,000 + ₹70,000. Press the button to repay part of the loan.
+            </p>
+          </div>
+        </section>
+
+        <!-- 3. Numerical example -->
+        <section class="part" id="numerical-example">
+          <h2><span class="n">3</span>Numerical example: six transactions</h2>
+          <p class="fine">
+            A made-up business, chosen so every step can be checked with a calculator.
+          </p>
+
+          <div class="worksheet">
+            <div class="ws-head">
+              <h3>Interactive 1 · Step through the books</h3>
+              <span class="tag">Use ← → keys or the buttons</span>
+            </div>
+            <div class="stepper">
+              <ol class="txlist" id="txlist"></ol>
+              <div>
+                <div class="balance" id="stepChart"></div>
+                <div class="base" id="stepBase"></div>
+                <div class="moved" id="moved" aria-hidden="true"></div>
+                <p class="why" id="why" aria-live="polite"></p>
+                <div class="controls">
+                  <span class="check" id="check" aria-live="polite"></span>
+                  <span>
+                    <button class="btn ghost" type="button" id="prev">← Back</button>
+                    <button class="btn" type="button" id="next">Next step →</button>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h3>The full ledger</h3>
+          <div class="scroll">
+            <table class="tbl" id="ledger">
+              <thead>
+                <tr>
+                  <th>Transaction</th>
+                  <th class="num">Assets</th>
+                  <th class="num">Liabilities</th>
+                  <th class="num">Equity</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <div class="worksheet" style="margin-top: 26px">
+            <div class="ws-head">
+              <h3>Interactive 2 · Try to break the equation</h3>
+              <button class="btn ghost" type="button" id="sbReset">Reset</button>
+            </div>
+            <div class="sandbox">
+              <div id="sliders"></div>
+              <div>
+                <div class="balance" id="sbChart" style="height: 250px"></div>
+                <div class="base" id="sbBase"></div>
+                <p class="liveeq" id="sbEq" aria-live="polite"></p>
+                <div class="moved" id="sbMoved"></div>
+                <p class="why" id="sbWhy"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lesson">
+            <p class="kicker">The test</p>
+            <p>
+              For every transaction, name the two (or more) things that change. If only one item
+              changes, something has been missed.
+            </p>
+          </div>
+        </section>
+
+        <!-- 4. Real company -->
+        <section class="part" id="real-company">
+          <h2><span class="n">4</span>Real company: Apple</h2>
+          <p>
+            Apple’s balance sheet obeys the same equation, to the last million dollars. Tap or hover
+            over any line to see where it sits.
+          </p>
+          <div class="casehead">
+            <div class="logo" aria-label="Company logo placeholder">LOGO<br />slot</div>
+            <div>
+              <div class="co">Apple Inc.</div>
+              <div class="meta">
+                NASDAQ: AAPL · Form 10-K · balance sheet at 28 Sep 2024 · $ millions
+              </div>
+            </div>
+            <a
+              class="src"
+              href="https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Source: SEC filing ↗</a
+            >
+          </div>
+          <div class="casebody">
+            <p class="kicker">Interactive 3 · Balance sheet explorer</p>
+            <div class="explorer" id="explorer">
+              <div class="scroll">
+                <table class="tbl" id="apple">
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div>
+                <div class="twin" id="twin"></div>
+                <div class="twin-lbl">
+                  <span class="a">Assets 364,980</span
+                  ><span
+                    ><span class="l">Liabilities</span> +
+                    <span class="e">Equity</span> 364,980</span
+                  >
+                </div>
+              </div>
+              <svg class="arrow" id="arrow" aria-hidden="true">
+                <defs>
+                  <marker
+                    id="head"
+                    markerWidth="8"
+                    markerHeight="8"
+                    refX="6"
+                    refY="4"
+                    orient="auto"
+                  >
+                    <path d="M0,0 L8,4 L0,8" style="stroke-dasharray: none" />
+                  </marker>
+                </defs>
+                <path id="arrowPath" d="" marker-end="url(#head)" />
+              </svg>
+            </div>
+            <div class="explain" id="explain" aria-live="polite">
+              Pick a line in the table. <b>308,030 + 56,950 = 364,980</b>: the two sides agree
+              exactly.
+            </div>
+
+            <h3>Who funds Apple? Three years</h3>
+            <div class="years" id="years"></div>
+            <div class="split" id="split" aria-live="polite"></div>
+            <p class="fine" id="yearNote"></p>
+
+            <div class="lesson">
+              <p class="kicker">The lesson</p>
+              <p>
+                The equation holds for a company worth trillions just as for a corner shop. The
+                split between liabilities and equity tells you who is funding the business. At
+                Apple, equity is small because it has bought back many of its own shares (our
+                reading), so lenders and suppliers fund most of the assets.
+              </p>
+            </div>
+            <p class="fine">
+              Sources: Apple Form 10-K for fiscal 2024, 2025 and 2026, consolidated balance sheets.
+              “Other” lines and liabilities for 2025 and 2026 are our calculation (totals minus the
+              lines shown).
+            </p>
+          </div>
+        </section>
+
+        <!-- 5. Key takeaways -->
+        <section class="part" id="key-takeaways">
+          <h2><span class="n">5</span>Key takeaways</h2>
+          <div class="take">
+            <div class="card">
+              <b>01</b><span class="a">Assets</span> = <span class="l">Liabilities</span> +
+              <span class="e">Equity</span>, always.
+            </div>
+            <div class="card"><b>02</b>Liabilities and equity show who paid for the assets.</div>
+            <div class="card">
+              <b>03</b>Equity is what is left for owners after everything owed is paid.
+            </div>
+            <div class="card"><b>04</b>Profit raises equity; dividends and losses lower it.</div>
+            <div class="card">
+              <b>05</b>Every transaction changes at least two items and keeps the balance.
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Common mistakes -->
+        <section class="part" id="common-mistakes">
+          <h2><span class="n">6</span>Common mistakes</h2>
+          <div class="myths">
+            <div class="myth">
+              <div class="no">Equity is a pile of cash the company holds.</div>
+              <div class="yes">
+                Equity is a claim: the share of the assets that belongs to owners. The cash is
+                counted in assets.
+              </div>
+            </div>
+            <div class="myth">
+              <div class="no">Buying a machine for cash increases total assets.</div>
+              <div class="yes">
+                It swaps one asset for another. Cash falls by exactly what the machine adds.
+              </div>
+            </div>
+            <div class="myth">
+              <div class="no">Buying on credit has no effect until you pay.</div>
+              <div class="yes">
+                It adds stock (an asset) and an amount owed (a liability) on the day you buy.
+              </div>
+            </div>
+            <div class="myth">
+              <div class="no">Profit is cash.</div>
+              <div class="yes">
+                Profit increases equity. The matching asset may be cash, or money customers still
+                owe.
+              </div>
+            </div>
+            <div class="myth">
+              <div class="no">Equity equals what the shares are worth on the stock market.</div>
+              <div class="yes">
+                Book equity comes from the accounts. Market value can be many times larger, or
+                smaller.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Check yourself -->
+        <section class="part quiz" id="check-yourself">
+          <h2><span class="n">✓</span>Check yourself</h2>
+          <form id="quiz"></form>
+          <p class="score" id="score" aria-live="polite"></p>
+        </section>
+      </main>
+
+      <aside>
+        <nav class="toc" aria-label="On this page">
+          <p>ON THIS PAGE</p>
+          <a href="#definition">1. Definition</a>
+          <a href="#example">2. Example</a>
+          <a href="#numerical-example">3. Numerical example</a>
+          <a href="#real-company">4. Real company: Apple</a>
+          <a href="#key-takeaways">5. Key takeaways</a>
+          <a href="#common-mistakes">6. Common mistakes</a>
+          <a href="#check-yourself">Check yourself</a>
+        </nav>
+        <div class="help">
+          <b>Still stuck?</b>Amit can walk you through it 1:1 with your own practice problem.
+        </div>
+      </aside>
+    </div>
+
+    <script>
+      const $ = (s, r = document) => r.querySelector(s);
+      const fmt = (n) => n.toLocaleString('en-US');
+      const sum = (o) => Object.values(o).reduce((a, b) => a + b, 0);
+
+      /* ---------- Prototype controls ---------- */
+      function seg(id, attr) {
+        $(id).addEventListener('click', (ev) => {
+          const b = ev.target.closest('button');
+          if (!b) return;
+          document.documentElement.setAttribute(attr, b.dataset.v);
+          $(id)
+            .querySelectorAll('button')
+            .forEach((x) => x.setAttribute('aria-pressed', x === b));
+        });
+      }
+      seg('#mode', 'data-theme');
+      seg('#palette', 'data-palette');
+
+      /* ---------- Shared: two stacked columns ---------- */
+      // parts: [{k, label, v, cls}] for each side; max = scale top
+      function drawBalance(chart, base, left, right, max, flashKeys = []) {
+        [left, right].forEach((parts, i) => {
+          let col = chart.children[i];
+          if (!col) {
+            col = document.createElement('div');
+            col.className = 'col';
+            col.innerHTML = '<div class="stack"></div>';
+            chart.appendChild(col);
+          }
+          const stack = col.firstChild;
+          const total = parts.reduce((a, p) => a + p.v, 0);
+          stack.style.height = (total / max) * 100 + '%';
+          parts.forEach((p) => {
+            let s = stack.querySelector(`[data-k="${p.k}"]`);
+            if (!s) {
+              s = document.createElement('div');
+              s.dataset.k = p.k;
+              s.className = 'sgm ' + p.cls;
+              stack.appendChild(s);
+            }
+            s.style.flexGrow = p.v;
+            s.style.flexBasis = '0';
+            s.style.display = p.v > 0 ? 'flex' : 'none';
+            s.textContent = p.v > 0 ? `${p.label} ${fmt(p.v)}` : '';
+            s.classList.toggle('flash', flashKeys.includes(p.k));
+          });
+        });
+        const L = left.reduce((a, p) => a + p.v, 0);
+        const R = right.reduce((a, p) => a + p.v, 0);
+        base.innerHTML = `<div class="a">${fmt(L)}<small>Assets</small></div><div>${fmt(R)}<small><span class="l">Liabilities</span> + <span class="e">Equity</span></small></div>`;
+        return [L, R];
+      }
+
+      /* ---------- 2. Example: scooter ---------- */
+      let repaid = false;
+      function drawMini() {
+        const bank = repaid ? 10000 : 20000,
+          loan = repaid ? 20000 : 30000;
+        drawBalance(
+          $('#miniChart'),
+          $('#miniBase'),
+          [
+            { k: 'sc', label: 'Scooter', v: 80000, cls: 'a' },
+            { k: 'bk', label: 'Bank', v: bank, cls: 'a' },
+          ],
+          [
+            { k: 'ln', label: 'Loan', v: loan, cls: 'l' },
+            { k: 'eq', label: 'Yours', v: 70000, cls: 'e' },
+          ],
+          100000,
+          repaid ? ['bk', 'ln'] : [],
+        );
+        $('#miniWhy').textContent = repaid
+          ? 'Assets and liabilities both fell by ₹10,000: ₹90,000 = ₹20,000 + ₹70,000. What is yours did not change.'
+          : '₹1,00,000 = ₹30,000 + ₹70,000. Press the button to repay part of the loan.';
+        $('#repay').textContent = repaid ? 'Undo' : 'Repay ₹10,000 of the loan';
+        $('#repay').setAttribute('aria-pressed', repaid);
+      }
+      $('#repay').addEventListener('click', () => {
+        repaid = !repaid;
+        drawMini();
+      });
+      drawMini();
+
+      /* ---------- 3. Stepper ---------- */
+      const STEPS = [
+        {
+          t: 'Start: nothing yet',
+          s: { cash: 0, mach: 0, stock: 0, bank: 0, supp: 0, cap: 0, re: 0 },
+          mv: [],
+          why: 'An empty business. Both sides are zero.',
+        },
+        {
+          t: 'Owners put in 60 cash',
+          s: { cash: 60, mach: 0, stock: 0, bank: 0, supp: 0, cap: 60, re: 0 },
+          mv: [
+            ['a', 'Cash +60'],
+            ['e', 'Share capital +60'],
+          ],
+          why: 'Owners provide cash, so an asset and equity rise together.',
+        },
+        {
+          t: 'Borrow 40 from a bank',
+          s: { cash: 100, mach: 0, stock: 0, bank: 40, supp: 0, cap: 60, re: 0 },
+          mv: [
+            ['a', 'Cash +40'],
+            ['l', 'Bank loan +40'],
+          ],
+          why: 'Borrowing adds cash and an amount owed. Both sides rise by 40.',
+        },
+        {
+          t: 'Buy a machine for 30 cash',
+          s: { cash: 70, mach: 30, stock: 0, bank: 40, supp: 0, cap: 60, re: 0 },
+          mv: [
+            ['a', 'Cash −30'],
+            ['a', 'Machine +30'],
+          ],
+          why: 'One asset is swapped for another. Total assets stay at 100; the right side does not move.',
+        },
+        {
+          t: 'Buy stock for 20 on credit',
+          s: { cash: 70, mach: 30, stock: 20, bank: 40, supp: 20, cap: 60, re: 0 },
+          mv: [
+            ['a', 'Stock +20'],
+            ['l', 'Owed to supplier +20'],
+          ],
+          why: 'Stock (goods to sell, called inventory) arrives before it is paid for, so a liability appears.',
+        },
+        {
+          t: 'Sell stock that cost 10 for 22 cash',
+          s: { cash: 92, mach: 30, stock: 10, bank: 40, supp: 20, cap: 60, re: 12 },
+          mv: [
+            ['a', 'Cash +22'],
+            ['a', 'Stock −10'],
+            ['e', 'Profit kept +12'],
+          ],
+          why: 'Assets rise by 22 − 10 = 12. That profit belongs to the owners, so equity rises by 12 too.',
+        },
+        {
+          t: 'Pay the supplier 12',
+          s: { cash: 80, mach: 30, stock: 10, bank: 40, supp: 8, cap: 60, re: 12 },
+          mv: [
+            ['a', 'Cash −12'],
+            ['l', 'Owed to supplier −12'],
+          ],
+          why: 'Paying a bill lowers cash and the amount owed by the same 12.',
+        },
+      ];
+      const FLASH = [
+        [],
+        ['cash', 'cap'],
+        ['cash', 'bank'],
+        ['cash', 'mach'],
+        ['stock', 'supp'],
+        ['cash', 'stock', 're'],
+        ['cash', 'supp'],
+      ];
+      let step = 0;
+      const list = $('#txlist');
+      STEPS.forEach((st, i) => {
+        if (!i) return;
+        const li = document.createElement('li');
+        li.innerHTML = `<button type="button" data-i="${i}"><span class="num">${i}</span>${st.t}</button>`;
+        list.appendChild(li);
+      });
+      list.addEventListener('click', (e) => {
+        const b = e.target.closest('button');
+        if (b) go(+b.dataset.i);
+      });
+      const ledger = $('#ledger tbody');
+      STEPS.slice(1).forEach((st, i) => {
+        const s = st.s,
+          A = s.cash + s.mach + s.stock,
+          L = s.bank + s.supp,
+          E = s.cap + s.re;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${i + 1}. ${st.t}</td><td class="num a">${A}</td><td class="num l">${L}</td><td class="num e">${E}</td>`;
+        ledger.appendChild(tr);
+      });
+      function go(i) {
+        step = Math.max(0, Math.min(STEPS.length - 1, i));
+        const st = STEPS[step],
+          s = st.s;
+        const [A, R] = drawBalance(
+          $('#stepChart'),
+          $('#stepBase'),
+          [
+            { k: 'cash', label: 'Cash', v: s.cash, cls: 'a' },
+            { k: 'mach', label: 'Machine', v: s.mach, cls: 'a' },
+            { k: 'stock', label: 'Stock', v: s.stock, cls: 'a' },
+          ],
+          [
+            { k: 'bank', label: 'Bank', v: s.bank, cls: 'l' },
+            { k: 'supp', label: 'Supplier', v: s.supp, cls: 'l' },
+            { k: 'cap', label: 'Capital', v: s.cap, cls: 'e' },
+            { k: 're', label: 'Profit', v: s.re, cls: 'e' },
+          ],
+          140,
+          FLASH[step],
+        );
+        const L = s.bank + s.supp,
+          E = s.cap + s.re;
+        $('#moved').innerHTML = st.mv.map(([c, t]) => `<span class="mv ${c}">${t}</span>`).join('');
+        $('#why').innerHTML = `<b>Step ${step}.</b> ${st.why}`;
+        $('#check').textContent = `${A} = ${L} + ${E}  ✓ balanced`;
+        list.querySelectorAll('button').forEach((b) => {
+          const n = +b.dataset.i;
+          b.toggleAttribute('aria-current', n === step);
+          if (n === step) b.setAttribute('aria-current', 'step');
+          b.classList.toggle('done', n < step);
+        });
+        ledger.querySelectorAll('tr').forEach((tr, n) => tr.classList.toggle('on', n + 1 === step));
+        $('#prev').disabled = step === 0;
+        $('#next').textContent = step === STEPS.length - 1 ? 'Start again ↺' : 'Next step →';
+      }
+      $('#prev').addEventListener('click', () => go(step - 1));
+      $('#next').addEventListener('click', () => go(step === STEPS.length - 1 ? 0 : step + 1));
+      $('#numerical-example').addEventListener('keydown', (e) => {
+        if (e.target.matches('input')) return;
+        if (e.key === 'ArrowRight') go(step + 1);
+        if (e.key === 'ArrowLeft') go(step - 1);
+      });
+      go(0);
+
+      /* ---------- 3b. Sandbox ---------- */
+      const SL = [
+        {
+          k: 'inv',
+          label: 'Owners put in cash',
+          hint: 'Cash ↑ and share capital ↑',
+          min: 0,
+          max: 100,
+          v: 60,
+        },
+        {
+          k: 'loan',
+          label: 'Borrow from the bank',
+          hint: 'Cash ↑ and bank loan ↑',
+          min: 0,
+          max: 100,
+          v: 40,
+        },
+        {
+          k: 'mach',
+          label: 'Buy machines with cash',
+          hint: 'Cash ↓ and machines ↑ (total assets unchanged)',
+          min: 0,
+          max: 200,
+          v: 30,
+        },
+        {
+          k: 'stock',
+          label: 'Buy stock on credit',
+          hint: 'Stock ↑ and owed to supplier ↑',
+          min: 0,
+          max: 60,
+          v: 20,
+        },
+        {
+          k: 'profit',
+          label: 'Profit from sales, received in cash',
+          hint: 'Cash ↑ and profit kept ↑',
+          min: 0,
+          max: 40,
+          v: 0,
+        },
+      ];
+      const sb = {};
+      const box = $('#sliders');
+      SL.forEach((d) => {
+        sb[d.k] = d.v;
+        const w = document.createElement('div');
+        w.className = 'slider';
+        w.innerHTML = `<label for="s-${d.k}">${d.label}<span id="o-${d.k}">${d.v}</span></label><input type="range" id="s-${d.k}" min="${d.min}" max="${d.max}" value="${d.v}" step="1" /><small>${d.hint}</small>`;
+        box.appendChild(w);
+      });
+      const PAIR = {
+        inv: (d) => [
+          ['a', `Cash ${d}`],
+          ['e', `Share capital ${d}`],
+        ],
+        loan: (d) => [
+          ['a', `Cash ${d}`],
+          ['l', `Bank loan ${d}`],
+        ],
+        mach: (d) => [
+          ['a', `Cash ${neg(d)}`],
+          ['a', `Machines ${d}`],
+        ],
+        stock: (d) => [
+          ['a', `Stock ${d}`],
+          ['l', `Owed to supplier ${d}`],
+        ],
+        profit: (d) => [
+          ['a', `Cash ${d}`],
+          ['e', `Profit kept ${d}`],
+        ],
+      };
+      const sgn = (n) => (n > 0 ? '+' + n : '' + n);
+      const neg = (d) => sgn(-parseInt(d, 10));
+      function drawSandbox(changed, delta) {
+        const maxMach = sb.inv + sb.loan + sb.profit;
+        const m = $('#s-mach');
+        m.max = maxMach;
+        if (sb.mach > maxMach) {
+          sb.mach = maxMach;
+          m.value = maxMach;
+        }
+        $('#o-mach').textContent = sb.mach;
+        const cash = sb.inv + sb.loan + sb.profit - sb.mach;
+        const [A, R] = drawBalance(
+          $('#sbChart'),
+          $('#sbBase'),
+          [
+            { k: 'c', label: 'Cash', v: cash, cls: 'a' },
+            { k: 'm', label: 'Machines', v: sb.mach, cls: 'a' },
+            { k: 's', label: 'Stock', v: sb.stock, cls: 'a' },
+          ],
+          [
+            { k: 'b', label: 'Bank', v: sb.loan, cls: 'l' },
+            { k: 'su', label: 'Supplier', v: sb.stock, cls: 'l' },
+            { k: 'ca', label: 'Capital', v: sb.inv, cls: 'e' },
+            { k: 'p', label: 'Profit', v: sb.profit, cls: 'e' },
+          ],
+          300,
+        );
+        const L = sb.loan + sb.stock,
+          E = sb.inv + sb.profit;
+        $('#sbEq').innerHTML =
+          `<span class="a">${A}</span> = <span class="l">${L}</span> + <span class="e">${E}</span> ✓`;
+        if (changed && delta) {
+          $('#sbMoved').innerHTML = PAIR[changed](sgn(delta))
+            .map(([c, t]) => `<span class="mv ${c}">${t}</span>`)
+            .join('');
+          $('#sbWhy').textContent =
+            changed === 'mach'
+              ? 'Two assets moved in opposite directions, so the total did not change. The equation still balances.'
+              : 'One change on each side, by the same amount. The equation still balances.';
+        } else if (!changed) {
+          $('#sbMoved').innerHTML = '';
+          $('#sbWhy').textContent =
+            'Move any slider. However hard you try, the two sides stay equal.';
+        }
+      }
+      SL.forEach((d) => {
+        $('#s-' + d.k).addEventListener('input', (e) => {
+          const v = +e.target.value,
+            delta = v - sb[d.k];
+          sb[d.k] = v;
+          $('#o-' + d.k).textContent = v;
+          drawSandbox(d.k, delta);
+        });
+      });
+      $('#sbReset').addEventListener('click', () => {
+        SL.forEach((d) => {
+          sb[d.k] = d.v;
+          $('#s-' + d.k).value = d.v;
+          $('#o-' + d.k).textContent = d.v;
+        });
+        drawSandbox();
+      });
+      drawSandbox();
+
+      /* ---------- 4. Apple explorer ---------- */
+      const APPLE = [
+        ['g', 'Current assets'],
+        [
+          'cash',
+          'a',
+          'Cash and cash equivalents',
+          29943,
+          'Money in the bank and very short-term deposits.',
+        ],
+        [
+          'msc',
+          'a',
+          'Marketable securities (current)',
+          35228,
+          'Investments Apple can sell within a year.',
+        ],
+        [
+          'ar',
+          'a',
+          'Accounts receivable',
+          33410,
+          'Money customers owe Apple for goods already delivered.',
+        ],
+        [
+          'oca',
+          'a',
+          'Other current assets*',
+          54406,
+          'Inventories, money owed by suppliers and other short-term items (our calculation: the rest of current assets, 152,987).',
+        ],
+        ['g', 'Non-current assets'],
+        [
+          'msn',
+          'a',
+          'Marketable securities (non-current)',
+          91479,
+          'Investments held for more than a year: Apple’s largest single asset line.',
+        ],
+        [
+          'ppe',
+          'a',
+          'Property, plant and equipment',
+          45680,
+          'Land, buildings, machinery and equipment, after depreciation.',
+        ],
+        [
+          'ona',
+          'a',
+          'Other non-current assets*',
+          74834,
+          'Other long-term assets (our calculation: the rest of non-current assets, 211,993).',
+        ],
+        ['s', 'Total assets', 364980],
+        ['g', 'Current liabilities'],
+        [
+          'ap',
+          'l',
+          'Accounts payable',
+          68960,
+          'Money Apple owes suppliers for parts and goods it has received.',
+        ],
+        [
+          'cp',
+          'l',
+          'Commercial paper',
+          9967,
+          'Short-term borrowing, usually repaid within months.',
+        ],
+        ['tdc', 'l', 'Term debt (current)', 10912, 'Bonds that fall due within the next year.'],
+        [
+          'dr',
+          'l',
+          'Deferred revenue',
+          8249,
+          'Cash received for things not yet delivered, such as services.',
+        ],
+        [
+          'ocl',
+          'l',
+          'Other current liabilities*',
+          78304,
+          'Other short-term amounts owed (our calculation: the rest of current liabilities, 176,392).',
+        ],
+        ['g', 'Non-current liabilities'],
+        [
+          'tdn',
+          'l',
+          'Term debt (non-current)',
+          85750,
+          'Bonds that fall due after more than a year.',
+        ],
+        [
+          'onl',
+          'l',
+          'Other non-current liabilities*',
+          45888,
+          'Other long-term amounts owed (our calculation: the rest of non-current liabilities, 131,638).',
+        ],
+        ['s', 'Total liabilities', 308030],
+        ['g', 'Shareholders’ equity'],
+        [
+          'eq',
+          'e',
+          'Total shareholders’ equity',
+          56950,
+          'What is left for shareholders: about 16% of assets (our calculation). Small because Apple has bought back many of its own shares (our reading).',
+        ],
+        ['s', 'Liabilities + equity', 364980],
+      ];
+      const tb = $('#apple tbody');
+      const twin = $('#twin');
+      const sides = { a: document.createElement('div'), r: document.createElement('div') };
+      sides.a.className = sides.r.className = 'stack';
+      twin.append(sides.a, sides.r);
+      const short = {
+        cash: 'Cash',
+        msc: 'Mkt sec.',
+        ar: 'Receiv.',
+        oca: 'Other',
+        msn: 'Mkt sec. (long)',
+        ppe: 'PP&E',
+        ona: 'Other',
+        ap: 'Payables',
+        cp: 'CP',
+        tdc: 'Debt',
+        dr: 'Def. rev.',
+        ocl: 'Other',
+        tdn: 'Long-term debt',
+        onl: 'Other',
+        eq: 'Equity',
+      };
+      APPLE.forEach((r) => {
+        const tr = document.createElement('tr');
+        if (r[0] === 'g') {
+          tr.className = 'grp';
+          tr.innerHTML = `<td colspan="2">${r[1]}</td>`;
+        } else if (r[0] === 's') {
+          tr.className = 'sub';
+          tr.innerHTML = `<td>${r[1]}</td><td class="num">${fmt(r[2])}</td>`;
+        } else {
+          const [k, c, name, v] = r;
+          tr.dataset.k = k;
+          tr.tabIndex = 0;
+          tr.innerHTML = `<td><span class="${c}">■</span> ${name}</td><td class="num">${fmt(v)}</td>`;
+          const s = document.createElement('div');
+          s.className = 'sgm ' + c;
+          s.dataset.k = k;
+          s.style.flex = `${v} 1 0`;
+          s.textContent = v > 20000 ? short[k] : '';
+          (c === 'a' ? sides.a : sides.r).appendChild(s);
+        }
+        tb.appendChild(tr);
+      });
+      function pick(k) {
+        const row = APPLE.find((r) => r[0] === k);
+        tb.querySelectorAll('tr[data-k]').forEach((tr) =>
+          tr.classList.toggle('on', tr.dataset.k === k),
+        );
+        twin.querySelectorAll('.sgm').forEach((s) => {
+          s.classList.toggle('dim', s.dataset.k !== k);
+          s.classList.toggle('flash', s.dataset.k === k);
+        });
+        const side = row[1] === 'a' ? 'assets' : 'liabilities + equity';
+        const pct = ((row[3] / 364980) * 100).toFixed(1);
+        $('#explain').innerHTML =
+          `<b>${row[2].replace('*', '')}: ${fmt(row[3])}</b> · ${pct}% of ${side}.<br />${row[4]}`;
+        drawArrow(k);
+      }
+      function drawArrow(k) {
+        const ex = $('#explorer').getBoundingClientRect();
+        const tr = tb.querySelector(`tr[data-k="${k}"]`).getBoundingClientRect();
+        const sg = twin.querySelector(`.sgm[data-k="${k}"]`).getBoundingClientRect();
+        const x1 = tr.right - ex.left + 4,
+          y1 = tr.top + tr.height / 2 - ex.top;
+        const x2 = sg.left - ex.left - 6,
+          y2 = sg.top + sg.height / 2 - ex.top;
+        const mx = (x1 + x2) / 2;
+        $('#arrowPath').setAttribute('d', `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`);
+      }
+      tb.addEventListener('mouseover', (e) => {
+        const tr = e.target.closest('tr[data-k]');
+        if (tr) pick(tr.dataset.k);
+      });
+      tb.addEventListener('focusin', (e) => {
+        const tr = e.target.closest('tr[data-k]');
+        if (tr) pick(tr.dataset.k);
+      });
+      tb.addEventListener('click', (e) => {
+        const tr = e.target.closest('tr[data-k]');
+        if (tr) pick(tr.dataset.k);
+      });
+      twin.addEventListener('click', (e) => {
+        const s = e.target.closest('.sgm');
+        if (s) pick(s.dataset.k);
+      });
+      window.addEventListener('resize', () => {
+        const on = tb.querySelector('tr.on');
+        if (on) drawArrow(on.dataset.k);
+      });
+
+      const YEARS = [
+        { y: 'FY2024', a: 364980, e: 56950, d: '28 Sep 2024' },
+        { y: 'FY2025', a: 359241, e: 73733, d: '27 Sep 2025' },
+        { y: 'FY2026', a: 404548, e: 112093, d: '26 Sep 2026' },
+      ];
+      YEARS.forEach((Y, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn ghost';
+        b.textContent = Y.y;
+        b.addEventListener('click', () => year(i));
+        $('#years').appendChild(b);
+      });
+      function year(i) {
+        const Y = YEARS[i],
+          L = Y.a - Y.e;
+        const pe = ((Y.e / Y.a) * 100).toFixed(1),
+          pl = (100 - pe).toFixed(1);
+        $('#split').innerHTML =
+          `<div class="l" style="flex-grow:${L}">Liabilities ${fmt(L)} · ${pl}%</div><div class="e" style="flex-grow:${Y.e}">Equity ${fmt(Y.e)} · ${pe}%</div>`;
+        $('#years')
+          .querySelectorAll('button')
+          .forEach((b, n) => {
+            b.classList.toggle('ghost', n !== i);
+            b.setAttribute('aria-pressed', n === i);
+          });
+        $('#yearNote').textContent =
+          `Balance sheet at ${Y.d}. Total assets ${fmt(Y.a)} = ${fmt(L)} + ${fmt(Y.e)}. Liabilities are our calculation (assets minus equity).`;
+      }
+      year(0);
+
+      /* ---------- Quiz ---------- */
+      const Q = [
+        {
+          q: 'A company buys a ₹5 lakh van with a bank loan. What happens?',
+          o: [
+            'Assets +5, Liabilities +5',
+            'Assets +5, Equity +5',
+            'Nothing until the loan is repaid',
+          ],
+          a: 0,
+          x: 'The van is a new asset and the loan is a new amount owed. Both sides rise by 5.',
+        },
+        {
+          q: 'The company pays a ₹2 lakh dividend in cash. What happens?',
+          o: ['Assets −2, Liabilities −2', 'Assets −2, Equity −2', 'Equity −2 only'],
+          a: 1,
+          x: 'Cash leaves (assets fall) and profit kept for owners falls (equity falls).',
+        },
+        {
+          q: 'Apple’s equity is only about 16% of its assets. What does that tell you?',
+          o: [
+            'Apple is close to going bust',
+            'Lenders and suppliers fund most of its assets',
+            'The equation does not hold for Apple',
+          ],
+          a: 1,
+          x: 'The split shows who funds the business. Apple’s small equity mostly reflects share buybacks (our reading), not losses.',
+        },
+      ];
+      const form = $('#quiz');
+      let right = 0,
+        answered = 0;
+      Q.forEach((it, i) => {
+        const fs = document.createElement('fieldset');
+        fs.innerHTML =
+          `<legend>${i + 1}. ${it.q}</legend>` +
+          it.o
+            .map((o, j) => `<label><input type="radio" name="q${i}" value="${j}" /> ${o}</label>`)
+            .join('') +
+          `<p class="fb" aria-live="polite"></p>`;
+        fs.addEventListener('change', (e) => {
+          if (fs.dataset.done) return;
+          fs.dataset.done = '1';
+          const j = +e.target.value,
+            ok = j === it.a;
+          answered++;
+          if (ok) right++;
+          fs.querySelectorAll('label').forEach((l, n) => {
+            if (n === it.a) l.classList.add('right');
+            else if (n === j) l.classList.add('wrong');
+          });
+          fs.querySelector('.fb').innerHTML =
+            `<b style="color:var(${ok ? '--ok' : '--bad'})">${ok ? 'Correct.' : 'Not quite.'}</b> ${it.x}`;
+          $('#score').textContent = answered === Q.length ? `You got ${right} of ${Q.length}.` : '';
+        });
+        form.appendChild(fs);
+      });
+
+      /* ---------- Reading progress and table of contents ---------- */
+      const links = [...document.querySelectorAll('.toc a')];
+      const io = new IntersectionObserver(
+        (es) => {
+          es.forEach((en) => {
+            if (en.isIntersecting)
+              links.forEach((a) =>
+                a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id),
+              );
+          });
+        },
+        { rootMargin: '-30% 0px -60% 0px' },
+      );
+      document.querySelectorAll('section.part').forEach((s) => io.observe(s));
+      window.addEventListener('scroll', () => {
+        const h = document.documentElement;
+        $('#progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100 + '%';
+      });
+    </script>
+  </body>
+</html>

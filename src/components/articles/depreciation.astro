@@ -1,0 +1,233 @@
+---
+/** Body of the depreciation article. */
+import Viz from '../Viz.astro';
+---
+
+<Viz name="depreciation" area="acc" />
+<p class="fine">
+  A machine costing 100, with no value left after 5 years, is expensed at 20 a year; its book value
+  falls from 100 to 0.
+</p>
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    Depreciation spreads the cost of a long-lived asset, such as a machine or a building, over the
+    years it is used. Each year part of the cost becomes an expense, and the asset’s book value
+    (cost minus accumulated depreciation) falls. The pattern depends on the asset’s cost, its
+    estimated useful life, its residual value and the method chosen.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>A machine helps earn revenue for years</b>, so charging its whole cost in the year of
+    purchase would make that year look terrible and later years too good.
+  </li>
+  <li>
+    <b>So spread the cost over its useful life</b>, matching the cost to the revenue it helps earn.
+  </li>
+  <li>
+    <b>Only the part you will use up counts.</b> Subtract the residual value: what you expect to
+    sell it for at the end.
+  </li>
+  <li>
+    <b>Choose a pattern that fits how it wears out.</b> Straight-line charges the same each year; a
+    reducing-balance method charges more in the early years.
+  </li>
+  <li>
+    <b>Depreciation is not cash.</b> The cash left when the machine was bought; depreciation only
+    decides which years show the cost.
+  </li>
+  <li>
+    <b>The estimates are judgements</b> and can be changed. A longer useful life means less
+    depreciation each year, and higher profit. Under IAS 16 the useful life and residual value must
+    be reviewed at least every year.
+  </li>
+  <li>
+    <b>Start and parts.</b> Depreciation starts when the asset is ready for use, and significant
+    parts with different lives, such as an aircraft’s engines and its body, are depreciated
+    separately.
+  </li>
+</ol>
+<h3 id="formula">The formulas</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Straight-line depreciation = (Cost − Residual value) ÷ Useful life
+  <br />
+  Reducing balance = Book value at the start of the year × Rate
+  <br />
+  Book value = Cost − Accumulated depreciation
+</section>
+
+<h2 id="example">2. Example: a delivery bike</h2>
+<p>
+  A courier buys a ₹60,000 bike and expects to ride it for three years, then sell it for ₹15,000. It
+  will use up ₹45,000 of value, ₹15,000 a year. Charging ₹60,000 in the first month would make that
+  month a big loss and the rest of the three years look unrealistically profitable.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: three ways to depreciate 100</h2>
+<p class="fine">A made-up asset, chosen so every step can be checked with a calculator.</p>
+<p>A machine costs 100, has no residual value and a useful life of 5 years.</p>
+<section class="tablebox" tabindex="0" aria-label="Depreciation methods">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Year</th>
+        <th scope="col" class="num">
+          Straight-line
+        </th>
+        <th scope="col" class="num">
+          Book value
+        </th>
+        <th scope="col" class="num">
+          Reducing balance (40%)
+        </th>
+        <th scope="col" class="num">
+          Book value
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td class="num">20</td>
+        <td class="num">80</td>
+        <td class="num">40.0</td>
+        <td class="num">60.0</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td class="num">20</td>
+        <td class="num">60</td>
+        <td class="num">24.0</td>
+        <td class="num">36.0</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td class="num">20</td>
+        <td class="num">40</td>
+        <td class="num">14.4</td>
+        <td class="num">21.6</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td class="num">20</td>
+        <td class="num">20</td>
+        <td class="num">10.8</td>
+        <td class="num">10.8</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td class="num">20</td>
+        <td class="num">0</td>
+        <td class="num">10.8</td>
+        <td class="num">0.0</td>
+      </tr>
+      <tr class="total">
+        <td>Total</td>
+        <td class="num">100</td>
+        <td class="num"></td>
+        <td class="num">100.0</td>
+        <td class="num"></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  Under reducing balance the charge is 40% of the opening book value (40% is double the
+  straight-line rate of 20%, often called double-declining balance): 40% × 100 = 40, then 40% × 60 =
+  24, then 40% × 36 = 14.4. In Years 4 and 5 it switches to spreading the remaining 21.6 evenly,
+  10.8 a year, so the machine reaches zero. Both methods charge 100 in total; only the timing
+  differs.
+</p>
+
+<h3>Change the estimate</h3>
+<p>
+  After two years of straight-line depreciation the book value is 60. Management now expects the
+  machine to last <b>5 more years</b> instead of 3. The remaining 60 is spread over 5 years: 12 a
+  year instead of 20. Profit before tax rises by <b>8 a year</b> for the next three years (and Years
+  6 and 7 now carry 12 a year), with no change in how the machine works or in the cash. Past years
+  are not restated; the change applies from now on.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> when a company extends useful lives, check how much of its profit growth comes
+  from lower depreciation rather than from the business.
+</p>
+
+<h2 id="real-company">4. Real company: the cloud giants’ servers</h2>
+<p>
+  Alphabet, Microsoft and Amazon own vast fleets of servers. Small changes in how long they expect
+  them to last have moved their profits by billions of dollars, with no change in cash.
+</p>
+<ol>
+  <li>
+    <b>Alphabet, 2023.</b> Google’s parent extended the useful life of its servers from 4 to 6
+    years, and of some network equipment from 5 to 6. Depreciation that year was $3.9 billion lower
+    and net income $3.0 billion higher than under the old lives.
+  </li>
+  <li>
+    <b>Microsoft, year to June 2023.</b> It extended servers and network equipment from 4 to 6
+    years, adding $3.7 billion to operating income and $3.0 billion to net income.
+  </li>
+  <li>
+    <b>Amazon, 2024.</b> It extended servers from 5 to 6 years, cutting 2024 depreciation by $3.2
+    billion and adding $2.5 billion to net income.
+  </li>
+  <li>
+    <b>And back again.</b> From January 2025 Amazon shortened the life of a subset of its servers
+    and networking equipment from 6 years back to 5, citing the faster pace of change in artificial
+    intelligence, which it expected to reduce 2025 operating income by about $0.7 billion.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> depreciation rests on estimates. When a company changes them, the notes say how
+  much profit moved; read them before crediting the business.
+</p>
+<p class="fine">
+  Sources:{' '}
+  <a
+    class="textlink"
+    href="https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/goog-20231231.htm"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Alphabet, annual report (Form 10-K) for 2023
+  </a>
+  ,{' '}
+  <a
+    class="textlink"
+    href="https://www.sec.gov/Archives/edgar/data/789019/000095017023035122/msft-20230630.htm"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Microsoft, annual report for the year to 30 June 2023
+  </a>{' '}
+  and{' '}
+  <a
+    class="textlink"
+    href="https://www.sec.gov/Archives/edgar/data/1018724/000101872425000004/amzn-20241231.htm"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Amazon, annual report for 2024
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>Depreciation spreads an asset’s cost, less its residual value, over its useful life.</li>
+  <li>Straight-line charges the same each year; reducing balance front-loads the cost.</li>
+  <li>Depreciation is not a cash outflow; the cash went when the asset was bought.</li>
+  <li>Useful life and residual value are estimates that management can change.</li>
+  <li>Changes in estimates apply to future years only.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Thinking depreciation sets aside cash to replace the asset.</li>
+  <li>Forgetting to subtract the residual value.</li>
+  <li>Restating past years when a useful life changes.</li>
+  <li>Comparing companies’ profits without checking their depreciation policies.</li>
+  <li>Depreciating land, which normally does not wear out.</li>
+</ol>

@@ -1,0 +1,296 @@
+---
+/** Body of the time-driven activity-based costing article. */
+import Viz from '../Viz.astro';
+---
+
+<Viz name="capacity" area="acc" />
+<p class="fine">
+  A team’s practical capacity, 480,000 minutes a quarter at $1.20 a minute. Each activity uses up
+  some of it; what is left over is unused capacity, shown as a cost of its own.
+</p>
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    Time-driven activity-based costing (TDABC) costs each activity with just two estimates: what one
+    minute of a resource’s capacity costs, and how many minutes the activity takes. Capacity that no
+    activity uses is reported separately as the cost of unused capacity.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>Classic ABC needs to know how people split their time.</b> It usually finds out by
+    interviewing or surveying staff: “what share of your week goes on orders, on inquiries, on
+    credit checks?”
+  </li>
+  <li>
+    <b>Surveys are slow, subjective and always add up to 100%.</b> Nobody reports being idle, so all
+    of the cost, idle time included, is loaded onto the activities. Rates come out too high, and
+    every change means another survey.
+  </li>
+  <li>
+    <b>Start from the resource instead.</b> A team costs a known amount and can supply a known
+    number of working minutes. Divide one by the other: the cost per minute of capacity.
+  </li>
+  <li>
+    <b>Then measure the job, not the person.</b> Estimate how many minutes each activity takes (8
+    minutes per order, 50 per credit check) by observing it or asking supervisors.
+  </li>
+  <li>
+    <b>Cost = minutes × cost per minute.</b> Add up the minutes actually used; the gap to capacity
+    is unused capacity, a cost management can see and act on.
+  </li>
+</ol>
+<h3 id="formula">The formulas</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Capacity cost rate = Cost of capacity supplied ÷ Practical capacity (minutes)
+  <br />
+  Cost of an activity = Minutes it takes × Capacity cost rate
+  <br />
+  Unused capacity cost = (Practical capacity − Minutes used) × Capacity cost rate
+</section>
+<p>
+  <b>Practical capacity</b> is the time people or machines can really work, after breaks, training,
+  meetings and maintenance. Kaplan and Anderson suggest it is usually 80% to 85% of the theoretical
+  maximum. When jobs vary, TDABC uses a <b>time equation</b> instead of one figure: for example, 8
+  minutes per order plus 5 more if it is international.
+</p>
+
+<h2 id="example">2. Example: the phone plan</h2>
+<p>
+  Your phone plan costs ₹600 a month for 1,000 minutes of calls, so each minute of capacity costs
+  ₹0.60. This month you used 700 minutes: 400 calling family, 300 for work.
+</p>
+<ul>
+  <li>Calls to family cost 400 × ₹0.60 = ₹240; work calls cost 300 × ₹0.60 = ₹180.</li>
+  <li>The 300 minutes you didn’t use cost ₹180. That is unused capacity.</li>
+</ul>
+<p>
+  If you instead said “I split my calls 57% family, 43% work” and shared the whole ₹600, family
+  calls would look like they cost ₹343 and work calls ₹257. The ₹180 of waste would disappear into
+  the two activities, and you would never ask whether you need a smaller plan. That is the
+  difference between TDABC and a survey.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: a customer-service team</h2>
+<p class="fine">
+  Adapted from Kaplan and Anderson’s example (8, 44 and 50 minutes; a 70/10/20 survey), with
+  different totals: a made-up team for teaching, so every step can be checked by hand.
+</p>
+<p>
+  A customer-service team of 20 people costs <b>$576,000</b> a quarter in salaries, benefits,
+  supervision, IT and space. Each person is paid for about 500 hours a quarter, which is 30,000
+  minutes. Practical capacity is 80% of that.
+</p>
+
+<h3>Step 1 · Practical capacity and the cost per minute</h3>
+<section class="formula" tabindex="0" aria-label="Capacity cost rate">
+  Practical minutes per person = 30,000 × 80% = 24,000
+  <br />
+  Practical capacity of the team = 20 × 24,000 = 480,000 minutes
+  <br />
+  Capacity cost rate = $576,000 ÷ 480,000 = $1.20 per minute
+</section>
+
+<h3>Step 2 · Minutes for each activity</h3>
+<section class="tablebox" tabindex="0" aria-label="Activity costs">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Activity</th>
+        <th scope="col" class="num">
+          Minutes each
+        </th>
+        <th scope="col" class="num">
+          Cost each
+        </th>
+        <th scope="col" class="num">
+          Volume
+        </th>
+        <th scope="col" class="num">
+          Minutes
+        </th>
+        <th scope="col" class="num">
+          Cost
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Process order</td>
+        <td class="num">8</td>
+        <td class="num">$9.60</td>
+        <td class="num">40,000</td>
+        <td class="num">320,000</td>
+        <td class="num">$384,000</td>
+      </tr>
+      <tr>
+        <td>Handle inquiry</td>
+        <td class="num">44</td>
+        <td class="num">$52.80</td>
+        <td class="num">1,000</td>
+        <td class="num">44,000</td>
+        <td class="num">$52,800</td>
+      </tr>
+      <tr>
+        <td>Credit check</td>
+        <td class="num">50</td>
+        <td class="num">$60.00</td>
+        <td class="num">1,500</td>
+        <td class="num">75,000</td>
+        <td class="num">$90,000</td>
+      </tr>
+      <tr>
+        <td>Unused capacity</td>
+        <td class="num"></td>
+        <td class="num"></td>
+        <td class="num"></td>
+        <td class="num">41,000</td>
+        <td class="num">$49,200</td>
+      </tr>
+      <tr class="total">
+        <td>Total</td>
+        <td class="num"></td>
+        <td class="num"></td>
+        <td class="num"></td>
+        <td class="num">480,000</td>
+        <td class="num">$576,000</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  The activities use 439,000 minutes. The other 41,000, about 8.5% of practical capacity, were paid
+  for but not used: <b>$49,200</b> a quarter.
+</p>
+
+<h3>Step 3 · Compare with a staff survey</h3>
+<p>
+  Suppose classic ABC had asked the team instead, and they said they spend 70% of their time on
+  orders, 10% on inquiries and 20% on credit checks. The whole $576,000 is then shared out:
+</p>
+<section class="tablebox" tabindex="0" aria-label="Survey versus TDABC">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Activity</th>
+        <th scope="col" class="num">
+          Survey cost each
+        </th>
+        <th scope="col" class="num">
+          TDABC cost each
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Process order ($403,200 ÷ 40,000)</td>
+        <td class="num">$10.08</td>
+        <td class="num">$9.60</td>
+      </tr>
+      <tr>
+        <td>Handle inquiry ($57,600 ÷ 1,000)</td>
+        <td class="num">$57.60</td>
+        <td class="num">$52.80</td>
+      </tr>
+      <tr>
+        <td>Credit check ($115,200 ÷ 1,500)</td>
+        <td class="num">$76.80</td>
+        <td class="num">$60.00</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  Every survey cost is too high: each carries a share of the idle time, and the reported split is
+  also off (credit checks take 17% of the busy minutes, not 20%). And the $49,200 of unused capacity
+  has vanished from view.
+</p>
+
+<h3>Step 4 · Use a time equation</h3>
+<p>
+  International orders need customs paperwork: 5 extra minutes. (Step 2 assumed all orders were
+  domestic.) The time equation is <b>8 + 5 × (international?)</b> minutes. A domestic order costs 8
+  × $1.20 = $9.60; an international one costs 13 × $1.20 = $15.60. No new survey or new activity is
+  needed, just one more term in the equation.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>Read the unused capacity carefully.</b> It is a decision for management (grow volume, move
+  people to other work, or plan a smaller team next year), not a cost to load onto customers. And it
+  only saves money if someone acts on it.
+</p>
+
+<h2 id="real-company">4. Real company: Lewis-Goetz</h2>
+<p>
+  Robert Kaplan and Steven Anderson, who developed time-driven ABC, explained why the classic
+  version struggled: its time splits come from employee surveys, and people respond as if their
+  practical capacity were always fully used. They reported helping more than 100 companies put the
+  time-driven version in place.
+</p>
+<ol>
+  <li>
+    <b>The company.</b> Lewis-Goetz is a hose and belt fabricator based in Pittsburgh.
+  </li>
+  <li>
+    <b>The finding.</b> Its vice president of operations saw from the time-driven ABC model that one
+    of his plants was operating at only <b>27% of its capacity</b>.
+  </li>
+</ol>
+<p>
+  Our reading of why it matters: under a survey-based system, that plant’s idle time would have been
+  spread over the products it made, raising their costs instead of showing up as spare capacity that
+  someone could fill or cut.
+</p>
+<p>
+  In a later interview, Kaplan called the time surveys the “Achilles heel” of classic ABC, being
+  time-consuming, expensive and reliant on staff’s own estimates, and said time-driven projects
+  typically pay back in less than a year.
+</p>
+<p class="verdict">
+  <b>The lesson:</b> the most useful number TDABC produces is often not a product cost but the size
+  of the unused capacity, because that is where the money can be saved or put to work.
+</p>
+<p class="fine">
+  Sources:{' '}
+  <a
+    class="textlink"
+    href="https://www.library.hbs.edu/working-knowledge/rethinking-activity-based-costing"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Kaplan and Anderson, “Rethinking activity-based costing”, Working Knowledge, 24 January 2005
+  </a>{' '}
+  ·{' '}
+  <a
+    class="textlink"
+    href="https://www.library.hbs.edu/working-knowledge/adding-time-to-activity-based-costing"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    “Adding time to activity-based costing”, Working Knowledge, 2007
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>Two estimates: the cost per minute of capacity, and the minutes each activity takes.</li>
+  <li>Base the rate on practical capacity, about 80% to 85% of theoretical time.</li>
+  <li>Unused capacity is shown as its own cost, not hidden in product costs.</li>
+  <li>Time equations handle variety (international orders, rush jobs) without new surveys.</li>
+  <li>
+    It is cheaper to build and update than classic ABC: change a minute estimate, not the whole
+    model.
+  </li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Dividing by theoretical instead of practical capacity, which makes the rate too low.</li>
+  <li>Spreading the unused-capacity cost back over products or customers.</li>
+  <li>
+    Assuming unused capacity is free money. It only saves cash if the capacity is cut or filled.
+  </li>
+  <li>Using one time figure for very different jobs. Add terms to the time equation instead.</li>
+  <li>Leaving the cost of supervision, IT and space out of the cost of capacity supplied.</li>
+</ol>

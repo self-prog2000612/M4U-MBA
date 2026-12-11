@@ -6,19 +6,66 @@
   "type": "Elective",
   "mostRequested": false,
   "overview": "Contracts that transfer risk, and how to value them.",
+  "searchHint": "Search topics, e.g. futures, greeks, var",
   "stages": [
     {
-      "name": "Forwards and futures",
+      "name": "Derivative basics",
+      "topics": [
+        {
+          "id": "t-what-derivatives-are",
+          "name": "What derivatives are",
+          "concept": "Contracts whose value depends on an underlying asset or rate, such as a share, a currency or an interest rate. Firms use them to hedge risk, and traders use them to speculate or exploit mispricing.",
+          "aliases": "derivative underlying speculation"
+        },
+        {
+          "id": "t-no-arbitrage-pricing",
+          "name": "No-arbitrage pricing",
+          "concept": "If two positions always pay the same, they must cost the same, or traders could lock in a riskless profit. Most derivative prices follow from this idea.",
+          "aliases": "arbitrage law of one price replication"
+        }
+      ]
+    },
+    {
+      "name": "Forwards, futures and swaps",
       "topics": [
         {
           "id": "t-forwards-and-futures",
           "name": "Forwards and futures",
-          "concept": "Agree a price today for delivery later."
+          "key": "0-0",
+          "concept": "Contracts to buy or sell an asset at a price agreed today for delivery later. Forwards are private deals; futures are standardised and traded on exchanges.",
+          "aliases": "forward contract futures contract exchange-traded otc"
+        },
+        {
+          "id": "t-forward-pricing-and-cost-of-carry",
+          "name": "Forward pricing and cost of carry",
+          "concept": "A fair forward price is today’s spot price grown at the cost of financing it, adjusted for any income or storage costs until delivery. For financial assets, any other price creates an arbitrage.",
+          "aliases": "cost of carry spot forward contango backwardation convenience yield"
+        },
+        {
+          "id": "t-margin-and-marking-to-market",
+          "name": "Margin and marking to market",
+          "concept": "Futures gains and losses are settled every day through margin accounts, which sharply reduces the risk that the other side defaults.",
+          "aliases": "initial margin maintenance margin margin call mark to market clearing house mtm"
         },
         {
           "id": "t-hedging",
           "name": "Hedging",
-          "concept": "Take an offsetting position so a price move doesn't hurt you."
+          "key": "0-1",
+          "concept": "Taking an offsetting position so that a price move in something you own or owe doesn’t hurt you. A futures hedge locks in a price, giving up gains as well as losses; an option hedge keeps the upside for a premium.",
+          "aliases": "hedge offset exposure fx currency hedge"
+        },
+        {
+          "id": "t-basis-risk-and-hedge-ratios",
+          "name": "Basis risk and hedge ratios",
+          "concept": "A hedge is rarely perfect: the futures price and the exposure don’t move exactly together (basis risk). The minimum-variance hedge ratio picks the number of contracts that leaves the least leftover risk.",
+          "aliases": "basis cross hedge optimal hedge ratio"
+        },
+        {
+          "id": "t-swaps",
+          "name": "Swaps",
+          "key": "3-1",
+          "concept": "Agreements to exchange one stream of payments for another, such as fixed for floating interest or one currency for another. A swap works like a bundle of forward contracts.",
+          "aliases": "interest rate swap currency swap fixed floating irs sofr libor"
         }
       ]
     },
@@ -26,51 +73,106 @@
       "name": "Options",
       "topics": [
         {
+          "id": "t-calls-and-puts",
+          "name": "Calls and puts",
+          "concept": "A call gives the right, but not the obligation, to buy at a set (strike) price; a put gives the right to sell. The buyer pays a premium; American options can be exercised early, European ones only at expiry.",
+          "aliases": "call option put option strike premium american european moneyness itm otm atm exercise expiry"
+        },
+        {
           "id": "t-payoff-diagrams",
           "name": "Payoff diagrams",
-          "concept": "A call pays the share price minus the strike, or nothing. A put is the mirror image.",
+          "key": "1-0",
+          "concept": "Charts of what an option is worth at expiry. A call pays the share price minus the strike, or nothing; a put pays the strike minus the share price, or nothing.",
+          "aliases": "payoff profit diagram hockey stick",
           "visual": "hockey"
+        },
+        {
+          "id": "t-option-strategies",
+          "name": "Option strategies",
+          "concept": "Combining options with each other or with shares to shape a payoff: protective puts and collars limit losses, spreads cap both gains and losses, and straddles bet on big moves either way.",
+          "aliases": "covered call protective put collar spread bull spread straddle strangle butterfly"
         },
         {
           "id": "t-put-call-parity",
           "name": "Put-call parity",
-          "concept": "Ties call, put, share and bond prices together, so mispricing creates an arbitrage."
+          "key": "1-1",
+          "concept": "For European options on a share paying no dividend, a call plus cash equal to the present value of the strike is worth the same as a put plus the share. If prices break this link, there’s an arbitrage.",
+          "aliases": "parity synthetic"
         }
       ]
     },
     {
-      "name": "Pricing",
+      "name": "Pricing options",
       "topics": [
         {
           "id": "t-binomial-pricing",
           "name": "Binomial pricing",
-          "concept": "Model the share going up or down each step and build a riskless hedge.",
+          "key": "2-0",
+          "concept": "Model the share going up or down each step, then build a mix of shares and risk-free borrowing or lending that copies the option’s payoff. The cost of that copy is the option’s price.",
+          "aliases": "binomial tree replicating portfolio",
           "visual": "tree-binom"
+        },
+        {
+          "id": "t-risk-neutral-valuation",
+          "name": "Risk-neutral valuation",
+          "concept": "Because an option can be copied with shares and cash, it can be priced as if investors don’t care about risk: use adjusted probabilities and discount at the risk-free rate.",
+          "aliases": "risk neutral probability"
         },
         {
           "id": "t-black-scholes-intuition",
           "name": "Black-Scholes intuition",
-          "concept": "Option value rises with volatility and time to expiry."
+          "key": "2-1",
+          "concept": "A formula for option prices from the share price, strike, time, interest rate and volatility. Option value rises with volatility, and for most options with time to expiry.",
+          "aliases": "black scholes merton bsm d1 d2"
+        },
+        {
+          "id": "t-implied-volatility",
+          "name": "Implied volatility",
+          "concept": "The volatility that makes the model price match an option’s market price. It reflects the movement the market is pricing in, and it often differs by strike (the volatility smile or skew).",
+          "aliases": "iv vix volatility smile skew"
         },
         {
           "id": "t-the-greeks",
           "name": "The Greeks",
-          "concept": "Delta, gamma, vega and theta show how an option's value changes with price, volatility and time."
+          "key": "2-2",
+          "concept": "Delta, vega and theta show how an option’s value changes with the share price, volatility and time; gamma shows how fast delta itself changes.",
+          "aliases": "delta gamma vega theta rho"
+        },
+        {
+          "id": "t-delta-hedging",
+          "name": "Delta hedging",
+          "concept": "Holding the right number of shares against an option so small price moves cancel out. The hedge must be adjusted as delta changes, which is where gamma matters.",
+          "aliases": "dynamic hedging rebalancing gamma"
         }
       ]
     },
     {
-      "name": "Applications",
+      "name": "Risk management",
       "topics": [
+        {
+          "id": "t-why-firms-manage-risk",
+          "name": "Why firms manage risk",
+          "concept": "Hedging can lower the chance of costly financial distress, reduce expected taxes and protect funding for good investments. Firms tend to hedge risks they have no edge in, such as currencies, rates and commodities, and keep the core business risks they’re paid to bear.",
+          "aliases": "corporate risk management financial distress"
+        },
+        {
+          "id": "t-value-at-risk",
+          "name": "Value at risk",
+          "concept": "The loss a portfolio is unlikely to exceed over a set period at a given confidence level, e.g. 99% over one day. It says nothing about how bad losses beyond that point can be; expected shortfall measures the average loss beyond it.",
+          "aliases": "var expected shortfall cvar stress testing"
+        },
+        {
+          "id": "t-credit-derivatives",
+          "name": "Credit derivatives",
+          "concept": "Contracts that transfer default risk. In a credit default swap, the buyer of protection pays a regular fee and is compensated if the reference borrower defaults.",
+          "aliases": "cds credit default swap protection credit event"
+        },
         {
           "id": "t-real-options",
           "name": "Real options",
-          "concept": "The flexibility to expand, delay or abandon a project has value."
-        },
-        {
-          "id": "t-swaps",
-          "name": "Swaps",
-          "concept": "Exchange fixed for floating payments, or one currency for another."
+          "key": "3-0",
+          "concept": "Options embedded in business decisions: the flexibility to expand, delay or abandon a project has value that a standard NPV misses.",
+          "aliases": "expand delay abandon flexibility timing option staging decision tree"
         }
       ]
     }

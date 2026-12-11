@@ -1,0 +1,227 @@
+---
+/** Body of the deferred tax article. */
+import Viz from '../Viz.astro';
+---
+
+<Viz name="deferred-tax" area="acc" />
+<p class="fine">
+  The same 60 of depreciation, at different times: 20 a year in the books, but 40, 15 and 5 on the
+  tax return. Less tax now, more later.
+</p>
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    Deferred tax arises when the accounts and the tax rules record the same item in different years.
+    The tax that will be paid later because of such a timing difference is a deferred tax liability;
+    tax that will be saved later is a deferred tax asset. Recording them makes the tax expense match
+    the profit shown in the accounts.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>Companies keep two sets of rules.</b> The accounts follow accounting standards; the tax
+    return follows tax law. They often disagree on timing.
+  </li>
+  <li>
+    <b>A common case is depreciation.</b> Tax law may allow a machine’s cost to be deducted faster
+    than the accounts depreciate it.
+  </li>
+  <li>
+    <b>Faster deductions mean less tax now and more later.</b> Over the asset’s life the total tax
+    is the same; only the timing differs.
+  </li>
+  <li>
+    <b>The tax delayed is still owed.</b> So the company records it as a deferred tax liability,
+    which unwinds as the timing difference reverses.
+  </li>
+  <li>
+    <b>The reverse also happens.</b> A cost recorded in the accounts before tax law allows it, or a
+    past tax loss that will cut future tax, creates a deferred tax asset.
+  </li>
+</ol>
+<h3 id="formula">The formula</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Deferred tax = Temporary difference × Tax rate expected when it reverses (using rates already
+  enacted, or under IFRS substantively enacted)
+  <br />
+  Tax expense = Current tax (on the tax return) + Change in deferred tax
+</section>
+<p>
+  A temporary difference is the gap between an item’s value in the accounts and its value for tax
+  (its <em>tax base</em>). In Year 1 of the example below, the machine is 40 in the accounts but 20
+  for tax, a difference of 20.
+</p>
+
+<h2 id="example">2. Example: tax you will owe later</h2>
+<p>
+  You buy a ₹90,000 laptop for your freelance work that will last three years. The tax rules let you
+  deduct all of it this year, so your tax bill is low now, but next year and the year after you will
+  have no laptop deduction and will pay more. A careful person sets aside the tax they will owe
+  later. That set-aside is a deferred tax liability. If the rules instead made you wait for a
+  deduction you had already used up in your own books, you would expect lower tax later: a deferred
+  tax asset.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: the same depreciation, different timing</h2>
+<p class="fine">A made-up company, chosen so every step can be checked with a calculator.</p>
+<p>
+  A company earns 100 a year before depreciation. A machine costing 60 is depreciated at 20 a year
+  in the accounts, but tax law allows 40, 15 and 5. The tax rate is 25%.
+</p>
+<section class="tablebox" tabindex="0" aria-label="Deferred tax schedule">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Year</th>
+        <th scope="col" class="num">
+          Profit in the accounts
+        </th>
+        <th scope="col" class="num">
+          Taxable profit
+        </th>
+        <th scope="col" class="num">
+          Tax paid (current)
+        </th>
+        <th scope="col" class="num">
+          Deferred tax charge
+        </th>
+        <th scope="col" class="num">
+          Tax expense
+        </th>
+        <th scope="col" class="num">
+          Deferred tax liability
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td class="num">80</td>
+        <td class="num">60</td>
+        <td class="num">15.00</td>
+        <td class="num">5.00</td>
+        <td class="num">20</td>
+        <td class="num">5.00</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td class="num">80</td>
+        <td class="num">85</td>
+        <td class="num">21.25</td>
+        <td class="num">(1.25)</td>
+        <td class="num">20</td>
+        <td class="num">3.75</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td class="num">80</td>
+        <td class="num">95</td>
+        <td class="num">23.75</td>
+        <td class="num">(3.75)</td>
+        <td class="num">20</td>
+        <td class="num">0.00</td>
+      </tr>
+      <tr class="total">
+        <td>Total</td>
+        <td class="num">240</td>
+        <td class="num">240</td>
+        <td class="num">60.00</td>
+        <td class="num">0.00</td>
+        <td class="num">60</td>
+        <td class="num"></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p class="fine">Brackets mean a deferred tax credit, which reduces the tax expense.</p>
+<ol>
+  <li>
+    <b>Year 1:</b> tax law has deducted 40 but the accounts only 20, a difference of 20. The company
+    pays 25% × 60 = 15 now but owes 25% × 20 = 5 more later: a deferred tax liability of 5.
+  </li>
+  <li>
+    <b>Years 2 and 3:</b> the difference reverses. The company pays more tax than its accounts
+    suggest, and the liability falls to 3.75 and then to 0.
+  </li>
+  <li>
+    <b>Every year the tax expense is 20</b>, exactly 25% of the 80 profit in the accounts.
+  </li>
+</ol>
+
+<h3>Step 4 · What a tax-rate cut does</h3>
+<p>
+  Suppose at the end of Year 1 the tax rate is cut to 20%. The liability is remeasured: 20 × 20% = 4
+  instead of 5, a <b>gain of 1</b> in profit. A company holding a deferred tax <i>asset</i> loses
+  instead: its future tax savings are worth less at a lower rate.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> a deferred tax asset is only worth something if the company will make enough
+  taxable profit to use it (IAS 12: recognise it only if future taxable profit is probable; ASC 740:
+  reduce it with a “valuation allowance” if it is more likely than not that it will go unused).
+</p>
+
+<h2 id="real-company">4. Real company: Citigroup</h2>
+<p>
+  At the end of 2017 the US cut its corporate tax rate from 35% to 21%. For Citigroup, which held
+  large deferred tax assets, the cut was expensive.
+</p>
+<ol>
+  <li>
+    <b>Why a tax cut hurts a deferred tax asset.</b> The asset is future tax savings. A deduction
+    that would have saved 35 cents of tax per dollar now saves only 21 cents, so the asset is worth
+    less.
+  </li>
+  <li>
+    <b>The charge.</b> Citi recorded a one-off charge of <b>$22.6 billion</b>: $12.4 billion from
+    remeasuring its deferred tax assets at the lower rate and under the new system for taxing
+    overseas profits, $7.9 billion from writing down foreign tax credits it no longer expected to
+    use, and $2.3 billion of foreign tax credits used up by the one-off tax on overseas profits
+    treated as brought home.
+  </li>
+  <li>
+    <b>The result.</b> Net deferred tax assets fell from $46.7 billion to $22.5 billion, and Citi
+    reported a <b>$6.8 billion loss</b> for 2017 instead of a profit.
+  </li>
+  <li>
+    <b>No cash left the bank.</b> The charge reduced an asset on the balance sheet. Our reading:
+    under the new rate Citi’s future tax bills would also be lower.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> deferred tax is measured at the rate expected when it reverses. Change the rate
+  and the asset or liability, and that year’s profit, change at once.
+</p>
+<p class="fine">
+  Source:{' '}
+  <a
+    class="textlink"
+    href="https://www.sec.gov/Archives/edgar/data/0000831001/000083100118000040/c-12312017x10k.htm"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Citigroup, annual report (Form 10-K) for 2017, income taxes
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>Deferred tax comes from timing differences between the accounts and the tax rules.</li>
+  <li>Tax put off now creates a liability; tax saved later creates an asset.</li>
+  <li>Over time the differences reverse and the total tax is unchanged.</li>
+  <li>Deferred tax makes the tax expense match the profit in the accounts.</li>
+  <li>A change in the tax rate remeasures deferred tax and hits profit immediately.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Treating the tax expense in the accounts as the tax actually paid.</li>
+  <li>Thinking deferred tax means tax avoided rather than tax delayed.</li>
+  <li>Using today’s rate when a different rate is enacted for when the difference reverses.</li>
+  <li>Keeping a deferred tax asset when future taxable profit is unlikely.</li>
+  <li>
+    Confusing permanent differences (items never taxed or never deductible, such as fines; they
+    create no deferred tax) with temporary ones.
+  </li>
+</ol>

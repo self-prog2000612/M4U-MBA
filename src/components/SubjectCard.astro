@@ -1,6 +1,6 @@
 ---
 import { AREA_NAMES } from '../lib/areas';
-import { allTopics, guideCount, searchText } from '../lib/data';
+import { allTopics, articleCount, searchText } from '../lib/data';
 import type { Subject } from '../lib/schemas';
 import { withBase } from '../lib/url';
 
@@ -9,7 +9,7 @@ interface Props {
 }
 const { subject } = Astro.props;
 const topics = allTopics(subject).length;
-const guides = guideCount(subject);
+const articles = articleCount(subject);
 ---
 
 <a
@@ -38,9 +38,9 @@ const guides = guideCount(subject);
     <span>
       {subject.stages.length} stages · {topics} topics<span class="done-count"></span>
     </span>
-    {guides > 0 && (
+    {articles > 0 && (
       <span class="gbadge">
-        {guides} free guide{guides > 1 ? 's' : ''}
+        {articles} article{articles > 1 ? 's' : ''}
       </span>
     )}
   </span>

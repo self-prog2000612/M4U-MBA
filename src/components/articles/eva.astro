@@ -1,0 +1,241 @@
+---
+/** Body of the Economic Value Added article. */
+import Viz from '../Viz.astro';
+---
+
+<Viz name="eva" area="acc" />
+<p class="fine">
+  After-tax operating profit (NOPAT) of 100, minus a capital charge of 80 (capital of 800 × a 10%
+  WACC), leaves EVA of 20: the profit left after paying investors for their capital.
+</p>
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    Economic Value Added (EVA) is after-tax operating profit minus a charge for all the capital used
+    to earn it, at the weighted average cost of capital (WACC). Positive EVA means the business
+    earned more than its investors require; negative EVA means it did not, even if it reported a
+    profit.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>Accounting profit charges for debt but not for equity.</b> Interest on loans is an expense;
+    the return shareholders expect on their money is not. So a business can report a profit while
+    paying its owners less than they could earn elsewhere at similar risk.
+  </li>
+  <li>
+    <b>All capital has a cost.</b> Lenders want interest, shareholders want a return. The WACC is
+    the blended rate the business must earn on all its capital.
+  </li>
+  <li>
+    <b>Measure operating profit as if there were no debt.</b> Take operating profit, deduct tax on
+    it, and do not deduct interest. This is NOPAT: net operating profit after tax.
+  </li>
+  <li>
+    <b>Subtract a charge for all the capital.</b> Capital charge = WACC × invested capital (debt
+    plus equity). Interest is inside this charge, which is why it is not deducted twice.
+  </li>
+  <li>
+    <b>Adjust the accounts where they hide investment.</b> Spending such as research, training or
+    brand advertising builds value for years. EVA often treats it as an investment: add it to
+    capital and spread its cost over its useful life, instead of expensing it at once.
+  </li>
+</ol>
+<h3 id="formula">The formulas</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  NOPAT = Operating profit × (1 − tax rate)
+  <br />
+  Capital charge = WACC × Invested capital
+  <br />
+  EVA = NOPAT − Capital charge
+</section>
+<p>
+  EVA is residual income done carefully: after tax, charged at the WACC, on adjusted figures. The
+  name is a trademark of the consulting firm Stern Stewart, which popularised it.
+</p>
+
+<h2 id="example">2. Example: the food truck</h2>
+<p>
+  Kabir put ₹1,000,000 of his savings into a food truck. After paying all costs, including a fair
+  salary for himself, the truck makes ₹100,000 a year after tax.
+</p>
+<ul>
+  <li>The accounts show a profit of ₹100,000, a 10% return.</li>
+  <li>
+    But a business as risky as a food truck should earn at least 12%, the return Kabir could expect
+    from other investments of similar risk: ₹120,000 a year.
+  </li>
+  <li>
+    EVA = ₹100,000 − ₹120,000 = <b>−₹20,000</b>.
+  </li>
+</ul>
+<p>
+  The truck is “profitable”, yet Kabir is ₹20,000 a year worse off than if he had invested
+  elsewhere. EVA shows the cost of the capital that accounting profit leaves out.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: Solent Drinks</h2>
+<p class="fine">
+  Solent is a made-up company for teaching; amounts are in $000 and chosen so every step can be
+  checked by hand.
+</p>
+<p>
+  Solent’s operating profit is <b>125</b> and its tax rate is <b>20%</b>. It uses <b>800</b> of
+  capital (500 of equity and 300 of debt) and its WACC is <b>10%</b>. This year it spent
+  <b>40</b> on brand advertising, all of it expensed.
+</p>
+
+<h3>Step 1 · NOPAT</h3>
+<section class="formula" tabindex="0" aria-label="NOPAT">
+  NOPAT = 125 × (1 − 20%) = 100
+</section>
+
+<h3>Step 2 · Capital charge and EVA</h3>
+<section class="formula" tabindex="0" aria-label="EVA">
+  Capital charge = 10% × 800 = 80
+  <br />
+  EVA = 100 − 80 = 20
+</section>
+<p>
+  Solent created 20 of value above what its lenders and shareholders require. Return on capital is
+  100 ÷ 800 = 12.5%, against a cost of 10%: EVA is that 2.5-point spread × 800.
+</p>
+
+<h3>Step 3 · Adjust for the advertising</h3>
+<p>
+  Management believes the campaign builds the brand for 4 years. Treat the 40 as an investment: add
+  it back, charge a quarter of it (10) this year, and put the rest (30) into capital. To keep it
+  simple, tax at the same 20%, and charge for capital on the year-end figure.
+</p>
+<section class="tablebox" tabindex="0" aria-label="EVA with the adjustment">
+  <table>
+    <thead>
+      <tr>
+        <td></td>
+        <th scope="col" class="num">
+          As reported
+        </th>
+        <th scope="col" class="num">
+          Adjusted
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Operating profit</td>
+        <td class="num">125</td>
+        <td class="num">125 + 40 − 10 = 155</td>
+      </tr>
+      <tr>
+        <td>NOPAT (× 80%)</td>
+        <td class="num">100</td>
+        <td class="num">124</td>
+      </tr>
+      <tr>
+        <td>Invested capital</td>
+        <td class="num">800</td>
+        <td class="num">800 + 30 = 830</td>
+      </tr>
+      <tr>
+        <td>Capital charge (10%)</td>
+        <td class="num">80</td>
+        <td class="num">83</td>
+      </tr>
+      <tr class="total">
+        <td>EVA</td>
+        <td class="num">20</td>
+        <td class="num">41</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  Without the adjustment, a manager paid on EVA could raise this year’s EVA by cutting advertising,
+  even if that hurt the brand. With it, the advertising is charged over the years it helps, and the
+  manager carries a capital charge for it instead.
+</p>
+
+<h3>Step 4 · Profit is not the same as value</h3>
+<p>
+  If Solent had needed 1,200 of capital to earn the same NOPAT of 100, its capital charge would be
+  120 and EVA would be <b>−20</b>. Same profit, but now it destroys value: it earns 8.3% on capital
+  that costs 10%.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> positive EVA means the business as a whole beats its WACC. New investment adds
+  value only if it earns more than the WACC itself, whatever the current average.
+</p>
+
+<h2 id="real-company">4. Real company: Coca-Cola</h2>
+<p>
+  By 1997 a number of large US companies had adopted EVA. A sceptical Wall Street Journal column by
+  Roger Lowenstein in February 1997 used Coca-Cola as one of its main examples.
+</p>
+<ol>
+  <li>
+    <b>The idea, in the column’s words:</b> EVA is a company’s profit less what it would have earned
+    with an “expected” return on capital. If the target is 10%, you expect $100 on $1,000 of
+    capital; earn $120 and you have added $20 of EVA.
+  </li>
+  <li>
+    <b>The adopters.</b> Coca-Cola, Eli Lilly and Quaker Oats were among the companies that had
+    adopted it.
+  </li>
+  <li>
+    <b>The adjustments.</b> EVA, as Stern Stewart applied it, treated Coca-Cola’s advertising not as
+    an expense but as an investment, the same adjustment as in Step 3.
+  </li>
+  <li>
+    <b>The pay link.</b> Coca-Cola paid cash bonuses on profits above a hurdle rate; the column
+    cites an 11% hurdle. But it criticised Coca-Cola’s large stock options, which had no hurdle at
+    all.
+  </li>
+  <li>
+    <b>The doubts.</b> The column also noted that Stern Stewart’s adjustments to profit were by
+    turns sensible and dubious, and quoted one academic: “The theory is compelling, the evidence is
+    abysmal.” Jack Ciesielski, an accounting analyst, called the cost of capital one of the unsolved
+    riddles of finance.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> EVA puts a price on capital so managers stop treating it as free, and paying
+  bonuses only above a hurdle rate makes them care about it. But its answer depends on the WACC and
+  on the adjustments, both of which involve judgement.
+</p>
+<p class="fine">
+  Source:{' '}
+  <a
+    class="textlink"
+    href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/articles/EVAelix.htm"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    R. Lowenstein, Wall Street Journal column on EVA, 13 February 1997 (copy hosted at NYU Stern)
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>EVA = NOPAT − WACC × invested capital.</li>
+  <li>It charges for all capital, including equity, which accounting profit ignores.</li>
+  <li>
+    Positive EVA means returns above the cost of capital; a profitable firm can still have negative
+    EVA.
+  </li>
+  <li>
+    Adjustments treat spending like advertising or R&amp;D as investment, so managers are not
+    punished for building the future.
+  </li>
+  <li>EVA = (return on capital − WACC) × capital: grow only where the spread is positive.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Using pre-tax profit with an after-tax WACC.</li>
+  <li>Subtracting interest expense from NOPAT. The capital charge already covers debt.</li>
+  <li>Charging only for equity, or only for debt, instead of all invested capital.</li>
+  <li>Making an adjustment in profit but not in capital, or the other way round.</li>
+  <li>Treating EVA as precise. Small changes in the WACC move it a lot.</li>
+</ol>

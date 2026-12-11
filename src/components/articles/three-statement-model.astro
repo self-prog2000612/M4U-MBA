@@ -1,0 +1,319 @@
+---
+/** Body of the three-statement model article. */
+import Viz from '../Viz.astro';
+---
+
+<Viz name="statements" area="fin" />
+<p class="fine">
+  Net income flows into the cash flow statement and into retained earnings; the cash flow statement
+  ends with the cash on the balance sheet.
+</p>
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    A three-statement model forecasts a company’s income statement, balance sheet and cash flow
+    statement together, linked so that a change in one assumption flows through all three. If the
+    links are right, the balance sheet balances every year without any plug figure (a number typed
+    in just to force the two sides to match).
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>The income statement measures profit.</b> Revenue minus costs, including depreciation,
+    interest and tax, gives net income for the year.
+  </li>
+  <li>
+    <b>Profit is not cash.</b> Depreciation is a cost with no cash leaving that year, and a sale on
+    credit is revenue before any cash arrives.
+  </li>
+  <li>
+    <b>The cash flow statement turns profit into cash.</b> Start from net income, add back
+    depreciation, subtract any increase in working capital (money tied up in receivables and stock),
+    then subtract capital spending (capex, an investing flow) and dividends (a financing flow).
+    Borrowing adds cash and debt; repayments remove both.
+  </li>
+  <li>
+    <b>The balance sheet is a snapshot at the year end.</b> Ending cash comes from the cash flow
+    statement; retained earnings grow by net income minus dividends; fixed assets grow by capex
+    minus depreciation.
+  </li>
+  <li>
+    <b>The check:</b> assets must equal liabilities plus equity. If they do not, a link is missing.
+  </li>
+</ol>
+<h3 id="formula">The three links</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Ending cash = Opening cash + Cash from operations + Cash from investing + Cash from financing
+  <br />
+  Ending retained earnings = Opening retained earnings + Net income − Dividends
+  <br />
+  Ending fixed assets = Opening fixed assets + Capex − Depreciation
+</section>
+
+<h2 id="example">2. Example: a household’s year</h2>
+<p>
+  You earn ₹1,200,000 in a year and spend ₹900,000, so you “made” ₹300,000. But ₹50,000 of your
+  salary for March arrives in April, and you buy a ₹100,000 scooter. Your bank balance rises by only
+  ₹150,000, not ₹300,000. Your “income statement” says ₹300,000; your “cash flow” says ₹150,000;
+  your “balance sheet” now shows a scooter, money owed to you, and more savings. All three describe
+  the same year from different angles, and they must agree.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: one year, three statements</h2>
+<p class="fine">A made-up company, chosen so every step can be checked with a calculator.</p>
+<p>
+  At the start of the year the company has cash of $100m, receivables of $50m and fixed assets of
+  $300m: $450m in all. It is funded by $250m of debt at 8% and $200m of equity ($50m of share
+  capital and $150m of retained earnings). The tax rate is 25%.
+</p>
+
+<h3>Step 1 · Income statement</h3>
+<section class="tablebox" tabindex="0" aria-label="Income statement">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Line</th>
+        <th scope="col" class="num">
+          $m
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Revenue</td>
+        <td class="num">1,000</td>
+      </tr>
+      <tr>
+        <td>Operating costs</td>
+        <td class="num">(760)</td>
+      </tr>
+      <tr>
+        <td>Depreciation</td>
+        <td class="num">(40)</td>
+      </tr>
+      <tr>
+        <td>Operating profit</td>
+        <td class="num">200</td>
+      </tr>
+      <tr>
+        <td>Interest (8% × $250m)</td>
+        <td class="num">(20)</td>
+      </tr>
+      <tr>
+        <td>Tax (25% × $180m)</td>
+        <td class="num">(45)</td>
+      </tr>
+      <tr class="total">
+        <td>Net income</td>
+        <td class="num">135</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<h3>Step 2 · Cash flow statement</h3>
+<p>
+  Customers owe $10m more at the end of the year (receivables rise from $50m to $60m). The company
+  spends $60m on new equipment and pays $35m of dividends.
+</p>
+<section class="tablebox" tabindex="0" aria-label="Cash flow statement">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Line</th>
+        <th scope="col" class="num">
+          $m
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Net income</td>
+        <td class="num">135</td>
+      </tr>
+      <tr>
+        <td>Add back depreciation</td>
+        <td class="num">40</td>
+      </tr>
+      <tr>
+        <td>Increase in receivables</td>
+        <td class="num">(10)</td>
+      </tr>
+      <tr>
+        <td>Cash from operations</td>
+        <td class="num">165</td>
+      </tr>
+      <tr>
+        <td>Capex (investing)</td>
+        <td class="num">(60)</td>
+      </tr>
+      <tr>
+        <td>Dividends (financing)</td>
+        <td class="num">(35)</td>
+      </tr>
+      <tr class="total">
+        <td>Change in cash</td>
+        <td class="num">70</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<h3>Step 3 · Closing balance sheet</h3>
+<section class="tablebox" tabindex="0" aria-label="Closing balance sheet">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Line</th>
+        <th scope="col" class="num">
+          Start
+        </th>
+        <th scope="col" class="num">
+          End
+        </th>
+        <th scope="col">Where the change comes from</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Cash</td>
+        <td class="num">100</td>
+        <td class="num">170</td>
+        <td>+70 from the cash flow statement</td>
+      </tr>
+      <tr>
+        <td>Receivables</td>
+        <td class="num">50</td>
+        <td class="num">60</td>
+        <td>+10, the working-capital line</td>
+      </tr>
+      <tr>
+        <td>Fixed assets</td>
+        <td class="num">300</td>
+        <td class="num">320</td>
+        <td>+60 capex − 40 depreciation</td>
+      </tr>
+      <tr class="total">
+        <td>Total assets</td>
+        <td class="num">450</td>
+        <td class="num">550</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Debt</td>
+        <td class="num">250</td>
+        <td class="num">250</td>
+        <td>No borrowing or repayment</td>
+      </tr>
+      <tr>
+        <td>Share capital</td>
+        <td class="num">50</td>
+        <td class="num">50</td>
+        <td>No new shares</td>
+      </tr>
+      <tr>
+        <td>Retained earnings</td>
+        <td class="num">150</td>
+        <td class="num">250</td>
+        <td>+135 net income − 35 dividends</td>
+      </tr>
+      <tr class="total">
+        <td>Total liabilities and equity</td>
+        <td class="num">450</td>
+        <td class="num">550</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>Both sides are $550m. The model balances because every change has a matching link.</p>
+
+<h3>Step 4 · Change one number and follow it through</h3>
+<p>
+  Suppose depreciation is $10m higher. Operating profit falls by $10m, tax falls by $2.5m (25% of
+  $10m), so net income falls by <b>$7.5m</b>. On the cash flow statement, net income is $7.5m lower
+  but the depreciation add-back is $10m higher, so cash <b>rises by $2.5m</b>: the tax saving. On
+  the balance sheet, fixed assets fall by $10m and cash rises by $2.5m, so assets fall by $7.5m;
+  retained earnings fall by $7.5m. It still balances.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> if your balance sheet only balances with a “plug” number, a link is broken. Find
+  it, because the plug hides the error in every year after.
+</p>
+
+<h2 id="real-company">4. Real company: Coca-Cola</h2>
+<p>
+  Coca-Cola’s statements for 2023 show the same links on a real company, in millions of dollars.
+</p>
+<ol>
+  <li>
+    <b>Profit to cash.</b> Net income was $10,703m for the whole group. This is after an $11m loss
+    belonging to minority owners, so Coca-Cola’s own shareholders earned slightly more: $10,714m.
+    Adding back $1,128m of depreciation and amortisation (the same idea applied to intangible assets
+    such as brands bought) and a net $614m of other non-cash items, and subtracting $846m that went
+    into working capital, gave cash from operations of
+    <b>$11,599m</b>.
+  </li>
+  <li>
+    <b>Where the cash went.</b> Investing used $3,349m, including $1,852m of capex. Financing used
+    $8,310m, including $7,952m of dividends and $2,289m of share buybacks. Currency moves cut cash
+    by another $73m.
+  </li>
+  <li>
+    <b>The cash link.</b> 11,599 − 3,349 − 8,310 − 73 = −133. Cash, cash equivalents and restricted
+    cash fell from $9,825m to <b>$9,692m</b>. That is the balance sheet’s $9,366m of cash and cash
+    equivalents plus $326m of restricted cash held in other asset lines.
+  </li>
+  <li>
+    <b>The retained earnings link.</b> Retained earnings rose from $71,019m to <b>$73,782m</b>:
+    71,019 + 10,714 (profit belonging to Coca-Cola’s own shareholders) − 7,951 (dividends declared;
+    the $7,952m on the cash flow statement is the cash actually paid, and the $1m gap is timing) =
+    73,782.
+  </li>
+  <li>
+    <b>Two real-world wrinkles.</b> Buybacks do not touch retained earnings here: Coca-Cola records
+    them in a separate “treasury stock” line within equity. And the currency effect is a fourth line
+    on the cash flow statement that a simple model would miss.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> the links in a real annual report tie to the dollar. A model of Coca-Cola that
+  did not reproduce these links would not balance.
+</p>
+<p class="fine">
+  Source:{' '}
+  <a
+    class="textlink"
+    href="https://www.sec.gov/Archives/edgar/data/21344/000002134424000009/ko-20231231.htm"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    The Coca-Cola Company, annual report (Form 10-K) for 2023: cash flow statement and statement of
+    shareowners’ equity
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>
+    Net income links the income statement to the cash flow statement and to retained earnings.
+  </li>
+  <li>The cash flow statement’s ending cash is the balance sheet’s cash.</li>
+  <li>Fixed assets move by capex minus depreciation; working capital moves with the business.</li>
+  <li>
+    Depreciation lowers profit but raises cash by the tax it saves (assuming the tax authority
+    allows the same depreciation).
+  </li>
+  <li>A model that balances without a plug is the first sign it is built correctly.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Forcing the balance sheet to balance with a plug instead of finding the broken link.</li>
+  <li>Treating net income as cash.</li>
+  <li>Getting the sign of working capital wrong: more receivables means less cash.</li>
+  <li>Forgetting that dividends reduce retained earnings but are not an expense.</li>
+  <li>Typing numbers into the forecast instead of linking them to the assumptions.</li>
+</ol>

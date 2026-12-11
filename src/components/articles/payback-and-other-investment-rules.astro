@@ -1,0 +1,215 @@
+---
+/** Body of the payback and other investment rules article. */
+---
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    Besides NPV, managers use simpler rules to judge investments. Payback asks how long it takes to
+    get the money back. Discounted payback asks the same after discounting. The profitability index
+    (PI) is the present value you get back per dollar invested. The accounting rate of return (ARR)
+    is average profit over average investment. Each is a useful check, but only NPV measures value
+    directly.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>Payback counts the years to break even.</b> Add up the cash flows until they cover the cost.
+    Quick, easy to explain, and a rough guide to risk: the sooner you are paid back, the less can go
+    wrong.
+  </li>
+  <li>
+    <b>But payback ignores two things.</b> The time value of money within the payback period, and
+    everything that happens after it.
+  </li>
+  <li>
+    <b>Discounted payback fixes the first flaw only.</b> Discount the cash flows first, then count
+    the years. It still ignores cash after the cut-off.
+  </li>
+  <li>
+    <b>The profitability index scales NPV.</b> PI = present value of inflows ÷ investment. Above 1
+    means positive NPV. It helps rank projects when capital is limited.
+  </li>
+  <li>
+    <b>ARR uses accounting profit, not cash.</b> It is easy to read from the accounts, but ignores
+    timing and depends on depreciation choices.
+  </li>
+</ol>
+<h3 id="formula">The formulas</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Payback = years until cumulative cash flow ≥ investment
+  <br />
+  Discounted payback = the same, using discounted cash flows
+  <br />
+  Profitability index = PV of future cash flows ÷ investment
+  <br />
+  ARR = average accounting profit ÷ average investment
+</section>
+
+<h2 id="example">2. Example: the solar panels</h2>
+<p>
+  Solar panels for your house cost ₹200,000 and cut your electricity bill by ₹40,000 a year. The
+  payback is 5 years: easy to understand and easy to compare with a neighbour’s quote. But payback
+  says nothing about whether the panels last 6 years or 25, which is most of what matters. A 25-year
+  panel and a 6-year panel have the same payback but very different value.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: one project, four rules</h2>
+<p class="fine">A made-up project, chosen so every step can be checked with a calculator.</p>
+<p>
+  A project costs $100,000 today and returns $30,000, $40,000, $50,000 and $20,000 in years 1 to 4.
+  The required return is 10%. Straight-line depreciation is $25,000 a year.
+</p>
+
+<h3>Step 1 · Payback and discounted payback</h3>
+<section class="tablebox" tabindex="0" aria-label="Payback table">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Year</th>
+        <th scope="col" class="num">
+          Cash flow
+        </th>
+        <th scope="col" class="num">
+          Cumulative
+        </th>
+        <th scope="col" class="num">
+          PV at 10%
+        </th>
+        <th scope="col" class="num">
+          Cumulative PV
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td class="num">$30,000</td>
+        <td class="num">$30,000</td>
+        <td class="num">$27,273</td>
+        <td class="num">$27,273</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td class="num">$40,000</td>
+        <td class="num">$70,000</td>
+        <td class="num">$33,058</td>
+        <td class="num">$60,331</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td class="num">$50,000</td>
+        <td class="num">$120,000</td>
+        <td class="num">$37,566</td>
+        <td class="num">$97,896</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td class="num">$20,000</td>
+        <td class="num">$140,000</td>
+        <td class="num">$13,660</td>
+        <td class="num">$111,557</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  Payback: after 2 years $30,000 is still owed, and year 3 brings $50,000, so payback is 2 + 30,000
+  ÷ 50,000 = <b>2.6 years</b> (assuming the year-3 cash arrives evenly through the year). Discounted
+  payback: after 3 years $2,104 is still owed, and year 4 brings $13,660 of present value, so it is
+  3 + 2,104 ÷ 13,660 = <b>3.15 years</b>.
+</p>
+
+<h3>Step 2 · NPV and the profitability index</h3>
+<section class="formula" tabindex="0" aria-label="NPV and PI">
+  NPV = $111,557 − $100,000 = $11,557
+  <br />
+  PI = $111,557 ÷ $100,000 = 1.12
+</section>
+
+<h3>Step 3 · Accounting rate of return</h3>
+<p>
+  Ignoring tax, profit is cash flow less depreciation: $140,000 − $100,000 = $40,000, or $10,000 a
+  year. The average investment is ($100,000 + $0) ÷ 2 = $50,000. So ARR is $10,000 ÷ $50,000, or{' '}
+  <b>20%</b>. (Some firms divide by the initial investment instead, $10,000 ÷ $100,000 = 10%, so
+  always check which definition is used.) That 20% looks like it beats the 10% required return, but
+  it is not comparable: it is an accounting ratio, not a cash return. The project’s IRR, its true
+  cash return, is about 15.3%.
+</p>
+
+<h3>Step 4 · Where payback misleads</h3>
+<p>
+  Project B also costs $100,000 but returns $50,000 a year for two years, then nothing. Its payback
+  is <b>2 years</b>, faster than our project’s 2.6, so a payback rule picks B. Yet B’s NPV at 10% is
+  <b>−$13,223</b>: it never earns back the time value of the money. Our project, with a slower
+  payback, adds $11,557.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> if a quick rule and NPV disagree, look for what the rule ignored: cash after the
+  cut-off, the time value of money, or the size of the project. Then follow NPV.
+</p>
+
+<h2 id="real-company">4. Real company: what finance chiefs actually use</h2>
+<p>
+  Textbooks have long stressed the shortcomings of payback. So do companies use it? A large survey
+  of US finance chiefs gives the answer.
+</p>
+<ol>
+  <li>
+    <b>The survey.</b> Researchers John Graham and Campbell Harvey surveyed chief financial officers
+    of US companies at the end of the 1990s and analysed 392 completed responses.
+  </li>
+  <li>
+    <b>NPV and IRR lead.</b> 74.9% always or almost always used NPV, and 75.7% always or almost
+    always used IRR.
+  </li>
+  <li>
+    <b>Payback is still common.</b> 56.7% always or almost always used payback. Smaller firms used
+    it almost as often as NPV or IRR. Few used discounted payback, although it fixes one of
+    payback’s flaws.
+  </li>
+  <li>
+    <b>Why it survives.</b> Payback is easy to explain and is a rough guide to how long money is at
+    risk, which matters to small firms with little cash to spare. The authors add that some managers
+    simply know payback better: among small firms, older CEOs without MBAs were more likely to use
+    it.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> most companies use several rules side by side. That is fine, as long as NPV
+  makes the final call and the quick rules serve as checks on risk and cash.
+</p>
+<p class="fine">
+  Source:{' '}
+  <a
+    class="textlink"
+    href="https://people.duke.edu/~charvey/Research/Published_Papers/P76_How_do_CFOs.pdf"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    J. Graham and C. Harvey, “How do CFOs make capital budgeting and capital structure decisions?”,
+    Journal of Applied Corporate Finance, 2002
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>Payback is quick and easy but ignores the time value of money and later cash.</li>
+  <li>Discounted payback fixes the time value, but still ignores cash after the cut-off.</li>
+  <li>
+    A profitability index above 1 means a positive NPV; it helps rank projects when capital is
+    limited.
+  </li>
+  <li>ARR uses accounting profit, not cash, and is not comparable with a required return.</li>
+  <li>Use the quick rules as checks; let NPV decide.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Choosing the project with the fastest payback without checking NPV.</li>
+  <li>Setting a payback cut-off with no link to the required return.</li>
+  <li>Comparing ARR with the cost of capital as if both were cash returns.</li>
+  <li>Ranking projects of different sizes by PI when capital is not actually limited.</li>
+  <li>Forgetting that payback ignores everything after the cut-off.</li>
+</ol>

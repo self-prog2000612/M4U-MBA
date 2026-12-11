@@ -1,0 +1,207 @@
+---
+/** Body of the probability rules article. */
+import Viz from '../Viz.astro';
+---
+
+<Viz name="tree-prob" area="quant" />
+<p class="fine">
+  A test for a condition that 1% of people have. It catches 95% of the sick and wrongly flags 5% of
+  the healthy. Section 3 works out what a positive result really means.
+</p>
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    A probability is a number between 0 (impossible) and 1 (certain) that measures how likely
+    something is. A few rules combine probabilities: the chance something does not happen, the
+    chance of one event or another, the chance of both, and the chance of one event once you know
+    another has happened (conditional probability). Bayes’ rule turns a conditional probability
+    around.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>Think in counts first.</b> “A 1% chance” means 1 in every 100 similar cases. Picturing 10,000
+    people makes every rule below easy to check.
+  </li>
+  <li>
+    <b>Not happening:</b> if the chance of rain is 0.3, the chance of no rain is 1 − 0.3 = 0.7.
+  </li>
+  <li>
+    <b>Or:</b> add the two chances, then subtract the chance of both, so the overlap is not counted
+    twice. If the events cannot happen together, there is nothing to subtract.
+  </li>
+  <li>
+    <b>And:</b> multiply the chance of the first by the chance of the second given the first. If the
+    events are independent (one tells you nothing about the other), that is just the product of the
+    two chances.
+  </li>
+  <li>
+    <b>Given:</b> the chance of A given B looks only at the cases where B happened, and asks what
+    share of them also have A. The chance of A given B is usually different from the chance of B
+    given A, and confusing the two is the most common mistake in probability.
+  </li>
+</ol>
+<h3 id="formula">The formulas</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  P(not A) = 1 − P(A)
+  <br />
+  P(A or B) = P(A) + P(B) − P(A and B)
+  <br />
+  P(A and B) = P(A) × P(B given A)
+  <br />
+  Bayes: P(A given B) = P(A) × P(B given A) ÷ P(B)
+</section>
+
+<h2 id="example">2. Example: the late train</h2>
+<p>
+  Your train is late 20% of the time. On rainy days it is late 60% of the time, and it rains on 25%
+  of days. If the train is late today, was it raining? Of 100 days, 25 are rainy and 15 of those
+  have a late train (60% of 25). The train is late on 20 days in all, so 15 of the 20 late days are
+  rainy: a 75% chance. The chance of “late given rain” (60%) and of “rain given late” (75%) are
+  different questions with different answers.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: what does a positive test mean?</h2>
+<p class="fine">Made-up figures, the ones in the drawing above.</p>
+<p>
+  A condition affects <b>1%</b> of people. A test flags 95% of those who have it (its
+  <em>sensitivity</em>) and wrongly flags 5% of those who do not (a 95% <em>specificity</em>). You
+  test positive. What is the chance you have the condition?
+</p>
+<h3>Step 1 · Picture 10,000 people</h3>
+<section class="tablebox" tabindex="0" aria-label="Test results for 10,000 people">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Group</th>
+        <th scope="col" class="num">
+          People
+        </th>
+        <th scope="col" class="num">
+          Test positive
+        </th>
+        <th scope="col" class="num">
+          Test negative
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Have the condition (1%)</td>
+        <td class="num">100</td>
+        <td class="num">95</td>
+        <td class="num">5</td>
+      </tr>
+      <tr>
+        <td>Do not have it (99%)</td>
+        <td class="num">9,900</td>
+        <td class="num">495</td>
+        <td class="num">9,405</td>
+      </tr>
+      <tr class="total">
+        <td>Total</td>
+        <td class="num">10,000</td>
+        <td class="num">590</td>
+        <td class="num">9,410</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<h3>Step 2 · Look only at the positives</h3>
+<p>
+  590 people test positive, and only 95 of them have the condition. The chance you have it, given a
+  positive test, is 95 ÷ 590 = <b>16.1%</b>. More than five in six positives are false alarms.
+</p>
+<h3>Step 3 · The same answer with Bayes’ rule</h3>
+<p>
+  P(condition) × P(positive given condition) = 0.01 × 0.95 = 0.0095. P(positive) = 0.0095 + 0.99 ×
+  0.05 = 0.0095 + 0.0495 = 0.059. So P(condition given positive) = 0.0095 ÷ 0.059, which is{' '}
+  <b>16.1%</b>.
+</p>
+<p>
+  <b>Why so low?</b> The condition is rare, so the 5% of healthy people who are wrongly flagged
+  (495) far outnumber the sick people who are correctly flagged (95). A second, independent test
+  would change the picture: among the 590 who tested positive, the starting chance is now 16.1%, not
+  1%. If the second test is also positive, the chance rises to about 78% (0.161 × 0.95 ÷ (0.161 ×
+  0.95 + 0.839 × 0.05)).
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> before trusting “the test is 95% accurate”, ask how common the thing being tested
+  for is. When it is rare, most positives are false.
+</p>
+
+<h2 id="real-company">4. Real company: Exact Sciences’ Cologuard</h2>
+<p>
+  In 2014 US regulators approved Cologuard, Exact Sciences’ at-home stool DNA test for bowel
+  (colorectal) cancer. Its trial is the medical test of section 3 in real life.
+</p>
+<ol>
+  <li>
+    <b>The trial.</b> About 10,000 adults at average risk took the test and also had a colonoscopy.
+    Of the 9,989 who could be evaluated, 65 (0.7%) had cancer.
+  </li>
+  <li>
+    <b>A sensitive test.</b> Cologuard caught <b>92.3%</b> of the cancers, against 73.8% for an
+    older test (FIT). But it also flagged more people without cancer: its specificity was 86.6%,
+    against 94.9% for FIT.
+  </li>
+  <li>
+    <b>What a positive means.</b> Because cancer was rare, false alarms outnumbered true ones. In
+    the regulator’s slightly larger analysis group, of 1,613 positive results only <b>60</b> were
+    cancer. The regulator’s summary puts the chance that a positive means cancer at <b>3.72%</b>,
+    about 1 in 27.
+  </li>
+  <li>
+    <b>Not wasted.</b> Another 322 positives were advanced pre-cancerous growths, which are also
+    worth finding. A positive result is meant to be followed by a colonoscopy to find out which
+    group the person is in.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> a test’s sensitivity (the chance of a positive given cancer) and the meaning of
+  a positive (the chance of cancer given a positive) are different probabilities. Bayes’ rule links
+  them through how rare the condition is.
+</p>
+<p class="fine">
+  Sources:{' '}
+  <a
+    class="textlink"
+    href="https://pubmed.ncbi.nlm.nih.gov/24645800/"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Imperiale and others, “Multitarget Stool DNA Testing for Colorectal-Cancer Screening”, New
+    England Journal of Medicine, 2014
+  </a>{' '}
+  and{' '}
+  <a
+    class="textlink"
+    href="https://www.accessdata.fda.gov/cdrh_docs/pdf13/P130017B.pdf"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    US Food and Drug Administration, Cologuard safety and effectiveness summary, 2014
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>Probabilities run from 0 to 1; counting cases out of 10,000 makes them easy to check.</li>
+  <li>
+    “Or” adds and removes the overlap; “and” multiplies, using a conditional chance if needed.
+  </li>
+  <li>The chance of A given B is not the chance of B given A.</li>
+  <li>Bayes’ rule combines how common something is with how good the evidence is.</li>
+  <li>When the thing tested for is rare, even an accurate test produces mostly false positives.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Confusing P(positive given sick) with P(sick given positive).</li>
+  <li>Ignoring how common the condition or event is to begin with (the base rate).</li>
+  <li>Adding the chances of events that can happen together, counting the overlap twice.</li>
+  <li>Multiplying chances of events that are not independent as if they were.</li>
+  <li>Believing a run of losses makes a win “due” when the events are independent.</li>
+</ol>

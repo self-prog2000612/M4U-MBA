@@ -1,0 +1,196 @@
+---
+/** Body of the terminal value article. */
+---
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    The terminal value is the value, at the end of the forecast period, of all the cash flows after
+    it. It is estimated either with a perpetual growth rate or with an exit multiple. In most
+    valuations it is the largest part of the total, so small changes in its assumptions move the
+    answer a lot.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>A business can last for decades.</b> You cannot forecast each year, so you forecast 5–10
+    years in detail and summarise the rest in one number.
+  </li>
+  <li>
+    <b>Method 1: perpetual growth.</b> If cash flow grows at a steady rate g for ever, the value of
+    that stream is next year’s cash flow ÷ (discount rate − g). This is the growing perpetuity from
+    the annuities and perpetuities article.
+  </li>
+  <li>
+    <b>Method 2: exit multiple.</b> Assume the business is sold at the end of the forecast at a
+    multiple of its earnings, such as 8 times EBITDA (earnings before interest, tax, depreciation
+    and amortisation), like similar companies today.
+  </li>
+  <li>
+    <b>It is a value at a future date.</b> The terminal value sits at the end of Year n, so it must
+    be discounted back n years like any other cash flow.
+  </li>
+  <li>
+    <b>Growth cannot beat the economy for ever.</b> A company growing faster than the economy for
+    ever would one day be bigger than the economy, so g should be at or below long-run economic
+    growth in money terms (inflation plus real growth, typically 2–4%).
+  </li>
+</ol>
+<h3 id="formula">The formulas</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Perpetual growth: TV = FCFₙ × (1 + g) ÷ (WACC − g)
+  <br />
+  Exit multiple: TV = EBITDAₙ × chosen multiple
+  <br />
+  Present value of TV = TV ÷ (1 + WACC)ⁿ
+</section>
+
+<h2 id="example">2. Example: a flat you will sell one day</h2>
+<p>
+  You buy a flat to rent out for five years, then sell it. Its value to you is five years of rent
+  plus the sale price at the end. That sale price is the terminal value. You can estimate it two
+  ways: what the future rent stream will be worth to the next buyer (the growth method), or what
+  similar flats sell for, say 20 times their yearly rent (the multiple method). If the two give very
+  different answers, one of your assumptions is off.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: how much rests on the terminal value</h2>
+<p class="fine">A made-up company, chosen so every step can be checked with a calculator.</p>
+<p>
+  A company’s free cash flow in Year 5, the last forecast year, is $140m, and its EBITDA that year
+  is $260m. Its WACC is 10%. The five forecast years are worth $447.70m today.
+</p>
+
+<h3>Step 1 · Perpetual growth at 3%</h3>
+<p>
+  TV = 140 × 1.03 ÷ (10% − 3%) = <b>$2,060m</b> at the end of Year 5. Discounted five years at 10%
+  (factor 0.6209): <b>$1,279.10m</b> today. Enterprise value = 447.70 + 1,279.10 = $1,726.80m, of
+  which the terminal value is <b>74.1%</b>.
+</p>
+
+<h3>Step 2 · Move the growth rate by one point</h3>
+<section class="tablebox" tabindex="0" aria-label="Terminal value at different growth rates">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Growth rate g</th>
+        <th scope="col" class="num">
+          TV at Year 5
+        </th>
+        <th scope="col" class="num">
+          TV today
+        </th>
+        <th scope="col" class="num">
+          Enterprise value
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>2%</td>
+        <td class="num">1,785.00</td>
+        <td class="num">1,108.34</td>
+        <td class="num">1,556.04</td>
+      </tr>
+      <tr>
+        <td>3%</td>
+        <td class="num">2,060.00</td>
+        <td class="num">1,279.10</td>
+        <td class="num">1,726.80</td>
+      </tr>
+      <tr>
+        <td>4%</td>
+        <td class="num">2,426.67</td>
+        <td class="num">1,506.77</td>
+        <td class="num">1,954.47</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  A one-point change in a growth rate that applies for ever moves the whole company’s value by about
+  10–13%, while the five forecast years do not change at all.
+</p>
+
+<h3>Step 3 · Cross-check with an exit multiple</h3>
+<p>
+  Similar companies trade at about 8 times EBITDA. TV = 260 × 8 = <b>$2,080m</b>, close to the
+  $2,060m from the growth method. Turned around, a $2,080m terminal value implies a growth rate of
+  (2,080 × 10% − 140) ÷ (2,080 + 140) = <b>3.06%</b>. The two methods agree, which is reassuring. If
+  the multiple had implied 8% growth for ever, it would be a warning sign.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> work out the growth rate your exit multiple implies, and the multiple your growth
+  rate implies. Both should look sensible.
+</p>
+
+<h2 id="real-company">4. Real company: Twitter</h2>
+<p>
+  The fairness opinions on Elon Musk’s $54.20-a-share offer for Twitter in 2022 show both terminal
+  value methods, and why they need checking against each other.
+</p>
+<ol>
+  <li>
+    <b>Exit multiple.</b> Goldman Sachs ended its DCF with an exit multiple of 10–15 times EBITDA.
+    The proxy notes that these multiples implied perpetual growth of <b>5.6% to 9.0%</b> a year. In
+    our reading, that is above the long-run growth of the US economy in money terms (roughly 4% a
+    year), and well above it at the top end. A multiple is a hidden growth assumption.
+  </li>
+  <li>
+    <b>Perpetual growth.</b> J.P. Morgan assumed growth of 6.0–7.0% for ever, with discount rates of
+    10.25–11.25%, and got <b>$36.50 to $57.60</b> a share. The top of its range is 58% above the
+    bottom.
+  </li>
+  <li>
+    <b>How much rests on it (our calculation).</b> Using the proxy’s free cash flows after
+    share-based pay, year-end discounting, no tax credits and J.P. Morgan’s middle inputs (10.75%
+    and 6.5%), the terminal value is about <b>89%</b> of the total (about 86% with cash flows before
+    share-based pay). The banks’ exact methods are not fully disclosed, so this is a rough check.
+  </li>
+  <li>
+    <b>Why so high?</b> In our reading, Twitter’s forecast still had fast growth at the end: revenue
+    was forecast to rise about 15% in 2027 and free cash flow about 30% (our calculation from the
+    proxy figures). When a forecast stops before growth slows, the terminal value has to carry high
+    growth for ever.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> always ask what growth an exit multiple implies, and what share of the value
+  the terminal value carries.
+</p>
+<p class="fine">
+  Source:{' '}
+  <a
+    class="textlink"
+    href="https://www.sec.gov/Archives/edgar/data/1418091/000119312522202163/d283119ddefm14a.htm"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Twitter, definitive merger proxy statement (Schedule 14A), 26 July 2022, opinions of Goldman
+    Sachs and J.P. Morgan
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>
+    The terminal value covers every year after the forecast, so it is usually most of the value.
+  </li>
+  <li>Use a growing perpetuity or an exit multiple, and check one against the other.</li>
+  <li>The long-run growth rate should not exceed the economy’s long-run growth.</li>
+  <li>Discount the terminal value back to today over the full forecast period (n years).</li>
+  <li>Small changes in g or the multiple swing the answer, so show a range.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>A perpetual growth rate above long-run economic growth.</li>
+  <li>Forgetting to discount the terminal value back to today.</li>
+  <li>Using this year’s cash flow instead of next year’s (FCFₙ × (1 + g)) in the formula.</li>
+  <li>
+    Ending the forecast in an unusual year (a boom, or heavy investment) and growing that for ever.
+  </li>
+  <li>Using today’s market multiple without asking what growth it implies.</li>
+  <li>Raising g without raising the reinvestment needed to fund that growth.</li>
+</ol>

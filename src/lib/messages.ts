@@ -14,6 +14,9 @@ export const topicMessage = (topic: string, subject: string) =>
 export const guideMessage = (guide: string) =>
   `Hi Amit, I read the ${guide} guide and I'd like 1:1 help with it.`;
 
+export const articleMessage = (topic: string) =>
+  `Hi Amit, I read the ${topic} article and I'd like 1:1 help with it.`;
+
 export const SOMETHING_ELSE = 'Something else';
 export const ONGOING = 'Ongoing mentoring';
 export const WHEN_OPTIONS = ['Today', 'This week', 'Before my exam', ONGOING] as const;

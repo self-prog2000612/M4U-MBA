@@ -1,6 +1,12 @@
 ---
 import { ROI_DEFAULTS as d, roiVsRi } from '../lib/calculators';
 
+interface Props {
+  /** Heading level of "Try it": h2 on its own, h3 inside an article section. */
+  heading?: 'h2' | 'h3';
+}
+const { heading: Heading = 'h2' } = Astro.props;
+
 const start = roiVsRi(
   {
     divisionIncome: d.dInc,
@@ -13,7 +19,7 @@ const start = roiVsRi(
 );
 ---
 
-<h2>Try it</h2>
+<Heading>Try it</Heading>
 <div class="calc" data-calc="roi-ri">
   <p class="fine">
     Example figures in $000: a division earns 300 on 1,500 of capital and is offered a project

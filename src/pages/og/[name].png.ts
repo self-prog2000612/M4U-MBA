@@ -23,7 +23,7 @@ export const getStaticPaths = (async () => {
     card('home', {
       title: 'Your MBA, one-to-one.',
       subtitle:
-        'Subject roadmaps, animated concept explainers and free guides for every core MBA subject.',
+        'Subject roadmaps and animated concept explainers for every core MBA subject, with full articles on key topics.',
       accent: SIGNAL,
     }),
     ...subjects.map((s) =>

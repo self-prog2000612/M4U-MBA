@@ -1,0 +1,190 @@
+---
+/** Body of the accruals article. */
+import Viz from '../Viz.astro';
+---
+
+<Viz name="accruals" area="acc" />
+<p class="fine">
+  Work done in January is revenue in January, even though the cash arrives in March. In between, the
+  customer owes you: a receivable.
+</p>
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    Accrual accounting records revenue when it is earned and costs when they are incurred, not when
+    cash changes hands. The gaps in timing appear on the balance sheet: money customers owe you
+    (receivables), costs you owe but have not paid (accrued expenses), cash received before you have
+    earned it (deferred revenue) and cash paid in advance (prepayments).
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>Profit should measure a period’s effort.</b> If you did the work in January, January’s profit
+    should show it, whenever the customer pays.
+  </li>
+  <li>
+    <b>Costs belong to the period in which they are used up</b>, alongside the revenue they help
+    earn where there is a link (the matching idea). January’s electricity is a January cost, even if
+    the bill is paid in February.
+  </li>
+  <li>
+    <b>Cash timing still matters, so record it on the balance sheet.</b> Revenue earned but not paid
+    is a receivable; a cost incurred but unpaid is a liability.
+  </li>
+  <li>
+    <b>It works in both directions.</b> Cash received early is a liability (you owe the work), and
+    cash paid early is an asset (you are owed the service).
+  </li>
+  <li>
+    <b>
+      Over the whole life of a business, total profit equals the total cash the business generates
+    </b>{' '}
+    (leaving aside money put in or taken out by owners and lenders). Accruals only change when each
+    is shown.
+  </li>
+</ol>
+<h3 id="formula">The four timing gaps (two accruals, two deferrals)</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Earned, not yet received → receivable (asset) · Received, not yet earned → deferred revenue
+  (liability)
+  <br />
+  Incurred, not yet paid → accrued expense (liability) · Paid, not yet used → prepayment (asset)
+</section>
+
+<h2 id="example">2. Example: a gym membership</h2>
+<p>
+  You pay a gym ₹12,000 in January for a year. The gym has your cash on day one, but it has not
+  earned it yet: it owes you twelve months of access. Each month it earns ₹1,000 and moves that
+  amount from “owed to members” to revenue. If the gym counted all ₹12,000 as January revenue,
+  January would look wonderful and the other eleven months would show the gym’s costs but no revenue
+  from you.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: one consultant’s January</h2>
+<p class="fine">A made-up business, chosen so every step can be checked with a calculator.</p>
+<p>In January a consultant:</p>
+<ul>
+  <li>does $10,000 of work for a client, who pays in March;</li>
+  <li>pays $1,200 for a year of insurance on 1 January;</li>
+  <li>uses $300 of electricity, billed and paid in February.</li>
+</ul>
+
+<h3>Step 1 · January on a cash basis</h3>
+<p>
+  The only cash that moved was the insurance payment: January “profit” is <b>−$1,200</b>.
+</p>
+
+<h3>Step 2 · January on an accrual basis</h3>
+<section class="tablebox" tabindex="0" aria-label="Accrual profit for January">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Item</th>
+        <th scope="col" class="num">
+          $
+        </th>
+        <th scope="col">Balance sheet at 31 January</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Revenue for work done</td>
+        <td class="num">10,000</td>
+        <td>Receivable of $10,000</td>
+      </tr>
+      <tr>
+        <td>Insurance used (1/12 of $1,200)</td>
+        <td class="num">(100)</td>
+        <td>Prepayment of $1,100 for February–December</td>
+      </tr>
+      <tr>
+        <td>Electricity used</td>
+        <td class="num">(300)</td>
+        <td>Accrued expense of $300</td>
+      </tr>
+      <tr class="total">
+        <td>Profit</td>
+        <td class="num">9,600</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<h3>Step 3 · The cash catches up</h3>
+<p>
+  In February the consultant pays the $300 bill, and in March the client pays $10,000. By the end of
+  March cash is up by 10,000 − 1,200 − 300 = <b>$8,500</b>. Accrual profit over the same three
+  months (with no other activity) is 10,000 − 300 (three months of insurance) − 300 = $9,400; the
+  $900 difference is the insurance prepaid for April–December, still an asset.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> for each transaction ask two questions: when was it earned or used up, and when
+  did cash move? If the answers differ, an accrual belongs on the balance sheet.
+</p>
+
+<h2 id="real-company">4. Real company: Microsoft</h2>
+<p>
+  Microsoft sells many products as subscriptions and multi-year contracts, often billed in advance.
+  Its accounts for the year to 30 June 2025 show accruals on a huge scale.
+</p>
+<ol>
+  <li>
+    <b>Cash before revenue.</b> At the year end Microsoft held <b>$67,265m</b> of unearned revenue
+    ($64,555m due within a year and $2,710m later): amounts billed to (or paid by) customers for
+    services Microsoft had not yet delivered. It is a liability.
+  </li>
+  <li>
+    <b>The flow through the year.</b> During the year $186,957m was added to unearned revenue as
+    customers were billed, and $179,876m was released into revenue as Microsoft delivered. Total
+    revenue for the year was $281,724m.
+  </li>
+  <li>
+    <b>Revenue before cash, too.</b> On the other side, customers owed Microsoft <b>$69,905m</b>
+    (accounts receivable): revenue earned but not yet paid.
+  </li>
+  <li>
+    <b>Promises still to keep.</b> Microsoft reported $375 billion of contracted revenue not yet
+    recognised (its “remaining performance obligations”), about 40% of it expected within the next
+    twelve months.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> the gym membership in section 2, at Microsoft’s scale. Accrual accounting turns
+  cash billed in advance into revenue only as the service is delivered.
+</p>
+<p class="fine">
+  Source:{' '}
+  <a
+    class="textlink"
+    href="https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Microsoft, annual report (Form 10-K) for the year to 30 June 2025: balance sheet and the notes
+    on unearned revenue
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>Revenue is recorded when earned, and costs when incurred, not when cash moves.</li>
+  <li>Timing gaps sit on the balance sheet as receivables, payables, prepayments and deferrals.</li>
+  <li>Cash received in advance is a liability until the work is done.</li>
+  <li>Accrual profit shows performance; the cash flow statement shows the cash.</li>
+  <li>
+    Over a business’s whole life, total profit equals the cash it generates, leaving aside owners’
+    and lenders’ money.
+  </li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Recording revenue when cash arrives rather than when the work is done.</li>
+  <li>Expensing a full year’s prepayment in the month it is paid.</li>
+  <li>Forgetting costs incurred but not yet billed at the period end.</li>
+  <li>Treating deferred revenue as income instead of a liability.</li>
+  <li>Assuming a profitable month must also be a cash-rich month.</li>
+</ol>

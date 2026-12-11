@@ -6,20 +6,45 @@
   "type": "Elective",
   "mostRequested": true,
   "overview": "Putting a number on a business and building the model behind it.",
+  "searchHint": "Search topics, e.g. dcf, ev/ebitda, lbo",
   "stages": [
     {
       "name": "Model foundations",
       "topics": [
         {
+          "id": "t-how-valuation-works",
+          "name": "How valuation works",
+          "concept": "Three ways to value a business: intrinsic (discounted cash flow), relative (multiples of similar firms) and transaction (what buyers have paid). Value is an estimate; price is what the market pays.",
+          "aliases": "intrinsic relative valuation approaches value vs price"
+        },
+        {
+          "id": "t-analysing-historical-performance",
+          "name": "Analysing historical performance",
+          "concept": "Reorganise past statements into operating and financing items to find true operating profit (NOPAT), invested capital and return on invested capital (ROIC), the base for any forecast.",
+          "aliases": "nopat invested capital roic reorganise financials"
+        },
+        {
+          "id": "t-modelling-best-practice",
+          "name": "Modelling best practice",
+          "concept": "Keep inputs, calculations and outputs apart, colour-code hard-coded numbers, and build checks (like a balance sheet that balances) so errors show up early.",
+          "aliases": "excel model structure formatting checks"
+        },
+        {
           "id": "t-three-statement-model",
           "name": "Three-statement model",
+          "key": "0-0",
           "concept": "The income statement, balance sheet and cash flow statement linked so one change flows through all three.",
-          "visual": "statements"
+          "aliases": "3 statement linking income statement balance sheet cash flow",
+          "visual": "statements",
+          "article": "three-statement-model"
         },
         {
           "id": "t-forecast-drivers",
           "name": "Forecast drivers",
-          "concept": "Revenue growth, margins, capex and working capital assumptions drive every output, so justify each one."
+          "key": "0-1",
+          "concept": "Revenue growth, margins, capex and working capital assumptions drive every output, so justify each one.",
+          "aliases": "assumptions projections revenue build",
+          "article": "forecast-drivers"
         }
       ]
     },
@@ -27,20 +52,48 @@
       "name": "Intrinsic value",
       "topics": [
         {
+          "id": "t-value-drivers-growth-and-roic",
+          "name": "Value drivers: growth and ROIC",
+          "concept": "Growth creates value only when the return on new investment beats the cost of capital. Growing at a return below it destroys value.",
+          "aliases": "roic growth value creation",
+          "article": "value-drivers-growth-and-roic"
+        },
+        {
+          "id": "t-unlevered-free-cash-flow",
+          "name": "Unlevered free cash flow",
+          "concept": "Cash the business generates for all investors: operating profit after tax, plus depreciation, amortisation and other non-cash costs, minus capex and the increase in working capital.",
+          "aliases": "ufcf fcff fcf free cash flow to firm"
+        },
+        {
+          "id": "t-discount-rate-in-practice",
+          "name": "Discount rate in practice",
+          "concept": "Build the WACC for a valuation: target market-value weights of debt and equity, an after-tax cost of debt, a beta from comparable firms, a market risk premium and, where relevant, country risk.",
+          "aliases": "wacc beta market risk premium country risk"
+        },
+        {
           "id": "t-dcf-valuation",
           "name": "DCF valuation",
-          "concept": "Value equals the present value of forecast free cash flows plus a terminal value.",
-          "visual": "dcf"
+          "key": "1-0",
+          "concept": "Value equals the present value of forecast free cash flows plus the present value of a terminal value.",
+          "aliases": "discounted cash flow intrinsic",
+          "visual": "dcf",
+          "article": "dcf-valuation"
         },
         {
           "id": "t-terminal-value",
           "name": "Terminal value",
-          "concept": "Usually most of the total value, so small changes in long-run growth or exit multiple move the answer a lot."
+          "key": "1-1",
+          "concept": "The value of all cash flows after the forecast years, from a perpetual growth rate or an exit multiple. It is usually most of the total, so small changes in its assumptions move the answer a lot.",
+          "aliases": "tv gordon growth exit multiple perpetuity",
+          "article": "terminal-value"
         },
         {
           "id": "t-enterprise-to-equity-value",
           "name": "Enterprise to equity value",
-          "concept": "Subtract net debt and other claims from enterprise value to get what shareholders own, then divide by diluted shares."
+          "key": "1-2",
+          "concept": "Add non-operating assets, then subtract net debt and other claims (leases, pensions, minority interests) from enterprise value to get what shareholders own. Divide by diluted shares, including employee options.",
+          "aliases": "ev equity bridge net debt diluted shares",
+          "article": "enterprise-to-equity-value"
         }
       ]
     },
@@ -48,14 +101,26 @@
       "name": "Relative value",
       "topics": [
         {
+          "id": "t-choosing-multiples",
+          "name": "Choosing multiples",
+          "concept": "Match the numerator to the denominator: enterprise value with EBITDA or sales, equity value with earnings. Multiples differ because growth, returns and risk differ.",
+          "aliases": "ev/ebitda p/e ev ebitda multiple"
+        },
+        {
           "id": "t-trading-comparables",
           "name": "Trading comparables",
-          "concept": "Value a company from what similar listed companies trade at, such as EV/EBITDA."
+          "key": "2-0",
+          "concept": "Value a company from what similar listed companies trade at, such as EV/EBITDA.",
+          "aliases": "comps comparable companies multiples ev/ebitda",
+          "article": "trading-comparables"
         },
         {
           "id": "t-precedent-transactions",
           "name": "Precedent transactions",
-          "concept": "Value from prices paid in past acquisitions, which usually include a control premium."
+          "key": "2-1",
+          "concept": "Value from prices paid in past acquisitions, which usually include a control premium.",
+          "aliases": "deal comps control premium",
+          "article": "precedent-transactions"
         }
       ]
     },
@@ -65,13 +130,75 @@
         {
           "id": "t-sensitivity-tables",
           "name": "Sensitivity tables",
-          "concept": "Show how value moves when two key assumptions change together."
+          "key": "3-0",
+          "concept": "Show how value moves when two key assumptions change together.",
+          "aliases": "data table",
+          "article": "sensitivity-tables"
+        },
+        {
+          "id": "t-scenario-analysis",
+          "name": "Scenario analysis",
+          "concept": "Build a few consistent stories, such as base, bull and bear, with assumptions that move together, and weight them by how likely each is.",
+          "aliases": "base bull bear case probability weighted"
         },
         {
           "id": "t-football-field",
           "name": "Football field",
+          "key": "3-1",
           "concept": "Line up the value ranges from each method on one chart to find a sensible range.",
-          "visual": "range-ff"
+          "aliases": "valuation range chart",
+          "visual": "range-ff",
+          "article": "football-field"
+        }
+      ]
+    },
+    {
+      "name": "Special situations",
+      "topics": [
+        {
+          "id": "t-sum-of-the-parts",
+          "name": "Sum of the parts",
+          "concept": "Value each business of a group separately, with the method and multiple that suit it, then add them up and subtract head-office costs and net debt.",
+          "aliases": "sotp conglomerate",
+          "article": "sum-of-the-parts"
+        },
+        {
+          "id": "t-valuing-acquisitions-and-synergies",
+          "name": "Valuing acquisitions and synergies",
+          "concept": "Any premium over the target’s standalone value passes synergies to the seller. Paying more than standalone value plus the present value of synergies, minus deal and integration costs, destroys value for the buyer.",
+          "aliases": "m&a merger synergies premium",
+          "article": "valuing-acquisitions-and-synergies"
+        },
+        {
+          "id": "t-debt-schedule-and-interest",
+          "name": "Debt schedule and interest",
+          "concept": "Track each loan’s draws, repayments and interest. Interest depends on debt and cash balances, which depend on cash flow after interest, so models handle this loop with averages or iteration.",
+          "aliases": "circularity circular reference revolver"
+        },
+        {
+          "id": "t-lbo-analysis",
+          "name": "LBO analysis",
+          "concept": "Value a company by what a buyout fund could pay and still earn its target return, given how much debt the business can carry and pay down.",
+          "aliases": "leveraged buyout lbo private equity"
+        },
+        {
+          "id": "t-valuing-high-growth-and-loss-making-firms",
+          "name": "Valuing high-growth and loss-making firms",
+          "concept": "Start from revenue and a path to a normal margin, model the cash needed to get there, and allow for the chance the firm doesn’t survive.",
+          "aliases": "startup young growth negative earnings",
+          "article": "valuing-high-growth-and-loss-making-firms"
+        },
+        {
+          "id": "t-valuing-financial-companies",
+          "name": "Valuing banks and insurers",
+          "concept": "Debt is their raw material, not financing, so value the equity directly from dividends or equity cash flows, and watch regulatory capital.",
+          "aliases": "banks insurers financial institutions ddm"
+        },
+        {
+          "id": "t-valuing-private-companies",
+          "name": "Valuing private companies",
+          "concept": "Same tools, more adjustments: owners’ pay and perks, scarce data, and discounts for lack of liquidity or control.",
+          "aliases": "illiquidity discount private firm dlom"
         }
       ]
     }

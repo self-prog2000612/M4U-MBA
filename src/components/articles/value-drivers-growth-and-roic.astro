@@ -1,0 +1,213 @@
+---
+/** Body of the value drivers (growth and ROIC) article. */
+---
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    A company’s value is driven by two things: how fast it grows, and the return on invested capital
+    (ROIC) it earns on the money it puts into the business. Growth creates value only when the
+    return on new investment is above the cost of capital (the return investors could expect
+    elsewhere for the same risk). Growing at a return below the cost of capital destroys value,
+    however impressive the growth looks.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>ROIC measures how well a company uses money.</b> ROIC = operating profit after tax (NOPAT) ÷
+    the capital invested in the business (fixed assets plus working capital).
+  </li>
+  <li>
+    <b>Growth is not free.</b> To grow, a company must reinvest part of its profit in new capacity.
+    The higher the ROIC, the less it must reinvest for the same growth.
+  </li>
+  <li>
+    <b>What investors receive is what is left.</b> Free cash flow = NOPAT − reinvestment.
+  </li>
+  <li>
+    <b>Investors want at least the cost of capital.</b> A dollar reinvested at a return below the
+    cost of capital is worth less than a dollar handed back to them.
+  </li>
+  <li>
+    <b>So growth helps only above the line.</b> At ROIC equal to the cost of capital, growth adds
+    nothing; below it, growth subtracts value.
+  </li>
+</ol>
+<h3 id="formula">The formula</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Reinvestment rate = g ÷ ROIC (because new profit = amount reinvested × ROIC, so g = reinvestment
+  rate × ROIC)
+  <br />
+  Value = NOPAT × (1 − g ÷ ROIC) ÷ (WACC − g)
+</section>
+<p class="fine">
+  g is the steady growth rate of NOPAT and WACC the cost of capital. The formula assumes the company
+  grows at g for ever and earns ROIC on all new investment.
+</p>
+
+<h2 id="example">2. Example: opening a second shop</h2>
+<p>
+  A shop owner earns 15% a year on the money in her shop. She could put the profit into an
+  investment of similar risk that earns 8% or open a second shop. If the second shop also earns 15%,
+  expanding is clearly worth it. If the only location she can find would earn 5%, opening it makes
+  the business bigger but her worse off: the same money would earn more elsewhere at the same risk.
+  Size went up; value went down.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: same growth, different returns</h2>
+<p class="fine">A made-up company, chosen so every step can be checked with a calculator.</p>
+<p>The company earns NOPAT of $100m next year. Its cost of capital (WACC) is 10%.</p>
+<section class="tablebox" tabindex="0" aria-label="Value under different growth and ROIC">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Case</th>
+        <th scope="col" class="num">
+          Growth
+        </th>
+        <th scope="col" class="num">
+          ROIC
+        </th>
+        <th scope="col" class="num">
+          Reinvested
+        </th>
+        <th scope="col" class="num">
+          Free cash flow
+        </th>
+        <th scope="col" class="num">
+          Value
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>A · No growth</td>
+        <td class="num">0%</td>
+        <td class="num">20%</td>
+        <td class="num">0%</td>
+        <td class="num">$100m</td>
+        <td class="num">$1,000m</td>
+      </tr>
+      <tr>
+        <td>B · Growth, high return</td>
+        <td class="num">5%</td>
+        <td class="num">20%</td>
+        <td class="num">25%</td>
+        <td class="num">$75m</td>
+        <td class="num">$1,500m</td>
+      </tr>
+      <tr>
+        <td>C · Growth, return = WACC</td>
+        <td class="num">5%</td>
+        <td class="num">10%</td>
+        <td class="num">50%</td>
+        <td class="num">$50m</td>
+        <td class="num">$1,000m</td>
+      </tr>
+      <tr>
+        <td>D · Growth, low return</td>
+        <td class="num">5%</td>
+        <td class="num">8%</td>
+        <td class="num">62.5%</td>
+        <td class="num">$37.5m</td>
+        <td class="num">$750m</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>Working through each case:</p>
+<ol>
+  <li>
+    <b>A:</b> nothing is reinvested, so all $100m is paid out. Value = 100 ÷ 10% = $1,000m.
+  </li>
+  <li>
+    <b>B:</b> to grow 5% at a 20% return, it reinvests 5% ÷ 20% = 25% of NOPAT. Free cash flow is
+    $75m. Value = 75 ÷ (10% − 5%) = <b>$1,500m</b>. Growth added $500m.
+  </li>
+  <li>
+    <b>C:</b> at a 10% return it must reinvest 50%. Value = 50 ÷ 5% = <b>$1,000m</b>, exactly the
+    same as no growth. Growth at the cost of capital adds nothing.
+  </li>
+  <li>
+    <b>D:</b> at 8% it must reinvest 62.5%. Value = 37.5 ÷ 5% = <b>$750m</b>. The company grows just
+    as fast as B, but growth destroyed $250m of value compared with standing still.
+  </li>
+</ol>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> before praising a growth plan, ask what return the new investment will earn, and
+  compare it with the cost of capital.
+</p>
+
+<h2 id="real-company">4. Real company: See’s Candies and the airlines</h2>
+<p>
+  Warren Buffett’s 2007 letter to Berkshire Hathaway shareholders compares businesses by exactly
+  this idea: how much capital growth needs, and what it earns.
+</p>
+<ol>
+  <li>
+    <b>See’s Candies: high return, little growth.</b> Berkshire bought the chocolate maker in 1972
+    for $25m. It needed only $8m of capital and earned close to $5m before tax: about 60% on the
+    capital in the business.
+  </li>
+  <li>
+    <b>Slow growth, huge value.</b> Volume grew only about 2% a year, from 16 million pounds to 31
+    million. Yet by 2007 See’s earned $82m before tax on just $40m of capital. Of $1.35 billion of
+    pre-tax earnings since 1972, only $32m had to be reinvested; the rest was sent to Berkshire to
+    invest elsewhere.
+  </li>
+  <li>
+    <b>The airlines: growth, low return.</b> Buffett called the worst business “one that grows
+    rapidly, requires significant capital to engender the growth, and then earns little or no money.
+    Think airlines.”
+  </li>
+  <li>
+    <b>The numbers behind that.</b> An airline industry study by IATA and McKinsey found that from
+    2012 to 2019 airlines’ return on invested capital averaged 2.4% below (that is, 2.4 percentage
+    points) their cost of capital, destroying an average of $17.9 billion of capital each year, even
+    though airlines made consistent operating profits over the period.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson (our reading):</b> See’s is closest to case B in section 3, a high return that needs
+  little reinvestment; the airlines are case D. Buffett’s figures are before tax and not a formal
+  ROIC, but the point is the same.
+</p>
+<p class="fine">
+  Sources:{' '}
+  <a
+    class="textlink"
+    href="https://www.berkshirehathaway.com/letters/2007ltr.pdf"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Berkshire Hathaway, 2007 letter to shareholders
+  </a>{' '}
+  and{' '}
+  <a
+    class="textlink"
+    href="https://www.iata.org/en/pressroom/2022-releases/2022-12-06-02/"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    IATA, “IATA-McKinsey study shows imbalanced aviation value chain”, 6 December 2022
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>Value comes from growth and ROIC together, not from growth alone.</li>
+  <li>Growth creates value only when the return on new investment is above the cost of capital.</li>
+  <li>The higher the ROIC, the less a company must reinvest to grow.</li>
+  <li>At ROIC equal to the cost of capital, growth neither adds nor destroys value.</li>
+  <li>For a low-return business, improving returns matters more than growing.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Assuming faster growth always means a higher value.</li>
+  <li>Forecasting growth without the reinvestment needed to achieve it.</li>
+  <li>Comparing ROIC with the wrong hurdle, such as the cost of debt instead of the WACC.</li>
+  <li>Judging returns on a single year instead of over a cycle.</li>
+  <li>Assuming today’s high ROIC holds for ever as competitors move in.</li>
+</ol>

@@ -1,0 +1,254 @@
+---
+/** Body of the receivables and bad debts article. */
+import Viz from '../Viz.astro';
+---
+
+<Viz name="receivables-and-bad-debts" area="acc" />
+<p class="fine">
+  Of 100 of credit sales, 95 is expected to be collected. The allowance of 5 cuts receivables on the
+  balance sheet and is an expense now.
+</p>
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    Receivables are amounts customers owe for goods or services bought on credit. Because some
+    customers will not pay, a company estimates the expected loss in advance and records it as an
+    allowance for doubtful debts (under IFRS 9 and the US CECL rule, an expected credit loss). The
+    allowance reduces receivables on the balance sheet and is charged as an expense in the period of
+    the sale.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>Selling on credit wins customers</b> but means waiting for cash, and some of it never comes.
+  </li>
+  <li>
+    <b>The loss belongs to the period of the sale.</b> Under the matching idea, the cost of
+    customers who will not pay should sit against the revenue from selling to them, not years later.
+  </li>
+  <li>
+    <b>You do not yet know who will default, so estimate.</b> Use past experience, adjusted for
+    current conditions and the economic outlook: the older a debt, the less likely it is to be paid.
+  </li>
+  <li>
+    <b>Hold the estimate in a separate account.</b> The allowance sits next to receivables and
+    reduces them, so the balance sheet shows what the company really expects to collect.
+  </li>
+  <li>
+    <b>When a debt is finally written off</b>, it is removed from both receivables and the
+    allowance. Profit is not hit again, because the expense was already recorded.
+  </li>
+</ol>
+<h3 id="formula">The entries</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Estimate: Debit bad debt expense · Credit allowance for doubtful debts
+  <br />
+  Write-off: Debit allowance · Credit receivables (no effect on profit)
+  <br />
+  Net receivables = Gross receivables − Allowance
+</section>
+
+<h2 id="example">2. Example: lending to classmates</h2>
+<p>
+  You lend ₹500 each to twenty classmates. From experience, about one in twenty never repays. You do
+  not know who, but you know that ₹10,000 is not really worth ₹10,000 to you: closer to ₹9,500.
+  Counting the expected ₹500 loss now, rather than being surprised later, gives you an honest view
+  of what you have.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: an ageing schedule</h2>
+<p class="fine">A made-up company, chosen so every step can be checked with a calculator.</p>
+<p>At the year end the company is owed $100,000. It sorts the debts by age:</p>
+<section class="tablebox" tabindex="0" aria-label="Ageing schedule">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Age of debt</th>
+        <th scope="col" class="num">
+          Owed ($)
+        </th>
+        <th scope="col" class="num">
+          Expected loss
+        </th>
+        <th scope="col" class="num">
+          Allowance ($)
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Up to 30 days</td>
+        <td class="num">70,000</td>
+        <td class="num">1%</td>
+        <td class="num">700</td>
+      </tr>
+      <tr>
+        <td>31–60 days</td>
+        <td class="num">20,000</td>
+        <td class="num">5%</td>
+        <td class="num">1,000</td>
+      </tr>
+      <tr>
+        <td>61–90 days</td>
+        <td class="num">8,000</td>
+        <td class="num">20%</td>
+        <td class="num">1,600</td>
+      </tr>
+      <tr>
+        <td>Over 90 days</td>
+        <td class="num">2,000</td>
+        <td class="num">85%</td>
+        <td class="num">1,700</td>
+      </tr>
+      <tr class="total">
+        <td>Total</td>
+        <td class="num">100,000</td>
+        <td class="num"></td>
+        <td class="num">5,000</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<ol>
+  <li>
+    <b>Record the estimate:</b> debit bad debt expense $5,000, credit the allowance $5,000. Profit
+    falls by $5,000 this year; net receivables are <b>$95,000</b>.
+  </li>
+  <li>
+    <b>Next year a $1,200 customer goes bust:</b> debit the allowance $1,200, credit receivables
+    $1,200. Net receivables do not change, and neither does profit.
+  </li>
+  <li>
+    <b>If the estimate was too low or too high</b>, the next year’s expense is adjusted to bring the
+    allowance back to the right level.
+  </li>
+</ol>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> compare the allowance with receivables over time. If receivables grow faster than
+  sales while the allowance shrinks, profit may be flattered.
+</p>
+
+<h2 id="real-company">4. Real company: Microsoft</h2>
+<p>
+  Microsoft’s allowance for doubtful accounts shows how an estimate moves when the outlook changes
+  (millions of dollars, years to 30 June).
+</p>
+<section class="tablebox" tabindex="0" aria-label="Microsoft allowance for doubtful accounts">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Year</th>
+        <th scope="col" class="num">
+          Opening
+        </th>
+        <th scope="col" class="num">
+          Charged to costs and other
+        </th>
+        <th scope="col" class="num">
+          Written off
+        </th>
+        <th scope="col" class="num">
+          Closing
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>2019</td>
+        <td class="num">397</td>
+        <td class="num">153</td>
+        <td class="num">(116)</td>
+        <td class="num">434</td>
+      </tr>
+      <tr>
+        <td>2020</td>
+        <td class="num">434</td>
+        <td class="num">560</td>
+        <td class="num">(178)</td>
+        <td class="num">816</td>
+      </tr>
+      <tr>
+        <td>2021</td>
+        <td class="num">816</td>
+        <td class="num">234</td>
+        <td class="num">(252)</td>
+        <td class="num">798</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p class="fine">
+  Until June 2020 Microsoft used the older “incurred loss” rule (allow for losses already evident);
+  the expected-loss rule (CECL, the US version of IFRS 9’s approach) applied from its 2021 year.
+</p>
+<ol>
+  <li>
+    <b>The jump.</b> In the year to June 2020 Microsoft charged about $560m to the allowance (mostly
+    bad debt expense), more than three times the year before, and the allowance almost doubled to
+    $816m. Its accounts point to an “increase in bad debt expense”.
+  </li>
+  <li>
+    <b>The timing (our reading).</b> The allowance on trade receivables was $446m at the end of
+    March 2020 and $788m at the end of June, so most of the increase came in the first months of the
+    COVID-19 pandemic, when many customers’ ability to pay was in doubt. Microsoft’s report does not
+    itself say COVID-19 caused it.
+  </li>
+  <li>
+    <b>Write-offs were smaller than the build-up.</b> Actual write-offs were $178m in 2020 and $252m
+    in 2021, together less than the $560m charged in 2020: the allowance was set before anyone knew
+    which customers would fail.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> the allowance is a forecast. Profit took the hit when the risk rose, not when
+  individual customers defaulted.
+</p>
+<p class="fine">
+  Sources:{' '}
+  <a
+    class="textlink"
+    href="https://www.sec.gov/Archives/edgar/data/789019/000156459020034944/msft-10k_20200630.htm"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Microsoft, annual report (Form 10-K) for the year to 30 June 2020
+  </a>
+  ,{' '}
+  <a
+    class="textlink"
+    href="https://www.sec.gov/Archives/edgar/data/789019/000156459021039151/msft-10k_20210630.htm"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    annual report for the year to 30 June 2021
+  </a>{' '}
+  and{' '}
+  <a
+    class="textlink"
+    href="https://www.sec.gov/Archives/edgar/data/789019/000156459020019706/msft-10q_20200331.htm"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    quarterly report (Form 10-Q) to 31 March 2020
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>Receivables are shown net of an allowance for debts not expected to be paid.</li>
+  <li>The expected loss is an expense in the period of the sale.</li>
+  <li>Older debts are less likely to be collected, so they carry larger allowances.</li>
+  <li>Writing off a specific debt later does not affect profit again.</li>
+  <li>The allowance is a judgement, and so a place where profit can be managed.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Waiting until a customer defaults to record any loss.</li>
+  <li>Charging the expense again when a debt is written off.</li>
+  <li>Using one loss rate for all debts regardless of age.</li>
+  <li>Cutting the allowance to boost profit while receivables are getting older.</li>
+  <li>Confusing net receivables with what the company is owed in total.</li>
+</ol>

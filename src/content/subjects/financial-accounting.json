@@ -6,87 +6,229 @@
   "type": "Core",
   "mostRequested": true,
   "overview": "Reading and judging a company's financial statements.",
+  "searchHint": "Search topics, e.g. accruals, fifo, deferred tax",
   "stages": [
     {
-      "name": "The system",
+      "name": "Introduction to Financial Accounting",
       "topics": [
+        {
+          "id": "t-accounting-information",
+          "name": "Accounting information",
+          "key": "n-what-financial-statements-are-for",
+          "concept": "Why companies report at all. Investors, lenders, managers and regulators cannot see inside the firm, so companies publish financial statements under shared rules: IFRS in most of the world, US GAAP in the US. Useful information is relevant and faithfully shows what happened, so one company can be compared with another, and with its own past.",
+          "aliases": "gaap ifrs financial reporting users introduction purpose of financial reporting conceptual framework",
+          "visual": "what-financial-statements-are-for",
+          "article": "accounting-information"
+        },
         {
           "id": "t-accounting-equation",
           "name": "Accounting equation",
-          "concept": "Assets always equal liabilities plus equity. Every transaction changes at least two accounts and keeps the balance.",
-          "visual": "balance"
+          "key": "0-0",
+          "concept": "Every resource a company has was paid for by someone: lenders (liabilities) or owners (equity). So assets = liabilities + equity, always (here 120 = 48 + 72). Each transaction changes at least two accounts, so both sides stay equal.",
+          "aliases": "assets liabilities equity",
+          "visual": "accounting-equation",
+          "article": "accounting-equation"
         },
         {
-          "id": "t-how-the-three-statements-link",
-          "name": "How the three statements link",
-          "concept": "Net income flows into retained earnings on the balance sheet and starts the cash flow statement, which ends with the cash balance.",
-          "visual": "statements"
+          "id": "t-the-balance-sheet",
+          "name": "The balance sheet",
+          "concept": "A photograph of the company on one date: what it owns (assets), what it owes (liabilities) and what is left for its owners (equity). Assets always equal liabilities plus equity, and the statement lists each in order of liquidity or due date.",
+          "aliases": "statement of financial position",
+          "visual": "the-balance-sheet"
+        },
+        {
+          "id": "t-debits-credits-and-t-accounts",
+          "name": "Debits, credits and T-accounts",
+          "concept": "Double-entry bookkeeping: every transaction is recorded twice, as equal debits and credits. Debits go on the left of a T-account, credits on the right. Debits increase assets and expenses; credits increase liabilities, equity and revenue. Because the two always match, the equation always balances.",
+          "aliases": "double entry journal entries trial balance bookkeeping",
+          "visual": "debits-credits-and-t-accounts",
+          "article": "debits-credits-and-t-accounts"
+        },
+        {
+          "id": "t-the-income-statement",
+          "name": "The income statement",
+          "concept": "The story of a period: revenue at the top, then each layer of cost taken off. Gross profit, operating profit and net income show how much is left at each stage, down to what belongs to the owners.",
+          "aliases": "pnl pl profit and loss net income eps earnings per share",
+          "visual": "the-income-statement"
+        },
+        {
+          "id": "t-stockholders-equity-statement",
+          "name": "Stockholders’ equity statement",
+          "key": "n-shareholders-equity",
+          "concept": "Shows why equity changed during the year: profit added, dividends paid, shares issued or bought back, and other comprehensive income. Opening equity plus these movements gives the closing equity on the balance sheet, the part of the assets that belongs to the owners.",
+          "aliases": "stockholders equity retained earnings treasury stock buybacks dividends shareholders equity statement of changes in equity",
+          "visual": "shareholders-equity"
+        },
+        {
+          "id": "t-key-accounting-principles-and-accruals",
+          "name": "Key accounting principles and accruals",
+          "key": "1-0",
+          "concept": "The rules that make numbers comparable: accrual accounting, matching, going concern, prudence and consistency. Revenue is recorded when it is earned and costs when they are incurred, even if the cash moves earlier or later. IFRS and US GAAP share these foundations and differ in the detail.",
+          "aliases": "accrual accounting matching prepaid deferred principles going concern consistency prudence",
+          "visual": "accruals",
+          "article": "accruals"
+        },
+        {
+          "id": "t-how-the-financial-statements-link",
+          "name": "How the financial statements link",
+          "key": "0-1",
+          "concept": "The statements are one system. Net income flows through the equity statement into retained earnings, is the first line of the cash flow statement under the indirect method, and the cash flow statement's closing cash is the cash on the balance sheet.",
+          "aliases": "3 statements linking three statements",
+          "visual": "how-the-three-statements-link"
         }
       ]
     },
     {
-      "name": "Recognition",
+      "name": "Accounting Management & Operating Activities",
       "topics": [
-        {
-          "id": "t-accruals",
-          "name": "Accruals",
-          "concept": "Revenue and costs are recorded when they're earned or incurred, not when cash moves."
-        },
         {
           "id": "t-revenue-recognition",
           "name": "Revenue recognition",
-          "concept": "Revenue is recognised when control of goods or services passes to the customer."
+          "key": "1-1",
+          "concept": "Record revenue when you have delivered what you promised, meaning control has passed to the customer, not when you sign or get paid. Goods are usually recognised at a point in time; services such as subscriptions, as they are delivered over time.",
+          "aliases": "asc 606 ifrs 15 five step",
+          "visual": "revenue-recognition",
+          "article": "revenue-recognition"
         },
         {
-          "id": "t-cash-flow-statement",
-          "name": "Cash flow statement",
-          "concept": "The indirect method starts from net income and adjusts for non-cash items and changes in working capital."
-        }
-      ]
-    },
-    {
-      "name": "Assets and liabilities",
-      "topics": [
+          "id": "t-receivables-and-bad-debts",
+          "name": "Receivables and bad debts",
+          "concept": "Selling on credit creates receivables, but some customers will not pay. Companies estimate the loss up front and record an allowance that reduces receivables and an expense that reduces profit, so the balance sheet shows what they expect to collect.",
+          "aliases": "accounts receivable allowance doubtful accounts",
+          "visual": "receivables-and-bad-debts",
+          "article": "receivables-and-bad-debts"
+        },
         {
           "id": "t-inventory-methods",
           "name": "Inventory methods",
-          "concept": "FIFO and weighted average give different cost of goods sold and profit when prices change."
+          "key": "2-0",
+          "concept": "When prices change, which cost do you say you sold? FIFO assumes the oldest units go first, LIFO (US GAAP only) the newest, weighted average a mix. When prices rise, FIFO gives the lowest cost of goods sold and the highest profit.",
+          "aliases": "fifo lifo weighted average cogs",
+          "visual": "inventory-methods",
+          "article": "inventory-methods"
         },
         {
-          "id": "t-depreciation",
-          "name": "Depreciation",
-          "concept": "Spreads an asset's cost over its useful life instead of expensing it all at once."
+          "id": "t-long-lived-assets-and-depreciation",
+          "name": "Long-lived assets and depreciation",
+          "key": "2-1",
+          "concept": "Buildings, machines and equipment are recorded at cost, including what it takes to get them working, then depreciated over their useful lives: straight-line = (cost − residual value) ÷ useful life. It is a non-cash expense. Selling an asset for more or less than its book value gives a gain or loss.",
+          "aliases": "ppe straight line fixed assets depreciation capex disposal gain loss",
+          "visual": "depreciation",
+          "article": "depreciation"
         },
         {
-          "id": "t-leases",
-          "name": "Leases",
-          "concept": "Most leases now sit on the balance sheet as a right-of-use asset and a lease liability."
-        },
-        {
-          "id": "t-deferred-tax",
-          "name": "Deferred tax",
-          "concept": "Arises when accounting profit and taxable profit recognise the same item in different years."
+          "id": "t-asset-impairment",
+          "name": "Asset impairment",
+          "concept": "A safety check on asset values. When an asset's book value exceeds its recoverable amount, it is written down and the loss hits profit. IFRS lets most write-downs (not goodwill) be reversed later; US GAAP does not.",
+          "aliases": "write down write-off",
+          "visual": "asset-impairment"
         },
         {
           "id": "t-goodwill-and-intangibles",
           "name": "Goodwill and intangibles",
-          "concept": "Goodwill arises when an acquirer pays more than the fair value of net assets. It is tested for impairment rather than amortised."
+          "key": "2-4",
+          "concept": "When a company is bought, the price above the fair value of its identifiable net assets is goodwill: a premium for things you cannot list, like brand, people and synergies. Intangibles with a set life, such as patents, are amortised. Goodwill is not amortised (private US companies may elect to) but is tested for impairment at least yearly.",
+          "aliases": "amortisation r&d",
+          "visual": "goodwill-and-intangibles",
+          "article": "goodwill-and-intangibles"
+        },
+        {
+          "id": "t-business-acquisitions-and-investments-in-other-companies",
+          "name": "Business acquisitions and investments in other companies",
+          "key": "n-investments-in-other-companies",
+          "concept": "How you account for a stake depends on how much say it gives you: under 20% at fair value, 20–50% with the equity method, over 50% consolidated as if it were part of your company. Buying control triggers acquisition accounting: the target’s assets and liabilities go on at fair value and any premium becomes goodwill.",
+          "aliases": "equity method consolidation minority interest nci acquisition accounting business combinations mergers purchase price allocation",
+          "visual": "investments-in-other-companies"
+        },
+        {
+          "id": "t-provisions-and-contingencies",
+          "name": "Provisions and contingencies",
+          "concept": "A likely loss that can be measured, such as a warranty or lawsuit, is recorded as a liability. A possible one is only described in the notes; a remote one is ignored. US GAAP's 'probable' bar (commonly read as about 70–75%) is higher than IFRS's, which means more likely than not (over 50%).",
+          "aliases": "contingent liabilities warranties lawsuits",
+          "visual": "provisions-and-contingencies"
+        },
+        {
+          "id": "t-leases",
+          "name": "Leases",
+          "key": "2-2",
+          "concept": "Renting an asset for years is really borrowing to buy the right to use it. Most leases now put a right-of-use asset and a lease liability on the balance sheet, starting at about the same amount: the present value of the rent still to pay.",
+          "aliases": "ifrs 16 asc 842 right of use",
+          "visual": "leases",
+          "article": "leases"
+        },
+        {
+          "id": "t-bonds-and-long-term-debt",
+          "name": "Bonds and long-term debt",
+          "concept": "Debt is recorded at the present value of what will be repaid, discounted at the market rate when it was issued. Each year, interest expense = market rate × opening book value. The gap from the cash coupon changes the book value, until it reaches face value at maturity.",
+          "aliases": "bond premium discount effective interest notes payable",
+          "visual": "bonds-and-long-term-debt"
+        },
+        {
+          "id": "t-deferred-tax",
+          "name": "Deferred tax",
+          "key": "2-3",
+          "concept": "Tax law and accounting rules sometimes recognise the same item in different years. The timing gap is recorded as deferred tax: a liability when you have paid less tax so far (for example, faster tax depreciation), an asset when you have paid more.",
+          "aliases": "dta dtl tax timing differences",
+          "visual": "deferred-tax",
+          "article": "deferred-tax"
+        },
+        {
+          "id": "t-stock-based-compensation",
+          "name": "Stock-based compensation",
+          "concept": "Paying staff in shares or options is still a cost. For equity-settled awards it is measured at fair value on the grant date and spread as an expense over the vesting period, with the matching credit going to equity.",
+          "aliases": "sbc options rsu",
+          "visual": "stock-based-compensation"
         }
       ]
     },
     {
-      "name": "Analysis",
+      "name": "Evaluating Operating Performance and Cash Flows",
       "topics": [
+        {
+          "id": "t-cash-flow-statement",
+          "name": "Cash flow statement",
+          "key": "1-2",
+          "concept": "Profit is not cash. This statement tracks real cash in three places: operating (running the business), investing (buying or selling assets) and financing (borrowing, repaying, paying owners). The indirect method starts from net income and adjusts for non-cash items and working-capital changes.",
+          "aliases": "cfo operating investing financing indirect method",
+          "visual": "cash-flow-statement",
+          "article": "cash-flow-statement"
+        },
+        {
+          "id": "t-analyzing-the-cash-flow-statement",
+          "name": "Analyzing the cash flow statement",
+          "concept": "Reading the three sections together. Healthy firms usually generate cash from operations, spend it on investment, and use financing to borrow, repay or return cash to owners. Free cash flow = operating cash flow − capital expenditure: the cash left for lenders and owners.",
+          "aliases": "analysing cash flows free cash flow fcf capex operating investing financing"
+        },
+        {
+          "id": "t-return-on-invested-capital-roic-and-its-components",
+          "name": "Return on Invested Capital (ROIC) and its components",
+          "concept": "ROIC = NOPAT ÷ invested capital, where NOPAT is operating profit after tax and invested capital is the operating assets funded by debt and equity. It splits into operating margin (NOPAT ÷ revenue) × capital turnover (revenue ÷ invested capital), showing whether returns come from pricing or from using capital efficiently.",
+          "aliases": "roic nopat invested capital operating margin capital turnover"
+        },
         {
           "id": "t-ratio-analysis-and-dupont",
           "name": "Ratio analysis and DuPont",
-          "concept": "Return on equity breaks into profit margin, asset turnover and leverage, which shows where returns come from.",
-          "visual": "tree-dupont"
+          "key": "3-0",
+          "concept": "Return on equity = net margin × asset turnover × leverage (assets ÷ equity). Splitting it shows whether a high return comes from pricing power, efficiency or borrowing, and how risky that return is. Use the same balance basis, average or year-end, for every ratio.",
+          "aliases": "roe roa dupont",
+          "visual": "ratio-analysis-and-dupont",
+          "article": "ratio-analysis-and-dupont"
         },
         {
           "id": "t-liquidity-and-solvency-ratios",
           "name": "Liquidity and solvency ratios",
-          "concept": "Current ratio, interest cover and debt-to-equity show whether a company can pay its bills and its debt."
+          "key": "3-1",
+          "concept": "Liquidity: can you pay the bills due soon? Current ratio = current assets ÷ current liabilities. Solvency: can you carry your debt over the long run? Interest cover = operating profit ÷ interest; debt-to-equity compares borrowing with owners' money.",
+          "aliases": "current ratio quick ratio interest cover leverage",
+          "visual": "liquidity-and-solvency-ratios"
+        },
+        {
+          "id": "t-earnings-quality",
+          "name": "Earnings quality",
+          "concept": "Profit that turns into cash is high-quality profit. Warning signs: net profit far above operating cash flow for several years, receivables or inventory growing faster than sales, and frequent 'one-off' charges. Compare profit with cash flow over time.",
+          "aliases": "earnings management red flags accruals quality",
+          "visual": "earnings-quality",
+          "article": "earnings-quality"
         }
       ]
     }

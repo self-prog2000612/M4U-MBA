@@ -1,5 +1,5 @@
 ---
-/** One topic's concept: visual, explanation, guide link, "understood" box and actions. */
+/** One topic's concept: visual, explanation, article and guide links, "understood" box and actions. */
 import { topicMessage } from '../lib/messages';
 import type { Subject, Topic } from '../lib/schemas';
 import { withBase } from '../lib/url';
@@ -11,7 +11,7 @@ interface Props {
   topic: Topic;
   stageIndex: number;
   stageName: string;
-  /** "<stage>-<index>", used for progress and deep links. */
+  /** Progress key ("0-2", or "n-<topic>" for topics added in v2), used for progress and deep links. */
   topicKey: string;
   next?: { key: string; name: string } | undefined;
   active: boolean;
@@ -26,6 +26,11 @@ const { subject, topic, stageIndex, stageName, topicKey, next, active } = Astro.
   <h2>{topic.name}</h2>
   {topic.visual && <Viz name={topic.visual} area={subject.area} />}
   <p class="concept">{topic.concept}</p>
+  {topic.article && (
+    <a class="btn btn-wa btn-sm start btn-area" href={withBase(`/articles/${topic.article}/`)}>
+      Read the full article →
+    </a>
+  )}
   {topic.guide && (
     <a class="btn btn-line btn-sm start" href={withBase(`/guides/${topic.guide}/`)}>
       Read the free guide →

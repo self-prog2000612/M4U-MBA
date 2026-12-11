@@ -4,7 +4,8 @@ import Crumbs from '../../components/Crumbs.astro';
 import WaLink from '../../components/WaLink.astro';
 import Base from '../../layouts/Base.astro';
 import { AREA_NAMES } from '../../lib/areas';
-import { allTopics, guideCount, loadContent } from '../../lib/data';
+import { allTopics, articleCount, loadContent } from '../../lib/data';
+import { progressKey } from '../../lib/progress';
 import { subjectMessage } from '../../lib/messages';
 import type { Subject } from '../../lib/schemas';
 import { withBase } from '../../lib/url';
@@ -19,13 +20,13 @@ interface Props {
 }
 const { subject } = Astro.props;
 const topics = allTopics(subject);
-const guides = guideCount(subject);
+const articles = articleCount(subject);
 const entries = subject.stages.flatMap((stage, stageIndex) =>
-  stage.topics.map((topic, topicIndex) => ({
+  stage.topics.map((topic) => ({
     topic,
     stageIndex,
     stageName: stage.name,
-    key: `${stageIndex}-${topicIndex}`,
+    key: progressKey(topic),
   })),
 );
 const home = withBase('/');
@@ -58,7 +59,7 @@ const message = subjectMessage(subject.name);
             <b>{topics.length}</b> topics
           </span>
           <span>
-            <b>{guides}</b> free guides
+            <b>{articles}</b> {articles === 1 ? 'article' : 'articles'}
           </span>
         </div>
         <div class="progress js-only">
@@ -79,6 +80,21 @@ const message = subjectMessage(subject.name);
       <div class="sp-grid">
         <div>
           <h2 class="sr-only">{subject.name} roadmap</h2>
+          <div class="tsearch js-only" role="search">
+            <label class="sr-only" for="topicSearch">
+              Search topics in {subject.name}
+            </label>
+            <input
+              class="search"
+              id="topicSearch"
+              type="search"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder={subject.searchHint}
+              aria-describedby="topicSearchStatus"
+            />
+            <p class="fine" id="topicSearchStatus" role="status" aria-live="polite"></p>
+          </div>
           <ol class="road">
             {subject.stages.map((stage, stageIndex) => (
               <li class="stage">
@@ -93,8 +109,9 @@ const message = subjectMessage(subject.name);
                       <a
                         class="node"
                         href={`#${topic.id}`}
-                        data-key={`${stageIndex}-${topicIndex}`}
+                        data-key={progressKey(topic)}
                         aria-current={stageIndex === 0 && topicIndex === 0 ? 'true' : 'false'}
+                        data-aliases={topic.aliases}
                       >
                         <span class="tick" aria-hidden="true" />
                         <span class="nname">
@@ -103,6 +120,7 @@ const message = subjectMessage(subject.name);
                         </span>
                         {topic.visual && <span class="ntag">Visual</span>}
                         {topic.guide && <span class="ntag g">Free guide</span>}
+                        {topic.article && <span class="ntag g">Article</span>}
                       </a>
                     ))}
                   </div>
@@ -145,4 +163,5 @@ const message = subjectMessage(subject.name);
 
 <script>
   import '../../scripts/roadmap';
+  import '../../scripts/topic-search';
 </script>

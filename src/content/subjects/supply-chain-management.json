@@ -6,20 +6,54 @@
   "type": "Elective",
   "mostRequested": false,
   "overview": "Coordinating stock, suppliers and demand across companies.",
+  "searchHint": "Search topics, e.g. bullwhip, contracts, pooling",
   "stages": [
     {
-      "name": "Demand",
+      "name": "Foundations",
       "topics": [
         {
-          "id": "t-bullwhip-effect",
-          "name": "Bullwhip effect",
-          "concept": "Small swings in customer demand get bigger at every step up the chain.",
-          "visual": "wave"
+          "id": "t-supply-chain-structure-and-flows",
+          "name": "Supply chain structure and flows",
+          "concept": "A supply chain is the network of firms that turns raw materials into a product in a customer's hands. Three things flow through it: goods downstream, money upstream, and information both ways.",
+          "aliases": "scm supply network upstream downstream"
         },
+        {
+          "id": "t-supply-chain-strategy-and-fit",
+          "name": "Supply chain strategy and fit",
+          "concept": "Chains can be set up for low cost (efficient) or for fast, flexible service (responsive). Fit means matching the chain to how predictable demand is and what customers value; trying to be both at once usually fails.",
+          "aliases": "efficient responsive strategic fit cost vs service"
+        },
+        {
+          "id": "t-supply-chain-metrics-and-cash-cycle",
+          "name": "Supply chain metrics and the cash cycle",
+          "concept": "Chains are judged on cost, service and the cash tied up. Service is measured by fill rate (share of demand met from stock) or cycle service level (chance of no stockout in a cycle). The cash-to-cash cycle (days of inventory + days receivable − days payable) shows how long cash is locked in the chain.",
+          "aliases": "cash to cash cycle fill rate service level scor"
+        }
+      ]
+    },
+    {
+      "name": "Demand and information",
+      "topics": [
         {
           "id": "t-demand-forecasting",
           "name": "Demand forecasting",
-          "concept": "Better shared forecasts reduce stock at every level."
+          "key": "0-1",
+          "concept": "Estimating demand so the whole chain can plan. Forecasts are always wrong to some degree, so plans must allow for the error. Sharing forecasts between partners can reduce stock at every level.",
+          "aliases": "forecast forecasting error demand planning"
+        },
+        {
+          "id": "t-bullwhip-effect",
+          "name": "Bullwhip effect",
+          "key": "0-0",
+          "concept": "Small swings in customer demand get bigger at every step up the chain. Causes include ordering in batches, reacting to forecasts of forecasts, price promotions and shortage gaming.",
+          "aliases": "bullwhip forrester demand amplification beer game",
+          "visual": "wave"
+        },
+        {
+          "id": "t-information-sharing-and-cpfr",
+          "name": "Information sharing and CPFR",
+          "concept": "Passing real sales and stock data to partners, rather than only orders, dampens the bullwhip effect. CPFR (collaborative planning, forecasting and replenishment) is a formal way for buyer and supplier to agree one forecast.",
+          "aliases": "cpfr vmi vendor managed inventory"
         }
       ]
     },
@@ -29,37 +63,119 @@
         {
           "id": "t-newsvendor-model",
           "name": "Newsvendor model",
-          "concept": "Order up to the quantity where the chance demand is at or below it equals the critical ratio: underage cost ÷ (underage + overage cost)."
+          "key": "1-0",
+          "concept": "Order up to the quantity where the chance demand is at or below it equals the critical ratio: underage cost (profit lost per unit short) ÷ (underage cost + overage cost, the loss per unit left over). It suits one-off orders for items with a single selling season.",
+          "aliases": "newsboy critical ratio single period overage underage"
         },
         {
           "id": "t-risk-pooling",
           "name": "Risk pooling",
-          "concept": "Holding stock centrally needs less safety stock than holding it in many places."
+          "key": "1-1",
+          "concept": "Holding stock centrally needs less safety stock than holding it in many places, because demand peaks and lulls partly offset. The gain shrinks when demands move together.",
+          "aliases": "pooling centralisation centralization aggregation"
+        },
+        {
+          "id": "t-postponement-and-delayed-differentiation",
+          "name": "Postponement and delayed differentiation",
+          "concept": "Keep a product generic for as long as possible and make it specific (colour, language, packaging) close to the customer. This pools demand across variants, so forecasts are more accurate and less stock is needed.",
+          "aliases": "postponement delayed differentiation late customisation mass customization"
+        },
+        {
+          "id": "t-multi-echelon-inventory",
+          "name": "Multi-echelon inventory",
+          "concept": "Stock is held at several levels (plant, regional warehouse, store). Deciding where to hold it trades response time against the pooling and cost advantages of holding it further upstream.",
+          "aliases": "echelon inventory positioning stock location tiers"
         }
       ]
     },
     {
-      "name": "Network",
+      "name": "Network and logistics",
       "topics": [
         {
           "id": "t-network-design",
           "name": "Network design",
-          "concept": "Choose where to put plants and warehouses to balance cost and speed."
+          "key": "2-0",
+          "concept": "Choose where to put plants and warehouses to balance cost and speed. More sites cut delivery time and transport cost but raise fixed cost and total stock.",
+          "aliases": "facility location warehouse location distribution network plant location"
+        },
+        {
+          "id": "t-transportation-and-logistics",
+          "name": "Transportation and logistics",
+          "concept": "Moving goods by road, rail, sea or air trades cost against speed and reliability. Choices include the mode, full or partial loads, and consolidating shipments to cut cost per unit.",
+          "aliases": "freight shipping logistics trucking modal mode consolidation"
+        },
+        {
+          "id": "t-global-supply-chains",
+          "name": "Global supply chains",
+          "concept": "Producing abroad can cut unit cost but adds longer lead times, tariffs, exchange-rate exposure and more points of failure. The real comparison is total landed cost, not just the factory price.",
+          "aliases": "offshore tariff landed cost globalisation exchange rate"
+        }
+      ]
+    },
+    {
+      "name": "Sourcing and coordination",
+      "topics": [
+        {
+          "id": "t-sourcing-and-procurement",
+          "name": "Sourcing and procurement",
+          "key": "2-2",
+          "concept": "Choose suppliers on total cost, risk and reliability, not just unit price. Total cost includes shipping, quality, delays and the cost of switching.",
+          "aliases": "procurement purchasing supplier selection tco total cost of ownership"
+        },
+        {
+          "id": "t-outsourcing-and-offshoring",
+          "name": "Outsourcing and offshoring",
+          "concept": "Outsourcing hands an activity to another firm; offshoring moves it abroad. Firms usually keep what is strategic or where they hold an edge, and buy the rest, weighing cost against lost control and dependence.",
+          "aliases": "outsource make or buy make-or-buy contract manufacturer"
+        },
+        {
+          "id": "t-double-marginalisation-and-coordination",
+          "name": "Double marginalisation and coordination",
+          "concept": "When supplier and retailer each add their own margin and decide separately, the retail price ends up too high and sales too low, so the chain's total profit is lower than if they acted as one. Contracts exist to close this gap.",
+          "aliases": "double marginalization channel coordination supply chain coordination"
         },
         {
           "id": "t-supply-contracts",
           "name": "Supply contracts",
-          "concept": "Buy-back and revenue-sharing contracts align supplier and retailer."
+          "key": "2-1",
+          "concept": "Buy-back and revenue-sharing contracts align supplier and retailer. Buy-back lets the retailer return unsold units; revenue sharing lowers the wholesale price in return for a share of sales. Set correctly, they let both firms earn more than under a plain wholesale price.",
+          "aliases": "buy-back buyback revenue sharing quantity flexibility"
         },
         {
-          "id": "t-sourcing-and-procurement",
-          "name": "Sourcing and procurement",
-          "concept": "Choose suppliers on total cost, risk and reliability, not just unit price."
+          "id": "t-supply-chain-finance",
+          "name": "Supply chain finance",
+          "concept": "Tools that free cash in the chain, such as paying supplier invoices early at the buyer's lower borrowing cost. They ease suppliers' funding and shorten the cash cycle.",
+          "aliases": "reverse factoring early payment working capital supplier finance"
+        }
+      ]
+    },
+    {
+      "name": "Risk, sustainability and technology",
+      "topics": [
+        {
+          "id": "t-supply-chain-risk-and-resilience",
+          "name": "Supply chain risk and resilience",
+          "concept": "Chains can be hit by supplier failure, disasters, strikes or demand shocks. Resilience comes from spare stock or capacity, more than one source, and the ability to spot and react to problems early. Each costs money, so it has to be weighed against the risk.",
+          "aliases": "disruption resilience single sourcing dual sourcing supply disruption risk"
         },
         {
           "id": "t-sustainable-supply-chains",
           "name": "Sustainable supply chains",
-          "concept": "Measure and reduce emissions and labour risks across the supplier base."
+          "key": "2-3",
+          "concept": "Measure and reduce emissions and labour risks across the supplier base. Most of a firm's carbon footprint often sits with suppliers (scope 3), so it has to look beyond its own sites.",
+          "aliases": "esg scope 3 emissions carbon footprint modern slavery"
+        },
+        {
+          "id": "t-reverse-logistics-and-closed-loop",
+          "name": "Reverse logistics and returns",
+          "concept": "Moving used, returned or end-of-life products back through the chain for resale, repair, remanufacture or recycling. Returns are costly, so firms weigh how generous a returns policy to offer against the value recovered.",
+          "aliases": "returns recycling remanufacture circular economy closed loop"
+        },
+        {
+          "id": "t-supply-chain-technology",
+          "name": "Supply chain technology",
+          "concept": "Planning software, tracking sensors, shared data platforms and analytics give partners a common view of stock and orders. The gain comes from better decisions and faster reaction, not from the tools alone.",
+          "aliases": "erp blockchain iot digital twin control tower"
         }
       ]
     }

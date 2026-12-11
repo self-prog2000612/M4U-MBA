@@ -1,0 +1,258 @@
+---
+/** Body of the ratio analysis and DuPont article. */
+import Viz from '../Viz.astro';
+---
+
+<Viz name="ratio-analysis-and-dupont" area="acc" />
+<p class="fine">
+  A net margin of 10%, asset turnover of 1.5× and leverage of 2× multiply to a return on equity of
+  30%.
+</p>
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    Ratio analysis compares figures from the financial statements to judge profitability, efficiency
+    and risk. The DuPont analysis splits return on equity (ROE) into three ratios multiplied
+    together: net margin (profit ÷ sales), asset turnover (sales ÷ assets) and leverage (assets ÷
+    equity). It shows whether a high ROE comes from pricing, efficiency or leverage (funding by
+    liabilities).
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>Owners want to know their return.</b> ROE = net income ÷ shareholders’ equity: how much
+    profit each dollar of their money earns.
+  </li>
+  <li>
+    <b>The same ROE can come from very different businesses.</b> A jeweller earns a lot on each
+    sale; a supermarket earns little but sells a lot.
+  </li>
+  <li>
+    <b>Split it into steps that cancel out.</b> Profit ÷ sales, times sales ÷ assets, times assets ÷
+    equity: sales and assets cancel, leaving profit ÷ equity.
+  </li>
+  <li>
+    <b>Each step is a lever.</b> Margin reflects pricing power and cost control; turnover reflects
+    how hard the assets work; leverage (also called the equity multiplier) reflects how much of the
+    assets is funded by liabilities (borrowing, and also amounts owed to suppliers and customers)
+    rather than by owners.
+  </li>
+  <li>
+    <b>Leverage is a different kind of lever.</b> It raises ROE, but also risk: the more debt, the
+    more a bad year hurts owners.
+  </li>
+</ol>
+<h3 id="formula">The formula</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  ROE = Net income ÷ Equity
+  <br />= (Net income ÷ Sales) × (Sales ÷ Total assets) × (Total assets ÷ Equity)
+  <br />= Net margin × Asset turnover × Leverage
+</section>
+
+<h2 id="example">2. Example: two shops on the same street</h2>
+<p>
+  A jewellery shop makes ₹20 profit on every ₹100 it sells, but sells slowly. A grocery store makes
+  ₹2 on every ₹100, but restocks its shelves dozens of times a year. Both owners might earn the same
+  return on their money. Asking only “what is the return?” hides how differently they earn it, and
+  what could go wrong for each.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: same ROE, different paths</h2>
+<p class="fine">Two made-up companies, chosen so every step can be checked with a calculator.</p>
+<section class="tablebox" tabindex="0" aria-label="DuPont comparison">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">$m</th>
+        <th scope="col" class="num">
+          Company A
+        </th>
+        <th scope="col" class="num">
+          Company B
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Sales</td>
+        <td class="num">1,500</td>
+        <td class="num">3,000</td>
+      </tr>
+      <tr>
+        <td>Net income</td>
+        <td class="num">150</td>
+        <td class="num">60</td>
+      </tr>
+      <tr>
+        <td>Total assets</td>
+        <td class="num">1,000</td>
+        <td class="num">1,000</td>
+      </tr>
+      <tr>
+        <td>Equity</td>
+        <td class="num">500</td>
+        <td class="num">200</td>
+      </tr>
+      <tr>
+        <td>Net margin</td>
+        <td class="num">10%</td>
+        <td class="num">2%</td>
+      </tr>
+      <tr>
+        <td>Asset turnover</td>
+        <td class="num">1.5×</td>
+        <td class="num">3.0×</td>
+      </tr>
+      <tr>
+        <td>Leverage</td>
+        <td class="num">2.0×</td>
+        <td class="num">5.0×</td>
+      </tr>
+      <tr class="total">
+        <td>ROE</td>
+        <td class="num">30%</td>
+        <td class="num">30%</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  Company A: 10% × 1.5 × 2 = <b>30%</b>, the picture at the top. Company B: 2% × 3.0 × 5.0 =
+  <b>30%</b>. Same ROE, but B depends on heavy borrowing: if its margin slipped from 2% to 1%, its
+  ROE would halve to 15%, and with equity of only 200 against assets of 1,000 it has little cushion.
+</p>
+<p>
+  Check directly: A’s ROE is 150 ÷ 500 = 30%; B’s is 60 ÷ 200 = 30%. The three ratios always
+  multiply back to ROE.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> when ROE rises, find which lever moved. A rise from better margins or turnover is
+  stronger than one from extra debt.
+</p>
+
+<h2 id="real-company">4. Real company: Walmart and Apple</h2>
+<p>
+  Walmart and Apple both earn high returns for their shareholders, in completely different ways
+  (Walmart’s year to 31 January 2026; Apple’s year to 27 September 2025; millions of dollars). The
+  fiscal years end four months apart, and the ratios use year-end rather than average equity, which
+  raises Apple’s ROE.
+</p>
+<section class="tablebox" tabindex="0" aria-label="DuPont: Walmart and Apple">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col"></th>
+        <th scope="col" class="num">
+          Walmart
+        </th>
+        <th scope="col" class="num">
+          Apple
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Revenue</td>
+        <td class="num">713,163</td>
+        <td class="num">416,161</td>
+      </tr>
+      <tr>
+        <td>Net income</td>
+        <td class="num">21,893</td>
+        <td class="num">112,010</td>
+      </tr>
+      <tr>
+        <td>Total assets</td>
+        <td class="num">284,668</td>
+        <td class="num">359,241</td>
+      </tr>
+      <tr>
+        <td>Shareholders’ equity</td>
+        <td class="num">99,617</td>
+        <td class="num">73,733</td>
+      </tr>
+      <tr>
+        <td>Net margin</td>
+        <td class="num">3.07%</td>
+        <td class="num">26.92%</td>
+      </tr>
+      <tr>
+        <td>Asset turnover</td>
+        <td class="num">2.51×</td>
+        <td class="num">1.16×</td>
+      </tr>
+      <tr>
+        <td>Leverage (assets ÷ equity)</td>
+        <td class="num">2.86×</td>
+        <td class="num">4.87×</td>
+      </tr>
+      <tr class="total">
+        <td>ROE</td>
+        <td class="num">22.0%</td>
+        <td class="num">151.9%</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p class="fine">
+  Ratios are our calculation from each company’s annual report, using year-end figures.
+</p>
+<ol>
+  <li>
+    <b>Walmart is the grocery store.</b> It keeps about 3 cents of each dollar of sales, but each
+    dollar of assets produces about $2.51 of sales a year.
+  </li>
+  <li>
+    <b>Apple is the jeweller.</b> It keeps about 27 cents of each dollar of sales, but its assets
+    turn over only 1.16 times.
+  </li>
+  <li>
+    <b>Apple’s leverage needs care (our reading).</b> Its assets are almost five times its equity,
+    but mainly because years of share buybacks have shrunk its equity, rather than mainly because of
+    borrowing. Its very high ROE partly reflects that small equity base.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> DuPont shows not just how much each company earns for its owners but how, and
+  that a headline ROE can be lifted by a shrinking denominator.
+</p>
+<p class="fine">
+  Sources:{' '}
+  <a
+    class="textlink"
+    href="https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Walmart, annual report (Form 10-K) for the year to 31 January 2026
+  </a>{' '}
+  and{' '}
+  <a
+    class="textlink"
+    href="https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Apple, annual report (Form 10-K) for the year to 27 September 2025
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>ROE = net margin × asset turnover × leverage.</li>
+  <li>Margin shows pricing and cost control; turnover shows asset efficiency.</li>
+  <li>Leverage raises ROE but also raises risk.</li>
+  <li>Different business models reach the same ROE in different ways.</li>
+  <li>Compare ratios with the company’s own history and with close peers.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Praising a high ROE without checking whether it comes from debt.</li>
+  <li>Comparing margins across industries with different business models.</li>
+  <li>Mixing year-end and average balances between companies.</li>
+  <li>Ignoring share buybacks, which shrink equity and raise ROE.</li>
+  <li>Reading one year’s ratios without looking at the trend.</li>
+</ol>

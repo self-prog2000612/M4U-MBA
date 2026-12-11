@@ -1,0 +1,197 @@
+---
+/** Body of the descriptive statistics article. */
+---
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    Descriptive statistics summarise a set of numbers in a few figures. Measures of the centre (the
+    mean, the median and the mode) say what a typical value is. Measures of spread (the range, the
+    interquartile range and the standard deviation) say how far values sit from that typical value.
+    Together they describe the data without claiming anything beyond it.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>A list of a thousand numbers tells you nothing at a glance.</b> You need a few figures that
+    stand in for the whole list.
+  </li>
+  <li>
+    <b>First, where is the middle?</b> The mean adds everything up and divides by the count. The
+    median is the middle value once the list is sorted. The mode is the most common value.
+  </li>
+  <li>
+    <b>The mean is pulled by extreme values; the median is not.</b> One very large value raises the
+    mean but leaves the median almost where it was. When the data are lopsided (skewed), the two
+    disagree, and the median is usually the better “typical” value.
+  </li>
+  <li>
+    <b>Second, how spread out is it?</b> The range is largest minus smallest, so a single extreme
+    value sets it. The interquartile range is the spread of the middle half of the data. The
+    standard deviation is roughly the typical distance of a value from the mean.
+  </li>
+  <li>
+    <b>Always report a centre and a spread together.</b> Two teams can have the same average sales
+    and completely different reliability.
+  </li>
+</ol>
+<h3 id="formula">The formulas</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Mean = Sum of the values ÷ Number of values
+  <br />
+  Median = the middle value once sorted (the average of the two middle values if the count is even)
+  <br />
+  Interquartile range = upper quartile (Q3) − lower quartile (Q1), the values a quarter and three
+  quarters of the way through the sorted list
+  <br />
+  Standard deviation (sample) = √[ Sum of (value − mean)² ÷ (n − 1) ]
+</section>
+<p class="fine">
+  Dividing by n − 1 rather than n is the usual choice when the data are a sample, because it
+  corrects a small tendency to understate the spread of the whole population.
+</p>
+
+<h2 id="example">2. Example: what does a typical employee earn?</h2>
+<p>
+  A start-up says its average salary is ₹10 lakh a year. That sounds generous, until you learn that
+  six of its seven people earn between ₹3 lakh and ₹8 lakh and the founder takes ₹40 lakh. The
+  “average” describes nobody in the company. The middle person earns ₹5 lakh, and that is the number
+  a job applicant should look at.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: one high earner changes the picture</h2>
+<p class="fine">A made-up company, chosen so every step can be checked with a calculator.</p>
+<p>Annual pay of the seven people, in ₹ lakh, sorted: 3, 4, 4, 5, 6, 8 and 40.</p>
+<section class="tablebox" tabindex="0" aria-label="Pay with and without the founder">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Measure</th>
+        <th scope="col" class="num">
+          All seven
+        </th>
+        <th scope="col" class="num">
+          Without the founder
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Mean</td>
+        <td class="num">70 ÷ 7 = 10</td>
+        <td class="num">30 ÷ 6 = 5</td>
+      </tr>
+      <tr>
+        <td>Median</td>
+        <td class="num">5</td>
+        <td class="num">4.5</td>
+      </tr>
+      <tr>
+        <td>Mode</td>
+        <td class="num">4</td>
+        <td class="num">4</td>
+      </tr>
+      <tr>
+        <td>Range</td>
+        <td class="num">40 − 3 = 37</td>
+        <td class="num">8 − 3 = 5</td>
+      </tr>
+      <tr>
+        <td>Interquartile range</td>
+        <td class="num">8 − 4 = 4</td>
+        <td class="num">6 − 4 = 2</td>
+      </tr>
+      <tr class="total">
+        <td>Standard deviation</td>
+        <td class="num">13.33</td>
+        <td class="num">1.79</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  <b>The mean doubles</b> when the founder is included, from 5 to 10, while the median moves only
+  from 4.5 to 5. The standard deviation rises more than sevenfold, while the interquartile range,
+  which ignores the extremes, only doubles. (Quartiles here are the medians of the lower and upper
+  halves; spreadsheets use slightly different rules and may give slightly different values.)
+</p>
+<p>
+  <b>How the standard deviation of 13.33 is built.</b> The distances from the mean of 10 are −7, −6,
+  −6, −5, −4, −2 and +30. Their squares are 49, 36, 36, 25, 16, 4 and 900, which add up to 1,066.
+  Divide by n − 1 = 6 to get 177.67, and take the square root: <b>13.33</b>. Notice that one value
+  contributes 900 of the 1,066: the founder alone makes the data look widely spread.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> if the mean and the median are far apart, the data are lopsided. Ask which one
+  answers your question, and report both.
+</p>
+
+<h2 id="real-company">4. Real company: Goldman Sachs International</h2>
+<p>
+  Large UK employers must publish their gender pay gap in two ways: using the mean and using the
+  median. Goldman Sachs International, the UK arm of the investment bank Goldman Sachs, shows why
+  both are needed.
+</p>
+<ol>
+  <li>
+    <b>Two answers to one question.</b> At April 2024, women’s median hourly pay was
+    <b>27.9%</b> lower than men’s. Their mean hourly pay was <b>50.4%</b> lower.
+  </li>
+  <li>
+    <b>The cause is skew.</b> Women made up 59.8% of the lowest-paid quarter of staff but only 25.4%
+    of the highest-paid quarter. Our reading: a small number of very high salaries at the top,
+    mostly men’s, lift the men’s mean far more than the men’s median.
+  </li>
+  <li>
+    <b>The government’s own explanation.</b> The gender pay gap service explains that medians are
+    “not distorted by very high or low hourly values”, while with the mean, “very high or low hourly
+    pay can ‘dominate’ and distort the figure.”
+  </li>
+  <li>
+    <b>Over time.</b> In the first year of reporting, 2017, the same firm’s gaps were 55.6% (mean)
+    and 36.4% (median). Both have narrowed, and the mean is still well above the median.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> the mean gap is 1.8 times the median gap (our calculation). Neither figure is
+  wrong; they answer different questions, and reporting only one would tell half the story.
+</p>
+<p class="fine">
+  Sources:{' '}
+  <a
+    class="textlink"
+    href="https://gender-pay-gap.service.gov.uk/employers/5607/reporting-year-2024"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    UK government gender pay gap service, Goldman Sachs International, 2024
+  </a>{' '}
+  and{' '}
+  <a
+    class="textlink"
+    href="https://gender-pay-gap.service.gov.uk/viewing/download-data/2017"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    UK government gender pay gap data, 2017
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>The mean, median and mode each answer “what is typical?” in a different way.</li>
+  <li>The mean is pulled by extreme values; the median is not.</li>
+  <li>When the mean and the median are far apart, the data are skewed.</li>
+  <li>The standard deviation measures the typical distance from the mean.</li>
+  <li>Always give a measure of spread alongside a measure of the centre.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Quoting the mean for pay, house prices or wealth, where a few large values distort it.</li>
+  <li>Reporting an average without saying how spread out the values are.</li>
+  <li>Using the range as a measure of spread, when one extreme value sets it.</li>
+  <li>Deleting an extreme value without checking whether it is an error or real.</li>
+  <li>Comparing standard deviations of things measured on very different scales.</li>
+</ol>

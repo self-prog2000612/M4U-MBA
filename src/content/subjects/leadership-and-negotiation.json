@@ -6,39 +6,120 @@
   "type": "Core",
   "mostRequested": false,
   "overview": "Organisational behaviour, leading people and getting good deals.",
+  "searchHint": "Search topics, e.g. BATNA, motivation, conflict",
   "stages": [
     {
-      "name": "People",
+      "name": "The individual",
       "topics": [
+        {
+          "id": "t-self-awareness-and-personality",
+          "name": "Self-awareness and personality",
+          "concept": "Leading starts with knowing your own strengths, habits and blind spots. Personality tendencies, such as the Big Five traits (openness, conscientiousness, extraversion, agreeableness, neuroticism), shape how people behave but do not fix it, and behaviour changes with the situation. Popular type tools such as MBTI are less reliable than the Big Five.",
+          "aliases": "big five personality mbti self-awareness strengths blind spots johari"
+        },
+        {
+          "id": "t-perception-and-judgement-biases",
+          "name": "Perception and judgement biases",
+          "concept": "People see through filters: first impressions and halo effects, stereotypes, blaming people rather than circumstances (the fundamental attribution error), overconfidence and the wish to confirm what they already believe. Knowing these shortcuts helps managers judge people and decisions more fairly.",
+          "aliases": "cognitive bias stereotype halo confirmation bias fundamental attribution error self serving bias overconfidence"
+        },
         {
           "id": "t-motivation",
           "name": "Motivation",
-          "concept": "Expectancy, goal-setting and self-determination theories explain what drives effort: clear goals, fair rewards, autonomy and purpose."
-        },
-        {
-          "id": "t-team-dynamics",
-          "name": "Team dynamics",
-          "concept": "How teams form, handle conflict and make decisions."
-        },
-        {
-          "id": "t-organisational-culture",
-          "name": "Organisational culture",
-          "concept": "Shared norms that shape how work gets done. Hard to change and easy to underestimate."
+          "key": "0-0",
+          "concept": "Expectancy, goal-setting and self-determination theories explain what drives effort: specific, challenging goals, fair rewards (people compare their pay and effort with others'), autonomy and purpose. People work harder when they believe effort leads to results, results lead to rewards and the rewards matter to them.",
+          "aliases": "expectancy theory goal setting self-determination maslow herzberg incentives intrinsic equity theory fairness"
         }
       ]
     },
     {
-      "name": "Influence",
+      "name": "Leading others",
       "topics": [
+        {
+          "id": "t-what-leadership-is",
+          "name": "What leadership is",
+          "concept": "Leadership is influencing others to work toward a shared goal, while management organises people and resources to get work done. Research moved from asking what traits leaders have to what they do, and then to which style fits the situation.",
+          "aliases": "leadership vs management leadership theory trait behavioural contingency"
+        },
+        {
+          "id": "t-leadership-styles-and-emotional-intelligence",
+          "name": "Leadership styles and emotional intelligence",
+          "concept": "In situational leadership a leader can direct, coach, support or delegate, and the best choice depends on the follower's skill and confidence. Transformational leaders also inspire people with a vision, while transactional leaders rely on exchanges of reward and effort. Emotional intelligence, meaning noticing and managing your own and others' emotions, helps leaders match style to people.",
+          "aliases": "situational leadership transformational servant leadership eq emotional intelligence goleman transactional hersey blanchard"
+        },
+        {
+          "id": "t-communication-and-feedback",
+          "name": "Communication and feedback",
+          "concept": "Clear communication means listening as well as telling, and fitting the message and channel to the audience. Good feedback is specific, timely and about behaviour and its effect, not about the person.",
+          "aliases": "listening active listening giving feedback difficult conversations"
+        },
         {
           "id": "t-power-and-influence",
           "name": "Power and influence",
-          "concept": "Where power comes from and how to use it well."
+          "key": "1-0",
+          "concept": "Where power comes from and how to use it well. French and Raven's bases are legitimate (position), reward, coercive, expert and referent (admiration); you also gain power from relationships and control of resources. Influence works best through reasoning, building relationships, consulting people and fair exchange (reciprocity), and worst through pressure.",
+          "aliases": "french and raven sources of power politics influence tactics cialdini legitimate expert referent coercive reward"
+        }
+      ]
+    },
+    {
+      "name": "Teams",
+      "topics": [
+        {
+          "id": "t-team-design-and-psychological-safety",
+          "name": "Team design and psychological safety",
+          "concept": "Effective teams have a clear purpose, the right mix of skills, defined roles and shared accountability. Psychological safety is a shared belief that the team is safe for speaking up, asking questions or admitting a mistake without punishment, and it helps teams learn.",
+          "aliases": "psychological safety edmondson team composition roles team effectiveness"
+        },
+        {
+          "id": "t-team-dynamics",
+          "name": "Team dynamics",
+          "key": "0-1",
+          "concept": "How teams develop and decide together. Tuckman's model describes teams moving through forming, storming, norming and performing (and adjourning when the work ends), though real teams loop back. Groups can also decide badly: groupthink is when the wish for harmony suppresses disagreement, and some members may do less in a group (social loafing).",
+          "aliases": "tuckman forming storming norming performing adjourning groupthink group decision making social loafing"
+        },
+        {
+          "id": "t-conflict-management",
+          "name": "Conflict management",
+          "concept": "Disagreement about ideas and tasks can improve decisions when it stays moderate and respectful, while personal conflict usually harms them. People respond by competing, accommodating, avoiding, compromising or collaborating (the Thomas-Kilmann styles, based on how much you care about your own goals and the other person's). Collaborating suits important issues, avoiding suits trivial ones or when you need time, and competing suits emergencies.",
+          "aliases": "thomas-kilmann conflict styles task conflict relationship conflict mediation"
+        },
+        {
+          "id": "t-diversity-and-inclusion",
+          "name": "Diversity and inclusion in teams",
+          "concept": "Different backgrounds and viewpoints can improve ideas and decisions, but only if people feel included and heard. Leaders have to manage bias and make room for all voices, or the differences cause friction instead.",
+          "aliases": "dei diversity inclusion belonging inclusive"
+        },
+        {
+          "id": "t-cross-cultural-leadership-and-negotiation",
+          "name": "Cross-cultural leadership and negotiation",
+          "concept": "Norms about hierarchy, directness, time and relationships differ across countries and organisations. What reads as confident in one place can read as rude in another. Research the other side's norms, adapt your style, and avoid reducing individuals to national stereotypes.",
+          "aliases": "cross cultural global international intercultural hofstede erin meyer culture map globe"
+        }
+      ]
+    },
+    {
+      "name": "The organisation",
+      "topics": [
+        {
+          "id": "t-organisational-structure-and-design",
+          "name": "Organisational structure and design",
+          "concept": "How a company divides work and coordinates it: by function, product, region or a matrix of these. Structure decides who decides, how information flows and how quickly the firm can respond.",
+          "aliases": "org design matrix structure span of control functional divisional"
+        },
+        {
+          "id": "t-organisational-culture",
+          "name": "Organisational culture",
+          "key": "0-2",
+          "concept": "Shared norms and beliefs that shape how work gets done. Schein describes three levels: visible artifacts, stated values and deeper unspoken assumptions. Culture is hard to change and easy to underestimate. It shows in what gets rewarded, what leaders do and what people talk about.",
+          "aliases": "schein culture values norms corporate culture artifacts assumptions"
         },
         {
           "id": "t-leading-change",
           "name": "Leading change",
-          "concept": "Create urgency, build a coalition and show early wins so change sticks."
+          "key": "1-1",
+          "concept": "Create urgency, build a coalition and show early wins so change sticks. People resist change when they fear loss or doubt it will work, so leaders explain why, involve them and keep going until it becomes the new normal. A simple frame is unfreeze, change, refreeze.",
+          "aliases": "kotter eight steps change management resistance to change lewin unfreeze"
         }
       ]
     },
@@ -46,20 +127,50 @@
       "name": "Negotiation",
       "topics": [
         {
+          "id": "t-interests-positions-and-preparation",
+          "name": "Interests, positions and preparation",
+          "concept": "A position is what someone says they want; an interest is why they want it. Preparing means knowing your interests, your target, your alternatives (your BATNA, next topic) and the lowest deal you would accept, and thinking about the other side's. Understanding interests opens more options for agreement.",
+          "aliases": "interests vs positions principled negotiation getting to yes reservation point"
+        },
+        {
           "id": "t-batna-and-zopa",
           "name": "BATNA and ZOPA",
-          "concept": "Know your walk-away option. A deal is possible only where both sides' ranges overlap.",
+          "key": "2-0",
+          "concept": "Know your walk-away option. Your BATNA is your best alternative to a negotiated agreement; the better it is, the more power you have, so improve it before you negotiate. Your reservation point is the worst deal you would accept, set by your BATNA. A deal is possible only where the buyer's maximum is at least the seller's minimum (the zone of possible agreement, ZOPA). If the ranges do not overlap, walking away is the right outcome.",
+          "aliases": "batna zopa reservation price walk-away best alternative",
           "visual": "range-zopa"
+        },
+        {
+          "id": "t-distributive-negotiation",
+          "name": "Distributive negotiation: claiming value",
+          "concept": "When one issue, usually price, is all that matters, every gain for one side is a loss for the other. Set a target above your walk-away point, make concessions slowly and ask for something in return, and never accept a deal worse than your BATNA. Learn the other side's limit from their behaviour as well as their words.",
+          "aliases": "distributive claiming value fixed pie haggling price bargaining concessions hardball splitting the difference"
         },
         {
           "id": "t-anchoring",
           "name": "Anchoring",
-          "concept": "The first number on the table pulls the final deal toward it."
+          "key": "2-1",
+          "concept": "The first number on the table pulls the final deal toward it. If you know the market well, opening first with an ambitious but defensible number, and a reason for it, usually helps. If you know little, let the other side go first. If they anchor first, do not adjust from their number: name it as unsupported, make a counter-offer, and refocus on your own target and their alternatives.",
+          "aliases": "anchor first offer opening offer counteroffer anchoring bias"
+        },
+        {
+          "id": "t-integrative-negotiation",
+          "name": "Integrative negotiation: creating value",
+          "concept": "Many people wrongly assume the pie is fixed (the fixed-pie bias). By finding issues the parties value differently and trading across them (logrolling), both can get more than splitting a single issue down the middle. Create value by sharing information about what matters to each side, while protecting your walk-away point, then bargain over how to share it.",
+          "aliases": "integrative win win logrolling mutual gains expanding the pie value creation tradeoffs compatible issues"
+        },
+        {
+          "id": "t-emotions-trust-and-ethics-in-negotiation",
+          "name": "Emotions, trust and ethics in negotiation",
+          "concept": "Emotions shape how offers are heard, and trust lets parties share information that helps both. Keeping your limits private is normal; lying about facts or alternatives is not, and it can break the deal, the law and your reputation, especially when you will deal with the other side again.",
+          "aliases": "negotiation emotions negotiation ethics bluffing reputation build trust"
         },
         {
           "id": "t-multiparty-negotiation",
           "name": "Multiparty negotiation",
-          "concept": "With more than two parties, coalitions and the order of talks matter."
+          "key": "2-2",
+          "concept": "With more than two parties, coalitions and the order of talks matter. Parties can team up against a third, and who is at the table, when, and the decision rule (consensus or majority) changes what can be agreed.",
+          "aliases": "coalitions multi-party negotiation sequencing agenda multilateral"
         }
       ]
     }

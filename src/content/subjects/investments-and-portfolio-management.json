@@ -6,25 +6,60 @@
   "type": "Elective",
   "mostRequested": false,
   "overview": "Building portfolios and pricing risk in markets.",
+  "searchHint": "Search topics, e.g. capm, duration, sharpe",
   "stages": [
     {
-      "name": "Risk and return",
+      "name": "Markets and returns",
+      "topics": [
+        {
+          "id": "t-asset-classes-and-markets",
+          "name": "Asset classes and markets",
+          "concept": "The main things investors can own (cash, bonds, stocks, real estate, commodities) and how they trade. Each offers a different mix of return, risk and liquidity.",
+          "aliases": "equities stocks bonds commodities real estate liquidity treasury bills money market"
+        },
+        {
+          "id": "t-measuring-return-and-risk",
+          "name": "Measuring return and risk",
+          "concept": "Return is the gain over a period, including income; risk is usually measured by how widely returns vary (standard deviation). When returns are volatile, the compound (geometric) average is lower than the simple (arithmetic) average.",
+          "aliases": "standard deviation volatility variance holding period return arithmetic mean geometric mean"
+        },
+        {
+          "id": "t-risk-aversion-and-the-risk-premium",
+          "name": "Risk aversion and the risk premium",
+          "concept": "Most investors dislike risk, so riskier assets must offer higher expected returns to be held. That extra expected return over a safe asset is the risk premium.",
+          "aliases": "risk premium utility equity premium"
+        }
+      ]
+    },
+    {
+      "name": "Building portfolios",
       "topics": [
         {
           "id": "t-diversification",
           "name": "Diversification",
-          "concept": "Combining assets that don't move together cuts risk without cutting expected return.",
+          "key": "0-0",
+          "concept": "Combining assets that don’t move perfectly together lowers portfolio risk below the average risk of the holdings, while expected return is just their weighted average. It removes company-specific risk, but not market-wide risk.",
+          "aliases": "idiosyncratic systematic unsystematic correlation diversify",
           "visual": "cmp-div"
         },
         {
           "id": "t-efficient-frontier",
           "name": "Efficient frontier",
-          "concept": "The best possible return for each level of risk."
+          "key": "0-1",
+          "concept": "The set of portfolios of risky assets that give the highest expected return for each level of risk. Anything below it is beaten by a portfolio on it.",
+          "aliases": "markowitz mean variance mpt modern portfolio theory optimisation optimization minimum variance"
         },
         {
-          "id": "t-efficient-markets",
-          "name": "Efficient markets",
-          "concept": "Prices quickly reflect available information, so beating the market consistently is hard."
+          "id": "t-capital-allocation-line",
+          "name": "Capital allocation line",
+          "concept": "Mixing a risky portfolio with a risk-free asset gives a straight line of choices. The best risky portfolio is the one whose line is steepest; how far along it you go depends on your risk appetite.",
+          "aliases": "cal cml capital market line tangency portfolio riskfree risk-free"
+        },
+        {
+          "id": "t-asset-allocation",
+          "name": "Asset allocation",
+          "concept": "Deciding how much to put in each asset class, based on goals, horizon and risk tolerance. It drives most of the ups and downs in a diversified portfolio’s returns.",
+          "aliases": "strategic tactical rebalancing 60/40 glide path target date"
         }
       ]
     },
@@ -34,13 +69,30 @@
         {
           "id": "t-capm",
           "name": "CAPM",
-          "concept": "Expected return equals the risk-free rate plus beta times the market risk premium.",
+          "key": "1-0",
+          "concept": "Expected return equals the risk-free rate plus beta times the market risk premium. Only market-wide (systematic) risk, measured by beta, earns a premium.",
+          "aliases": "beta security market line sml market risk premium required return",
           "visual": "sml"
         },
         {
           "id": "t-factor-models",
           "name": "Factor models",
-          "concept": "Size, value and momentum explain returns that market beta misses."
+          "key": "1-1",
+          "concept": "Models that explain returns with several risk factors, such as market, size, value and momentum (e.g. Fama-French, APT). They capture patterns that market beta alone misses.",
+          "aliases": "fama french apt arbitrage pricing theory size value momentum smart beta"
+        },
+        {
+          "id": "t-efficient-markets",
+          "name": "Efficient markets",
+          "key": "0-2",
+          "concept": "Prices quickly reflect available information, so consistently beating the market after costs is hard. Weak, semi-strong and strong forms differ in which information counts.",
+          "aliases": "emh efficient market hypothesis weak-form semi-strong strong-form random walk"
+        },
+        {
+          "id": "t-behavioural-finance-and-anomalies",
+          "name": "Behavioural finance and anomalies",
+          "concept": "Investors are not always rational: overconfidence, herding and loss aversion can push prices away from value. Anomalies are return patterns that standard models don’t explain; some fade once they’re known.",
+          "aliases": "behavioral bias overconfidence loss aversion momentum anomaly"
         }
       ]
     },
@@ -50,27 +102,71 @@
         {
           "id": "t-bond-pricing",
           "name": "Bond pricing",
-          "concept": "When yields rise, bond prices fall."
-        },
-        {
-          "id": "t-duration",
-          "name": "Duration",
-          "concept": "How sensitive a bond's price is to a change in interest rates."
+          "key": "2-0",
+          "concept": "A bond’s price is the present value of its coupons and principal. When yields rise, bond prices fall.",
+          "aliases": "ytm yield to maturity coupon price yield"
         },
         {
           "id": "t-yield-curve",
           "name": "Yield curve",
-          "concept": "Yields across maturities. An inverted curve has often come before recessions."
+          "key": "2-2",
+          "concept": "Yields on bonds of the same credit quality across maturities. It usually slopes up; an inverted curve has often come before recessions.",
+          "aliases": "term structure inversion spot rates forward rates inverted"
+        },
+        {
+          "id": "t-duration",
+          "name": "Duration",
+          "key": "2-1",
+          "concept": "The weighted-average time to a bond’s cash flows, and a measure of how much its price moves when interest rates change. Longer duration means more rate risk.",
+          "aliases": "macaulay modified dv01 interest rate risk"
+        },
+        {
+          "id": "t-convexity",
+          "name": "Convexity",
+          "concept": "Duration is a straight-line estimate; convexity captures the curve. For ordinary bonds, prices rise more when yields fall than they drop when yields rise by the same amount.",
+          "aliases": "convex second order dollar convexity"
+        },
+        {
+          "id": "t-immunisation",
+          "name": "Immunisation",
+          "concept": "Matching the duration of assets to that of liabilities so that a change in interest rates moves both by about the same amount. Used by pension funds and insurers; it needs rebalancing as rates and time change.",
+          "aliases": "immunization alm asset liability matching duration matching"
+        },
+        {
+          "id": "t-credit-risk-and-spreads",
+          "name": "Credit risk and spreads",
+          "concept": "The risk that a borrower doesn’t pay in full or on time. Investors demand a higher yield than on government bonds (the credit spread), which widens when default fears rise.",
+          "aliases": "default risk credit spread rating junk high yield investment grade"
         }
       ]
     },
     {
-      "name": "Evaluation",
+      "name": "Managing and evaluating",
       "topics": [
+        {
+          "id": "t-mutual-funds-etfs-and-hedge-funds",
+          "name": "Mutual funds, ETFs and hedge funds",
+          "concept": "Ways investors pool money: mutual funds and ETFs mostly hold long positions in public markets, while hedge funds can use leverage, short selling and flexible strategies, usually for much higher fees.",
+          "aliases": "mutual funds etf hedge fund leverage short selling two and twenty fee nav expense ratio"
+        },
+        {
+          "id": "t-active-vs-passive-investing",
+          "name": "Active vs passive investing",
+          "concept": "Passive funds track an index at low cost; active managers try to beat it. After fees, most active funds underperform their benchmark over long periods.",
+          "aliases": "index funds indexing stock picking spiva active management"
+        },
         {
           "id": "t-sharpe-ratio-and-alpha",
           "name": "Sharpe ratio and alpha",
-          "concept": "Return per unit of risk, and return beyond what beta explains."
+          "key": "3-0",
+          "concept": "The Sharpe ratio is excess return per unit of total risk; alpha is return beyond what the portfolio’s beta (or factors) would predict.",
+          "aliases": "jensen alpha treynor information ratio m2 risk adjusted return sortino"
+        },
+        {
+          "id": "t-performance-attribution",
+          "name": "Performance attribution",
+          "concept": "Breaking a portfolio’s return versus its benchmark into its sources: asset allocation, security selection and factor bets. It shows where results came from, a first step in judging skill versus luck or exposure.",
+          "aliases": "brinson attribution style analysis benchmark"
         }
       ]
     }

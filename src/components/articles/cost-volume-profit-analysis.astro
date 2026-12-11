@@ -1,0 +1,373 @@
+---
+/** Body of the cost-volume-profit analysis article. */
+import Viz from '../Viz.astro';
+---
+
+<Viz name="cost-volume-profit-analysis" area="acc" />
+<p class="fine">
+  Revenue climbs from zero; total cost starts at the fixed costs and climbs more slowly. Where the
+  two lines cross is break-even: losses to the left, profit to the right.
+</p>
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    Cost-volume-profit (CVP) analysis shows how profit changes when you change how many units you
+    sell, the price, the variable cost per unit or the fixed costs. Its best-known answer is the
+    break-even point: the sales volume at which profit is exactly zero.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>Split every cost into fixed and variable.</b> Fixed costs stay the same whatever you sell
+    this month (rent, salaries, insurance). Variable costs rise with each unit sold (ingredients,
+    packaging, card fees).
+  </li>
+  <li>
+    <b>Each unit sold brings in its price and uses up its variable cost.</b> What is left is the
+    <em>contribution margin</em> per unit: price minus variable cost.
+  </li>
+  <li>
+    <b>Contribution pays the fixed costs first.</b> Until enough units have been sold to cover the
+    fixed costs, the business makes a loss.
+  </li>
+  <li>
+    <b>Break-even is where total contribution equals fixed costs.</b> So break-even units = fixed
+    costs ÷ contribution per unit.
+  </li>
+  <li>
+    <b>After that, every extra unit adds its full contribution to profit.</b> The fixed costs are
+    already paid, so profit grows by the contribution margin with each unit.
+  </li>
+</ol>
+<h3 id="formula">The formulas</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Contribution margin per unit = Price − Variable cost per unit
+  <br />
+  Contribution margin ratio = Contribution margin ÷ Price
+  <br />
+  Break-even units = Fixed costs ÷ Contribution margin per unit
+  <br />
+  Break-even revenue = Fixed costs ÷ Contribution margin ratio
+  <br />
+  Units for a target profit = (Fixed costs + Target profit) ÷ Contribution margin per unit
+  <br />
+  Units for an after-tax target = (Fixed costs + After-tax target ÷ (1 − tax rate)) ÷ Contribution
+  margin per unit
+  <br />
+  Margin of safety = Expected sales − Break-even sales (as a ratio: ÷ Expected sales)
+</section>
+<p>
+  CVP rests on simple assumptions: the price and the variable cost per unit stay the same at every
+  volume, fixed costs stay fixed within the range you are looking at, and (if you sell several
+  products) the mix between them stays the same.
+</p>
+
+<h2 id="example">2. Example: the lemonade stall</h2>
+<p>
+  Riya rents a stall at a weekend market for ₹600 a day. She sells lemonade at ₹50 a cup. Each cup
+  costs her ₹20 in lemons, sugar, ice and the cup itself.
+</p>
+<ul>
+  <li>
+    Each cup leaves ₹50 − ₹20 = <b>₹30</b> towards the rent. That is the contribution margin.
+  </li>
+  <li>
+    To pay the ₹600 rent she must sell ₹600 ÷ ₹30 = <b>20 cups</b>. That is break-even.
+  </li>
+  <li>
+    If she sells 30 cups, the first 20 pay the rent and the other 10 earn ₹30 each: profit of
+    <b>₹300</b>.
+  </li>
+  <li>If it rains and she sells only 10 cups, she covers ₹300 of the rent and loses ₹300.</li>
+</ul>
+<p>
+  Notice what does not matter: her total cost per cup. On a 20-cup day it is ₹50 (₹20 plus ₹30 of
+  rent); on a 30-cup day it is ₹40. The cost “per cup” changes with volume because the rent is
+  fixed. That is why CVP works with contribution, not with full cost per unit.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: Brightcup Café</h2>
+<p class="fine">
+  Brightcup is a made-up café for teaching; the numbers are chosen so every step can be checked by
+  hand.
+</p>
+<p>
+  Brightcup sells coffee at <b>$5</b> a cup. Beans, milk, the cup and card fees come to <b>$2</b> a
+  cup. Rent, salaries and equipment leases are <b>$9,000</b> a month. The owner expects to sell
+  4,500 cups a month.
+</p>
+
+<h3>Step 1 · Contribution margin</h3>
+<section class="formula" tabindex="0" aria-label="Contribution margin">
+  Contribution per cup = $5 − $2 = $3
+  <br />
+  Contribution margin ratio = $3 ÷ $5 = 60%
+</section>
+
+<h3>Step 2 · Break-even</h3>
+<section class="formula" tabindex="0" aria-label="Break-even">
+  Break-even cups = $9,000 ÷ $3 = 3,000 cups a month
+  <br />
+  Break-even revenue = $9,000 ÷ 60% = $15,000 a month
+</section>
+<p>Check: 3,000 cups × $5 = $15,000 of revenue, and 3,000 × $3 = $9,000 of contribution.</p>
+
+<h3>Step 3 · Profit at different volumes</h3>
+<section class="tablebox" tabindex="0" aria-label="Profit at different volumes">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Cups a month</th>
+        <th scope="col" class="num">
+          Revenue
+        </th>
+        <th scope="col" class="num">
+          Variable cost
+        </th>
+        <th scope="col" class="num">
+          Contribution
+        </th>
+        <th scope="col" class="num">
+          Fixed cost
+        </th>
+        <th scope="col" class="num">
+          Profit
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>2,000</td>
+        <td class="num">$10,000</td>
+        <td class="num">$4,000</td>
+        <td class="num">$6,000</td>
+        <td class="num">$9,000</td>
+        <td class="num">−$3,000</td>
+      </tr>
+      <tr>
+        <td>3,000</td>
+        <td class="num">$15,000</td>
+        <td class="num">$6,000</td>
+        <td class="num">$9,000</td>
+        <td class="num">$9,000</td>
+        <td class="num">$0</td>
+      </tr>
+      <tr>
+        <td>4,000</td>
+        <td class="num">$20,000</td>
+        <td class="num">$8,000</td>
+        <td class="num">$12,000</td>
+        <td class="num">$9,000</td>
+        <td class="num">$3,000</td>
+      </tr>
+      <tr class="total">
+        <td>4,500 (expected)</td>
+        <td class="num">$22,500</td>
+        <td class="num">$9,000</td>
+        <td class="num">$13,500</td>
+        <td class="num">$9,000</td>
+        <td class="num">$4,500</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  Each extra 1,000 cups adds exactly $3,000 of profit: 1,000 × the $3 contribution. The fixed cost
+  line never moves.
+</p>
+
+<h3>Step 4 · Target profit and margin of safety</h3>
+<section class="formula" tabindex="0" aria-label="Target profit and margin of safety">
+  Cups for a $3,000 profit = ($9,000 + $3,000) ÷ $3 = 4,000 cups
+  <br />
+  Margin of safety = (4,500 − 3,000) ÷ 4,500 = 33.3%
+</section>
+<p>
+  Sales could fall by a third, 1,500 cups, before Brightcup starts losing money. That cushion is the
+  margin of safety.
+</p>
+
+<h3>Step 5 · What if?</h3>
+<section class="tablebox" tabindex="0" aria-label="What-if analysis">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Change</th>
+        <th scope="col" class="num">
+          Contribution per cup
+        </th>
+        <th scope="col" class="num">
+          Fixed cost
+        </th>
+        <th scope="col" class="num">
+          Break-even cups
+        </th>
+        <th scope="col" class="num">
+          Profit at 4,500 cups
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>None (base case)</td>
+        <td class="num">$3.00</td>
+        <td class="num">$9,000</td>
+        <td class="num">3,000</td>
+        <td class="num">$4,500</td>
+      </tr>
+      <tr>
+        <td>Price cut to $4.50</td>
+        <td class="num">$2.50</td>
+        <td class="num">$9,000</td>
+        <td class="num">3,600</td>
+        <td class="num">$2,250</td>
+      </tr>
+      <tr>
+        <td>Rent up $1,500</td>
+        <td class="num">$3.00</td>
+        <td class="num">$10,500</td>
+        <td class="num">3,500</td>
+        <td class="num">$3,000</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  A 10% price cut halves profit, because it comes straight out of a $3 contribution. To earn the
+  same $4,500 at $4.50 a cup, Brightcup would need ($9,000 + $4,500) ÷ $2.50 = <b>5,400 cups</b>,
+  20% more customers. Ask whether the price cut will really bring them in.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>Operating leverage:</b> at 4,500 cups, the degree of operating leverage = contribution ÷ profit
+  = $13,500 ÷ $4,500 = 3. So a 10% rise in sales (to 4,950 cups) lifts profit by 30%, to $5,850. The
+  same lever works in reverse when sales fall.
+</p>
+
+<h3>Step 6 · Two extensions</h3>
+<p>
+  <b>After tax.</b> If Brightcup pays 25% tax and wants $3,000 of profit <em>after</em> tax, it
+  needs $3,000 ÷ 0.75 = $4,000 before tax: ($9,000 + $4,000) ÷ $3 = <b>4,334 cups</b> (4,333.3,
+  rounded up).
+</p>
+<p>
+  <b>Two products.</b> Brightcup also sells pastries at $4 with a $1.50 variable cost ($2.50
+  contribution), one pastry for every three coffees. A “bundle” of 3 coffees and 1 pastry
+  contributes 3 × $3 + $2.50 = $11.50, so break-even is $9,000 ÷ $11.50 = 782.6, about 783 bundles:
+  2,349 coffees and 783 pastries. If the mix shifts towards pastries, break-even rises, because
+  pastries contribute less.
+</p>
+
+<h2 id="real-company">4. Real company: airlines</h2>
+<p>
+  Airlines are the classic CVP business. Once a flight is scheduled, most of its cost (the aircraft,
+  the crew, most of the fuel, airport and navigation charges) is the same whether the plane is full
+  or half empty. An extra passenger adds little cost, so almost all of the fare is contribution. The
+  number that matters is the <em>load factor</em>: the share of seats filled.
+</p>
+<p>
+  In June 2024 IATA, the airlines’ trade body, forecast these figures for the world’s airlines in
+  2024:
+</p>
+<section class="tablebox" tabindex="0" aria-label="IATA forecast for 2024">
+  <table>
+    <tbody>
+      <tr>
+        <td>Total revenues</td>
+        <td class="num">$996 billion</td>
+      </tr>
+      <tr>
+        <td>Total expenses</td>
+        <td class="num">$936 billion</td>
+      </tr>
+      <tr>
+        <td>Operating profit</td>
+        <td class="num">$59.9 billion</td>
+      </tr>
+      <tr>
+        <td>Net profit (after interest and tax)</td>
+        <td class="num">$30.5 billion, a 3.1% margin</td>
+      </tr>
+      <tr>
+        <td>Average passenger load factor</td>
+        <td class="num">82.5%</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  IATA’s director general, Willie Walsh, said that earning just $6.14 per passenger shows how thin
+  airline profits are. IATA also put the industry’s return on invested capital at 5.7%, below a cost
+  of capital of over 9%.
+</p>
+<h3>A rough break-even load factor</h3>
+<p>
+  Suppose fares and flights stay as planned and, to keep it simple, every cost stays fixed when
+  fewer passengers fly. Revenue then moves in line with the load factor, and the operating
+  break-even is the load factor at which revenue falls to the $936 billion of expenses (before
+  interest and tax, which take net profit down to $30.5 billion):
+</p>
+<section class="formula" tabindex="0" aria-label="Rough break-even load factor">
+  Break-even load factor ≈ 82.5% × ($936 billion ÷ $996 billion) ≈ 77.5%
+</section>
+<p>
+  On those assumptions, the whole industry’s margin of safety is about 5 percentage points of seats.
+  In reality some costs do fall with fewer passengers (catering, booking fees, sales commissions),
+  so the true figure would be a little lower, but the lesson holds. This is our illustration, not an
+  IATA figure.
+</p>
+<p class="verdict">
+  <b>The lesson:</b> with high fixed costs and thin margins, a few points of load factor separate
+  profit from loss. That is why airlines change fares constantly, sell last-minute seats cheaply
+  (any fare above the tiny variable cost adds contribution) and cut flights quickly when demand
+  falls.
+</p>
+<p class="fine">
+  Source:{' '}
+  <a
+    class="textlink"
+    href="https://www.iata.org/en/pressroom/2024-releases/2024-06-03-01/"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    IATA, “Airline profitability outlook improves for 2024”, 3 June 2024
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>Split costs into fixed and variable before anything else.</li>
+  <li>Contribution margin (price − variable cost) is what each unit adds to cover fixed costs.</li>
+  <li>
+    Break-even units = fixed costs ÷ contribution per unit; past it, each unit adds its full
+    contribution to profit.
+  </li>
+  <li>The margin of safety tells you how far sales can fall before you make a loss.</li>
+  <li>Price cuts hit contribution directly, so they need a big rise in volume to pay off.</li>
+  <li>The higher the fixed costs, the bigger the swing in profit when sales move.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>
+    Dividing fixed costs by the price instead of by the contribution margin. Each unit only
+    contributes price minus variable cost.
+  </li>
+  <li>
+    Using full cost per unit, with fixed costs spread in, as if it were variable. That cost changes
+    with volume, so it gives the wrong break-even.
+  </li>
+  <li>
+    Forgetting that break-even from a ratio is in revenue, not units. $9,000 ÷ 60% is $15,000 of
+    sales, not 15,000 cups.
+  </li>
+  <li>
+    Ignoring the sales mix when there are several products. Use the weighted average contribution,
+    and redo it if the mix changes.
+  </li>
+  <li>
+    Trusting the straight lines too far. Outside the normal range, prices may need to fall and fixed
+    costs step up (a second shift, a bigger shop).
+  </li>
+</ol>

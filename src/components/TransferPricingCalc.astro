@@ -1,6 +1,12 @@
 ---
 import { TP_DEFAULTS as d, transferPricing } from '../lib/calculators';
 
+interface Props {
+  /** Heading level of "Try it": h2 on its own, h3 inside an article section. */
+  heading?: 'h2' | 'h3';
+}
+const { heading: Heading = 'h2' } = Astro.props;
+
 // Pre-computed so the example is readable without JavaScript.
 const start = transferPricing(
   { variableCost: d.vc, outsidePrice: d.mkt, spareCapacity: false, buyerPrice: d.buy },
@@ -8,11 +14,11 @@ const start = transferPricing(
 );
 ---
 
-<h2>Try it</h2>
+<Heading>Try it</Heading>
 <div class="calc" data-calc="transfer-pricing">
   <p class="fine">
-    Example figures: the selling division makes a part for $40 in variable cost and could sell it
-    outside for $70. The buying division can buy the part outside for $65.
+    Example figures: the selling division makes a motor for $40 in variable cost and could sell it
+    outside for $70. The buying division can buy the motor outside for $65.
   </p>
   <div class="fields">
     <label>

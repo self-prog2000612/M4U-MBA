@@ -1,0 +1,182 @@
+---
+/** Body of the hypothesis tests article. */
+import Viz from '../Viz.astro';
+---
+
+<Viz name="bell-test" area="quant" />
+<p class="fine">
+  If nothing were going on, results would fall under the curve near the middle. A test statistic far
+  out in the tail is surprising, so you reject “nothing is going on”.
+</p>
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    A hypothesis test checks whether a result could easily be explained by chance alone. It starts
+    by assuming nothing is going on (the null hypothesis), then asks how surprising the sample would
+    be if that were true. If the sample would be very surprising, you reject the null in favour of
+    the alternative. The p-value measures that surprise: a common cut-off is 5%.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>Samples wobble.</b> Even if a claim is exactly true, a sample will not match it exactly. The
+    question is whether the gap is bigger than wobble alone would produce.
+  </li>
+  <li>
+    <b>Assume the boring explanation.</b> The null hypothesis says nothing has changed (for example,
+    the company’s claim is true) and any gap is chance. The alternative says something real is going
+    on.
+  </li>
+  <li>
+    <b>Measure the gap in standard errors.</b> The test statistic is the gap divided by the standard
+    error. A gap of 2.4 standard errors is far bigger than wobble usually produces.
+  </li>
+  <li>
+    <b>Turn it into a probability.</b> The p-value is the chance of a result at least this extreme
+    if the null were true.
+  </li>
+  <li>
+    <b>Decide in advance how surprising is “too surprising”.</b> This is the significance level,
+    usually 5%. If the p-value is below it, reject the null. If not, you have not proved the null:
+    you simply lack the evidence to reject it.
+  </li>
+</ol>
+<h3 id="formula">The formula</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Test statistic t = (Sample mean − Claimed mean) ÷ (s ÷ √n)
+  <br />
+  Reject the null if |t| is beyond the critical value (about 2 for 5%, two-sided)
+</section>
+<p class="fine">
+  “Two-sided” means a gap in either direction would count; decide this before looking at the data.
+  The t distribution allows for having to estimate the standard deviation from the sample. s is the
+  sample standard deviation and n the sample size; the t distribution’s shape depends on the degrees
+  of freedom, n − 1 (here 36 − 1 = 35).
+</p>
+
+<h2 id="example">2. Example: is the coin fair?</h2>
+<p>
+  A friend’s coin lands heads 9 times in 10 tosses. If the coin were fair (the null hypothesis), 9
+  or more heads, or 9 or more tails, would happen only about 2% of the time. That is surprising
+  enough to doubt the coin. 6 heads in 10, by contrast, happens all the time with a fair coin and
+  proves nothing either way.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: are deliveries slower than promised?</h2>
+<p class="fine">A made-up company, chosen so every step can be checked with a calculator.</p>
+<p>
+  A delivery firm claims an average delivery time of 30 minutes. A sample of 36 deliveries averages
+  32.4 minutes with a standard deviation of 6.
+</p>
+<section class="tablebox" tabindex="0" aria-label="Worked example table">
+  <table>
+    <tbody>
+      <tr>
+        <td>Null hypothesis: true mean = 30; alternative: true mean ≠ 30</td>
+        <td class="num">5% level</td>
+      </tr>
+      <tr>
+        <td>Standard error: 6 ÷ √36</td>
+        <td class="num">1.0</td>
+      </tr>
+      <tr>
+        <td>Test statistic: (32.4 − 30) ÷ 1.0</td>
+        <td class="num">2.4</td>
+      </tr>
+      <tr>
+        <td>Critical value (t, 35 degrees of freedom, two-sided 5%)</td>
+        <td class="num">2.03</td>
+      </tr>
+      <tr class="total">
+        <td>p-value (two-sided)</td>
+        <td class="num">≈ 0.02</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  A result this far from 30 would happen only about 2% of the time if the claim were true. 2.4 is
+  beyond the critical value of 2.03, and the p-value of 0.02 is below 0.05, so reject the claim at
+  the 5% level: deliveries take longer than 30 minutes. The test is two-sided because we decided in
+  advance that a gap in either direction would matter; the sample mean is above 30, so the
+  conclusion is “slower”.
+</p>
+<p>
+  <b>Is it important?</b> Statistically, the gap is real. Whether 2.4 extra minutes matters is a
+  business question: it may matter for hot food, and not at all for furniture.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> write down the null, the alternative and the significance level before you look
+  at the data. Choosing them afterwards makes almost anything look significant.
+</p>
+
+<h2 id="real-company">4. Real company: Guinness</h2>
+<p>The t-test in section 3 was invented inside a brewery.</p>
+<ol>
+  <li>
+    <b>A small-sample problem.</b> In October 1899 Guinness hired a young chemist, William Sealy
+    Gosset, at its Dublin brewery. Its trials of barley and hops were costly, so it often had only a
+    handful of results, and the statistics of the day assumed large samples.
+  </li>
+  <li>
+    <b>The solution.</b> Gosset worked out how much a sample mean wanders when n is small and the
+    standard deviation must be estimated from the sample: what we now call the t distribution.
+    Guinness did not let staff publish under their own names, so Gosset’s 1908 paper, “The Probable
+    Error of a Mean”, appeared under the pen name “Student”. The test is still called Student’s
+    t-test.
+  </li>
+  <li>
+    <b>A brewer’s example.</b> In the paper, kiln-dried barley seed raised the yield by an average
+    of 33.7 lb an acre across <b>11</b> paired trials. Gosset judged the odds “about 14 to 1” that
+    it really gave the higher yield.
+  </li>
+  <li>
+    <b>Promising, not proven.</b> Odds of 14 to 1 correspond to a one-sided p-value of about 0.07
+    (our reading and calculation). A one-sided 5% test needs odds of 19 to 1, so by today’s
+    convention the result would not count as significant: a case for more trials.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> hypothesis testing was born of a business question: how sure can a company be
+  from a few expensive trials?
+</p>
+<p class="fine">
+  Sources:{' '}
+  <a
+    class="textlink"
+    href="https://www.york.ac.uk/depts/maths/histstat/student.htm"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    “Student”, “The Probable Error of a Mean”, Biometrika, 1908
+  </a>{' '}
+  and{' '}
+  <a
+    class="textlink"
+    href="https://mathshistory.st-andrews.ac.uk/DNB/Gosset.html"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Oxford Dictionary of National Biography, entry on William Sealy Gosset
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>Start by assuming nothing is going on: the null hypothesis.</li>
+  <li>The test statistic measures the gap in standard errors.</li>
+  <li>The p-value is the chance of a result this extreme if the null were true.</li>
+  <li>Below the significance level (often 5%), reject the null.</li>
+  <li>Failing to reject is not proof that the null is true.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Saying the null is proven true when you fail to reject it.</li>
+  <li>Confusing statistical significance with business importance.</li>
+  <li>Choosing one-sided or two-sided after seeing the data.</li>
+  <li>Using a test whose assumptions, such as a random sample, do not hold.</li>
+  <li>Running many tests and reporting only the one that came out significant.</li>
+</ol>

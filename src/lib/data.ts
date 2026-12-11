@@ -21,7 +21,8 @@ export async function loadContent() {
 }
 
 export const allTopics = (subject: Subject) => subject.stages.flatMap((s) => s.topics);
-export const guideCount = (subject: Subject) => allTopics(subject).filter((t) => t.guide).length;
+export const articleCount = (subject: Subject) =>
+  allTopics(subject).filter((t) => t.article).length;
 
 export const searchText = (s: Subject) =>
   [

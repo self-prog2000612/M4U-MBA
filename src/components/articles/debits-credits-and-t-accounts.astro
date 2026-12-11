@@ -1,0 +1,267 @@
+---
+/** Body of the debits, credits and T-accounts article. */
+import Viz from '../Viz.astro';
+---
+
+<Viz name="debits-credits-and-t-accounts" area="acc" />
+<p class="fine">
+  Paying rent of 10 in cash: debit rent expense 10, credit cash 10. The two sides are always equal.
+</p>
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    Double-entry bookkeeping records every transaction twice, as a debit in one account and an equal
+    credit in another. A T-account is a simple picture of one account: debits on the left, credits
+    on the right. Because every debit has a matching credit, total debits always equal total
+    credits.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>Every transaction has two sides.</b> This is the accounting equation at work: if cash goes
+    out, something else changes too, such as an expense or a debt paid off.
+  </li>
+  <li>
+    <b>Debit and credit just mean left and right.</b> They are not “good” or “bad”; they are the two
+    columns of every account.
+  </li>
+  <li>
+    <b>Assets and expenses grow on the left (debit).</b> Liabilities, equity and revenue grow on the
+    right (credit). Each shrinks on the opposite side.
+  </li>
+  <li>
+    <b>Why expenses are debits:</b> an expense reduces profit, and so equity. Equity grows with
+    credits, so its reductions are debits.
+  </li>
+  <li>
+    <b>The check is built in.</b> Add up all debit balances and all credit balances (a trial
+    balance). If they differ, an entry is wrong.
+  </li>
+</ol>
+<h3 id="formula">The rules</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Debit (left): increases assets and expenses · decreases liabilities, equity and revenue
+  <br />
+  Credit (right): increases liabilities, equity and revenue · decreases assets and expenses
+  <br />
+  Total debits = Total credits
+</section>
+
+<h2 id="example">2. Example: lending money to a friend</h2>
+<p>
+  You lend a friend ₹5,000. Your cash falls by ₹5,000, but you gain something just as real: the
+  friend owes you ₹5,000. In bookkeeping terms you credit cash (an asset going down) and debit
+  “money owed by friend” (an asset going up). Your total wealth has not changed; it has just moved
+  from one account to another. Both sides of the entry are ₹5,000.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: a first month in business</h2>
+<p class="fine">A made-up business, chosen so every step can be checked with a calculator.</p>
+
+<h3>Step 1 · The journal entries</h3>
+<section class="tablebox" tabindex="0" aria-label="Journal entries">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Transaction</th>
+        <th scope="col">Debit</th>
+        <th scope="col">Credit</th>
+        <th scope="col" class="num">
+          Amount
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1. Owner invests cash</td>
+        <td>Cash</td>
+        <td>Share capital</td>
+        <td class="num">100</td>
+      </tr>
+      <tr>
+        <td>2. Pay rent in cash</td>
+        <td>Rent expense</td>
+        <td>Cash</td>
+        <td class="num">10</td>
+      </tr>
+      <tr>
+        <td>3. Do work for a client, on credit</td>
+        <td>Receivables (owed by the client)</td>
+        <td>Revenue</td>
+        <td class="num">40</td>
+      </tr>
+      <tr>
+        <td>4. Buy supplies on credit</td>
+        <td>Supplies</td>
+        <td>Payables (owed to the supplier)</td>
+        <td class="num">15</td>
+      </tr>
+      <tr>
+        <td>5. Client pays part of the bill</td>
+        <td>Cash</td>
+        <td>Receivables</td>
+        <td class="num">25</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<h3>Step 2 · Post to T-accounts and balance them</h3>
+<p>
+  Cash: debits 100 + 25 = 125, credits 10, so the balance is a <b>debit of 115</b>. Receivables:
+  debit 40, credit 25, a <b>debit of 15</b>. Every other account has only one entry.
+</p>
+
+<h3>Step 3 · Trial balance</h3>
+<section class="tablebox" tabindex="0" aria-label="Trial balance">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Account</th>
+        <th scope="col" class="num">
+          Debit
+        </th>
+        <th scope="col" class="num">
+          Credit
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Cash</td>
+        <td class="num">115</td>
+        <td class="num"></td>
+      </tr>
+      <tr>
+        <td>Receivables</td>
+        <td class="num">15</td>
+        <td class="num"></td>
+      </tr>
+      <tr>
+        <td>Supplies</td>
+        <td class="num">15</td>
+        <td class="num"></td>
+      </tr>
+      <tr>
+        <td>Rent expense</td>
+        <td class="num">10</td>
+        <td class="num"></td>
+      </tr>
+      <tr>
+        <td>Payables</td>
+        <td class="num"></td>
+        <td class="num">15</td>
+      </tr>
+      <tr>
+        <td>Share capital</td>
+        <td class="num"></td>
+        <td class="num">100</td>
+      </tr>
+      <tr>
+        <td>Revenue</td>
+        <td class="num"></td>
+        <td class="num">40</td>
+      </tr>
+      <tr class="total">
+        <td>Total</td>
+        <td class="num">155</td>
+        <td class="num">155</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  Debits equal credits: 155 = 155. Profit for the month is revenue 40 − rent 10 = <b>30</b>. Check
+  with the accounting equation: assets 115 + 15 + 15 = 145; liabilities 15; equity 100 + 30 = 130;
+  and 145 = 15 + 130.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> a trial balance that balances proves only that debits equal credits. An entry
+  posted to the wrong account, left out entirely, recorded with the wrong amount on both sides, or
+  with debit and credit swapped, still balances.
+</p>
+
+<h2 id="real-company">4. Real company: Satyam Computer Services</h2>
+<p>
+  Satyam was a large Indian IT services company. In January 2009 its chairman, B. Ramalinga Raju,
+  wrote to the board confessing that its accounts had been falsified for years. The fraud shows that
+  every fake entry needs a fake other side.
+</p>
+<ol>
+  <li>
+    <b>The confession.</b> Of the Rs 5,361 crore of cash and bank balances in the books, Rs 5,040
+    crore did not exist. The letter also admitted Rs 376 crore of interest that had never been
+    earned and debtors (receivables) overstated by Rs 490 crore.
+  </li>
+  <li>
+    <b>Fake revenue first.</b> The US Securities and Exchange Commission alleged that staff created
+    6,603 fake invoices and that false revenue totalled about $1.1 billion between 2003 and 2008.
+    Our reading of the entries: each fake sale was a debit to receivables and a credit to revenue.
+  </li>
+  <li>
+    <b>Then fake cash.</b> The SEC says staff forged bank statements to show the fake invoices being
+    paid. Our reading of the entries: a debit to cash and a credit to receivables, because a
+    receivable that is never paid would look suspicious. At one bank, Bank of Baroda, the SEC said
+    Satyam’s books showed $379.6m at 30 September 2008, while the bank’s own records showed $10.8m.
+  </li>
+  <li>
+    <b>The trial balance still balanced.</b> Every fake debit had a matching fake credit, so the
+    books added up. Only checking the balances against outside evidence, such as bank confirmations,
+    would reveal the problem.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> double entry guarantees that the books balance, not that they are true.
+  Auditors confirm cash with the bank for exactly this reason.
+</p>
+<p class="fine">
+  Sources:{' '}
+  <a
+    class="textlink"
+    href="https://www.thenationalnews.com/business/satyam-chairman-ramalinga-raju-s-letter-1.581845"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Text of B. Ramalinga Raju’s letter to the Satyam board, 7 January 2009
+  </a>{' '}
+  and{' '}
+  <a
+    class="textlink"
+    href="https://www.sec.gov/litigation/litreleases/lr-21915"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    US Securities and Exchange Commission, litigation release on Satyam Computer Services, April
+    2011{' '}
+  </a>{' '}
+  and{' '}
+  <a
+    class="textlink"
+    href="https://www.sec.gov/litigation/complaints/2011/comp21915.pdf"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    {' '}
+    the SEC’s complaint against Satyam{' '}
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>Every transaction is recorded as equal debits and credits.</li>
+  <li>Debits increase assets and expenses; credits increase liabilities, equity and revenue.</li>
+  <li>A T-account shows one account’s debits on the left and credits on the right.</li>
+  <li>A trial balance checks that total debits equal total credits.</li>
+  <li>Balancing is necessary but not proof that the books are right.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Thinking “credit” always means good news, as on a bank statement.</li>
+  <li>Reversing the rule for expenses: they are debits.</li>
+  <li>Recording only one side of a transaction.</li>
+  <li>Trusting a balanced trial balance to catch every error.</li>
+  <li>Confusing revenue (earned) with cash received.</li>
+</ol>

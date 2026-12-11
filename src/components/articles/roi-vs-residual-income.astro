@@ -1,0 +1,235 @@
+---
+/** Body of the ROI vs residual income article. */
+import RoiCalc from '../RoiCalc.astro';
+import Viz from '../Viz.astro';
+---
+
+<Viz name="roi-vs-residual-income" area="acc" />
+<p class="fine">
+  A division earns 200 on 1,000 of capital (20%). A project earns 42 on 300 (14%), well above the 8%
+  hurdle rate. Taking it lowers ROI to 18.6% but raises residual income from 120 to 138.
+</p>
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    Return on investment (ROI) is a division’s operating profit divided by the capital it uses.
+    Residual income (RI) is its operating profit minus a charge for that capital at the company’s
+    required rate of return. ROI is a percentage; RI is an amount of money.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>Some managers control capital as well as profit.</b> They decide on machines, stores and
+    stock. These are <em>investment centres</em>, and judging them on profit alone would let them
+    buy profit with unlimited capital.
+  </li>
+  <li>
+    <b>So relate profit to the capital used.</b> ROI = profit ÷ capital. A division earning $200,000
+    on $1,000,000 earns 20%.
+  </li>
+  <li>
+    <b>Capital is not free.</b> Investors and lenders expect a return: the company’s hurdle rate or
+    cost of capital. A project is worth doing if it earns more than that rate.
+  </li>
+  <li>
+    <b>ROI can send the wrong signal.</b> A manager judged on ROI wants to raise the division’s
+    average. A project earning 14% lowers a 20% average, so it gets turned down even when the hurdle
+    rate is 8% and the project creates value.
+  </li>
+  <li>
+    <b>RI fixes this by charging for capital in money.</b> Any project earning more than the hurdle
+    rate adds to RI, so the manager’s interest and the company’s line up.
+  </li>
+</ol>
+<h3 id="formula">The formulas</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  ROI = Operating profit ÷ Invested capital
+  <br />
+  ROI = Profit margin × Asset turnover = (Profit ÷ Sales) × (Sales ÷ Capital)
+  <br />
+  Residual income = Operating profit − (Hurdle rate × Invested capital)
+</section>
+
+<h2 id="example">2. Example: the student who protects their average</h2>
+<p>
+  Priya’s course average is 85%. She can take an optional extra module; the pass mark that earns
+  credit is 50%, and she expects to score 75%.
+</p>
+<ul>
+  <li>
+    <b>Judged on her average (like ROI):</b> 75% pulls 85% down, so she skips the module, even
+    though it would earn extra credit comfortably.
+  </li>
+  <li>
+    <b>Judged on credit earned above the pass mark (like RI):</b> 75% is 25 points above the bar, so
+    she takes it.
+  </li>
+</ul>
+<p>
+  A high average discourages anything below the average, even if it is well above the bar. That is
+  ROI’s weakness.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: Northern Division</h2>
+<p class="fine">
+  A made-up division for teaching; amounts are in $000 and chosen so every step can be checked by
+  hand.
+</p>
+<p>
+  Northern Division has sales of <b>2,000</b>, operating profit of <b>200</b> and invested capital
+  of <b>1,000</b>. The company’s hurdle rate is <b>8%</b>. The manager is offered a project that
+  needs <b>300</b> more capital and earns <b>42</b> a year.
+</p>
+
+<h3>Step 1 · Today’s ROI and RI</h3>
+<section class="formula" tabindex="0" aria-label="Before the project">
+  ROI = 200 ÷ 1,000 = 20%, which is a 10% margin (200 ÷ 2,000) × 2.0 turnover (2,000 ÷ 1,000)
+  <br />
+  RI = 200 − 8% × 1,000 = 200 − 80 = 120
+</section>
+
+<h3>Step 2 · The project on its own</h3>
+<section class="formula" tabindex="0" aria-label="The project">
+  Project ROI = 42 ÷ 300 = 14%, above the 8% hurdle
+  <br />
+  Project RI = 42 − 8% × 300 = 42 − 24 = 18
+</section>
+
+<h3>Step 3 · The division with the project</h3>
+<section class="tablebox" tabindex="0" aria-label="Before and after">
+  <table>
+    <thead>
+      <tr>
+        <td></td>
+        <th scope="col" class="num">
+          Without project
+        </th>
+        <th scope="col" class="num">
+          With project
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Operating profit</td>
+        <td class="num">200</td>
+        <td class="num">242</td>
+      </tr>
+      <tr>
+        <td>Invested capital</td>
+        <td class="num">1,000</td>
+        <td class="num">1,300</td>
+      </tr>
+      <tr>
+        <td>ROI</td>
+        <td class="num">20.0%</td>
+        <td class="num">18.6%</td>
+      </tr>
+      <tr class="total">
+        <td>Residual income (hurdle 8%)</td>
+        <td class="num">120</td>
+        <td class="num">138</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  On ROI the manager says no: 20% falls to 18.6%. On RI the manager says yes: RI rises by 18. The
+  project earns 14% on money that costs 8%, so the company wants it. RI gives the right answer.
+</p>
+
+<h3>Step 4 · The mirror-image problem</h3>
+<p>
+  Now imagine a weak division earning only 5% ROI, offered a project earning 6% (18 on 300). On ROI
+  the manager says yes, because 6% beats 5%. But the project’s RI is 18 − 24 = <b>−6</b>: it earns
+  less than its capital costs. ROI can accept bad projects as well as reject good ones.
+</p>
+
+<h3>Step 5 · Where ROI is still useful</h3>
+<p>
+  RI is an amount, so big divisions naturally show bigger numbers. A small division earning 30 on
+  100 of capital has an RI of 22, far below Northern’s 120, yet it earns 30% on its capital. To
+  compare divisions of different sizes, ROI (or RI relative to a target) is clearer. Many companies
+  report both.
+</p>
+<p class="fine">
+  The calculator below uses different figures (a 12% hurdle) that lead to the same before-and-after
+  results. Change them to try your own.
+</p>
+<RoiCalc heading="h3" />
+
+<h2 id="real-company">4. Real company: DuPont</h2>
+<p>
+  ROI as a management tool was born inside the chemicals company DuPont, more than a century ago.
+</p>
+<ol>
+  <li>
+    <b>The inventor.</b> F. Donaldson Brown, an electrical engineering graduate, joined DuPont in
+    1908 as a sales representative in its explosives department.
+  </li>
+  <li>
+    <b>The idea.</b> In 1914, as assistant treasurer, he developed a formula that combined earnings,
+    working capital and investment in plant and property into a single measure he called “return on
+    investment”.
+  </li>
+  <li>
+    <b>The adoption.</b> DuPont quickly made ROI the main performance measure for all of its
+    operating departments.
+  </li>
+  <li>
+    <b>The spread.</b> In 1921 Brown became vice president of finance at General Motors, where he
+    stayed until 1946 and turned the ROI idea into a method for pricing its cars. GM’s chief
+    executive, Alfred Sloan, later credited this approach, with Brown’s financial discipline, as
+    important to GM’s success during the 1950s.
+  </li>
+</ol>
+<p>The measure later became known as the DuPont method, or model, for return on investment.</p>
+<p class="verdict">
+  <b>The lesson:</b> ROI let a large company with many departments compare them on one number, one
+  reason it spread. Its weakness, discouraging projects below the current average, is the problem
+  residual income solves.
+</p>
+<p class="fine">
+  Source:{' '}
+  <a
+    class="textlink"
+    href="https://www.hagley.org/librarynews/father-roi-donaldson-brown"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Hagley Museum and Library, “The father of ROI: Donaldson Brown”, 2015
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>ROI = profit ÷ capital (= margin × turnover); RI = profit − hurdle rate × capital.</li>
+  <li>ROI can make managers reject projects that beat the hurdle rate but lower their average.</li>
+  <li>It can also make weak divisions accept projects below the hurdle rate.</li>
+  <li>
+    RI rises whenever a project earns more than the hurdle rate, so it lines up with the company’s
+    interest.
+  </li>
+  <li>RI favours big divisions in comparisons; ROI is easier to compare across sizes.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Comparing a project’s ROI with the division’s ROI instead of with the hurdle rate.</li>
+  <li>Mixing book and market values of capital in one calculation.</li>
+  <li>
+    Forgetting that ROI on book values rises as assets age and are depreciated, which discourages
+    replacing old equipment.
+  </li>
+  <li>
+    Charging capital at the wrong rate: the interest rate on debt instead of the cost of capital, or
+    one hurdle rate for divisions of very different risk.
+  </li>
+  <li>
+    Comparing divisions whose profit and capital are defined differently: controllable or divisional
+    profit, total or net assets, opening or average capital.
+  </li>
+  <li>Forgetting that both measures look at one year and can discourage long-term investment.</li>
+</ol>

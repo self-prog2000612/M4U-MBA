@@ -6,14 +6,29 @@
   "type": "Recruiting",
   "mostRequested": true,
   "overview": "The technical questions banks and funds ask MBA candidates.",
+  "searchHint": "Search topics, e.g. DCF, WACC, EBITDA, IRR, stock pitch",
   "stages": [
     {
       "name": "Accounting",
       "topics": [
         {
+          "id": "t-three-statements-and-how-they-link",
+          "name": "The three statements and how they link",
+          "concept": "The income statement shows profit over a period (revenue, then EBITDA, EBIT and net income as costs are deducted); the balance sheet shows assets, liabilities and equity at one date; the cash flow statement explains the change in cash. Net income flows into retained earnings and starts the cash flow statement, and ending cash on the cash flow statement is the cash on the balance sheet. The balance sheet always balances: assets equal liabilities plus equity.",
+          "aliases": "income statement balance sheet cash flow statement retained earnings accounting equation financial statements linkage ebitda ebit capex net income"
+        },
+        {
+          "id": "t-cash-vs-profit-and-working-capital",
+          "name": "Cash vs profit and working capital",
+          "concept": "Profit is not cash. Non-cash items such as depreciation are added back, and changes in working capital move cash without touching profit: more receivables or inventory uses cash, more payables provides it. A growing company can report profit and still run short of cash.",
+          "aliases": "working capital receivables inventory payables net income vs cash non-cash add back"
+        },
+        {
           "id": "t-walk-a-change-through-the-statements",
           "name": "Walk a change through the statements",
-          "concept": "For example, add $10 of depreciation and trace its effect on all three statements.",
+          "key": "0-0",
+          "concept": "Trace one change through all three statements. Take 10 of depreciation and a 25% tax rate. Pre-tax profit falls by 10 and net income by 7.5. On the cash flow statement, add back the 10 non-cash expense, so cash rises by 2.5 (the tax saved). On the balance sheet, fixed assets fall by 10 and cash rises by 2.5, a net fall of 7.5, which matches the fall in retained earnings.",
+          "aliases": "depreciation journal entry three statement flow through tax shield accounting question",
           "visual": "statements"
         }
       ]
@@ -22,20 +37,44 @@
       "name": "Valuation",
       "topics": [
         {
+          "id": "t-enterprise-vs-equity-value",
+          "name": "Enterprise vs equity value",
+          "key": "1-1",
+          "concept": "Equity value is the value of the shareholders' claim: share price times diluted shares. Enterprise value is the value of the whole operating business: equity value plus debt and other claims such as preferred stock and minority interest, minus cash. Use enterprise value with metrics before interest (revenue, EBITDA) and equity value with metrics after interest (earnings per share, P/E).",
+          "aliases": "enterprise value equity value net debt equity bridge diluted shares market cap ev"
+        },
+        {
+          "id": "t-discount-rate-and-wacc",
+          "name": "The discount rate and WACC",
+          "concept": "A cash flow received later is worth less than one today, so valuation discounts future cash flows at a rate that reflects risk. WACC is the blended cost of a company's debt (after tax) and equity, weighted by market value or a target capital structure. The cost of equity is often estimated with CAPM: the risk-free rate plus beta times the equity risk premium. More cheap debt lowers WACC up to a point, because interest is tax-deductible.",
+          "aliases": "wacc capm cost of equity cost of debt beta risk free rate equity risk premium time value of money"
+        },
+        {
           "id": "t-walk-me-through-a-dcf",
           "name": "Walk me through a DCF",
-          "concept": "Forecast free cash flow, discount at WACC, add terminal value, then bridge to equity value.",
+          "key": "1-0",
+          "concept": "Forecast unlevered free cash flow (the cash available to all capital providers: EBIT less tax, plus depreciation and amortisation, less capital spending, less the increase in working capital) for about 5 to 10 years, estimate a terminal value for the years after, and discount everything at WACC to today. The total is enterprise value. Subtract net debt to bridge to equity value, then divide by diluted shares for a value per share.",
+          "aliases": "dcf discounted cash flow unlevered free cash flow ufcf intrinsic valuation",
           "visual": "dcf"
         },
         {
-          "id": "t-enterprise-vs-equity-value",
-          "name": "Enterprise vs equity value",
-          "concept": "Enterprise value is equity value plus net debt."
+          "id": "t-terminal-value",
+          "name": "Terminal value",
+          "concept": "Terminal value captures all cash flows after the forecast period and is often most of a DCF's value. Two methods: perpetuity growth (next year's cash flow divided by WACC minus the growth rate) and exit multiple (a market multiple such as EV/EBITDA applied to final-year EBITDA). Either way the value sits at the end of the final forecast year, so it is discounted back like any other cash flow. Cross-check one method against the other, and keep growth at or below long-run economic growth.",
+          "aliases": "terminal value perpetuity growth gordon growth exit multiple tv"
         },
         {
           "id": "t-comparable-company-analysis",
           "name": "Comparable company analysis",
-          "concept": "Pick peers, calculate multiples such as EV/EBITDA and apply them to your company."
+          "key": "1-2",
+          "concept": "Pick similar listed companies (industry, size, growth, risk), calculate valuation multiples from their market prices, and apply a typical multiple (the median or a range) to your company's metric. EV/EBITDA ignores capital structure, EV/Revenue is used when EBITDA is negative, and P/E is common for banks. It is quick and market-based, but only as good as the peers are comparable.",
+          "aliases": "comps trading comps ev ebitda p e multiples peers relative valuation"
+        },
+        {
+          "id": "t-precedent-transactions-and-choosing-methods",
+          "name": "Precedent transactions and choosing methods",
+          "concept": "Precedent transactions apply the multiples paid in past acquisitions. They include a control premium (often 20 to 40%) and the synergies buyers expected, so they usually give higher values than trading comps. Each method answers a different question: a DCF values the company's own cash flows, comps show how markets price peers today, and precedents show what buyers have paid. A football field chart shows the ranges from all methods side by side.",
+          "aliases": "precedent transactions transaction comps control premium football field valuation methods"
         }
       ]
     },
@@ -43,25 +82,85 @@
       "name": "Deals",
       "topics": [
         {
-          "id": "t-lbo-basics",
-          "name": "LBO basics",
-          "concept": "Why debt boosts returns and what drives IRR.",
-          "visual": "stack"
+          "id": "t-why-deals-happen-and-synergies",
+          "name": "Why deals happen and synergies",
+          "concept": "Companies buy others to grow, enter markets, gain capabilities or cut costs. Synergies are the extra value from combining: cost synergies (removing duplicate costs) are more reliable than revenue synergies. A buyer should not pay more than the target's standalone value plus the synergies it can actually capture, and a sensible buyer shares only part of them with the seller. Banks advise buyers or sellers and earn fees.",
+          "aliases": "ma m&a mergers acquisitions mna synergy cost synergies revenue synergies investment banking sell side buy side"
+        },
+        {
+          "id": "t-purchase-accounting-and-goodwill",
+          "name": "Purchase accounting and goodwill",
+          "concept": "When a buyer pays more than the fair value of the target's net identifiable assets, the difference is goodwill. Assets are written up to fair value (which adds depreciation and amortisation later), the target's old goodwill is removed, and a deferred tax liability arises on the write-ups. Goodwill is not amortised for tax in a share deal and is tested for impairment.",
+          "aliases": "goodwill write-up fair value net identifiable assets deferred tax liability impairment purchase price allocation"
         },
         {
           "id": "t-accretion-and-dilution",
           "name": "Accretion and dilution",
-          "concept": "Does the deal raise or lower the buyer's earnings per share?"
+          "key": "2-1",
+          "concept": "Does the deal raise or lower the buyer's earnings per share (EPS)? Add the two companies' net income, adjust for new interest, lost interest on cash, synergies, new depreciation and amortisation from asset write-ups, and financing fee amortisation (all after tax), and divide by the new share count. EPS higher than the buyer's standalone EPS means accretive. Rules of thumb: an all-stock deal is accretive if the buyer's P/E is higher than the P/E paid for the target; a cash or debt deal is accretive if the target's earnings yield beats the after-tax cost of the financing.",
+          "aliases": "accretive dilutive eps merger model pro forma eps all stock deal"
+        },
+        {
+          "id": "t-lbo-basics",
+          "name": "LBO basics",
+          "key": "2-0",
+          "concept": "In a leveraged buyout (LBO) a financial buyer pays for most of the purchase with borrowed money secured on the company's own cash flows, and the company pays the debt down over about 3 to 7 years. Exit equity value is the sale value minus the remaining debt, so debt magnifies returns on a small equity cheque. Returns come from earnings growth, paying down debt and any change in the exit multiple. A good candidate has steady cash flow, low capital spending, a strong market position, room to cut costs and a sensible price.",
+          "aliases": "lbo leveraged buyout sponsor debt paydown private equity pe leverage good lbo candidate",
+          "visual": "stack"
+        },
+        {
+          "id": "t-paper-lbo",
+          "name": "The paper LBO",
+          "concept": "A quick LBO done by hand. Set the purchase price (a multiple of EBITDA), and sources and uses: debt (often about 4 to 6 times EBITDA) plus a sponsor equity cheque that covers the rest including fees. Estimate cash flow each year, use it to repay debt, apply an exit multiple to final-year EBITDA, subtract remaining debt to get exit equity, then work out MOIC and IRR.",
+          "aliases": "paper lbo sources and uses leverage multiple lbo model test back of the envelope"
+        },
+        {
+          "id": "t-lbo-returns-irr-and-moic",
+          "name": "LBO returns: IRR and MOIC",
+          "concept": "Sponsors measure returns by MOIC (exit equity divided by equity invested) and IRR (the annual return). Investing 100 and exiting at 300 after 3 years is a 3.0x MOIC and an IRR of about 44%. Rules of thumb: doubling in 5 years is roughly a 15% IRR, tripling about 25%. Returns are higher with less equity, faster debt paydown, higher exit value and a shorter hold.",
+          "aliases": "irr moic multiple of money paper lbo good lbo candidate rule of 72 returns"
+        },
+        {
+          "id": "t-ipo-basics",
+          "name": "IPO basics",
+          "concept": "An initial public offering sells shares to the public for the first time. Banks (underwriters) advise on price, market the shares to investors and often buy them from the company to resell. Companies raise money and gain liquidity; costs include fees, disclosure and an IPO discount to the expected trading price. Some firms run a dual-track, preparing for an IPO and a sale at once.",
+          "aliases": "ipo initial public offering underwriter underwriting dual-track book building going public"
         }
       ]
     },
     {
-      "name": "Markets",
+      "name": "Markets and the interview",
       "topics": [
         {
           "id": "t-market-questions",
           "name": "Market questions",
-          "concept": "Have a view on rates, a stock you'd pitch and a recent deal."
+          "key": "3-0",
+          "concept": "Be ready to talk about current markets: where interest rates, major indices, oil and currencies stand and what moved them. Higher interest rates raise discount rates and generally lower valuations, especially for growth companies whose cash flows come further in the future. Read the markets daily so you can say what moved, and why, in a few clear sentences.",
+          "aliases": "interest rates markets news yield curve indices current events"
+        },
+        {
+          "id": "t-pitching-a-stock",
+          "name": "Pitching a stock",
+          "concept": "A stock pitch is a short, structured case: what the company does, why the market misprices it, the valuation, the catalysts and the main risks. Pick a company you know well, give a clear recommendation (buy or short) with a target price, and have an answer to what would prove you wrong.",
+          "aliases": "stock pitch long short idea target price catalyst equity research"
+        },
+        {
+          "id": "t-discussing-a-recent-deal",
+          "name": "Discussing a recent deal",
+          "concept": "Know one recent deal well: who bought whom, the price and multiple, how it was funded, the strategic reason, whether it is accretive and what could go wrong. It shows you can apply the technical ideas to a real transaction.",
+          "aliases": "recent deal case deal discussion transaction example"
+        },
+        {
+          "id": "t-mental-math-and-brain-teasers",
+          "name": "Mental math and brain teasers",
+          "concept": "Some interviews test speed and structure under pressure. Practise percentages, multiples and compounding without a calculator, and speak your reasoning aloud. For a brain teaser, state your assumptions, break the problem into steps and give a number, since a clear method matters more than the exact answer.",
+          "aliases": "mental math brain teaser brainteaser estimation market sizing puzzle"
+        },
+        {
+          "id": "t-your-story-and-fit-questions",
+          "name": "Your story and fit questions",
+          "concept": "Technical skill gets you through part of the interview; fit gets you the offer. Have a clear two-minute story (walk me through your resume), a specific reason for finance and for this firm, and examples of teamwork, pressure and mistakes. Keep answers short and structured, and say so when you do not know rather than bluffing.",
+          "aliases": "resume cv why banking why finance behavioural behavioral fit questions tell me about yourself interview story"
         }
       ]
     }

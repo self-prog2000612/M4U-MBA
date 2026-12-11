@@ -1,0 +1,202 @@
+---
+/** Body of the revenue recognition article. */
+import Viz from '../Viz.astro';
+---
+
+<Viz name="revenue-recognition" area="acc" />
+<p class="fine">
+  Goods are revenue when control passes to the buyer; a service such as a subscription is revenue
+  month by month, as it is delivered.
+</p>
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    Revenue is recorded when a company has delivered what it promised: when control of the goods or
+    service passes to the customer. Goods usually pass at a point in time, on delivery; services are
+    usually delivered over time. Being paid, or receiving an order, is not enough.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>Revenue is a reward for doing something.</b> It should be counted when the company has done
+    it, not when it signs a deal or receives cash.
+  </li>
+  <li>
+    <b>Control is the test.</b> The customer has control when it can direct how the item is used and
+    gets almost all of its benefits. Signs include legal title, physical possession, the risks of
+    ownership, acceptance, and a present obligation to pay.
+  </li>
+  <li>
+    <b>Contracts often bundle promises.</b> A phone with a year of service is two promises, each
+    recorded when it is delivered.
+  </li>
+  <li>
+    <b>Split the price fairly.</b> Divide the total price between the promises in proportion to what
+    each would sell for on its own (its standalone selling price).
+  </li>
+  <li>
+    <b>Cash received early is a liability.</b> Until the promise is delivered, the company owes the
+    customer: a contract liability, or deferred revenue.
+  </li>
+  <li>
+    <b>Expect refunds and discounts.</b> If some customers will return goods or claim rebates,
+    revenue is recorded only for the amount the company expects to keep (variable consideration).
+  </li>
+</ol>
+<h3 id="formula">The five steps (IFRS 15 and ASC 606)</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  1. Identify the contract · 2. Identify each promise (performance obligation) · 3. Set the price
+  <br />
+  4. Allocate the price to each promise · 5. Record revenue as each promise is delivered
+</section>
+
+<h2 id="example">2. Example: a concert ticket</h2>
+<p>
+  In March a concert organiser sells you a ₹2,000 ticket for a show in June. In March it has the
+  cash, but it has not delivered anything; if the show were cancelled, it would have to refund you.
+  So the ₹2,000 is a liability in March and becomes revenue on the night of the concert, when the
+  promise is kept.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: a laptop with a year of support</h2>
+<p class="fine">A made-up company, chosen so every step can be checked with a calculator.</p>
+<p>
+  On 1 January a company sells a laptop with 12 months of technical support for <b>$1,500</b>, paid
+  in full that day. Sold separately, the laptop would sell for $1,200 and the support for $400.
+</p>
+
+<h3>Step 1 · Two promises, one price</h3>
+<p>
+  The standalone prices add up to $1,600, but the customer paid $1,500, a discount of $100. Share
+  the price in proportion to the standalone prices:
+</p>
+<ul>
+  <li>
+    Laptop: 1,500 × 1,200 ÷ 1,600 = <b>$1,125</b>
+  </li>
+  <li>
+    Support: 1,500 × 400 ÷ 1,600 = <b>$375</b>, or $31.25 a month
+  </li>
+</ul>
+
+<h3>Step 2 · When each is recorded</h3>
+<section class="tablebox" tabindex="0" aria-label="Revenue over the first quarter">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Date</th>
+        <th scope="col" class="num">
+          Revenue to date
+        </th>
+        <th scope="col" class="num">
+          Contract liability
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1 January: laptop handed over</td>
+        <td class="num">1,125.00</td>
+        <td class="num">375.00</td>
+      </tr>
+      <tr>
+        <td>31 March: three months of support delivered</td>
+        <td class="num">1,218.75</td>
+        <td class="num">281.25</td>
+      </tr>
+      <tr class="total">
+        <td>31 December: all support delivered</td>
+        <td class="num">1,500.00</td>
+        <td class="num">0.00</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  By 31 March revenue is 1,125 + 3 × 31.25 = $1,218.75, and the company still owes nine months of
+  support worth $281.25. Booking the full $1,500 on day one would overstate first-quarter revenue by
+  $281.25.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> ask “what have we actually delivered by the reporting date?” Revenue for anything
+  not yet delivered is too early.
+</p>
+
+<h2 id="real-company">4. Real company: Tesco</h2>
+<p>
+  Big supermarkets earn “commercial income” from suppliers: payments for promotions, shelf space and
+  sales targets. In 2014 Tesco, the UK’s largest grocer, booked too much of it too early.
+</p>
+<ol>
+  <li>
+    <b>The forecast.</b> On 29 August 2014 Tesco told the market to expect a half-year trading
+    profit of about £1.1 billion.
+  </li>
+  <li>
+    <b>The admission.</b> On 22 September it announced that profit had been overstated by about £250
+    million. Its review in October put the figure at <b>£263 million</b>, of which £118 million
+    related to the first half of 2014/15, with the rest in earlier years.
+  </li>
+  <li>
+    <b>What went wrong.</b> Tesco said the overstatement was “principally due to the accelerated
+    recognition of commercial income and delayed accrual of costs”. Our reading: supplier income was
+    recorded before Tesco had earned it, for example before the promotions it paid for had run.
+    Commercial income is not sales revenue (it reduces the cost of goods), and 2014 predates IFRS
+    15, but the principle is the same as in section 1: record income only once it has been earned.
+    The Financial Conduct Authority later put the total overstatement at £284 million.
+  </li>
+  <li>
+    <b>The consequences.</b> In March 2017 the FCA found that Tesco had committed market abuse
+    (misleading the market) and required it to compensate about 10,000 investors, around £85 million
+    plus interest. Under a deferred prosecution agreement with the Serious Fraud Office (prosecution
+    is suspended if the company pays and meets conditions), Tesco Stores paid a penalty of
+    £128,992,500.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> revenue (or income) recorded before it is earned flatters today’s profit at the
+  cost of a later reckoning.
+</p>
+<p class="fine">
+  Sources:{' '}
+  <a
+    class="textlink"
+    href="https://www.fca.org.uk/news/press-releases/tesco-pay-redress-market-abuse"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Financial Conduct Authority, “Tesco to pay redress for market abuse”, 28 March 2017
+  </a>{' '}
+  and{' '}
+  <a
+    class="textlink"
+    href="https://www.fca.org.uk/publication/final-notices/tesco-2017.pdf"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Financial Conduct Authority, final notice to Tesco plc and Tesco Stores Limited, 2017
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>Revenue is recorded when control of goods or services passes to the customer.</li>
+  <li>Goods usually pass at a point in time; services over time.</li>
+  <li>Split a bundled price by standalone selling prices.</li>
+  <li>Cash received before delivery is a contract liability.</li>
+  <li>Booking revenue too early is a common way profit is overstated.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Recording revenue when an order is signed or cash arrives.</li>
+  <li>Treating a bundle as one sale and booking it all on day one.</li>
+  <li>Splitting a bundle’s price by guesswork instead of standalone prices.</li>
+  <li>Forgetting that likely refunds and discounts reduce revenue.</li>
+  <li>
+    Counting revenue for goods shipped on consignment, or before a customer acceptance that is more
+    than a formality.
+  </li>
+</ol>

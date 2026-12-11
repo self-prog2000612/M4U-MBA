@@ -1,0 +1,183 @@
+---
+/** Body of the p-values and errors article. */
+---
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    The p-value is the chance of seeing data at least as extreme as yours if the null hypothesis
+    were true. It is not the chance that the null is true. Any test can go wrong in two ways: a Type
+    I error (a false alarm: rejecting a null that is true) and a Type II error (a miss: failing to
+    reject a null that is false). The significance level caps the first; the power of the test, its
+    chance of detecting a real effect, guards against the second.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>A test is a decision under uncertainty.</b> Like a smoke alarm, it can ring when there is no
+    fire or stay silent when there is one.
+  </li>
+  <li>
+    <b>The significance level is the false-alarm rate you accept.</b> At 5%, on average about one in
+    twenty tests of ideas that do nothing will still come out “significant”.
+  </li>
+  <li>
+    <b>Power is the chance of catching a real effect.</b> It rises with the sample size and the size
+    of the effect. A common target is 80%.
+  </li>
+  <li>
+    <b>Lowering one error raises the other</b> for a given sample. A stricter cut-off means fewer
+    false alarms and more misses; a bigger sample (or more precise measurement) is the main way to
+    reduce both.
+  </li>
+  <li>
+    <b>Many tests multiply the false alarms.</b> Test enough ideas and some will pass by luck alone,
+    so a single significant result among many tries deserves suspicion.
+  </li>
+</ol>
+<h3 id="formula">The formulas</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  P(Type I error) = significance level α · P(Type II error) = β · Power = 1 − β
+  <br />
+  Chance of at least one false alarm in k independent tests = 1 − (1 − α)ᵏ
+</section>
+
+<h2 id="example">2. Example: the courtroom</h2>
+<p>
+  A court presumes innocence (the null) and convicts only on strong evidence. Convicting an innocent
+  person is a Type I error; letting a guilty one go is a Type II error. Demanding proof “beyond
+  reasonable doubt” keeps the first rare at the cost of making the second more common. A “not
+  guilty” verdict does not mean the court found the person innocent, only that the evidence was not
+  strong enough: the same is true of failing to reject a null.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: how many “wins” are real?</h2>
+<p class="fine">A made-up company, chosen so every step can be checked with a calculator.</p>
+<p>
+  A company tests <b>1,000</b> product ideas. In truth only <b>10%</b> of them work. Each test uses
+  a 5% significance level and has 80% power.
+</p>
+<section class="tablebox" tabindex="0" aria-label="Real and false wins">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Ideas</th>
+        <th scope="col" class="num">
+          Count
+        </th>
+        <th scope="col" class="num">
+          Test says “works”
+        </th>
+        <th scope="col" class="num">
+          Test says “no effect”
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Really work</td>
+        <td class="num">100</td>
+        <td class="num">80 (power 80%)</td>
+        <td class="num">20 missed (Type II)</td>
+      </tr>
+      <tr>
+        <td>Do nothing</td>
+        <td class="num">900</td>
+        <td class="num">45 false alarms (Type I, 5%)</td>
+        <td class="num">855</td>
+      </tr>
+      <tr class="total">
+        <td>Total</td>
+        <td class="num">1,000</td>
+        <td class="num">125</td>
+        <td class="num">875</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  Of the 125 ideas that test as winners, 45 do nothing: 45 ÷ 125 = <b>36%</b> of the “wins” are
+  false. Each test had only a 5% false-alarm rate, but because most ideas do not work, false alarms
+  make up a large share of the results that get celebrated.
+</p>
+<p>
+  <b>Many tests at once.</b> Test 20 ideas that all do nothing at the 5% level, and the chance that
+  at least one passes is 1 − 0.95²⁰ = <b>64%</b>. One simple fix (the Bonferroni correction) is to
+  divide the level by the number of tests: at 0.05 ÷ 20 = 0.0025 each, the chance of any false alarm
+  falls to about 4.9%, at the cost of lower power.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> before acting on a significant result, ask how many tests were run and how likely
+  the idea was to work in the first place. Then repeat the test.
+</p>
+
+<h2 id="real-company">4. Real company: Amgen</h2>
+<p>
+  Drug companies build research programmes on findings published by other scientists. The
+  biotechnology company Amgen checked how many of those findings held up.
+</p>
+<ol>
+  <li>
+    <b>The check.</b> In the decade before 2012, Amgen’s scientists tried to confirm the results of
+    <b>53</b> “landmark” studies of cancer biology, before investing in drugs based on them.
+  </li>
+  <li>
+    <b>The result.</b> Only <b>6</b> were confirmed: about 11%. In 2012 Amgen’s former head of
+    cancer research, with a co-author, reported the finding in Nature.
+  </li>
+  <li>
+    <b>Not alone.</b> The same article noted that Bayer had found only about 25% of published
+    studies it checked could be validated well enough to continue its projects.
+  </li>
+  <li>
+    <b>Why.</b> The article points to analysis that was not blinded and to reporting that favoured
+    positive results. In our reading, these are routes to false positives: as section 3 shows, when
+    many ideas are tested and only the “wins” are published, many wins are false alarms.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> a published significant result is not a guarantee. The American Statistical
+  Association warned in 2016 that “by itself, a p-value does not provide a good measure of evidence
+  regarding a model or hypothesis.” Repeat before you invest.
+</p>
+<p class="fine">
+  Sources:{' '}
+  <a
+    class="textlink"
+    href="https://doi.org/10.1038/483531a"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Begley and Ellis, “Raise standards for preclinical cancer research”, Nature, March 2012
+  </a>{' '}
+  and{' '}
+  <a
+    class="textlink"
+    href="https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    American Statistical Association, statement on p-values, March 2016
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>The p-value is the chance of data this extreme if the null were true, nothing more.</li>
+  <li>Type I is a false alarm; Type II is a missed real effect.</li>
+  <li>
+    The significance level caps false alarms; power measures the chance of catching real ones.
+  </li>
+  <li>When few ideas work, a large share of “significant” results can be false.</li>
+  <li>Running many tests inflates false alarms unless the level is adjusted.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Reading a p-value of 0.03 as a 3% chance that the null is true.</li>
+  <li>Treating p = 0.049 and p = 0.051 as opposite conclusions.</li>
+  <li>Running small, low-powered tests and concluding “no effect” when nothing is found.</li>
+  <li>Testing many outcomes and reporting only the significant ones.</li>
+  <li>Never repeating a surprising result before acting on it.</li>
+</ol>

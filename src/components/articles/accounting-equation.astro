@@ -1,0 +1,1011 @@
+---
+/**
+ * Body of the accounting equation article, built to the wide interactive design
+ * (design/article-redesign/PROMPT.md). All text is here; src/scripts/accounting-equation.ts only
+ * adds the interactions, so the page still reads in full without JavaScript.
+ */
+const fmt = (n: number) => n.toLocaleString('en-US');
+
+// The coffee roaster, $ thousands. State: cash, roaster, beans, bank loan, supplier, capital, profit kept.
+const STEPS = [
+  {
+    t: 'Owners put in $60k cash',
+    short: 'Owners invest',
+    s: [60, 0, 0, 0, 0, 60, 0],
+    moved: 'a:Cash +60|e:Share capital +60',
+    why: 'Owners provide cash, so an asset and equity rise together.',
+  },
+  {
+    t: 'Borrow $40k from a bank',
+    short: 'Bank loan',
+    s: [100, 0, 0, 40, 0, 60, 0],
+    moved: 'a:Cash +40|l:Bank loan +40',
+    why: 'Borrowing adds cash and an amount owed. Both sides rise by $40k.',
+  },
+  {
+    t: 'Buy a roaster for $30k cash',
+    short: 'Buy roaster',
+    s: [70, 30, 0, 40, 0, 60, 0],
+    moved: 'a:Cash −30|a:Roaster +30',
+    why: 'One asset is swapped for another. Total assets stay at $100k; the right side does not move.',
+  },
+  {
+    t: 'Buy beans for $20k on credit',
+    short: 'Beans on credit',
+    s: [70, 30, 20, 40, 20, 60, 0],
+    moved: 'a:Beans +20|l:Owed to supplier +20',
+    why: 'Beans (stock to sell, called inventory) arrive before they are paid for, so a liability appears.',
+  },
+  {
+    t: 'Sell beans that cost $10k for $22k cash',
+    short: 'Sell beans',
+    s: [92, 30, 10, 40, 20, 60, 12],
+    moved: 'a:Cash +22|a:Beans −10|e:Profit kept +12',
+    why: 'Assets rise by 22 − 10 = $12k. That profit belongs to the owners, so equity rises by $12k too.',
+  },
+  {
+    t: 'Pay the supplier $12k',
+    short: 'Pay supplier',
+    s: [80, 30, 10, 40, 8, 60, 12],
+    moved: 'a:Cash −12|l:Owed to supplier −12',
+    why: 'Paying a bill lowers cash and the amount owed by the same $12k.',
+  },
+].map((step) => {
+  const [cash, roaster, beans, bank, supplier, capital, profit] = step.s as [
+    number,
+    number,
+    number,
+    number,
+    number,
+    number,
+    number,
+  ];
+  return {
+    ...step,
+    assets: cash + roaster + beans,
+    liabilities: bank + supplier,
+    equity: capital + profit,
+  };
+});
+
+const SLIDERS = [
+  ['inv', 'Owners put in cash', 'Cash ↑ and share capital ↑', 100, 60],
+  ['loan', 'Borrow from the bank', 'Cash ↑ and bank loan ↑', 100, 40],
+  ['mach', 'Buy machines with cash', 'Cash ↓ and machines ↑ (total assets unchanged)', 200, 30],
+  ['stock', 'Buy stock on credit', 'Stock ↑ and owed to supplier ↑', 60, 20],
+  ['profit', 'Profit from sales, received in cash', 'Cash ↑ and profit kept ↑', 40, 0],
+] as const;
+
+// Apple's consolidated balance sheet at 28 September 2024, $ millions (Form 10-K).
+// Rows: [key, side, label, amount, short label, what it means]; 'g' = group heading, 's' = total.
+const APPLE = [
+  ['g', 'Current assets'],
+  [
+    'cash',
+    'a',
+    'Cash and cash equivalents',
+    29943,
+    'Cash',
+    'Money in the bank and very short-term deposits.',
+  ],
+  [
+    'msc',
+    'a',
+    'Marketable securities (current)',
+    35228,
+    'Mkt sec.',
+    'Investments Apple can sell within a year.',
+  ],
+  [
+    'ar',
+    'a',
+    'Accounts receivable',
+    33410,
+    'Receiv.',
+    'Money customers owe Apple for goods already delivered.',
+  ],
+  [
+    'oca',
+    'a',
+    'Other current assets*',
+    54406,
+    'Other',
+    'Inventories, money owed by suppliers and other short-term items (our calculation: the rest of current assets of $152,987m).',
+  ],
+  ['g', 'Non-current assets'],
+  [
+    'msn',
+    'a',
+    'Marketable securities (non-current)',
+    91479,
+    'Mkt sec. (long)',
+    'Investments held for more than a year: Apple’s largest single asset line.',
+  ],
+  [
+    'ppe',
+    'a',
+    'Property, plant and equipment',
+    45680,
+    'PP&E',
+    'Land, buildings, machinery and equipment, after depreciation.',
+  ],
+  [
+    'ona',
+    'a',
+    'Other non-current assets*',
+    74834,
+    'Other',
+    'Other long-term assets (our calculation: the rest of non-current assets of $211,993m).',
+  ],
+  ['s', 'Total assets', 364980],
+  ['g', 'Current liabilities'],
+  [
+    'ap',
+    'l',
+    'Accounts payable',
+    68960,
+    'Payables',
+    'Money Apple owes suppliers for parts and goods it has received.',
+  ],
+  [
+    'cp',
+    'l',
+    'Commercial paper',
+    9967,
+    'CP',
+    'Short-term borrowing, usually repaid within months.',
+  ],
+  ['tdc', 'l', 'Term debt (current)', 10912, 'Debt', 'Bonds that fall due within the next year.'],
+  [
+    'dr',
+    'l',
+    'Deferred revenue',
+    8249,
+    'Def. rev.',
+    'Cash received for things not yet delivered, such as services.',
+  ],
+  [
+    'ocl',
+    'l',
+    'Other current liabilities*',
+    78304,
+    'Other',
+    'Other short-term amounts owed (our calculation: the rest of current liabilities of $176,392m).',
+  ],
+  ['g', 'Non-current liabilities'],
+  [
+    'tdn',
+    'l',
+    'Term debt (non-current)',
+    85750,
+    'Long-term debt',
+    'Bonds that fall due after more than a year.',
+  ],
+  [
+    'onl',
+    'l',
+    'Other non-current liabilities*',
+    45888,
+    'Other',
+    'Other long-term amounts owed (our calculation: the rest of non-current liabilities of $131,638m).',
+  ],
+  ['s', 'Total liabilities', 308030],
+  ['g', 'Shareholders’ equity'],
+  [
+    'eq',
+    'e',
+    'Total shareholders’ equity',
+    56950,
+    'Equity',
+    'What is left for shareholders: about 16% of assets (our calculation). Small because Apple has bought back many of its own shares (our reading).',
+  ],
+  ['s', 'Liabilities + equity', 364980],
+] as const;
+
+const YEARS = [
+  ['FY2024', 364980, 56950, '28 Sep 2024'],
+  ['FY2025', 359241, 73733, '27 Sep 2025'],
+  ['FY2026', 404548, 112093, '26 Sep 2026'],
+] as const;
+
+type Line = readonly [string, string, string];
+const IV: {
+  tag: string;
+  lvl: string;
+  q: string;
+  lines?: readonly Line[];
+  sum?: string;
+  text: readonly string[];
+  tests: string;
+}[] = [
+  {
+    tag: 'Classic',
+    lvl: 'Medium',
+    q: 'Depreciation rises by $10. Walk me through the balance sheet. (Tax rate 25%.)',
+    lines: [
+      ['a', 'PP&E (more worn down)', '−10.0'],
+      ['a', 'Cash (tax bill falls by $2.50)', '+2.5'],
+      ['e', 'Retained earnings (profit falls by $7.50)', '−7.5'],
+    ],
+    sum: 'Assets −7.5 = Liabilities 0 + Equity −7.5 ✓',
+    text: [
+      'Depreciation is not a cash cost, but it lowers taxable profit, so less tax is paid in cash.',
+    ],
+    tests: 'Linking the three statements without losing the balance.',
+  },
+  {
+    tag: 'Classic',
+    lvl: 'Easy',
+    q: 'A company borrows $100 and spends all of it buying back its own shares. What changes?',
+    lines: [
+      ['a', 'Cash (+100 borrowed, −100 spent)', '0'],
+      ['l', 'Debt', '+100'],
+      ['e', 'Equity (shares bought back)', '−100'],
+    ],
+    sum: 'Assets 0 = Liabilities +100 + Equity −100 ✓',
+    text: [
+      'Total funding stays the same; it just shifts from owners to lenders. It is one way equity shrinks while the business stays healthy.',
+    ],
+    tests: 'Seeing that the right side can change its mix without the left side moving.',
+  },
+  {
+    tag: 'Subscriptions',
+    lvl: 'Medium',
+    q: 'A customer pays $1,200 upfront for a one-year subscription. What happens today, and after one month? (Ignore costs and tax.)',
+    lines: [
+      ['a', 'Today: cash', '+1,200'],
+      ['l', 'Today: deferred revenue', '+1,200'],
+      ['l', 'Month 1: deferred revenue', '−100'],
+      ['e', 'Month 1: retained earnings', '+100'],
+    ],
+    sum: 'Today: 1,200 = 1,200 + 0 ✓ · Month 1: 0 = −100 + 100 ✓',
+    text: [
+      'Cash arrives first; revenue is earned month by month. Apple reports $8,249m of deferred revenue for the same reason.',
+    ],
+    tests: 'Separating cash from revenue.',
+  },
+  {
+    tag: 'Real companies',
+    lvl: 'Hard',
+    q: 'McDonald’s reported a shareholders’ deficit of $1,791m at the end of 2025, and Starbucks one of $7,449m at the end of its 2024 financial year. Are they in trouble?',
+    text: [
+      'Not necessarily. Equity is a book number: assets minus liabilities. Both companies have returned more cash to shareholders through buybacks and dividends than they kept as profit, often using borrowed money (our reading of their filings). Steady cash flows let them carry that debt.',
+      'Negative equity caused by years of losses would be a very different story. Always ask why it is negative.',
+    ],
+    tests: 'Treating equity as what is left over, not as a score of health.',
+  },
+  {
+    tag: 'Valuation link',
+    lvl: 'Medium',
+    q: 'Apple’s book equity was about $57 billion in 2024, yet the market valued the company at over $3 trillion. How can both be right?',
+    text: [
+      'Book equity records what owners put in plus profits kept, minus buybacks and dividends, mostly at historical cost. Market value prices the cash Apple is expected to earn in future, including its brand and ecosystem, which mostly do not appear on the balance sheet.',
+      'So the equation still holds; it simply measures something different from the share price.',
+    ],
+    tests: 'Knowing the difference between book value and market value.',
+  },
+  {
+    tag: 'Quick fire',
+    lvl: 'Easy',
+    q: 'Inventory that cost $50 is found to be obsolete and written off. What changes? (Ignore tax.)',
+    lines: [
+      ['a', 'Inventory', '−50'],
+      ['e', 'Retained earnings (a $50 loss)', '−50'],
+    ],
+    sum: 'Assets −50 = Liabilities 0 + Equity −50 ✓',
+    text: ['No cash moves, but owners are $50 poorer on paper.'],
+    tests: 'Spotting losses that involve no cash.',
+  },
+];
+
+const QUIZ = [
+  {
+    q: 'A company buys a $50,000 van with a bank loan. What happens?',
+    o: [
+      'Assets +$50k, Liabilities +$50k',
+      'Assets +$50k, Equity +$50k',
+      'Nothing until the loan is repaid',
+    ],
+    a: 0,
+    x: 'The van is a new asset and the loan is a new amount owed. Both sides rise by $50k.',
+  },
+  {
+    q: 'The company pays a $20,000 dividend in cash. What happens?',
+    o: ['Assets −$20k, Liabilities −$20k', 'Assets −$20k, Equity −$20k', 'Equity −$20k only'],
+    a: 1,
+    x: 'Cash leaves (assets fall) and profit kept for owners falls (equity falls).',
+  },
+  {
+    q: 'Apple’s equity is only about 16% of its assets. What does that tell you?',
+    o: [
+      'Apple is close to going bust',
+      'Lenders and suppliers fund most of its assets',
+      'The equation does not hold for Apple',
+    ],
+    a: 1,
+    x: 'The split shows who funds the business. Apple’s small equity mostly reflects share buybacks (our reading), not losses.',
+  },
+];
+---
+
+<section class="fx-part" aria-labelledby="definition">
+  <h2 class="fx-h2" id="definition">
+    <span class="fx-n">
+      1<span class="fx-sr">.</span>
+    </span>{' '}
+    Definition
+  </h2>
+  <div class="fx-cols">
+    <div class="fx-stack">
+      <div class="fx-card fx-idea">
+        <p class="fx-kicker">The one idea</p>
+        <p>
+          Everything a company has (its <b class="fx-a">assets</b>) was paid for either by people it
+          owes (<b class="fx-l">liabilities</b>) or by its owners (<b class="fx-e">equity</b>).
+          Every transaction changes at least two items, so the two sides always stay equal.
+        </p>
+      </div>
+      <p class="fx-formula">
+        <span class="fx-a">Assets</span> = <span class="fx-l">Liabilities</span> +{' '}
+        <span class="fx-e">Equity</span>
+        <small>Equity = Share capital + Retained earnings (profits kept)</small>
+      </p>
+    </div>
+    <div>
+      <h3 class="fx-h3">Build it from first principles</h3>
+      <div class="fx-blocks">
+        <div class="fx-block">
+          <span class="fx-k fx-a">01 · WHAT IT HAS</span>
+          <h4>Assets</h4>
+          <p>
+            What the company controls and expects to benefit from: cash, stock, machines, money
+            customers owe it.
+          </p>
+        </div>
+        <div class="fx-block">
+          <span class="fx-k">02 · EVERY ASSET HAS A SOURCE</span>
+          <h4>Someone paid for it</h4>
+          <p>
+            Either someone lent the money or supplied goods on credit, or the owners provided it.
+          </p>
+        </div>
+        <div class="fx-block">
+          <span class="fx-k fx-l">03 · WHAT IT OWES</span>
+          <h4>Liabilities</h4>
+          <p>Bank loans, unpaid supplier bills, money customers paid in advance.</p>
+        </div>
+        <div class="fx-block">
+          <span class="fx-k fx-e">04 · WHAT IS LEFT FOR OWNERS</span>
+          <h4>Equity</h4>
+          <p>
+            Assets minus liabilities. It grows with money owners put in and profit kept; it falls
+            with dividends and losses.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fx-part" aria-labelledby="example">
+  <h2 class="fx-h2" id="example">
+    <span class="fx-n">
+      2<span class="fx-sr">.</span>
+    </span>{' '}
+    Example: your own finances
+  </h2>
+  <div class="fx-cols fx-wl">
+    <div class="fx-stack">
+      <p>
+        You own a car worth $24,000 and have $6,000 in savings. You still owe $9,000 on the car
+        loan. What is truly yours is what is left: $30,000 − $9,000 = $21,000.
+      </p>
+      <div class="fx-ws fx-tight">
+        <div class="fx-scroll">
+          <table class="fx-tbl">
+            <thead>
+              <tr>
+                <th scope="col">Your balance sheet</th>
+                <th scope="col" class="num">
+                  Before
+                </th>
+                <th scope="col" class="num">
+                  After repaying $3,000
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <span class="fx-sq fx-a"></span>Car
+                </td>
+                <td class="num">$24,000</td>
+                <td class="num">$24,000</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="fx-sq fx-a"></span>Savings
+                </td>
+                <td class="num">$6,000</td>
+                <td class="num fx-a">$3,000 (−$3,000)</td>
+              </tr>
+              <tr class="fx-sub">
+                <td>Total assets</td>
+                <td class="num">$30,000</td>
+                <td class="num">$27,000</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="fx-sq fx-l"></span>Car loan
+                </td>
+                <td class="num">$9,000</td>
+                <td class="num fx-l">$6,000 (−$3,000)</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="fx-sq fx-e"></span>Yours (equity)
+                </td>
+                <td class="num">$21,000</td>
+                <td class="num">$21,000</td>
+              </tr>
+              <tr class="fx-sub">
+                <td>Liabilities + equity</td>
+                <td class="num">$30,000</td>
+                <td class="num">$27,000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="fx-lesson">
+        <p class="fx-kicker">Notice</p>
+        <p>
+          Repaying a loan can feel like getting poorer, but it does not change what is yours. Both
+          sides shrink by the same amount.
+        </p>
+      </div>
+    </div>
+    <div class="fx-ws fx-js">
+      <div class="fx-wshead">
+        <h3 class="fx-h3">Watch both sides move</h3>
+        <button class="fx-btn" type="button" id="fxRepay" aria-pressed="false">
+          Repay $3,000 of the loan
+        </button>
+      </div>
+      <div class="fx-balance fx-short" id="fxMini" aria-hidden="true"></div>
+      <div class="fx-base" id="fxMiniBase"></div>
+      <p class="fx-why" id="fxMiniWhy" aria-live="polite">
+        $30,000 = $9,000 + $21,000. Press the button to repay part of the loan.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="fx-part" aria-labelledby="numerical-example">
+  <h2 class="fx-h2" id="numerical-example">
+    <span class="fx-n">
+      3<span class="fx-sr">.</span>
+    </span>{' '}
+    Numerical example: a coffee roaster’s first six transactions
+  </h2>
+  <p class="fx-fine fx-intro">
+    A made-up business, chosen so every step can be checked with a calculator. All figures in $
+    thousands.
+  </p>
+
+  <div class="fx-ws" id="fxStepper">
+    <div class="fx-wshead">
+      <h3 class="fx-h3">Interactive 1 · Step through the books</h3>
+      <span>
+        <span class="fx-unit">$ THOUSANDS</span>{' '}
+        <span class="fx-tag fx-js">· ← → keys or the buttons</span>
+      </span>
+    </div>
+    <div class="fx-stepper">
+      <ol class="fx-steps">
+        {STEPS.map((st, i) => (
+          <li>
+            <button
+              type="button"
+              data-i={i + 1}
+              data-s={st.s.join(',')}
+              data-moved={st.moved}
+              data-why={st.why}
+            >
+              <span class="fx-num">{i + 1}</span>
+              {st.t}
+            </button>
+          </li>
+        ))}
+      </ol>
+      <div class="fx-js">
+        <div class="fx-balance" id="fxStepChart" aria-hidden="true"></div>
+        <div class="fx-base" id="fxStepBase"></div>
+        <div class="fx-moved" id="fxMoved" aria-hidden="true"></div>
+        <p class="fx-why" id="fxWhy" aria-live="polite"></p>
+        <div class="fx-controls">
+          <span class="fx-check" id="fxCheck"></span>
+          <span>
+            <button class="fx-btn fx-ghost" type="button" id="fxPrev">
+              ← Back
+            </button>
+            <button class="fx-btn" type="button" id="fxNextStep">
+              Next step →
+            </button>
+          </span>
+        </div>
+      </div>
+      <div class="fx-ledger">
+        <p class="fx-kicker">Running totals after each step</p>
+        <div class="fx-scroll">
+          <table class="fx-tbl" id="fxLedger">
+            <thead>
+              <tr>
+                <th scope="col">Step</th>
+                <th scope="col" class="num">
+                  Assets
+                </th>
+                <th scope="col" class="num">
+                  Liab.
+                </th>
+                <th scope="col" class="num">
+                  Equity
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {STEPS.map((st, i) => (
+                <tr>
+                  <td>
+                    {i + 1}. {st.short}
+                  </td>
+                  <td class="num fx-a">{st.assets}</td>
+                  <td class="num fx-l">{st.liabilities}</td>
+                  <td class="num fx-e">{st.equity}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="fx-fine">
+          At the end: cash of 80 (60 + 40 − 30 + 22 − 12), a roaster of 30 and beans of 10 make
+          assets of 120. The bank is owed 40 and the supplier 8: liabilities of 48. Equity is 60 +
+          12 = 72, and 120 = 48 + 72.
+        </p>
+        <div class="fx-lesson">
+          <p class="fx-kicker">The test</p>
+          <p>
+            For every transaction, name the two (or more) things that change. If only one item
+            changes, something has been missed.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fx-ws fx-js" id="fxSandbox">
+    <div class="fx-wshead">
+      <h3 class="fx-h3">Interactive 2 · Try to break the equation</h3>
+      <span>
+        <span class="fx-unit">$ THOUSANDS</span>{' '}
+        <button class="fx-btn fx-ghost" type="button" id="fxReset">
+          Reset
+        </button>
+      </span>
+    </div>
+    <div class="fx-sandbox">
+      <div>
+        {SLIDERS.map(([k, label, hint, max, v]) => (
+          <div class="fx-slider">
+            <div class="fx-sliderhead">
+              <label for={`fxS-${k}`}>{label}</label>
+              <output id={`fxO-${k}`} for={`fxS-${k}`}>
+                ${v}k
+              </output>
+            </div>
+            <input
+              type="range"
+              id={`fxS-${k}`}
+              data-k={k}
+              data-v={v}
+              min="0"
+              max={max}
+              value={v}
+              step="1"
+              aria-describedby={`fxH-${k}`}
+            />
+            <small id={`fxH-${k}`}>{hint}</small>
+          </div>
+        ))}
+      </div>
+      <div>
+        <div class="fx-balance fx-mid" id="fxSbChart" aria-hidden="true"></div>
+        <div class="fx-base" id="fxSbBase"></div>
+        <p class="fx-liveeq" id="fxSbEq" aria-live="polite"></p>
+      </div>
+      <div class="fx-sbnote">
+        <p class="fx-kicker">What just moved</p>
+        <div class="fx-moved" id="fxSbMoved"></div>
+        <p class="fx-why" id="fxSbWhy">
+          Move any slider. However hard you try, the two sides stay equal.
+        </p>
+        <div class="fx-lesson">
+          <p class="fx-kicker">Challenge</p>
+          <p>
+            Find a slider that changes total assets without touching the right side. (You can’t:
+            “Buy machines” swaps one asset for another, so the total stays put.)
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fx-part" aria-labelledby="real-company">
+  <h2 class="fx-h2" id="real-company">
+    <span class="fx-n">
+      4<span class="fx-sr">.</span>
+    </span>{' '}
+    Real company: Apple
+  </h2>
+  <p class="fx-intro">
+    Apple’s balance sheet obeys the same equation, to the last million dollars. Start with the real
+    table, then hover over, tap or tab to any line: an arrow shows where it sits in the chart.
+  </p>
+  <div class="fx-casehead">
+    <div class="fx-logo" aria-hidden="true">
+      AAPL
+    </div>
+    <div>
+      <p class="fx-co">Apple Inc.</p>
+      <p class="fx-casemeta">
+        NASDAQ: AAPL · Form 10-K · balance sheet at 28 Sep 2024 · $ millions
+      </p>
+    </div>
+    <dl class="fx-facts">
+      <div>
+        <dt>Total assets</dt>
+        <dd>
+          <b>$364,980m</b>
+        </dd>
+      </div>
+      <div>
+        <dt>Total liabilities</dt>
+        <dd>
+          <b>$308,030m</b>
+        </dd>
+      </div>
+      <div>
+        <dt>Equity</dt>
+        <dd>
+          <b>$56,950m</b>
+        </dd>
+      </div>
+    </dl>
+    <a
+      class="fx-src"
+      href="https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Source: SEC filing ↗
+    </a>
+  </div>
+  <div class="fx-casebody">
+    <div class="fx-explorer" id="fxExplorer">
+      <div>
+        <p class="fx-kicker">Step 1 · The real balance sheet ($ millions)</p>
+        <div class="fx-scroll">
+          <table class="fx-tbl" id="fxApple">
+            <caption class="fx-sr">Apple balance sheet at 28 September 2024, $ millions</caption>
+            <tbody>
+              {APPLE.map((r) =>
+                r[0] === 'g' ? (
+                  <tr class="fx-grp">
+                    <td colspan="2">{r[1]}</td>
+                  </tr>
+                ) : r[0] === 's' ? (
+                  <tr class="fx-sub">
+                    <td>{r[1]}</td>
+                    <td class="num">${fmt(r[2] as number)}</td>
+                  </tr>
+                ) : (
+                  <tr
+                    data-k={r[0]}
+                    data-c={r[1]}
+                    data-v={r[3]}
+                    data-short={r[4]}
+                    data-note={r[5]}
+                    tabindex="0"
+                  >
+                    <td>
+                      <span class={`fx-sq fx-${r[1]}`} />
+                      {r[2]}
+                    </td>
+                    <td class="num">${fmt(r[3] as number)}</td>
+                  </tr>
+                ),
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="fx-js">
+        <p class="fx-kicker">Step 2 · The same lines, to scale</p>
+        <div class="fx-twin" id="fxTwin" aria-hidden="true"></div>
+        <div class="fx-twinlbl">
+          <span class="fx-a">Assets $364,980m</span>
+          <span>
+            <span class="fx-l">Liab.</span> + <span class="fx-e">Equity</span> $364,980m
+          </span>
+        </div>
+      </div>
+      <div class="fx-side">
+        <div class="fx-js">
+          <p class="fx-kicker">Step 3 · What this line means</p>
+          <p class="fx-explain" id="fxExplain" aria-live="polite">
+            Pick a line in the table. 308,030 + 56,950 = 364,980: the two sides agree exactly.
+          </p>
+        </div>
+        <div>
+          <p class="fx-kicker">Step 4 · Who funds Apple? Three years</p>
+          <div class="fx-years fx-js" id="fxYears">
+            {YEARS.map(([y, a, e, d]) => (
+              <button
+                class="fx-btn"
+                type="button"
+                aria-pressed="false"
+                data-a={a}
+                data-e={e}
+                data-d={d}
+              >
+                {y}
+              </button>
+            ))}
+          </div>
+          <div class="fx-split fx-js" id="fxSplit" aria-hidden="true"></div>
+          <p class="fx-fine" id="fxYearNote" aria-live="polite">
+            Equity was 15.6% of assets at 28 Sep 2024, 20.5% at 27 Sep 2025 and 27.7% at 26 Sep 2026
+            (our calculation).
+          </p>
+        </div>
+        <div class="fx-lesson">
+          <p class="fx-kicker">The lesson</p>
+          <p>
+            The equation holds for a company worth trillions just as for a corner shop. The split
+            shows who funds the business. Apple’s equity is small because it has bought back many of
+            its own shares (our reading), so lenders and suppliers fund most of the assets.
+          </p>
+        </div>
+      </div>
+      <svg class="fx-arrow fx-js" id="fxArrow" aria-hidden="true" focusable="false">
+        <defs>
+          <marker id="fxHead" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8"></path>
+          </marker>
+        </defs>
+        <path class="fx-dash" id="fxArrowPath" d="" marker-end="url(#fxHead)"></path>
+      </svg>
+    </div>
+    <p class="fx-fine">
+      Lines marked * and liabilities for 2025 and 2026 are our calculation (totals minus the lines
+      shown).
+    </p>
+  </div>
+  <p class="fx-fine">
+    Sources:{' '}
+    <a
+      class="textlink"
+      href="https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Apple Form 10-K for the year to 28 September 2024
+    </a>
+    ,{' '}
+    <a
+      class="textlink"
+      href="https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      to 27 September 2025
+    </a>{' '}
+    and{' '}
+    <a
+      class="textlink"
+      href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      to 26 September 2026
+    </a>
+    , consolidated balance sheets.
+  </p>
+</section>
+
+<section class="fx-part" aria-labelledby="key-takeaways">
+  <h2 class="fx-h2" id="key-takeaways">
+    <span class="fx-n">
+      5<span class="fx-sr">.</span>
+    </span>{' '}
+    Key takeaways
+  </h2>
+  <ul class="fx-take">
+    <li class="fx-card">
+      <b>01</b>
+      <span class="fx-a">Assets</span> = <span class="fx-l">Liabilities</span> +{' '}
+      <span class="fx-e">Equity</span>, always.
+    </li>
+    <li class="fx-card">
+      <b>02</b>Liabilities and equity show who paid for the assets.
+    </li>
+    <li class="fx-card">
+      <b>03</b>Equity is what is left for owners after everything owed is paid.
+    </li>
+    <li class="fx-card">
+      <b>04</b>Profit raises equity; dividends and losses lower it.
+    </li>
+    <li class="fx-card">
+      <b>05</b>Every transaction changes at least two items and keeps the balance.
+    </li>
+  </ul>
+</section>
+
+<section class="fx-part" aria-labelledby="common-mistakes">
+  <h2 class="fx-h2" id="common-mistakes">
+    <span class="fx-n">
+      6<span class="fx-sr">.</span>
+    </span>{' '}
+    Common mistakes
+  </h2>
+  <ul class="fx-myths">
+    {[
+      [
+        'Equity is a pile of cash the company holds.',
+        'Equity is a claim: the share of the assets that belongs to owners. The cash is counted in assets.',
+      ],
+      [
+        'Buying a machine for cash increases total assets.',
+        'It swaps one asset for another. Cash falls by exactly what the machine adds.',
+      ],
+      [
+        'Buying on credit has no effect until you pay.',
+        'It adds stock (an asset) and an amount owed (a liability) on the day you buy.',
+      ],
+      [
+        'Profit is cash.',
+        'Profit increases equity. The matching asset may be cash, or money customers still owe.',
+      ],
+      [
+        'Equity equals what the shares are worth on the stock market.',
+        'Book equity comes from the accounts. Market value can be many times larger, or smaller.',
+      ],
+      [
+        'Negative equity means the company is about to fail.',
+        'It can come from buybacks funded by debt, not losses. Look at why it is negative.',
+      ],
+    ].map(([myth, fact]) => (
+      <li class="fx-myth">
+        <p class="fx-no">
+          <span class="fx-lbl">✗ Myth</span>
+          {myth}
+        </p>
+        <p class="fx-yes">
+          <span class="fx-lbl">✓ Fact</span>
+          {fact}
+        </p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<section class="fx-part" aria-labelledby="interview">
+  <h2 class="fx-h2" id="interview">
+    <span class="fx-n">?</span> Interview questions
+  </h2>
+  <p class="fx-intro">
+    Questions like these come up in finance and consulting interviews. Say your answer out loud
+    first, then open the worked answer.
+  </p>
+  <div class="fx-iv">
+    {IV.map((it, i) => (
+      <article class="fx-q">
+        <p class="fx-qmeta">
+          <span>
+            Q{i + 1} · {it.tag}
+          </span>
+          <span class="fx-lvl">{it.lvl}</span>
+        </p>
+        <h3>{it.q}</h3>
+        <details>
+          <summary>Show the worked answer</summary>
+          <div class="fx-ans">
+            {it.lines && (
+              <div class="fx-ws fx-tight">
+                <div class="fx-scroll">
+                  <table class="fx-tbl">
+                    <thead>
+                      <tr>
+                        <th scope="col">Line</th>
+                        <th scope="col" class="num">
+                          Change ($)
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {it.lines.map(([m, item, v]) => (
+                        <tr>
+                          <td>
+                            <span class={`fx-sq fx-${m}`} />
+                            {item}
+                          </td>
+                          <td class={`num fx-${m}`}>{v}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p class="fx-sum">{it.sum}</p>
+              </div>
+            )}
+            {it.text.map((t) => (
+              <p>{t}</p>
+            ))}
+            <p class="fx-tests">
+              <b>What it tests:</b> {it.tests}
+            </p>
+          </div>
+        </details>
+      </article>
+    ))}
+  </div>
+  <p class="fx-fine">
+    Sources for Q4:{' '}
+    <a
+      class="textlink"
+      href="https://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      McDonald’s Form 10-K for 2025
+    </a>{' '}
+    and{' '}
+    <a
+      class="textlink"
+      href="https://www.sec.gov/Archives/edgar/data/829224/000082922425000034/sbux-20250330.htm"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Starbucks Form 10-Q to 30 March 2025
+    </a>{' '}
+    (balance sheet at 29 September 2024).
+  </p>
+</section>
+
+<section class="fx-part" aria-labelledby="check-yourself">
+  <h2 class="fx-h2" id="check-yourself">
+    <span class="fx-n">✓</span> Check yourself
+  </h2>
+  <div class="fx-quiz" id="fxQuiz">
+    {QUIZ.map((it, i) => (
+      <fieldset data-answer={it.a}>
+        <legend>
+          {i + 1}. {it.q}
+        </legend>
+        {it.o.map((o, j) => (
+          <label>
+            <input type="radio" name={`fxq${i}`} value={j} />
+            {o}
+          </label>
+        ))}
+        <p class="fx-fb" aria-live="polite" data-x={it.x} />
+      </fieldset>
+    ))}
+  </div>
+  <p class="fx-score" id="fxScore" aria-live="polite"></p>
+</section>
+
+<script>
+  import '../../scripts/accounting-equation';
+</script>

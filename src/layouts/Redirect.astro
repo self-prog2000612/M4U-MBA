@@ -1,0 +1,35 @@
+---
+/**
+ * A page that has moved. Static hosting cannot send a 301 from every host this site runs on, so
+ * the old address answers with an instant refresh, a canonical link to the new address and a
+ * plain link for anyone whose browser ignores the refresh. Kept out of the sitemap.
+ */
+import { site } from '../config/site';
+import { withBase } from '../lib/url';
+
+interface Props {
+  /** New path without the base, e.g. "/articles/eva/". */
+  to: string;
+  /** Name of the new page, for the link text. */
+  name: string;
+}
+const { to, name } = Astro.props;
+const href = withBase(to);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Moved: {name}</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={site.siteUrl + href} />
+    <meta http-equiv="refresh" content={`0; url=${href}`} />
+  </head>
+  <body>
+    <p>
+      This guide is now a full article: <a href={href}>{name}</a>.
+    </p>
+  </body>
+</html>

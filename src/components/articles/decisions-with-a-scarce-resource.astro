@@ -1,0 +1,262 @@
+---
+/** Body of the decisions with a scarce resource article. */
+import Viz from '../Viz.astro';
+---
+
+<Viz name="decisions-with-a-scarce-resource" area="acc" />
+<p class="fine">
+  Per unit sold, A earns $12 of contribution and B $8, so A looks better. But A needs 4 machine
+  hours and B only 2. Per machine hour, A earns $3 and B $4: when machine time is what runs out, B
+  wins.
+</p>
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    When one resource limits how much you can produce or sell, rank products by the contribution
+    they earn per unit of that scarce resource, not per unit sold, and make the best-ranked products
+    first.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>Normally, more of any product with a positive contribution adds profit.</b> If you can sell
+    it and make it, do.
+  </li>
+  <li>
+    <b>Sometimes one input runs out first.</b> Machine hours, skilled labour, a raw material, shelf
+    space, chips. This is the <em>scarce resource</em>, also called the limiting factor or the
+    bottleneck.
+  </li>
+  <li>
+    <b>Then every product competes for the same limited input.</b> An hour spent making one product
+    is an hour not spent on another.
+  </li>
+  <li>
+    <b>So the question changes.</b> Not “which product earns the most per unit?” but “which earns
+    the most for each hour (or kilogram, or chip) it uses up?”
+  </li>
+  <li>
+    <b>Fill the scarce resource in that order,</b> up to each product’s demand, until it runs out.
+    The contribution per unit of the scarce resource also tells you what one more unit of it is
+    worth.
+  </li>
+</ol>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Contribution per unit of scarce resource = Contribution per unit ÷ Scarce resource used per unit
+</section>
+<p>
+  This only matters when the resource is really binding: if you could make everything customers
+  want, make it all. With two or more binding constraints at once, the ranking method no longer
+  works and you need linear programming.
+</p>
+
+<h2 id="example">2. Example: the last 40 minutes of an exam</h2>
+<p>
+  You have 40 minutes left and two questions. Question X is worth 20 marks and needs 40 minutes.
+  Question Y is worth 12 marks and needs 15 minutes. You earn marks in proportion to the work you
+  finish.
+</p>
+<ul>
+  <li>
+    <b>Biggest first:</b> spend all 40 minutes on X and score 20.
+  </li>
+  <li>
+    <b>Per minute:</b> X gives 0.5 marks a minute, Y gives 0.8. Do Y first (15 minutes, 12 marks),
+    then spend the other 25 minutes on X (12.5 marks): <b>24.5 marks</b>.
+  </li>
+</ul>
+<p>
+  Time is the scarce resource, so marks per minute, not marks per question, is the right ranking.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: Linden Workshop</h2>
+<p class="fine">
+  Linden is a made-up company for teaching; the numbers are chosen so every step can be checked by
+  hand.
+</p>
+<p>
+  Linden makes two products on the same CNC machines, which can run for
+  <b>10,000 hours</b> a month.
+</p>
+<section class="tablebox" tabindex="0" aria-label="Linden data">
+  <table>
+    <thead>
+      <tr>
+        <td></td>
+        <th scope="col" class="num">
+          A: desk
+        </th>
+        <th scope="col" class="num">
+          B: shelf
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Price</td>
+        <td class="num">$60</td>
+        <td class="num">$30</td>
+      </tr>
+      <tr>
+        <td>Variable cost</td>
+        <td class="num">$48</td>
+        <td class="num">$22</td>
+      </tr>
+      <tr>
+        <td>Contribution per unit</td>
+        <td class="num">$12</td>
+        <td class="num">$8</td>
+      </tr>
+      <tr>
+        <td>Machine hours per unit</td>
+        <td class="num">4</td>
+        <td class="num">2</td>
+      </tr>
+      <tr>
+        <td>Monthly demand</td>
+        <td class="num">1,500</td>
+        <td class="num">3,000</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<h3>Step 1 · Is machine time really scarce?</h3>
+<section class="formula" tabindex="0" aria-label="Hours needed">
+  Hours to meet all demand = 1,500 × 4 + 3,000 × 2 = 6,000 + 6,000 = 12,000
+  <br />
+  Hours available = 10,000, so 2,000 hours short
+</section>
+
+<h3>Step 2 · Rank by contribution per machine hour</h3>
+<p>Fixed costs stay the same whichever plan Linden picks, so leave them out.</p>
+<section class="formula" tabindex="0" aria-label="Contribution per hour">
+  A: $12 ÷ 4 hours = $3 per machine hour
+  <br />
+  B: $8 ÷ 2 hours = $4 per machine hour → B first
+</section>
+
+<h3>Step 3 · Build the plan, and compare</h3>
+<section class="tablebox" tabindex="0" aria-label="Production plans">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Plan</th>
+        <th scope="col" class="num">
+          Shelves
+        </th>
+        <th scope="col" class="num">
+          Desks
+        </th>
+        <th scope="col" class="num">
+          Hours
+        </th>
+        <th scope="col" class="num">
+          Contribution
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Rank per unit sold (desks first)</td>
+        <td class="num">2,000</td>
+        <td class="num">1,500</td>
+        <td class="num">10,000</td>
+        <td class="num">$34,000</td>
+      </tr>
+      <tr class="total">
+        <td>Rank per machine hour (shelves first)</td>
+        <td class="num">3,000</td>
+        <td class="num">1,000</td>
+        <td class="num">10,000</td>
+        <td class="num">$36,000</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  Desks first: 1,500 desks use 6,000 hours ($18,000); the other 4,000 hours make 2,000 shelves
+  ($16,000). Shelves first: 3,000 shelves use 6,000 hours ($24,000); the other 4,000 hours make
+  1,000 desks ($12,000). Ranking by the scarce resource earns <b>$2,000 more</b> a month: 2,000
+  hours moved from desks to shelves, each earning $1 more.
+</p>
+
+<h3>Step 4 · What is one more machine hour worth?</h3>
+<p>
+  With the best plan, the last hours are spent on desks at $3 an hour. So an extra machine hour is
+  worth up to <b>$3</b> of contribution, until all 1,500 desks can be made: Linden should pay at
+  most $3 an hour more than its usual variable cost for each extra hour. This value of one more unit
+  of a scarce resource is called its <b>shadow price</b>. Getting the 2,000 missing hours (overtime,
+  a second shift, outsourcing some desks) would add up to 2,000 × $3 = $6,000 a month, so paying
+  anything less than that for them is worth it.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> first check that the resource really limits output. If there is spare capacity,
+  per-unit contribution is fine, and every product with positive contribution should be made.
+</p>
+
+<h2 id="real-company">4. Real company: General Motors</h2>
+<p>
+  In 2021 a worldwide shortage of semiconductors left car makers with fewer chips than they needed.
+  Chips became the scarce resource, and General Motors had to decide which vehicles got them.
+</p>
+<ol>
+  <li>
+    <b>The decision.</b> In March 2021 GM extended shutdowns at car and crossover plants in Kansas,
+    Mexico and Ontario, Canada, to prioritise chips for its full-size pickup trucks and SUVs.
+  </li>
+  <li>
+    <b>GM’s explanation.</b> It said it would use every available semiconductor to build and ship
+    its most popular and in-demand products, including full-size trucks and SUVs.
+  </li>
+  <li>
+    <b>The cost.</b> GM expected the disruption to lower its free cash flow by $1.5 billion to $2.5
+    billion in 2021. Across the industry, AlixPartners estimated the shortage would cut $60.6
+    billion from the global auto industry’s revenue in 2021.
+  </li>
+</ol>
+<p>
+  GM did not publish figures per chip, and it gave demand as its reason. But the logic is the one
+  above: if a large pickup earns more contribution than a small car from a similar set of chips, it
+  ranks higher per unit of the scarce resource, and it should get the chips first.
+</p>
+<p class="verdict">
+  <b>The lesson:</b> when one input runs short, the right question is not “which product sells
+  best?” but “which product earns the most from each unit of what we are short of?”
+</p>
+<p class="fine">
+  Source:{' '}
+  <a
+    class="textlink"
+    href="https://www.cnbc.com/2021/03/03/gm-extends-plant-shutdowns-due-to-global-semiconductor-chip-shortage.html"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    CNBC, “GM extends plant shutdowns due to global semiconductor chip shortage”, 3 March 2021
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>Find the resource that actually limits output.</li>
+  <li>Rank products by contribution per unit of that resource, not per unit sold.</li>
+  <li>Fill demand in that order until the resource runs out.</li>
+  <li>
+    The contribution per unit of the resource earned by the last product you make (here $3 an hour)
+    is what one more unit of the resource is worth: its shadow price.
+  </li>
+  <li>With more than one binding constraint, use linear programming.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Ranking by contribution per unit, or by profit after allocated fixed costs.</li>
+  <li>Applying the method when there is no real constraint.</li>
+  <li>Forgetting demand limits: you cannot make more shelves than customers will buy.</li>
+  <li>
+    Ignoring contracts and customers: a minimum order for desks must be met before ranking the rest.
+  </li>
+  <li>Paying more for extra capacity than the contribution it adds ($3 an hour here).</li>
+</ol>

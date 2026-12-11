@@ -1,0 +1,195 @@
+---
+/** Body of the expected value and variance article. */
+---
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    The expected value of an uncertain outcome is its probability-weighted average: what you would
+    get on average if you faced the same gamble many times. The variance measures how widely the
+    possible outcomes spread around that average; its square root, the standard deviation, is in the
+    same units as the outcome. Expected value describes the reward; standard deviation describes the
+    risk.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>An uncertain outcome has several possible results, each with a probability.</b> The
+    probabilities add up to 1.
+  </li>
+  <li>
+    <b>Weight each result by its probability and add.</b> That is the expected value. It need not be
+    a result that can actually happen: a fair coin paying ₹0 or ₹100 has an expected value of ₹50.
+  </li>
+  <li>
+    <b>The average hides the risk.</b> ₹50 for certain and a coin toss for ₹0 or ₹100 have the same
+    expected value, but only one can leave you with nothing.
+  </li>
+  <li>
+    <b>So measure the spread.</b> Take each result’s distance from the expected value, square it (so
+    that misses above and below both count), weight by probability and add. That is the variance.
+  </li>
+  <li>
+    <b>Take the square root</b> to get back to the original units: the standard deviation.
+  </li>
+</ol>
+<h3 id="formula">The formulas</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Expected value E(X) = Sum of (probability × outcome)
+  <br />
+  Variance = Sum of [probability × (outcome − E(X))²] · Standard deviation = √Variance
+</section>
+
+<h2 id="example">2. Example: phone insurance</h2>
+<p>
+  An insurer covers 1,000 phones. From experience, 5% of them will be lost or broken in a year, and
+  each claim costs ₹20,000. The expected cost per phone is 5% × ₹20,000 = ₹1,000. If it charges
+  ₹1,300 a year, it expects to keep ₹300 a phone. No single customer costs the insurer ₹1,000 in
+  claims: most cost nothing and a few cost ₹20,000. The expected value only shows up across many
+  policies, which is why insurers want a lot of them.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: a risky project against a safe one</h2>
+<p class="fine">A made-up company, chosen so every step can be checked with a calculator.</p>
+<p>
+  A risky project earns a profit of 50 with probability 0.2, 10 with probability 0.5, or a loss of
+  20 with probability 0.3. A safe project earns 8 for certain.
+</p>
+<section class="tablebox" tabindex="0" aria-label="Risky project">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Outcome</th>
+        <th scope="col" class="num">
+          Probability
+        </th>
+        <th scope="col" class="num">
+          Probability × outcome
+        </th>
+        <th scope="col" class="num">
+          Distance from 9
+        </th>
+        <th scope="col" class="num">
+          Probability × distance²
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>50</td>
+        <td class="num">0.2</td>
+        <td class="num">10</td>
+        <td class="num">41</td>
+        <td class="num">336.2</td>
+      </tr>
+      <tr>
+        <td>10</td>
+        <td class="num">0.5</td>
+        <td class="num">5</td>
+        <td class="num">1</td>
+        <td class="num">0.5</td>
+      </tr>
+      <tr>
+        <td>−20</td>
+        <td class="num">0.3</td>
+        <td class="num">−6</td>
+        <td class="num">−29</td>
+        <td class="num">252.3</td>
+      </tr>
+      <tr class="total">
+        <td>Total</td>
+        <td class="num">1.0</td>
+        <td class="num">9</td>
+        <td class="num"></td>
+        <td class="num">589</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  The risky project’s expected value is <b>9</b>; its variance is 589 and its standard deviation is
+  √589 = <b>24.27</b>. The safe project’s expected value is 8, with a standard deviation of 0.
+</p>
+<p>
+  <b>Which is better?</b> The risky project earns 1 more on average, but its outcomes typically land
+  about 24 away from that average, and 30% of the time it loses money. A company that can repeat
+  such projects many times, or that can survive a loss of 20, may prefer it. One that would be
+  ruined by a loss should take the safe 8.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> never compare uncertain choices on the expected value alone. Ask how wide the
+  spread is and whether you can survive the bad outcome.
+</p>
+
+<h2 id="real-company">4. Real company: the UK National Lottery’s Lotto</h2>
+<p>
+  The UK’s Lotto, run by Allwyn, publishes its prizes and odds, so anyone can work out the expected
+  value of a ticket. Under its rules from June 2026, a £2 entry plays two rounds in each draw.
+</p>
+<ol>
+  <li>
+    <b>The prize table.</b> £1 at odds of 1 in 5.4, £10 at 1 in 48.4, £50 at 1 in 1,091, £1,000 at 1
+    in 72,208 and £1 million at 1 in 3,754,790. In addition, 8.88% of sales are allocated to the
+    jackpot.
+  </li>
+  <li>
+    <b>Expected value.</b> Multiplying each prize by its probability and adding gives about £0.72;
+    the jackpot share adds, over the long run, 8.88% × £2 = about £0.18. A £2 ticket is worth about{' '}
+    <b>£0.90</b> (our calculation), so the average player loses about £1.10. The rules confirm the
+    scale: “on average, 50% of Lotto sales will be available to be paid out in Lotto Prizes”, with
+    9.34% of that set aside in a reserve fund, leaving about 45% (our calculation).
+  </li>
+  <li>
+    <b>The spread.</b> Four in five tickets win nothing, yet the standard deviation of the payout is
+    over <b>£500</b> (our calculation), almost all of it from the one-in-3.75-million chance of £1
+    million.
+  </li>
+  <li>
+    <b>Where the money goes.</b> Across all National Lottery games in 2024–25, sales of £7,886m were
+    split 55p in every £1 to prizes, 23p to good causes, 12p to tax, 3p to retailers and 7p to costs
+    and profit.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> players do not buy the average, which is a loss; they buy a tiny chance of a
+  huge outcome. The lottery, selling millions of tickets, can rely on the average.
+</p>
+<p class="fine">
+  Sources:{' '}
+  <a
+    class="textlink"
+    href="https://www.national-lottery.co.uk/games/lotto/game-procedures"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    The National Lottery, Lotto game procedures, edition 22 (June 2026)
+  </a>{' '}
+  and{' '}
+  <a
+    class="textlink"
+    href="https://www.gamblingcommission.gov.uk/statistics-and-research/publication/pence-per-pound-breakdown-of-national-lottery-sales-1-april-2024-to-31-march"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Gambling Commission, pence-per-pound breakdown of National Lottery sales, 2024–25
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>The expected value is the probability-weighted average outcome.</li>
+  <li>It is what you get on average over many repeats, not in any one try.</li>
+  <li>Variance and standard deviation measure how far outcomes spread around it.</li>
+  <li>Two choices with the same expected value can carry very different risk.</li>
+  <li>Businesses that pool many independent risks, such as insurers, can rely on the average.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Choosing on the expected value alone and ignoring the chance of ruin.</li>
+  <li>Using probabilities that do not add up to 1.</li>
+  <li>Forgetting to square the distances, so misses above and below cancel out.</li>
+  <li>Comparing a variance with an outcome, when they are in different units.</li>
+  <li>Expecting the average to appear in a single try.</li>
+</ol>

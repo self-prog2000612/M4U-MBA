@@ -1,7 +1,7 @@
 // Generates src/styles/font-fallbacks.css: local fonts resized to take the same space as the web
 // fonts, so text does not move when the web font arrives (no layout shift).
 // Run after changing fonts or adding much content: npm run fallbacks. Needs Arial and Courier New.
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 
 const SANS = ['Arial', 'Liberation Sans', 'Arimo'];
@@ -11,7 +11,7 @@ const MONO = ['Courier New', 'Liberation Mono', 'Cousine'];
 const subjects = readdirSync('src/content/subjects').map((f) =>
   JSON.parse(readFileSync(`src/content/subjects/${f}`, 'utf8')),
 );
-const guideTitles = readdirSync('src/content/guides').map(
+const guideTitles = (existsSync('src/content/guides') ? readdirSync('src/content/guides') : []).map(
   (f) => /title: "(.*)"/.exec(readFileSync(`src/content/guides/${f}`, 'utf8'))[1],
 );
 

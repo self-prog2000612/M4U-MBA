@@ -6,76 +6,179 @@
   "type": "Core",
   "mostRequested": false,
   "overview": "Making processes faster, cheaper and more reliable.",
+  "searchHint": "Search topics, e.g. bottleneck, eoq, six sigma",
   "stages": [
     {
-      "name": "Process analysis",
+      "name": "Process fundamentals",
       "topics": [
+        {
+          "id": "t-operations-strategy-and-performance",
+          "name": "Operations strategy and performance",
+          "concept": "Operations is how a firm turns inputs into goods or services. Its performance is judged on cost, quality, speed and flexibility, and a firm can rarely be best at all four at once.",
+          "aliases": "operations strategy competitive priorities order winners trade-offs"
+        },
         {
           "id": "t-process-flow",
           "name": "Process flow",
-          "concept": "Map the steps, the flow units and where work waits."
+          "key": "0-0",
+          "concept": "Map the steps, the flow units and where work waits. Three measures describe any process: throughput (units per time), flow time (time a unit spends in the process) and inventory (units in the process).",
+          "aliases": "process map flowchart process analysis flow unit"
+        },
+        {
+          "id": "t-little-s-law",
+          "name": "Little's Law",
+          "key": "1-0",
+          "concept": "For a stable process, average inventory equals average throughput times average flow time. Knowing any two gives you the third.",
+          "aliases": "littles law little s law wip"
+        },
+        {
+          "id": "t-capacity-and-utilisation",
+          "name": "Capacity and utilisation",
+          "concept": "Capacity is the maximum a resource can produce per unit of time. Utilisation is the share of that capacity actually used (output ÷ capacity).",
+          "aliases": "utilization oee idle time"
         },
         {
           "id": "t-bottlenecks",
           "name": "Bottlenecks",
-          "concept": "The slowest step sets the capacity of the whole process.",
+          "key": "0-1",
+          "concept": "The resource with the lowest capacity sets the capacity of the whole process. Improving any other step does not raise output.",
+          "aliases": "bottleneck binding resource slowest step",
           "visual": "flow"
+        },
+        {
+          "id": "t-batching-and-setup-times",
+          "name": "Batching and setup times",
+          "concept": "Producing in large batches spreads out setup effort but raises inventory and flow time. Cutting setup time makes small batches affordable.",
+          "aliases": "batch size setup time changeover lot size smed"
         }
       ]
     },
     {
-      "name": "Variability",
+      "name": "Variability and waiting",
       "topics": [
         {
-          "id": "t-little-s-law",
-          "name": "Little's Law",
-          "concept": "Inventory equals throughput times flow time, for any stable process."
+          "id": "t-sources-of-variability",
+          "name": "Sources of variability",
+          "concept": "Demand, arrival times and processing times all vary. Even when average capacity exceeds average demand, variability creates waiting, idle time or both.",
+          "aliases": "variability demand variation coefficient of variation"
         },
         {
           "id": "t-queues",
           "name": "Queues",
-          "concept": "Waiting time explodes as utilisation gets close to 100%."
+          "key": "1-1",
+          "concept": "Waiting time grows sharply as utilisation approaches 100%, and rises with variability in arrivals and service times.",
+          "aliases": "queue waiting line queueing queuing mm1 mmc"
         }
       ]
     },
     {
-      "name": "Inventory",
+      "name": "Inventory and uncertainty",
       "topics": [
+        {
+          "id": "t-demand-forecasting",
+          "name": "Demand forecasting",
+          "concept": "Estimating future demand from past data, using simple methods such as moving averages and exponential smoothing. Forecasts are always wrong to some degree, so plans must allow for the error.",
+          "aliases": "forecast moving average exponential smoothing mape time series"
+        },
+        {
+          "id": "t-inventory-basics-and-turns",
+          "name": "Inventory basics and turns",
+          "concept": "Firms hold inventory to buffer against uncertain demand and supply and to make or buy in large batches, but it ties up cash and space. Inventory turns (cost of goods sold ÷ average inventory) show how many times it is used up and replaced in the period.",
+          "aliases": "inventory turns days of inventory stock turnover"
+        },
         {
           "id": "t-eoq",
           "name": "EOQ",
-          "concept": "Order the quantity that balances ordering cost against holding cost.",
+          "key": "2-0",
+          "concept": "Order the quantity that balances ordering cost against holding cost. It assumes steady demand and a fixed cost per order.",
+          "aliases": "economic order quantity lot size",
           "visual": "curves-eoq"
+        },
+        {
+          "id": "t-newsvendor-model",
+          "name": "Newsvendor model",
+          "concept": "How much to order once, before demand is known, for a product with a single selling season. The best quantity balances the lost margin from ordering too few against the loss on unsold units from ordering too many.",
+          "aliases": "newsboy single period critical ratio overage underage"
         },
         {
           "id": "t-safety-stock",
           "name": "Safety stock",
-          "concept": "Extra stock that protects against uncertain demand and lead times."
+          "key": "2-1",
+          "concept": "Extra stock held to protect against uncertain demand and lead times. Reorder when stock falls to expected demand during the lead time plus safety stock; higher service levels and more variable demand need more.",
+          "aliases": "reorder point service level stockout"
+        },
+        {
+          "id": "t-pooling-and-flexibility",
+          "name": "Pooling and flexibility",
+          "concept": "Combining separate demands, or sharing servers through one queue, cuts waiting and the buffer needed, because peaks and lulls partly offset. The gain shrinks when demands move together. Cross-trained, flexible resources give a similar benefit.",
+          "aliases": "risk pooling resource pooling cross-training"
         }
       ]
     },
     {
-      "name": "Improvement",
+      "name": "Quality",
       "topics": [
-        {
-          "id": "t-lean",
-          "name": "Lean",
-          "concept": "Remove waste, cut batch sizes and make problems visible."
-        },
         {
           "id": "t-quality",
           "name": "Quality",
-          "concept": "Fix the process so defects can't happen, rather than inspecting them out."
+          "key": "3-1",
+          "concept": "Prevent defects by fixing the process rather than inspecting them out afterwards. Quality means meeting what customers need, set out as a specification the process must meet.",
+          "aliases": "tqm total quality management cost of quality"
+        },
+        {
+          "id": "t-statistical-process-control",
+          "name": "Statistical process control",
+          "concept": "Tracking a process measure on a control chart with limits set from its normal variation. Points outside the limits, or unusual patterns, signal a cause worth investigating.",
+          "aliases": "spc control chart x-bar upper control limit"
         },
         {
           "id": "t-six-sigma-and-process-capability",
           "name": "Six Sigma and process capability",
-          "concept": "Cut variation so nearly every output falls inside the specification."
+          "key": "3-2",
+          "concept": "Cut variation so nearly every output falls inside the specification. Process capability (Cp, Cpk) compares the width of normal variation with the width the customer allows.",
+          "aliases": "six sigma dmaic cp cpk dpmo"
+        }
+      ]
+    },
+    {
+      "name": "Lean and flow",
+      "topics": [
+        {
+          "id": "t-lean",
+          "name": "Lean",
+          "key": "3-0",
+          "concept": "Remove waste, cut batch sizes and make problems visible. Value is what the customer will pay for; effort that adds none of it is waste, though some, such as legal checks, is unavoidable.",
+          "aliases": "muda toyota production system tps value stream 5s"
         },
+        {
+          "id": "t-just-in-time-and-kanban",
+          "name": "Just-in-time and kanban",
+          "concept": "Producing only what the next step needs, when it needs it. Kanban cards signal when to make or move more, which keeps inventory low and exposes problems.",
+          "aliases": "jit pull system kanban"
+        },
+        {
+          "id": "t-theory-of-constraints",
+          "name": "Theory of constraints",
+          "concept": "A method for improving a system: find the bottleneck, get the most from it, set other steps to its pace, then add capacity there. Once it stops being the bottleneck, repeat with the new one.",
+          "aliases": "toc goldratt the goal dbr drum-buffer-rope"
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "topics": [
         {
           "id": "t-project-management",
           "name": "Project management",
-          "concept": "The critical path is the longest chain of dependent tasks. A delay there delays the whole project."
+          "key": "3-3",
+          "concept": "Planning and controlling one-off work. The critical path is the longest-duration chain of dependent tasks; a delay there delays the whole project.",
+          "aliases": "critical path cpm gantt"
+        },
+        {
+          "id": "t-pert-and-project-crashing",
+          "name": "PERT and project crashing",
+          "concept": "PERT uses optimistic, likely and pessimistic estimates to model uncertain task times. Crashing shortens the project by paying to speed up critical tasks, starting with the cheapest cost per day saved, and rechecking the critical path as it changes.",
+          "aliases": "pert crashing time-cost tradeoff activity network three-point estimate"
         }
       ]
     }

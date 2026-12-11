@@ -6,33 +6,115 @@
   "type": "Core",
   "mostRequested": true,
   "overview": "How managers use cost and performance numbers inside the company.",
+  "searchHint": "Search topics, e.g. abc, break even, variance",
   "stages": [
     {
-      "name": "Costing",
+      "name": "Cost basics",
       "topics": [
+        {
+          "id": "t-what-managerial-accounting-is-for",
+          "name": "What managerial accounting is for",
+          "concept": "Financial accounting reports the past to outsiders under strict rules. Managerial accounting serves people inside the firm: forward-looking, as detailed as the decision needs, and free of external reporting rules. Its question is not what happened, but what should we do?",
+          "aliases": "management accounting introduction vs financial accounting",
+          "visual": "what-managerial-accounting-is-for"
+        },
+        {
+          "id": "t-cost-terms-and-cost-objects",
+          "name": "Cost terms and cost objects",
+          "concept": "Before you cost anything, decide what you are costing: a product, a customer, a branch. That is the cost object. Costs you can trace straight to it are direct; shared costs are indirect. Product costs wait in inventory until sold; period costs hit profit straight away.",
+          "aliases": "direct indirect product period cost classification cost object",
+          "visual": "cost-terms-and-cost-objects"
+        },
         {
           "id": "t-cost-behaviour",
           "name": "Cost behaviour",
-          "concept": "Fixed costs stay flat, variable costs move with volume. Contribution margin is what each unit leaves to cover fixed costs."
+          "key": "0-0",
+          "concept": "Some costs ignore how much you sell; others rise with every unit. Fixed costs stay flat (rent), variable costs move with volume (materials). What a unit earns after its variable cost is the contribution margin: the money that pays off fixed costs first.",
+          "aliases": "fixed variable mixed contribution margin",
+          "visual": "cost-behaviour"
+        },
+        {
+          "id": "t-estimating-cost-behaviour",
+          "name": "Estimating cost behaviour",
+          "concept": "Real bills mix fixed and variable parts, so you have to pull them apart. The high-low method draws a line through the highest and lowest activity points; regression fits the best line through all of them. The slope is the variable cost per unit, the intercept is the fixed cost.",
+          "aliases": "high low regression mixed cost estimation",
+          "visual": "estimating-cost-behaviour"
         },
         {
           "id": "t-cost-volume-profit-analysis",
           "name": "Cost-volume-profit analysis",
-          "concept": "Break-even units = fixed costs ÷ contribution margin per unit. CVP shows how profit moves with volume, price and cost."
+          "key": "0-1",
+          "concept": "How many must you sell before you stop losing money? Break-even units = fixed costs ÷ contribution margin per unit. Past that point every extra unit adds its full contribution to profit. CVP shows how profit moves when volume, price or costs change.",
+          "aliases": "cvp break even breakeven contribution margin of safety",
+          "visual": "cost-volume-profit-analysis",
+          "article": "cost-volume-profit-analysis"
+        },
+        {
+          "id": "t-operating-leverage",
+          "name": "Operating leverage",
+          "concept": "Fixed costs act like a lever: once they are covered, extra contribution drops straight to profit, and falls hurt just as much. Degree of operating leverage = contribution margin ÷ operating profit. A DOL of 2 means a 10% change in sales moves profit by about 20%.",
+          "aliases": "dol fixed cost risk",
+          "visual": "operating-leverage"
+        }
+      ]
+    },
+    {
+      "name": "Costing",
+      "topics": [
+        {
+          "id": "t-job-and-process-costing",
+          "name": "Job and process costing",
+          "concept": "Two ways to ask what something cost. Job costing follows each custom order separately, like a consulting project or a made-to-order sofa. Process costing averages the cost over identical units flowing through, like cement or soft drinks.",
+          "aliases": "job order process costing equivalent units",
+          "visual": "job-and-process-costing"
+        },
+        {
+          "id": "t-overhead-allocation",
+          "name": "Overhead allocation",
+          "concept": "Factory rent cannot be traced to one product, so it is shared out with a rate set in advance: overhead ÷ allocation base (labour hours, machine hours). The base you pick changes which products look expensive, though the total never changes.",
+          "aliases": "predetermined overhead rate applied overhead",
+          "visual": "overhead-allocation"
+        },
+        {
+          "id": "t-support-department-and-joint-costs",
+          "name": "Support-department and joint costs",
+          "concept": "Two puzzles in sharing cost. Support departments (IT, maintenance) serve other departments, so their cost is passed on by the direct, step-down or reciprocal method. Joint costs are incurred up to the split-off point, where one process becomes several products (crude oil into petrol and diesel); they are shared out, often by sales value at split-off. Whether to process a product further depends only on the extra revenue versus the extra cost after split-off, never on the joint cost.",
+          "aliases": "service department step down reciprocal joint product by product split off",
+          "visual": "support-department-and-joint-costs"
+        },
+        {
+          "id": "t-absorption-vs-variable-costing",
+          "name": "Absorption vs variable costing",
+          "concept": "Same factory, same sales, two profit figures. Absorption costing counts fixed factory overhead as part of each unit, so unsold units carry it into inventory. Variable costing expenses it all now. Build up stock and absorption profit rises without selling a single extra item.",
+          "aliases": "marginal costing full costing inventory",
+          "visual": "absorption-vs-variable-costing",
+          "article": "absorption-vs-variable-costing"
         },
         {
           "id": "t-activity-based-costing",
           "name": "Activity-based costing",
-          "concept": "Charges overhead to products by the activities they actually use, so complex low-volume products stop being undercosted.",
+          "key": "0-2",
+          "concept": "Spread overhead by what products actually use, not by volume alone. ABC finds the activities that drive cost (setups, orders, inspections), puts a cost per use on each, and charges products by how many they use. Complex, low-volume products stop looking cheaper than they are.",
+          "aliases": "abc overhead allocation cost driver activity pool",
           "visual": "allocation",
-          "guide": "allocation-abc"
+          "article": "activity-based-costing"
         },
         {
           "id": "t-time-driven-abc",
           "name": "Time-driven ABC",
-          "concept": "Prices capacity per minute and shows unused capacity as its own cost.",
+          "key": "0-3",
+          "concept": "Cost per minute of capacity × minutes each task takes. Time-driven ABC skips long surveys: estimate what one minute of work costs and how long each job needs. Unused capacity shows up as its own cost instead of hiding in product costs.",
+          "aliases": "tdabc tdabc capacity minutes unused",
           "visual": "capacity",
-          "guide": "tdabc"
+          "article": "time-driven-abc"
+        },
+        {
+          "id": "t-customer-profitability",
+          "name": "Customer profitability",
+          "concept": "Not every sale is a good sale. Charge each customer for what it really costs to serve: orders, deliveries, returns, support. Plot customers from most to least profitable against cumulative profit: a small share often earns more than 100% of the profit, and a tail of unprofitable ones gives it back (the whale curve).",
+          "aliases": "cost to serve whale curve kanthal",
+          "visual": "customer-profitability",
+          "article": "customer-profitability"
         }
       ]
     },
@@ -42,14 +124,71 @@
         {
           "id": "t-relevant-costs",
           "name": "Relevant costs",
-          "concept": "Only future costs that differ between options matter. Sunk costs never do; opportunity costs often decide the answer.",
-          "visual": "pm-relevant",
-          "guide": "relevant-costs"
+          "key": "1-0",
+          "concept": "When choosing between options, only numbers that are future and different matter. Sunk costs, money already spent, never matter. Opportunity cost, the best alternative you give up, often decides the answer.",
+          "aliases": "sunk opportunity cost make or buy special order incremental",
+          "visual": "relevant-costs",
+          "article": "relevant-costs"
+        },
+        {
+          "id": "t-make-or-buy-special-orders-and-dropping-a-product",
+          "name": "Make-or-buy, special orders and dropping a product",
+          "concept": "The classic one-off decisions: make or buy, accept a special order, drop a product. Compare only what changes: the avoidable costs and revenues, and the capacity you free up or use. Costs that stay the same either way, including allocated overhead that will not disappear, are ignored.",
+          "aliases": "outsourcing special order drop product line incremental",
+          "visual": "make-or-buy-special-orders-and-dropping-a-product",
+          "article": "make-or-buy-special-orders-and-dropping-a-product"
+        },
+        {
+          "id": "t-decisions-with-a-scarce-resource",
+          "name": "Decisions with a scarce resource",
+          "concept": "When one resource caps output, contribution per unit sold is the wrong yardstick. Rank products by contribution per unit of the scarce resource, such as per machine hour. This is the logic behind the theory of constraints.",
+          "aliases": "constraint bottleneck theory of constraints limiting factor",
+          "visual": "decisions-with-a-scarce-resource",
+          "article": "decisions-with-a-scarce-resource"
+        },
+        {
+          "id": "t-pricing-decisions",
+          "name": "Pricing decisions",
+          "concept": "Two ways to find a price: start from your cost and add a margin (cost-plus), or start from what customers will pay (value-based). Full cost is the usual floor, customer value the ceiling, and your price lives in between. For a one-off extra order, anything above its extra (variable) cost can add profit when capacity is spare.",
+          "aliases": "cost plus markup market based price floor",
+          "visual": "pricing-decisions"
         },
         {
           "id": "t-cost-management",
           "name": "Cost management",
-          "concept": "Target costing and lean start from what a product must cost, then design to hit it."
+          "key": "1-1",
+          "concept": "Do not just record cost; design it. Target costing starts from the market price, subtracts the profit you need, and the result is the cost the product is allowed to have. Lean thinking cuts waste from the process itself.",
+          "aliases": "target costing lean kaizen",
+          "visual": "cost-management"
+        }
+      ]
+    },
+    {
+      "name": "Control",
+      "topics": [
+        {
+          "id": "t-budgets-and-internal-controls",
+          "name": "Budgets and internal controls",
+          "key": "3-1",
+          "concept": "A budget is the plan in numbers; controls are the habits that keep the numbers and the assets reliable. Plan, act, compare, correct: a loop. Internal controls such as approvals and separating duties guard against error and fraud.",
+          "aliases": "budget master budget controls",
+          "visual": "budgets-and-internal-controls"
+        },
+        {
+          "id": "t-flexible-budgets",
+          "name": "Flexible budgets",
+          "concept": "A budget built for 1,000 units is the wrong yardstick if you sold 1,200. A flexible budget restates the plan at the actual volume: fixed cost + variable cost per unit × actual units. Then you compare like with like.",
+          "aliases": "flexed budget static budget volume variance",
+          "visual": "flexible-budgets"
+        },
+        {
+          "id": "t-variances",
+          "name": "Variances",
+          "key": "3-0",
+          "concept": "A variance is the gap between actual and standard. Compare actual cost with the standard cost of the output achieved, split each gap into a price part (paid more or less per unit) and a quantity part (used more or fewer units), then ask what caused it.",
+          "aliases": "variance standard costing price efficiency flexible budget",
+          "visual": "variances",
+          "article": "variances"
         }
       ]
     },
@@ -59,49 +198,53 @@
         {
           "id": "t-responsibility-centres",
           "name": "Responsibility centres",
-          "concept": "Cost, revenue, profit and investment centres. Judge managers only on what they control."
+          "key": "2-0",
+          "concept": "Judge managers on what they control. Cost centres control costs, revenue centres control sales, profit centres both, and investment centres also the capital used. The more a manager controls, the broader the measure.",
+          "aliases": "responsibility centers cost centre profit centre investment centre",
+          "visual": "responsibility-centres"
         },
         {
           "id": "t-transfer-pricing",
           "name": "Transfer pricing",
-          "concept": "Prices between divisions. The deal works when the seller's minimum is below the buyer's maximum.",
-          "visual": "range-tp",
-          "guide": "transfer-pricing"
+          "key": "2-1",
+          "concept": "The price one division charges another inside the same firm. A transfer is worth doing when the seller's minimum (its extra cost plus any contribution lost on outside sales) is below the buyer's maximum (the most it would pay outside). Any price in between leaves both divisions better off; the price just decides who gets how much of the gain.",
+          "aliases": "tp internal price divisions",
+          "visual": "transfer-pricing",
+          "article": "transfer-pricing"
         },
         {
           "id": "t-roi-vs-residual-income",
           "name": "ROI vs residual income",
-          "concept": "ROI can make managers reject good projects. Residual income fixes that.",
-          "visual": "cmp-roi",
-          "guide": "roi-ri"
+          "key": "2-2",
+          "concept": "ROI = profit ÷ capital invested; residual income = profit − a charge for the capital used. A division judged on ROI may turn down a project that beats the cost of capital, because it would pull its percentage down. Residual income says yes to any project that earns more than the capital charge.",
+          "aliases": "return on investment ri residual income",
+          "visual": "roi-vs-residual-income",
+          "article": "roi-vs-residual-income"
         },
         {
           "id": "t-eva",
           "name": "EVA",
-          "concept": "Residual income with after-tax profit, a WACC capital charge and accounting adjustments.",
-          "guide": "eva"
+          "key": "2-3",
+          "concept": "Economic value added is residual income done carefully: after-tax operating profit (NOPAT) minus a charge for all the capital used, at the WACC, usually after accounting adjustments. Positive EVA means value was created for investors.",
+          "aliases": "economic value added nopat wacc",
+          "visual": "eva",
+          "article": "eva"
         },
         {
           "id": "t-balanced-scorecard",
           "name": "Balanced scorecard",
-          "concept": "Measures performance on financial, customer, internal-process and learning goals, not just profit."
-        }
-      ]
-    },
-    {
-      "name": "Control",
-      "topics": [
-        {
-          "id": "t-variances",
-          "name": "Variances",
-          "concept": "Split a cost overrun into a price part and an efficiency part, then ask what caused each.",
-          "visual": "cmp-var",
-          "guide": "variances"
+          "key": "2-4",
+          "concept": "Profit tells you where you have been; a balanced scorecard shows where you are heading. It tracks four linked views: learning and growth, internal processes, customers and financial results. Each lower view drives the one above it.",
+          "aliases": "bsc kpi strategy map",
+          "visual": "balanced-scorecard",
+          "article": "balanced-scorecard"
         },
         {
-          "id": "t-budgets-and-internal-controls",
-          "name": "Budgets and internal controls",
-          "concept": "Budgets set targets; controls make sure numbers and assets are protected and reliable."
+          "id": "t-incentives-and-management-control",
+          "name": "Incentives and management control",
+          "concept": "People do what is measured and rewarded, including things you did not intend. Good control ties targets to rewards while limiting games: padded budgets, pushing sales into this quarter, or cutting long-term spending to hit this year's number.",
+          "aliases": "budget games slack myopia rewards control systems",
+          "visual": "incentives-and-management-control"
         }
       ]
     }

@@ -1,0 +1,187 @@
+---
+/** Body of the inventory methods article. */
+import Viz from '../Viz.astro';
+---
+
+<Viz name="inventory-methods" area="acc" />
+<p class="fine">
+  Prices rising: one unit each bought at 10, 12 and 14; two sold. Cost of goods sold is 22 under
+  FIFO, 24 under the average method and 26 under LIFO.
+</p>
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    When identical items are bought at different prices, an inventory method decides which costs go
+    to cost of goods sold and which stay in stock on the balance sheet. FIFO (first in, first out)
+    assumes the oldest units are sold first; the weighted average method uses the average cost; LIFO
+    (last in, first out) assumes the newest are sold first. LIFO is allowed under US GAAP but not
+    under IFRS.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>Stock is an asset until it is sold.</b> When it is sold, its cost moves to the income
+    statement as cost of goods sold.
+  </li>
+  <li>
+    <b>Identical units are often impossible to tell apart</b>, such as litres of fuel in a tank, so
+    a rule is needed for which cost was “sold”.
+  </li>
+  <li>
+    <b>When prices are stable, the method hardly matters.</b> When prices rise, it matters a lot.
+  </li>
+  <li>
+    <b>Every method splits the same total cost.</b> Cost of goods sold + closing stock = everything
+    bought; the methods just divide it differently.
+  </li>
+  <li>
+    <b>The choice moves profit and tax.</b> When prices rise, LIFO gives higher costs, lower profit
+    and lower tax; FIFO gives a balance-sheet stock value closer to today’s prices.
+  </li>
+  <li>
+    <b>Never above what it can be sold for.</b> Whatever the method, stock is shown at the lower of
+    cost and net realisable value (what it can be sold for, less costs to sell). Items that are not
+    interchangeable, such as custom jobs, are costed one by one (specific identification).
+  </li>
+</ol>
+<h3 id="formula">The formula</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Cost of goods sold = Opening stock + Purchases − Closing stock
+  <br />
+  Weighted average cost per unit = Total cost of units available ÷ Number of units
+</section>
+
+<h2 id="example">2. Example: a petrol tank</h2>
+<p>
+  A petrol station fills its tank with fuel bought at ₹90, then ₹95, then ₹100 a litre, all mixed
+  together. When it sells a litre, which cost did it sell? Nobody can say, so it picks a rule. If it
+  says the oldest fuel went first, its costs look low and its profit high; if it says the newest
+  went first, costs look high and profit low. The fuel and the cash are the same either way.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: three units, prices rising</h2>
+<p class="fine">A made-up company, chosen so every step can be checked with a calculator.</p>
+<p>
+  A shop buys one unit at 10, then one at 12, then one at 14: 36 in total. It sells two units for 20
+  each, so revenue is 40. The tax rate is 25%.
+</p>
+<section class="tablebox" tabindex="0" aria-label="Three inventory methods">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Method</th>
+        <th scope="col" class="num">
+          Cost of goods sold
+        </th>
+        <th scope="col" class="num">
+          Closing stock
+        </th>
+        <th scope="col" class="num">
+          Gross profit
+        </th>
+        <th scope="col" class="num">
+          Tax at 25% (on gross profit, ignoring other costs)
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>FIFO: sold the 10 and the 12</td>
+        <td class="num">22</td>
+        <td class="num">14</td>
+        <td class="num">18</td>
+        <td class="num">4.5</td>
+      </tr>
+      <tr>
+        <td>Average: 36 ÷ 3 = 12 each</td>
+        <td class="num">24</td>
+        <td class="num">12</td>
+        <td class="num">16</td>
+        <td class="num">4.0</td>
+      </tr>
+      <tr>
+        <td>LIFO: sold the 14 and the 12</td>
+        <td class="num">26</td>
+        <td class="num">10</td>
+        <td class="num">14</td>
+        <td class="num">3.5</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  In every row, cost of goods sold plus closing stock is 36. FIFO reports the highest profit (18)
+  and a closing stock (14) at today’s price. LIFO reports the lowest profit (14) and saves 1 of tax,
+  but its closing stock (10) is valued at an old price. The difference between LIFO stock and its
+  FIFO (or current) cost, here 14 − 10 = 4, is called the <b>LIFO reserve</b>.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> when comparing a LIFO company with a FIFO company, add the LIFO reserve back to
+  the LIFO company’s stock, and adjust its profit, before comparing ratios.
+</p>
+
+<h2 id="real-company">4. Real company: ExxonMobil</h2>
+<p>
+  ExxonMobil, one of the world’s largest oil companies, values most of its inventories (crude oil,
+  fuels and chemicals) under LIFO, as US rules allow.
+</p>
+<ol>
+  <li>
+    <b>A large hidden gap.</b> At the end of 2024 the company carried crude oil, product and
+    merchandise inventories of $19,444m. It disclosed that their replacement cost was about{' '}
+    <b>$10 billion higher</b> than that LIFO figure: its LIFO reserve.
+  </li>
+  <li>
+    <b>It moves with oil prices.</b> The gap was about $9.7 billion in 2019, fell to $5.4 billion in
+    2020 when oil prices collapsed, and rose to $14.9 billion in 2022 when they soared, before
+    easing to about $10 billion in 2024.
+  </li>
+  <li>
+    <b>Old layers can boost profit.</b> When ExxonMobil sells more than it buys, older, cheaper LIFO
+    costs flow into cost of sales. It reported net income gains from LIFO inventory accumulations
+    and drawdowns of $367m in 2022 and $176m in 2024.
+  </li>
+  <li>
+    <b>Why use it (our reading).</b> When prices rise, LIFO puts the latest, higher costs into cost
+    of sales, which lowers taxable profit. US tax rules let a company use LIFO for tax only if it
+    also uses LIFO in its published accounts. The company does not disclose the tax effect, so we do
+    not estimate it.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> to compare ExxonMobil’s stock levels with a company using IFRS, add back the
+  LIFO reserve: its inventories would be worth roughly half as much again (10 ÷ 19.4 ≈ 51%, our
+  calculation).
+</p>
+<p class="fine">
+  Source:{' '}
+  <a
+    class="textlink"
+    href="https://www.sec.gov/Archives/edgar/data/34088/000003408825000010/xom-20241231.htm"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    ExxonMobil, annual report (Form 10-K) for 2024, inventories note (earlier years from the
+    2019–2023 reports)
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>The inventory method splits the same total cost between cost of sales and closing stock.</li>
+  <li>In rising prices, FIFO gives the highest profit and LIFO the lowest.</li>
+  <li>LIFO lowers tax when prices rise, which is why some US companies use it.</li>
+  <li>IFRS does not allow LIFO; US GAAP does.</li>
+  <li>The LIFO reserve shows how far below current cost LIFO stock is recorded.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Thinking the method changes the physical flow of goods or the cash spent.</li>
+  <li>Comparing LIFO and FIFO companies without adjusting for the LIFO reserve.</li>
+  <li>Forgetting that the method also changes the balance-sheet stock value.</li>
+  <li>Assuming FIFO always gives higher profit: it does only when prices rise.</li>
+  <li>Switching methods to manage profit without disclosing the effect.</li>
+</ol>

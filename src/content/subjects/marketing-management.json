@@ -6,36 +6,103 @@
   "type": "Core",
   "mostRequested": false,
   "overview": "Creating value for the right customers, profitably.",
+  "searchHint": "Search topics, e.g. STP, CLV, brand equity, channels",
   "stages": [
     {
-      "name": "Customers",
+      "name": "Foundations",
       "topics": [
         {
-          "id": "t-segmentation-targeting-positioning",
-          "name": "Segmentation, targeting, positioning",
-          "concept": "Split the market, pick who to serve, and decide how you want them to see you.",
-          "visual": "funnel"
+          "id": "t-what-is-marketing-and-customer-value",
+          "name": "What marketing is and customer value",
+          "concept": "Marketing is how a firm finds, wins and keeps customers profitably by offering something they value more than the alternatives. Customer value is the benefits a customer gets minus what they give up (price, time, effort).",
+          "aliases": "marketing concept value proposition customer orientation"
         },
         {
-          "id": "t-customer-insight",
-          "name": "Customer insight",
-          "concept": "Understand the job customers want done and what stops them buying."
+          "id": "t-market-analysis-5cs",
+          "name": "Market analysis: the 5Cs",
+          "concept": "A structured look at the situation before choosing a strategy: the company, its customers, its competitors, its collaborators (partners and suppliers) and the wider context (economy, rules, technology, culture).",
+          "aliases": "5cs situation analysis swot pestel five forces competitor analysis"
+        },
+        {
+          "id": "t-competitive-strategy-and-advantage",
+          "name": "Competitive strategy and advantage",
+          "concept": "Where a firm's edge comes from and how rivals react: cost leadership, differentiation or focus, and advantages that are valuable, rare and hard to copy. Porter's five forces judge how attractive a market is.",
+          "aliases": "competitive advantage porter five forces generic strategies competitor response"
         }
       ]
     },
     {
-      "name": "Value",
+      "name": "Understanding customers",
+      "topics": [
+        {
+          "id": "t-buying-process-and-customer-journey",
+          "name": "Buying process and customer journey",
+          "concept": "Customers move through steps: noticing a need, searching, comparing, buying and using. Mapping this journey shows where they drop out. Choices are shaped by needs, perception, habit and mental shortcuts. Business buyers add a team of people and a formal process.",
+          "aliases": "consumer behaviour consumer behavior decision journey buying center b2b buying"
+        },
+        {
+          "id": "t-marketing-research",
+          "name": "Marketing research",
+          "concept": "Collecting evidence on customers and markets, from interviews and observation to surveys and experiments. Start with the decision to be made, then pick the cheapest method that can answer it.",
+          "aliases": "market research survey focus group interview a/b test conjoint"
+        },
+        {
+          "id": "t-customer-insight",
+          "name": "Customer insight",
+          "key": "0-1",
+          "concept": "A customer insight is a non-obvious, usable truth about why customers behave as they do, found by looking beyond what they say. The jobs-to-be-done lens asks what progress customers are trying to make and what habits, costs or worries stop them switching.",
+          "aliases": "consumer insight jobs to be done jtbd voice of customer"
+        }
+      ]
+    },
+    {
+      "name": "Segmentation, targeting and positioning",
+      "topics": [
+        {
+          "id": "t-segmentation-targeting-positioning",
+          "name": "Segmentation, targeting, positioning",
+          "key": "0-0",
+          "concept": "Split the market, pick who to serve, and decide how you want them to see you. Good segments are measurable, reachable, big enough and respond differently to marketing.",
+          "aliases": "stp segmentation market segment targeting",
+          "visual": "funnel"
+        },
+        {
+          "id": "t-differentiation-and-competitive-positioning",
+          "name": "Differentiation and competitive positioning",
+          "concept": "Differentiation means being different from competitors in ways the target values and rivals cannot easily copy. A position says who you compete against (the frame of reference), what you share with them (points of parity) and what makes you better for the target (points of difference). A positioning statement sums this up in a sentence.",
+          "aliases": "positioning statement points of difference points of parity frame of reference usp"
+        }
+      ]
+    },
+    {
+      "name": "Value and brand",
       "topics": [
         {
           "id": "t-customer-lifetime-value",
           "name": "Customer lifetime value",
-          "concept": "The present value of profit from a customer over the whole relationship.",
+          "key": "1-0",
+          "concept": "The present value of profit from a customer over the whole relationship. Compare it with the cost of acquiring that customer to decide how much to spend winning them. Roughly, with constant margin m, retention rate r and discount rate d, CLV is about m × r ÷ (1 + d − r).",
+          "aliases": "clv ltv lifetime value cac",
           "visual": "cmp-ltv"
+        },
+        {
+          "id": "t-retention-and-loyalty",
+          "name": "Retention and loyalty",
+          "concept": "Keeping an existing customer is often cheaper than winning a new one, but the aim is to keep profitable customers, not all of them. Retention rate is the share of customers still active at the end of a period; churn is 1 minus retention. Retention rises with satisfaction, switching costs and well-designed loyalty programmes, and higher retention lengthens customer lifetime and raises lifetime value.",
+          "aliases": "churn retention rate loyalty program repeat purchase"
         },
         {
           "id": "t-brand",
           "name": "Brand",
-          "concept": "A brand lets you charge more and keeps customers loyal."
+          "key": "1-1",
+          "concept": "A brand is a name, symbol or design plus everything customers link to it: awareness, perceived quality, personality and trust. A strong brand makes a product easier to choose, supports a higher price and keeps customers loyal.",
+          "aliases": "branding brand awareness brand image"
+        },
+        {
+          "id": "t-brand-equity-and-extensions",
+          "name": "Brand equity and extensions",
+          "concept": "Brand equity is the extra value a name adds to a product: the difference in customer response (willingness to buy, to pay more, to stay loyal) compared with an unbranded version. Extending a brand to new products can borrow that equity cheaply, but a poor fit can dilute the brand or cannibalise the firm's own sales.",
+          "aliases": "brand extension line extension cannibalization customer-based brand equity brand architecture aaker"
         }
       ]
     },
@@ -45,27 +112,71 @@
         {
           "id": "t-the-4ps",
           "name": "The 4Ps",
-          "concept": "Product, price, place and promotion, designed to fit together."
+          "key": "2-0",
+          "concept": "Product, price, place and promotion: the four levers a firm controls, designed to fit together. Each choice should serve the same target and positioning. Services add people, process and physical evidence (the 7Ps).",
+          "aliases": "marketing mix four ps 4p 4ps 7ps"
+        },
+        {
+          "id": "t-product-and-portfolio-management",
+          "name": "Product and portfolio management",
+          "concept": "Deciding what to offer: features, quality, brand, packaging and the range of items (the portfolio). Products move through a life cycle (introduction, growth, maturity, decline) that changes the right marketing: build awareness early, defend share at maturity. Portfolio tools such as the BCG matrix help decide which items to invest in, harvest or drop.",
+          "aliases": "product life cycle bcg matrix portfolio"
+        },
+        {
+          "id": "t-new-product-development-and-innovation",
+          "name": "New product development and innovation",
+          "concept": "New products move from idea to launch in stages: generate ideas, screen them, test the concept with customers, build and test a prototype, then launch. Most fail, so cheap early tests beat late surprises. New ideas spread as early adopters try them first and the mainstream follows later (diffusion of innovation).",
+          "aliases": "npd innovation diffusion early adopters crossing the chasm stage gate product launch"
         },
         {
           "id": "t-pricing",
           "name": "Pricing",
-          "concept": "Price on value to the customer, not just cost."
+          "key": "2-1",
+          "concept": "Price on value to the customer, not just cost. Cost sets the floor, competitors set a reference and the customer's willingness to pay sets the ceiling.",
+          "aliases": "price willingness to pay value based pricing"
+        },
+        {
+          "id": "t-channels-and-distribution",
+          "name": "Channels and distribution",
+          "concept": "The route a product takes to the customer: direct to consumers, through retailers or distributors, or online (often combined as omnichannel). Each partner takes a margin and has its own goals, so the choice trades reach and service against control and cost, and conflicts between channels must be managed.",
+          "aliases": "distribution channel retail wholesaler distributor omnichannel channel conflict d2c direct to consumer push pull"
+        },
+        {
+          "id": "t-integrated-marketing-communications",
+          "name": "Integrated marketing communications",
+          "concept": "Advertising, public relations, sales promotion, personal selling and digital media, all carrying one consistent message. Choose media by where the target audience pays attention and what each does best.",
+          "aliases": "imc advertising public relations pr sales promotion personal selling media mix"
         },
         {
           "id": "t-digital-marketing",
           "name": "Digital marketing",
-          "concept": "Search, social and email channels, judged on cost per acquisition and conversion."
+          "key": "2-2",
+          "concept": "Online media such as search, social, email and display, judged on cost per acquisition and conversion. Digital makes results measurable and targeting precise, so spend can be tested and adjusted quickly.",
+          "aliases": "seo sem search ads social media marketing email marketing display cpa conversion rate"
         }
       ]
     },
     {
-      "name": "Plan",
+      "name": "Measuring and planning",
       "topics": [
+        {
+          "id": "t-marketing-metrics-and-roi",
+          "name": "Marketing metrics and ROI",
+          "concept": "Numbers that show whether marketing pays: market share, contribution margin, customer acquisition cost, conversion and return on marketing investment. Compare spend with the extra profit it causes, not just sales: ROI = (extra contribution margin the spend causes − spend) ÷ spend.",
+          "aliases": "roi romi roas market share contribution margin kpi incrementality"
+        },
+        {
+          "id": "t-growth-strategy",
+          "name": "Growth strategy",
+          "concept": "Ways to grow: sell more existing products to existing customers, sell existing products to new customers, build new products, or do both at once (the Ansoff matrix). Risk rises as you move away from what you already know.",
+          "aliases": "ansoff market penetration market development diversification"
+        },
         {
           "id": "t-marketing-plan",
           "name": "Marketing plan",
-          "concept": "Objective, target, positioning, mix and how you'll measure success."
+          "key": "3-0",
+          "concept": "Objective, target, positioning, mix and how you'll measure success. It turns the analysis into a budgeted set of actions with owners, dates and checkpoints.",
+          "aliases": "marketing strategy annual plan go-to-market gtm budget"
         }
       ]
     }

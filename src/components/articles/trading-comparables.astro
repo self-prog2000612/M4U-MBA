@@ -1,0 +1,236 @@
+---
+/** Body of the trading comparables article. */
+---
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    Trading comparables (“comps”) value a company from what similar listed companies trade at. You
+    work out a multiple for each peer, such as enterprise value ÷ EBITDA (earnings before interest,
+    tax, depreciation and amortisation: a rough measure of operating cash profit), pick a sensible
+    range, and apply it to the company you are valuing.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>Similar things sell for similar prices.</b> Investors already price listed peers every day,
+    so their prices tell you what the market pays for that kind of business.
+  </li>
+  <li>
+    <b>Compare like with like by scaling.</b> Companies differ in size, so divide value by a measure
+    of size or earnings: a multiple.
+  </li>
+  <li>
+    <b>Match the top and bottom of the multiple.</b> Enterprise value belongs to all investors, so
+    divide it by something earned for all investors, such as EBITDA or sales. Equity value (the
+    share price) goes with earnings after interest, as in the P/E ratio.
+  </li>
+  <li>
+    <b>Peers must really be similar.</b> Multiples differ because growth, returns and risk differ. A
+    peer growing twice as fast deserves a higher multiple.
+  </li>
+  <li>
+    <b>Use the middle, not the extremes.</b> The median is less affected by one odd peer than the
+    average.
+  </li>
+</ol>
+<h3 id="formula">The formula</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Peer multiple = Peer enterprise value ÷ Peer EBITDA
+  <br />
+  Peer enterprise value = Market value of shares + Debt − Cash (plus leases, minority interests and
+  other claims: see the enterprise value article)
+  <br />
+  Company’s enterprise value = Chosen multiple × Company’s EBITDA
+</section>
+
+<h2 id="example">2. Example: pricing a flat</h2>
+<p>
+  You want to know what your 1,000 sq ft flat is worth. Three similar flats in your building are
+  listed at ₹9,000, ₹10,000 and ₹11,000 per sq ft. A fair estimate is around ₹10,000 per sq ft, or
+  ₹10,000,000. You would not use the price of a penthouse with a terrace: it is not comparable. That
+  is a trading comps valuation, with “per sq ft” as the multiple.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: valuing a company from its peers</h2>
+<p class="fine">A made-up company, chosen so every step can be checked with a calculator.</p>
+<p>
+  The company has EBITDA of $200m, net debt of $300m and 100m shares. Five listed peers do similar
+  work.
+</p>
+
+<h3>Step 1 · Work out each peer’s multiple</h3>
+<p>
+  Peer C: its shares are worth $1,400m, it has $500m of debt and $100m of cash, so its enterprise
+  value is 1,400 + 500 − 100 = $1,800m. Its EBITDA is $200m, so it trades at 1,800 ÷ 200 =
+  <b>9.0×</b>. Doing the same for each peer:
+</p>
+<section class="tablebox" tabindex="0" aria-label="Peer multiples">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Peer</th>
+        <th scope="col" class="num">
+          EV ÷ EBITDA
+        </th>
+        <th scope="col">Note</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>A</td>
+        <td class="num">7.5×</td>
+        <td>Slower growth</td>
+      </tr>
+      <tr>
+        <td>B</td>
+        <td class="num">8.0×</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>C</td>
+        <td class="num">9.0×</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>D</td>
+        <td class="num">10.0×</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>E</td>
+        <td class="num">14.0×</td>
+        <td>Growing twice as fast as the rest</td>
+      </tr>
+      <tr class="total">
+        <td>Median (average)</td>
+        <td class="num">9.0× (9.7×)</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  The average, 9.7×, is pulled up by peer E. The median, 9.0×, is a better centre. We use B to D,
+  <b>8.0× to 10.0×</b>, as the range.
+</p>
+
+<h3>Step 2 · Apply the range</h3>
+<section class="tablebox" tabindex="0" aria-label="Implied value">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Multiple</th>
+        <th scope="col" class="num">
+          Enterprise value
+        </th>
+        <th scope="col" class="num">
+          Less net debt
+        </th>
+        <th scope="col" class="num">
+          Equity value
+        </th>
+        <th scope="col" class="num">
+          Per share
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>8.0×</td>
+        <td class="num">1,600</td>
+        <td class="num">(300)</td>
+        <td class="num">1,300</td>
+        <td class="num">$13</td>
+      </tr>
+      <tr>
+        <td>9.0×</td>
+        <td class="num">1,800</td>
+        <td class="num">(300)</td>
+        <td class="num">1,500</td>
+        <td class="num">$15</td>
+      </tr>
+      <tr>
+        <td>10.0×</td>
+        <td class="num">2,000</td>
+        <td class="num">(300)</td>
+        <td class="num">1,700</td>
+        <td class="num">$17</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<h3>Step 3 · Why the multiple must match</h3>
+<p>
+  Two companies have the same business: EBITDA $100m, depreciation $20m, enterprise value $1,000m,
+  tax 25%. X has no debt. Y has $500m of debt at 6%, so $30m of interest. X’s net income is 80 ×
+  0.75 = $60m and its shares are worth $1,000m: a P/E of <b>16.7</b>. Y’s net income is (80 − 30) ×
+  0.75 = $37.5m and its shares are worth $500m: a P/E of <b>13.3</b>. Same business, same EV ÷
+  EBITDA of 10.0×, different P/E. Comparing P/Es would wrongly make Y look cheap.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> can you explain why each peer is comparable, and why your company deserves a
+  multiple near the middle, top or bottom of the range?
+</p>
+
+<h2 id="real-company">4. Real company: Activision Blizzard</h2>
+<p>
+  When Microsoft offered <b>$95.00 a share</b> for Activision Blizzard in 2022, Activision’s
+  adviser, Allen &amp; Company, checked the price against listed video-game peers.
+</p>
+<ol>
+  <li>
+    <b>The peers.</b> Take-Two Interactive, Electronic Arts and Ubisoft: three listed game
+    publishers.
+  </li>
+  <li>
+    <b>Their multiples.</b> They traded at <b>8.4 to 19.1 times</b> their expected 2022 EBITDA, a
+    wide spread for one industry.
+  </li>
+  <li>
+    <b>The judgement.</b> Allen chose a range of 13.5–18.0 times 2022 EBITDA, near the top of what
+    the peers showed, and 12.5–15.0 times 2023 EBITDA.
+  </li>
+  <li>
+    <b>The answer.</b> These gave <b>$69.08 to $89.05</b> a share on 2022 figures and $77.93 to
+    $91.67 on 2023 figures. The $95 offer was above both ranges. Our reading: that is what you would
+    expect, because comparables price a single share in the market, while a buyer of the whole
+    company pays a premium for control.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> the peers give a wide range; choosing where your company sits within it is a
+  judgement that must be explained.
+</p>
+<p class="fine">
+  Source:{' '}
+  <a
+    class="textlink"
+    href="https://www.sec.gov/Archives/edgar/data/718877/000110465922036155/tm225196-4_defm14a.htm"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Activision Blizzard, definitive merger proxy statement (Schedule 14A), 21 March 2022, opinion of
+    Allen &amp; Company
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>Comps value a company from what the market pays for similar listed companies.</li>
+  <li>Match enterprise value with EBITDA or sales, and equity value with earnings.</li>
+  <li>Use the median and a range, not one number.</li>
+  <li>Multiples differ because growth, returns and risk differ.</li>
+  <li>Comps show today’s market mood, which can be too high or too low.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Choosing “peers” that are in a different business or growing at a different speed.</li>
+  <li>Dividing enterprise value by net income, or share price by EBITDA.</li>
+  <li>Using an average dragged up or down by one outlier.</li>
+  <li>Mixing last year’s earnings for some peers with next year’s for others.</li>
+  <li>Forgetting to subtract net debt to get from enterprise value to equity value.</li>
+</ol>

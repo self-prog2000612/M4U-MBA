@@ -1,0 +1,1 @@
+function e(){try{return globalThis.localStorage}catch{return}}function t(t,n=e()){try{let e=n?.getItem(t);return e?JSON.parse(e):void 0}catch{return}}function n(t,n,r=e()){try{r?.setItem(t,JSON.stringify(n))}catch{}}export{n,t};

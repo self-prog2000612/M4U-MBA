@@ -1,0 +1,211 @@
+---
+/** Body of the Modigliani-Miller article. */
+---
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    The Modigliani-Miller (MM) propositions say that in a perfect market (no taxes, no costs of
+    financial distress, no trading costs, everyone with the same information, and investors able to
+    borrow on the same terms as companies) the way a company is financed does not change its value.
+    Borrowing makes the shares riskier, so shareholders demand more, and the overall cost of capital
+    stays the same. Once you add corporate tax, debt does add value, through the tax saved on
+    interest.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>Value comes from the business, not the paperwork.</b> A firm’s factories and customers
+    produce the same cash however it is split between lenders and shareholders.
+  </li>
+  <li>
+    <b>Slicing a pizza differently does not make more pizza.</b> Debt and equity are just two claims
+    on the same cash, so their total value should not depend on the split.
+  </li>
+  <li>
+    <b>Investors can borrow for themselves.</b> If a company with debt were worth more, investors
+    could copy its debt on their own account at the same rate, so nobody would pay extra for it.
+  </li>
+  <li>
+    <b>Cheap debt is not a free lunch (Proposition II).</b> More debt makes the remaining equity
+    riskier, so the cost of equity rises in a straight line with the debt-to-equity ratio. That rise
+    exactly offsets the cheaper debt.
+  </li>
+  <li>
+    <b>Taxes break the tie.</b> Interest is deducted before tax, so debt reduces the tax bill. That
+    saving, the <em>interest tax shield</em>, adds value: with tax, value rises with debt. Taken
+    alone, this would mean borrowing as much as possible. Real firms do not, because too much debt
+    brings costs of financial distress (see the capital structure article).
+  </li>
+</ol>
+<h3 id="formula">The formulas</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Proposition I (no tax): V<sub>L</sub> = V<sub>U</sub>
+  <br />
+  Proposition II: r<sub>E</sub> = r<sub>A</sub> + (D ÷ E) × (r<sub>A</sub> − r<sub>D</sub>)
+  <br />
+  With corporate tax (permanent debt): V<sub>L</sub> = V<sub>U</sub> + t × D
+</section>
+<p>
+  V<sub>L</sub> and V<sub>U</sub> are the values with and without debt, r<sub>A</sub> is the return
+  on the business’s assets, r<sub>D</sub> the cost of debt, r<sub>E</sub> the cost of equity and t
+  the tax rate.
+</p>
+
+<h2 id="example">2. Example: the house and the mortgage</h2>
+<p>
+  A house is worth ₹8,000,000. Whether you own it outright or with a ₹6,000,000 mortgage, the house
+  is still worth ₹8,000,000. The mortgage only changes who owns which slice. But your ₹2,000,000
+  slice is now much riskier: a 10% fall in house prices wipes out 40% of your equity. That is MM in
+  one picture: the total stays the same, and the risk moves to the owner.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: one firm, two financings</h2>
+<p class="fine">A made-up firm, chosen so every step can be checked with a calculator.</p>
+<p>
+  A firm’s assets are worth $1,000 and earn $100 a year, a 10% return (r<sub>A</sub>). There are no
+  taxes.
+</p>
+
+<h3>Step 1 · All equity</h3>
+<p>
+  Shareholders own the whole $1,000 and receive the $100: a return of <b>10%</b>. The WACC is 10%.
+</p>
+
+<h3>Step 2 · Borrow $400 at 6%</h3>
+<section class="tablebox" tabindex="0" aria-label="Levered firm">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Claim</th>
+        <th scope="col" class="num">
+          Value
+        </th>
+        <th scope="col" class="num">
+          Cash a year
+        </th>
+        <th scope="col" class="num">
+          Return
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Debt</td>
+        <td class="num">$400</td>
+        <td class="num">$24</td>
+        <td class="num">6%</td>
+      </tr>
+      <tr>
+        <td>Equity</td>
+        <td class="num">$600</td>
+        <td class="num">$76</td>
+        <td class="num">12.67%</td>
+      </tr>
+      <tr class="total">
+        <td>Whole firm</td>
+        <td class="num">$1,000</td>
+        <td class="num">$100</td>
+        <td class="num">10%</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  Proposition II gives the same cost of equity: 10% + (400 ÷ 600) × (10% − 6%) = <b>12.67%</b>. The
+  WACC is 60% × 12.67% + 40% × 6% = 7.6% + 2.4% = <b>10%</b>, unchanged. Cheaper debt was offset by
+  dearer equity. Borrowing raises the return on each dollar of equity (12.67% against 10%), and
+  usually earnings per share too, but the extra risk raises the return shareholders demand by just
+  as much, so the shares are not worth more.
+</p>
+
+<h3>Step 3 · Add a 25% corporate tax</h3>
+<p>
+  Now suppose that, after tax, the all-equity firm is worth $1,000. If it borrows $400 and keeps
+  that debt permanently, the interest saves tax every year. The present value of those savings is t
+  × D = 25% × $400 = $100, so the firm with debt is worth <b>$1,100</b>. The extra $100 comes from
+  the tax authority, not from the business. With tax, the WACC therefore falls as debt rises, unlike
+  in Step 2.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> if someone says debt is cheaper so borrowing lowers the cost of capital, ask what
+  happens to the cost of equity. Without taxes, nothing is gained. The real gains, and costs, come
+  from the imperfections MM assumed away.
+</p>
+
+<h2 id="real-company">4. Real company: two Nobel prizes</h2>
+<p>
+  MM is not a company case but a result that reshaped how every company thinks about financing. Both
+  its authors won the Nobel memorial prize in economics, partly for it.
+</p>
+<ol>
+  <li>
+    <b>The paper.</b> Franco Modigliani and Merton Miller set out the idea in 1958 in “The Cost of
+    Capital, Corporation Finance and the Theory of Investment”.
+  </li>
+  <li>
+    <b>Modigliani, 1985.</b> The prize committee summarised the first theorem: “neither the volume
+    nor the structure of the debts affects the value of the firm provided that the financial markets
+    work perfectly, that there are no taxes and that there are no bankruptcy costs.”
+  </li>
+  <li>
+    <b>Miller, 1990.</b> The committee stressed the reasoning in point 3 of “Build it from first
+    principles”: investors are not prepared to “pay extra” for borrowing done by a firm when they
+    can borrow on equal terms themselves.
+  </li>
+  <li>
+    <b>Why it matters in practice.</b> The committee also noted that if financing does affect a
+    firm’s value, this reflects taxes or other identifiable market imperfections. Our reading: MM
+    tells managers where to look: tax shields, distress costs, information and incentives.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> MM is a benchmark, not a description of the real world. By showing exactly when
+  financing does not matter, it shows what makes it matter, which is the subject of capital
+  structure.
+</p>
+<p class="fine">
+  Sources:{' '}
+  <a
+    class="textlink"
+    href="https://www.nobelprize.org/prizes/economic-sciences/1985/press-release/"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Nobel Prize press release, economic sciences, 1985
+  </a>{' '}
+  and{' '}
+  <a
+    class="textlink"
+    href="https://www.nobelprize.org/prizes/economic-sciences/1990/press-release/"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Nobel Prize press release, economic sciences, 1990
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>In a perfect market, financing does not change a firm’s value.</li>
+  <li>More debt raises the cost of equity, so the WACC stays the same.</li>
+  <li>
+    With corporate tax, debt adds value through the interest tax shield, worth t × D for permanent
+    debt.
+  </li>
+  <li>Real-world effects of financing come from taxes, distress costs and information gaps.</li>
+  <li>Use MM as the benchmark when judging any financing claim.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Assuming cheap debt lowers the WACC while holding the cost of equity fixed.</li>
+  <li>
+    Reading MM as “capital structure never matters” rather than “matters only through
+    imperfections”.
+  </li>
+  <li>Applying the tax-shield formula t × D to debt that will not be kept permanently.</li>
+  <li>Forgetting that more debt also raises the risk of financial distress.</li>
+  <li>Judging a financing decision by its effect on earnings per share instead of on value.</li>
+</ol>

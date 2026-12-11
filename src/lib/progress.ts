@@ -1,9 +1,14 @@
 import { own } from './lookup';
+import type { Topic } from './schemas';
 import { readJson, writeJson, type KeyValueStore } from './storage';
 
 /** Same storage key and shape as the prototype: { [subjectSlug]: ["0-1", ...] }. */
 export const PROGRESS_KEY = 'm4u-progress';
 export type Progress = Record<string, string[]>;
+
+/** Key used for progress and ?topic= links: the pre-v2 position, or "n-<topic>" for newer topics. */
+export const progressKey = (topic: Pick<Topic, 'id' | 'key'>) =>
+  topic.key ?? `n-${topic.id.slice(2)}`;
 
 export function parseProgress(value: unknown): Progress {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return {};

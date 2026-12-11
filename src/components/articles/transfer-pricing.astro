@@ -1,0 +1,214 @@
+---
+/** Body of the transfer pricing article. */
+import TransferPricingCalc from '../TransferPricingCalc.astro';
+import Viz from '../Viz.astro';
+---
+
+<Viz name="transfer-pricing" area="acc" />
+<p class="fine">
+  With spare capacity, the selling division needs at least $40; the buying division will pay at most
+  $65. Any transfer price between the two leaves both divisions no worse off than not trading.
+</p>
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    A transfer price is the price one division charges another division of the same company for
+    goods or services. It moves profit between the divisions without changing the company’s total
+    directly, but it changes what each division chooses to do, and across borders it decides where
+    profit is taxed.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>Large companies are split into divisions that run like small businesses.</b> Each has its own
+    profit, and its managers are judged and paid on it.
+  </li>
+  <li>
+    <b>Divisions trade with each other.</b> A components division sells motors to the appliance
+    division. The price it charges is revenue for one and cost for the other.
+  </li>
+  <li>
+    <b>For the company as a whole, the price is just a transfer.</b> Money moves from one pocket to
+    another. What matters to the company is whether the trade itself creates value.
+  </li>
+  <li>
+    <b>But each manager decides using their own profit.</b> A bad transfer price can make a manager
+    refuse a trade that helps the company, or accept one that hurts it.
+  </li>
+  <li>
+    <b>So find the range that works for both.</b> The seller needs at least what the trade costs it,
+    including any outside profit it gives up. The buyer will pay at most what it would pay outside.
+    If the minimum is at or below the maximum, the trade helps the company, and any price in between
+    leaves both sides no worse off.
+  </li>
+</ol>
+<h3 id="formula">The formulas</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Seller’s minimum = Variable cost per unit + Contribution lost on outside sales per unit − Costs
+  saved by selling inside (per unit)
+  <br />
+  Buyer’s maximum = Buyer’s best outside price
+  <br />
+  Trade if Seller’s minimum ≤ Buyer’s maximum
+</section>
+<h3>The main methods</h3>
+<ul>
+  <li>
+    <b>Market-based:</b> use the outside market price. Best when a competitive market exists; keeps
+    divisions honest.
+  </li>
+  <li>
+    <b>Cost-based</b> (variable or full cost, sometimes plus a markup): simple, but gives the seller
+    little reason to control costs (unless standard cost is used), and full cost can block good
+    trades.
+  </li>
+  <li>
+    <b>Negotiated:</b> the divisions agree a price. Uses local knowledge, but takes time and depends
+    on bargaining power.
+  </li>
+</ul>
+
+<h2 id="example">2. Example: the family bakery</h2>
+<p>
+  Meera bakes cakes; her brother Ravi runs the family café. Ravi needs 10 cakes a week. A cake costs
+  Meera ₹300 in ingredients and she sells to shops for ₹600. Ravi can buy a similar cake elsewhere
+  for ₹500.
+</p>
+<ul>
+  <li>
+    <b>If Meera has spare oven time,</b> selling to Ravi costs her only ₹300 a cake. Any price
+    between ₹300 and ₹500 suits both, and the family gains ₹200 a cake compared with Ravi buying
+    elsewhere.
+  </li>
+  <li>
+    <b>If her oven is full</b> with ₹600 shop orders, each cake for Ravi costs her ₹300 plus the
+    ₹300 profit she loses: ₹600. Ravi will not pay more than ₹500, so he should buy elsewhere, and
+    the family is better off too.
+  </li>
+</ul>
+<p>
+  The price between brother and sister doesn’t change the family’s money. Whether they trade does.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: Riverside Group</h2>
+<p class="fine">
+  Riverside is a made-up company for teaching; the numbers are chosen so every step can be checked
+  by hand.
+</p>
+<p>
+  Riverside’s Motors division makes a motor with a variable cost of <b>$40</b>, and sells to outside
+  customers at <b>$70</b>. Its fixed costs work out at $15 a motor. The Appliances division needs
+  <b>10,000</b> motors a year and can buy an equivalent motor outside for <b>$65</b>.
+</p>
+
+<h3>Case 1 · Motors has spare capacity</h3>
+<section class="formula" tabindex="0" aria-label="Spare capacity">
+  Seller’s minimum = $40 + $0 = $40
+  <br />
+  Buyer’s maximum = $65
+  <br />
+  Gain to Riverside from trading inside = ($65 − $40) × 10,000 = $250,000
+</section>
+<p>
+  At a transfer price of $50, Motors earns $10 × 10,000 = $100,000 more and Appliances saves $15 ×
+  10,000 = $150,000. Together, the $250,000. A price of $60 would split it differently but not
+  change the total.
+</p>
+
+<h3>Case 2 · Motors is running full</h3>
+<section class="formula" tabindex="0" aria-label="No spare capacity">
+  Seller’s minimum = $40 + ($70 − $40) = $70
+  <br />
+  Buyer’s maximum = $65 → no price works
+</section>
+<p>
+  Here no trade is right for the company too. Each motor moved inside would lose a $70 outside sale
+  to save a $65 purchase: $5 worse per motor.
+</p>
+
+<h3>Case 3 · A rule that blocks a good trade</h3>
+<p>
+  Suppose head office sets every transfer price at full cost plus 20%, and Motors has spare
+  capacity: ($40 + $15) × 1.2 = <b>$66</b>. Appliances can buy outside at $65, so it does. Each
+  division acted sensibly, yet Riverside as a whole loses the $250,000 from Case 1. The $15 of fixed
+  cost doesn’t change with the trade, so it should not set the floor.
+</p>
+<p class="fine">
+  The calculator opens on Case 2 (running full). Switch the seller to spare capacity to see Case 1.
+</p>
+<TransferPricingCalc heading="h3" />
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> does the price let each manager reach, on their own numbers, the decision that is
+  best for the whole company?
+</p>
+
+<h2 id="real-company">4. Real company: GlaxoSmithKline</h2>
+<p>
+  When divisions sit in different countries, the transfer price also decides which country taxes the
+  profit, so tax authorities require an <em>arm’s-length</em> price: what independent companies
+  would have agreed.
+</p>
+<ol>
+  <li>
+    <b>The dispute.</b> The US tax authority, the IRS, challenged prices in transactions between
+    GSK’s US group and some of its foreign affiliates for various “heritage” GSK medicines. The
+    settlement covered the tax years 1989 to 2005.
+  </li>
+  <li>
+    <b>The question.</b> How much of the profit came from the product rights and trademarks owned by
+    the UK parent, and how much from the US business’s marketing and other contributions? The more
+    credit the US side got, the more profit, and tax, belonged in the US.
+  </li>
+  <li>
+    <b>The settlement.</b> In September 2006 GSK agreed to pay the IRS about $3.4 billion, including
+    interest, and to drop its own claim for a $1.8 billion refund. The IRS called it the largest tax
+    dispute in its history, and GSK conceded over 60% of the total amount in issue.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> inside one country, transfer prices are about making divisions act in the
+  company’s interest. Across borders they also move taxable profit, and getting them wrong can cost
+  billions.
+</p>
+<p class="fine">
+  Source:{' '}
+  <a
+    class="textlink"
+    href="https://www.irs.gov/node/9322"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    IRS, “IRS accepts settlement offer in largest transfer pricing dispute”, IR-2006-142, 11
+    September 2006
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>
+    A transfer price moves profit between divisions; the trade itself is what changes company
+    profit.
+  </li>
+  <li>
+    Seller’s minimum = variable cost + contribution lost outside; buyer’s maximum = outside price.
+  </li>
+  <li>With spare capacity there is no lost contribution, so the minimum is the variable cost.</li>
+  <li>Full-cost transfer prices can block trades that help the company.</li>
+  <li>Across borders, tax rules require arm’s-length prices.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Ignoring capacity. With spare capacity there is no opportunity cost.</li>
+  <li>Using full cost as the minimum, which counts fixed costs that don’t change.</li>
+  <li>Thinking the transfer price changes company profit by itself. It only splits it.</li>
+  <li>
+    Forgetting costs saved on internal sales, such as selling costs or delivery, which lower the
+    seller’s minimum.
+  </li>
+  <li>
+    Forgetting cross-border tax: across countries, tax rules usually require an arm’s-length price.
+  </li>
+</ol>

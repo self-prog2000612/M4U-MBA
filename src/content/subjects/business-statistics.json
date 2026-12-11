@@ -6,31 +6,74 @@
   "type": "Core",
   "mostRequested": true,
   "overview": "Making decisions with data when outcomes are uncertain.",
+  "searchHint": "Search topics, e.g. p-value, normal",
   "stages": [
+    {
+      "name": "Describing data",
+      "topics": [
+        {
+          "id": "t-data-and-how-it-is-collected",
+          "name": "Data and how it’s collected",
+          "concept": "Know your data type (categories or numbers) and where it came from. A biased sample gives wrong answers no matter how good the maths.",
+          "aliases": "sampling bias population sample types of data survey"
+        },
+        {
+          "id": "t-descriptive-statistics",
+          "name": "Descriptive statistics",
+          "key": "0-0",
+          "concept": "Mean, median, standard deviation and percentiles summarise data before any modelling.",
+          "aliases": "mean median mode standard deviation sd std dev stdev percentiles quartiles summary",
+          "article": "descriptive-statistics"
+        },
+        {
+          "id": "t-visualising-data",
+          "name": "Visualising data",
+          "concept": "Histograms show shape and outliers, box plots (median and quartiles) compare groups, scatter plots show relationships. Always look before you calculate.",
+          "aliases": "histogram box plot scatter chart"
+        }
+      ]
+    },
     {
       "name": "Probability",
       "topics": [
         {
-          "id": "t-descriptive-statistics",
-          "name": "Descriptive statistics",
-          "concept": "Mean, median, standard deviation and percentiles summarise data before any modelling."
+          "id": "t-probability-rules",
+          "name": "Probability rules",
+          "key": "0-2",
+          "concept": "And, or and conditional probability. Bayes' rule flips P(A given B) into P(B given A).",
+          "aliases": "bayes conditional probability",
+          "visual": "tree-prob",
+          "article": "probability-rules"
         },
         {
           "id": "t-expected-value-and-variance",
           "name": "Expected value and variance",
-          "concept": "The probability-weighted average outcome, and how widely outcomes spread around it."
+          "key": "0-1",
+          "concept": "The probability-weighted average outcome, and how widely outcomes spread around it.",
+          "aliases": "ev random variable",
+          "article": "expected-value-and-variance"
         },
         {
-          "id": "t-probability-rules",
-          "name": "Probability rules",
-          "concept": "And, or and conditional probability. Bayes' rule flips P(A given B) into P(B given A).",
-          "visual": "tree-prob"
+          "id": "t-combining-random-variables",
+          "name": "Combining random variables",
+          "concept": "The expected value of a sum is the sum of expected values. Its variance also depends on covariance (how the two move together), which is why mixing assets that don’t move in lockstep lowers risk.",
+          "aliases": "covariance portfolio sum of random variables"
         },
         {
           "id": "t-distributions",
           "name": "Distributions",
-          "concept": "Normal, binomial and Poisson describe how outcomes spread around the average.",
-          "visual": "bell-dist"
+          "key": "0-3",
+          "concept": "A distribution lists the possible outcomes and how likely each is. Binomial counts successes in n tries; Poisson counts events in a period.",
+          "aliases": "binomial poisson uniform",
+          "visual": "bell-dist",
+          "article": "probability-distributions"
+        },
+        {
+          "id": "t-the-normal-distribution-and-z-scores",
+          "name": "The normal distribution and z-scores",
+          "concept": "A z-score says how many standard deviations a value sits from the mean. About 68% of a normal distribution lies within 1 standard deviation of the mean, and 95% within 2.",
+          "aliases": "z score bell curve standardise",
+          "article": "normal-distribution-and-z-scores"
         }
       ]
     },
@@ -40,13 +83,25 @@
         {
           "id": "t-sampling-distributions",
           "name": "Sampling distributions",
+          "key": "1-0",
           "concept": "Sample means cluster around the true mean, and the spread shrinks as the sample gets bigger.",
-          "visual": "bell-samp"
+          "aliases": "clt central limit theorem standard error",
+          "visual": "bell-samp",
+          "article": "sampling-distributions"
         },
         {
           "id": "t-confidence-intervals",
           "name": "Confidence intervals",
-          "concept": "An estimate plus or minus a margin of error, such as the mean ± 1.96 standard errors for 95%."
+          "key": "1-1",
+          "concept": "An estimate plus or minus a margin of error, such as the mean ± 1.96 standard errors for 95%.",
+          "aliases": "ci margin of error t distribution",
+          "article": "confidence-intervals"
+        },
+        {
+          "id": "t-choosing-a-sample-size",
+          "name": "Choosing a sample size",
+          "concept": "Decide how precise the answer must be, then work out how many observations you need. Halving the margin of error takes four times the sample.",
+          "aliases": "sample size margin of error"
         }
       ]
     },
@@ -56,14 +111,45 @@
         {
           "id": "t-hypothesis-tests",
           "name": "Hypothesis tests",
+          "key": "2-0",
           "concept": "Ask how surprising your data would be if nothing were going on. Very surprising means reject the null.",
+          "aliases": "null alternative t test z test significance",
           "visual": "bell-test",
-          "guide": "hypothesis"
+          "article": "hypothesis-tests"
         },
         {
           "id": "t-p-values-and-errors",
           "name": "p-values and errors",
-          "concept": "A Type I error is a false alarm. A Type II error is missing a real effect."
+          "key": "2-1",
+          "concept": "The p-value is the chance of seeing data at least this extreme if the null hypothesis were true. A Type I error is a false alarm; a Type II error is missing a real effect.",
+          "aliases": "p value pvalue type i type ii alpha significance level",
+          "article": "p-values-and-errors"
+        },
+        {
+          "id": "t-comparing-two-groups",
+          "name": "Comparing two groups",
+          "concept": "Test whether two means or proportions differ, such as average sales in two regions. Use a paired test when the same units are measured twice, like before and after a change.",
+          "aliases": "two sample t test paired difference in means proportions",
+          "article": "comparing-two-groups"
+        },
+        {
+          "id": "t-chi-square-tests",
+          "name": "Chi-square tests",
+          "concept": "Check whether two categorical variables are related, such as region and product choice, by comparing observed counts with what you’d expect if they weren’t.",
+          "aliases": "chi square chi squared contingency table independence"
+        },
+        {
+          "id": "t-anova",
+          "name": "ANOVA",
+          "concept": "Test whether three or more group means differ, by comparing variation between groups with variation within them.",
+          "aliases": "analysis of variance f test"
+        },
+        {
+          "id": "t-ab-testing",
+          "name": "A/B testing",
+          "concept": "A controlled experiment for business decisions. Randomise, fix the sample size in advance, and ask whether the effect is big enough to matter, not just significant.",
+          "aliases": "ab test a/b test experiment randomised",
+          "article": "ab-testing"
         }
       ]
     },
@@ -73,13 +159,25 @@
         {
           "id": "t-correlation",
           "name": "Correlation",
-          "concept": "Measures straight-line association from −1 to 1. Correlation isn't causation."
+          "key": "3-0",
+          "concept": "Measures straight-line association from −1 to 1. Correlation isn't causation.",
+          "aliases": "pearson r",
+          "article": "correlation"
         },
         {
           "id": "t-simple-regression",
           "name": "Simple regression",
+          "key": "3-1",
           "concept": "Fits the line that best predicts y from x and tells you how strong the link is.",
-          "visual": "scatter-reg"
+          "aliases": "linear regression least squares slope",
+          "visual": "scatter-reg",
+          "article": "simple-regression"
+        },
+        {
+          "id": "t-regression-inference-and-prediction",
+          "name": "Regression inference and prediction",
+          "concept": "Test whether the slope is really different from zero, read R², and give a prediction interval rather than a single number.",
+          "aliases": "r squared prediction interval slope test"
         }
       ]
     }

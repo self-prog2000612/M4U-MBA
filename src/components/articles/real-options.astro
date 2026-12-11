@@ -1,0 +1,207 @@
+---
+/** Body of the real options article. */
+---
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    A real option is a choice that a project gives its managers: to wait before investing, to expand
+    if things go well, or to abandon if they go badly. Like a financial option, it is a right, not
+    an obligation. Because managers use it only when it helps, it adds value, and a plain NPV that
+    assumes a fixed plan leaves that value out.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>A standard NPV assumes one fixed plan.</b> Invest now, run the project to the end, whatever
+    happens.
+  </li>
+  <li>
+    <b>Real managers react.</b> If demand is weak, they delay, shrink or sell; if it is strong, they
+    expand. They learn as they go.
+  </li>
+  <li>
+    <b>Reacting cuts off the bad outcomes.</b> An option lets you take the upside and walk away from
+    the downside. The payoff is lopsided in your favour.
+  </li>
+  <li>
+    <b>So flexibility has value.</b> Project value = static NPV + value of the options.
+  </li>
+  <li>
+    <b>Options are worth most when uncertainty is high.</b> The wider the range of outcomes, the
+    more there is to gain from waiting to see, or from being able to change course.
+  </li>
+</ol>
+<h3 id="formula">The idea in brief</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Expanded NPV = static NPV + value of the real options
+  <br />
+  Option to wait: invest later only in the states where it pays, then discount
+</section>
+<p>
+  The common types are the option to wait (timing), to expand or follow on, to abandon, and to
+  switch inputs or outputs. Real options are often valued with simple decision trees like the one
+  below.
+</p>
+
+<h2 id="example">2. Example: the plot of land</h2>
+<p>
+  You own a plot on the edge of a growing town. Building flats today would just about break even.
+  But you do not have to build today. If the town grows, you build next year and make a good profit;
+  if it does not, you leave the plot empty and lose little. The right to wait is worth something,
+  which is why empty land near towns often sells for more than a plain NPV of building today would
+  suggest.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: invest now or wait?</h2>
+<p class="fine">A made-up project, chosen so every step can be checked with a calculator.</p>
+<p>
+  A plant costs $1,000. In a year it will be worth either $1,400 (if demand is strong) or $700 (if
+  weak), with equal chances. The discount rate is 10%. Waiting loses no cash flow: the plant is
+  worth the same whether built now or next year.
+</p>
+
+<h3>Step 1 · Invest now (static NPV)</h3>
+<section class="formula" tabindex="0" aria-label="Static NPV">
+  Expected value next year = 50% × $1,400 + 50% × $700 = $1,050
+  <br />
+  NPV = $1,050 ÷ 1.10 − $1,000 = −$45.5
+</section>
+<p>A plain NPV says: reject.</p>
+
+<h3>Step 2 · Wait a year, then decide</h3>
+<section class="tablebox" tabindex="0" aria-label="Option to wait">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Demand next year</th>
+        <th scope="col">Decision</th>
+        <th scope="col" class="num">
+          Payoff next year
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Strong (50%)</td>
+        <td>Build: worth $1,400, costs $1,000</td>
+        <td class="num">$400</td>
+      </tr>
+      <tr>
+        <td>Weak (50%)</td>
+        <td>Do not build</td>
+        <td class="num">$0</td>
+      </tr>
+      <tr class="total">
+        <td>Value today</td>
+        <td>50% × $400 ÷ 1.10</td>
+        <td class="num">$181.8</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  Waiting gives an expanded NPV of <b>$181.8</b>, against a static NPV of −$45.5. By the formula
+  above, the option to wait is worth $181.8 − (−$45.5) = <b>$227.3</b>. Put simply, the choice is no
+  longer “invest now or never” (best value $0) but “wait and see”, which is worth $181.8. The
+  project is not bad; it is just too early.
+</p>
+
+<h3>Step 3 · An option to abandon</h3>
+<p>
+  Suppose instead you must decide now, but if demand is weak you can sell the plant’s equipment for
+  $800 instead of keeping a plant worth $700. Expected value next year = 50% × $1,400 + 50% × $800 =
+  $1,100, so NPV = $1,100 ÷ 1.10 − $1,000 = <b>$0</b>. By the same formula, the right to walk away
+  is worth $0 − (−$45.5) = $45.5: it lifts the project from reject to break-even.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> before rejecting a project with a negative NPV, ask what choices it leaves open
+  later. But count only real choices: an option you would never use, or could not use in time, is
+  worth nothing.
+</p>
+<p class="fine">
+  Discounting both cases at 10% keeps the arithmetic simple. Strictly, options change a project’s
+  risk, and precise valuations use option-pricing methods instead.
+</p>
+
+<h2 id="real-company">4. Real company: US shale oil’s unfinished wells</h2>
+<p>
+  US shale producers hold thousands of real options in the ground: wells that are drilled but not
+  yet finished.
+</p>
+<ol>
+  <li>
+    <b>What a DUC is.</b> The US Energy Information Administration (EIA) defines drilled but
+    uncompleted wells (DUCs) as wells “that have been drilled by producers, but have not yet been
+    made ready for production.” Finishing a well (completion) is a separate, later step.
+  </li>
+  <li>
+    <b>The option to wait.</b> Once drilled, the drilling cost is sunk. The producer can complete
+    the well when oil prices make it pay, or wait: like Step 2, except that the producer has already
+    paid (for drilling) to own the choice.
+  </li>
+  <li>
+    <b>Low prices, more waiting.</b> After oil prices fell from mid-2014, drilling and completion
+    slowed and the number of DUCs in oil regions rose; there were 4,117 in the main oil regions in
+    August 2016. In 2019 the EIA noted that low prices “may postpone well completion activities”,
+    alongside shortages of completion crews and pipeline limits, and DUCs reached a high of 8,504 in
+    February 2019.
+  </li>
+  <li>
+    <b>Exercising the options.</b> From July 2020 to September 2022 more wells were completed than
+    drilled, and DUCs fell to 4,333, the fewest since at least December 2013. Our reading: producers
+    were using up the stock of options they had built.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> splitting a project into stages creates options. Drill now, decide later
+  whether to complete: the producer pays to keep the choice open and uses it when prices are right.
+</p>
+<p class="fine">
+  Sources:{' '}
+  <a
+    class="textlink"
+    href="https://www.eia.gov/todayinenergy/detail.php?id=27932"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    EIA, Today in Energy, 14 September 2016
+  </a>
+  ,{' '}
+  <a
+    class="textlink"
+    href="https://www.eia.gov/todayinenergy/detail.php?id=39332"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    EIA, 3 May 2019
+  </a>{' '}
+  and{' '}
+  <a
+    class="textlink"
+    href="https://www.eia.gov/todayinenergy/detail.php?id=54399"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    EIA, 26 October 2022
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>A real option is a right, not an obligation, to change a project later.</li>
+  <li>Options let managers keep the upside and limit the downside, so they add value.</li>
+  <li>Plain NPV assumes a fixed plan and can undervalue flexible projects.</li>
+  <li>Options are worth most when uncertainty is high and decisions can wait.</li>
+  <li>Decision trees are a simple way to value them: decide in each state, then discount.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Rejecting a project on static NPV without asking what choices it leaves open.</li>
+  <li>Using “strategic options” to justify any project, without valuing them.</li>
+  <li>Counting options that managers would never really use.</li>
+  <li>Forgetting that waiting has a cost: lost cash flow and the chance a rival moves first.</li>
+  <li>Assuming more uncertainty always lowers a project’s value; with options it can raise it.</li>
+</ol>

@@ -11,7 +11,7 @@ const motionState = () => ({
 });
 
 test.describe('reduced motion', () => {
-  for (const path of ['/', '/subjects/corporate-finance/', '/guides/wacc/']) {
+  for (const path of ['/', '/subjects/corporate-finance/', '/articles/wacc/']) {
     test(`nothing moves on ${path}`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.clock.install();

@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Financial Accounting · updated roadmap (preview)</title>
+    <style>
+      @font-face {
+        font-family: 'Bricolage Grotesque';
+        src: url('fonts/bricolage-grotesque-latin-wght-normal.woff2') format('woff2');
+        font-weight: 200 800;
+      }
+      @font-face {
+        font-family: 'Instrument Sans';
+        src: url('fonts/instrument-sans-latin-wght-normal.woff2') format('woff2');
+        font-weight: 400 700;
+      }
+      @font-face {
+        font-family: 'JetBrains Mono';
+        src: url('fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
+        font-weight: 100 800;
+      }
+      :root {
+        --display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+        --body: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
+        --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+      }
+      [data-theme='light'] {
+        --bg: #f6f3ec;
+        --surface: #fffdf8;
+        --sunk: #efeadf;
+        --line: #e2dbcc;
+        --fg: #1f1d1a;
+        --muted: #6b665c;
+        --brand: #0a6b58;
+        --brand-soft: #d7efe7;
+        --amber: #8a5200;
+        --amber-soft: #f8e6c6;
+        --violet: #5b3fb8;
+        --violet-soft: #e6e0f8;
+        --red: #b3261e;
+        --red-soft: #f7dfdc;
+        --ink: #1b1a17;
+        --on-ink: #f6f3ec;
+        color-scheme: light;
+      }
+      [data-theme='dark'] {
+        --bg: #151412;
+        --surface: #1e1c19;
+        --sunk: #262420;
+        --line: #3a3630;
+        --fg: #ede7db;
+        --muted: #aaa395;
+        --brand: #52cca6;
+        --brand-soft: #163d34;
+        --amber: #f2b65c;
+        --amber-soft: #42301a;
+        --violet: #bcaaf7;
+        --violet-soft: #2e2750;
+        --red: #f2897f;
+        --red-soft: #3f1f1c;
+        --ink: #0f0e0c;
+        --on-ink: #ede7db;
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font: 16.5px/1.6 var(--body);
+      }
+      .page {
+        width: min(1640px, 100% - 56px);
+        margin: 0 auto;
+        padding-bottom: 64px;
+      }
+      @media (max-width: 640px) {
+        .page {
+          width: calc(100% - 32px);
+        }
+      }
+      .bar {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        flex-wrap: wrap;
+        padding: 10px 28px;
+        background: var(--ink);
+        color: var(--on-ink);
+        font: 13px var(--mono);
+      }
+      .bar b {
+        color: #e8b04a;
+        letter-spacing: 0.08em;
+      }
+      .bar button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 1px solid #4a463d;
+        border-radius: 999px;
+        padding: 6px 12px;
+        cursor: pointer;
+        min-height: 36px;
+      }
+      .kicker {
+        font: 12px var(--mono);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin: 0 0 8px;
+      }
+      h1 {
+        font: 700 clamp(36px, 4.2vw, 54px)/1.05 var(--display);
+        letter-spacing: -0.03em;
+        margin: 8px 0 10px;
+      }
+      h2 {
+        font: 700 28px/1.15 var(--display);
+        letter-spacing: -0.02em;
+        margin: 52px 0 14px;
+      }
+      h3 {
+        margin: 0;
+      }
+      p {
+        margin: 0;
+      }
+      .lede {
+        font-size: 19px;
+        color: var(--muted);
+        max-width: 70ch;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        gap: 36px;
+        align-items: end;
+        padding: 36px 0 8px;
+      }
+      @media (max-width: 960px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .stat {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 14px 16px;
+      }
+      .stat b {
+        display: block;
+        font: 700 30px/1 var(--display);
+      }
+      .stat span {
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        margin-top: 18px;
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+
+      /* Badges */
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font: 600 11px/1 var(--mono);
+        letter-spacing: 0.04em;
+        padding: 5px 8px;
+        border-radius: 999px;
+        border: 1.5px solid;
+        white-space: nowrap;
+      }
+      .t-same {
+        color: var(--muted);
+        border-color: var(--line);
+      }
+      .t-moved {
+        color: var(--amber);
+        border-color: var(--amber);
+        background: var(--amber-soft);
+      }
+      .t-renamed {
+        color: var(--violet);
+        border-color: var(--violet);
+        background: var(--violet-soft);
+      }
+      .t-new {
+        color: var(--red);
+        border-color: var(--red);
+        background: var(--red-soft);
+      }
+      .a-new {
+        color: var(--brand);
+        border-color: var(--brand);
+        background: var(--brand-soft);
+      }
+      .a-old {
+        color: var(--fg);
+        border-color: var(--line);
+        background: var(--sunk);
+      }
+      .a-none {
+        color: var(--muted);
+        border-color: var(--line);
+        border-style: dashed;
+      }
+
+      /* Roadmap: three stage columns */
+      .stages {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        align-items: start;
+      }
+      @media (max-width: 1150px) {
+        .stages {
+          grid-template-columns: 1fr;
+        }
+      }
+      .stage {
+        background: var(--sunk);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 16px;
+      }
+      .stage-head {
+        padding: 4px 4px 12px;
+      }
+      .stage-head .no {
+        font: 600 12px var(--mono);
+        color: var(--brand);
+        letter-spacing: 0.1em;
+      }
+      .stage-head h3 {
+        font: 700 21px/1.2 var(--display);
+        margin: 4px 0 6px;
+      }
+      .stage-head p {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .topics {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 8px;
+        counter-reset: t;
+      }
+      .topic {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+      .topic details > summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 11px 13px;
+        display: grid;
+        gap: 7px;
+        min-height: 44px;
+      }
+      .topic summary::-webkit-details-marker {
+        display: none;
+      }
+      .topic .row {
+        display: flex;
+        gap: 10px;
+        align-items: baseline;
+      }
+      .topic .n {
+        font: 600 12px var(--mono);
+        color: var(--muted);
+        min-width: 22px;
+      }
+      .topic .name {
+        font-weight: 650;
+        font-size: 15.5px;
+        line-height: 1.35;
+      }
+      .topic .was {
+        font-size: 12.5px;
+        color: var(--muted);
+        margin-left: 32px;
+      }
+      .topic .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-left: 32px;
+      }
+      .topic .concept {
+        padding: 0 13px 13px 45px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .topic .concept b {
+        color: var(--fg);
+        font-weight: 600;
+      }
+      .topic.done {
+        border-color: var(--brand);
+        box-shadow: inset 3px 0 0 var(--brand);
+      }
+      .topic details[open] {
+        background: color-mix(in srgb, var(--brand) 4%, var(--surface));
+        border-radius: 12px;
+      }
+
+      /* Tables */
+      .scroll {
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14.5px;
+      }
+      th {
+        font: 600 11px var(--mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        text-align: left;
+        padding: 10px 12px;
+        background: var(--sunk);
+        border-bottom: 1px solid var(--line);
+        white-space: nowrap;
+      }
+      td {
+        padding: 9px 12px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+      td.arrow {
+        color: var(--muted);
+        font-family: var(--mono);
+      }
+      .two {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+        gap: 22px;
+        align-items: start;
+      }
+      @media (max-width: 1100px) {
+        .two {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 18px 20px;
+      }
+      .card + .card {
+        margin-top: 14px;
+      }
+      .card h3 {
+        font: 700 18px var(--display);
+        margin-bottom: 8px;
+      }
+      .card ul,
+      .card ol {
+        margin: 0;
+        padding-left: 20px;
+        display: grid;
+        gap: 6px;
+        font-size: 15px;
+      }
+      .note {
+        border-left: 5px solid var(--amber);
+      }
+      .q {
+        border-left: 5px solid var(--violet);
+      }
+      .order {
+        columns: 2;
+        column-gap: 28px;
+        padding-left: 26px !important;
+        display: block !important;
+      }
+      .order li {
+        break-inside: avoid;
+        margin-bottom: 6px;
+      }
+      @media (max-width: 700px) {
+        .order {
+          columns: 1;
+        }
+      }
+      .fine {
+        font-size: 13px;
+        color: var(--muted);
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bar" role="region" aria-label="Preview controls">
+      <b>PREVIEW</b><span>Financial Accounting roadmap · not merged yet</span>
+      <button type="button" id="theme">Switch to dark</button>
+      <button type="button" id="expand">Open all explanations</button>
+    </div>
+
+    <div class="page">
+      <header class="hero">
+        <div>
+          <p class="kicker">Home / Subjects / Financial Accounting</p>
+          <h1>Financial Accounting: updated roadmap</h1>
+          <p class="lede">
+            Three stages instead of five. Every current topic is kept, six are renamed or widened,
+            two are new, and the order now runs from the core statements, through the judgment calls
+            behind each number, to judging performance and cash.
+          </p>
+          <div class="legend">
+            <span><span class="tag t-same">Same</span> unchanged</span>
+            <span><span class="tag t-moved">Moved</span> new stage or place</span>
+            <span><span class="tag t-renamed">Renamed</span> new name or wider scope</span>
+            <span><span class="tag t-new">New</span> new topic</span>
+            <span><span class="tag a-new">✓ New-design article</span></span>
+            <span><span class="tag a-old">Article (old design)</span></span>
+            <span><span class="tag a-none">No article yet</span></span>
+          </div>
+        </div>
+        <div class="stats" id="stats"></div>
+      </header>
+
+      <h2>The roadmap</h2>
+      <p class="fine" style="margin: -6px 0 14px">
+        Click a topic to read its one-paragraph explanation as it will appear on the roadmap page.
+      </p>
+      <div class="stages" id="stages"></div>
+
+      <div class="two">
+        <div>
+          <h2>What changed: old → new</h2>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Before (5 stages)</th>
+                  <th></th>
+                  <th>After (3 stages)</th>
+                  <th>Change</th>
+                </tr>
+              </thead>
+              <tbody id="map"></tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h2>Article plan</h2>
+          <div class="card">
+            <h3>Build order, one at a time</h3>
+            <ol class="order" id="order"></ol>
+            <p class="fine">
+              Each article follows the approved design: six sections, three interactives, interview
+              questions, a quiz, US dollars and international companies, light and dark mode.
+            </p>
+          </div>
+          <div class="card note">
+            <h3>How the merge will work</h3>
+            <ul>
+              <li>
+                Renamed topics keep students’ saved progress (their progress key carries over), and
+                the 12 existing articles stay linked to their topics.
+              </li>
+              <li>
+                Articles for renamed topics (for example <b>Accruals</b>, <b>Depreciation</b>) stay
+                live in the old design until their turn, then are rebuilt to the wider scope.
+              </li>
+              <li>
+                The two new topics and the renamed ones get new one-paragraph explanations (shown
+                above) and, for now, no drawing.
+              </li>
+              <li>Site totals change from 517 to 519 topics; tests and counts updated to match.</li>
+              <li>
+                No school names appear anywhere on the site, so the roadmap is not labelled with
+                one.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // [name, change, was, article status, explanation]. change: same | moved | renamed | new.
+      // article: new (rebuilt), old (old-design article), none.
+      const STAGES = [
+        {
+          name: 'Introduction to Financial Accounting',
+          focus:
+            'Core financial statements, the accounting equation, how the statements connect, and foundational principles across IFRS and US GAAP.',
+          topics: [
+            [
+              'Accounting information',
+              'renamed',
+              'What financial statements are for (Stage 1)',
+              'none',
+              'Why companies report at all. Investors, lenders, managers and regulators cannot see inside the firm, so companies publish financial statements under shared rules: <b>IFRS</b> in most of the world, <b>US GAAP</b> in the US. Useful information is relevant and faithfully shows what happened, so one company can be compared with another, and with its own past.',
+            ],
+            [
+              'Accounting equation',
+              'same',
+              '',
+              'new',
+              'Every resource a company has was paid for by someone: lenders (liabilities) or owners (equity). So <b>assets = liabilities + equity</b>, always. Each transaction changes at least two accounts, so both sides stay equal.',
+            ],
+            [
+              'The balance sheet',
+              'same',
+              '',
+              'none',
+              'A photograph of the company on one date: what it owns (assets), what it owes (liabilities) and what is left for its owners (equity), each listed in order of liquidity or due date.',
+            ],
+            [
+              'Debits, credits and T-accounts',
+              'same',
+              '',
+              'old',
+              'Double-entry bookkeeping: every transaction is recorded twice, as equal debits and credits. Debits increase assets and expenses; credits increase liabilities, equity and revenue.',
+            ],
+            [
+              'The income statement',
+              'same',
+              '',
+              'none',
+              'The story of a period: revenue at the top, then each layer of cost taken off. Gross profit, operating profit and net income show how much is left at each stage.',
+            ],
+            [
+              'Stockholders’ equity statement',
+              'renamed',
+              'Shareholders’ equity (Stage 4)',
+              'none',
+              'Shows why equity changed during the year: <b>profit</b> added, <b>dividends</b> paid, shares <b>issued</b> or <b>bought back</b>, and other comprehensive income. Opening equity plus these movements gives the closing equity on the balance sheet.',
+            ],
+            [
+              'Key accounting principles and accruals',
+              'renamed',
+              'Accruals (Stage 2)',
+              'old',
+              'The rules that make numbers comparable: <b>accrual accounting</b>, <b>matching</b>, going concern, prudence and consistency. Revenue is recorded when earned and costs when incurred, even if the cash moves earlier or later. IFRS and US GAAP share these foundations and differ in the detail.',
+            ],
+            [
+              'How the financial statements link',
+              'renamed',
+              'How the three statements link (Stage 2)',
+              'none',
+              'The statements are one system. Net income flows through the equity statement into retained earnings, is the first line of the cash flow statement (indirect method), and the cash flow statement’s closing cash is the cash on the balance sheet.',
+            ],
+          ],
+        },
+        {
+          name: 'Accounting Management & Operating Activities',
+          focus:
+            'Accounting standards and management judgment across operating assets, acquisitions, and financing and liability structures.',
+          topics: [
+            [
+              'Revenue recognition',
+              'moved',
+              'Stage 2',
+              'old',
+              'Record revenue when you have delivered what you promised, meaning control has passed to the customer, not when you sign or get paid.',
+            ],
+            [
+              'Receivables and bad debts',
+              'moved',
+              'Stage 3',
+              'old',
+              'Selling on credit creates receivables, but some customers will not pay. Companies estimate the loss up front with an allowance, so the balance sheet shows what they expect to collect.',
+            ],
+            [
+              'Inventory methods',
+              'moved',
+              'Stage 3',
+              'old',
+              'When prices change, which cost do you say you sold? FIFO, LIFO (US GAAP only) or weighted average. When prices rise, FIFO gives the lowest cost of goods sold and the highest profit.',
+            ],
+            [
+              'Long-lived assets and depreciation',
+              'renamed',
+              'Depreciation (Stage 3)',
+              'old',
+              'Buildings, machines and equipment are recorded at cost, including what it takes to get them working, then <b>depreciated</b> over their useful lives: straight-line = (cost − residual value) ÷ useful life. Selling one for more or less than its book value gives a gain or loss.',
+            ],
+            [
+              'Asset impairment',
+              'moved',
+              'Stage 3',
+              'none',
+              'A safety check on asset values. When an asset’s book value exceeds its recoverable amount, it is written down and the loss hits profit.',
+            ],
+            [
+              'Goodwill and intangibles',
+              'moved',
+              'Stage 3',
+              'old',
+              'The price paid above the fair value of a target’s identifiable net assets is goodwill. Intangibles with a set life are amortised; goodwill is tested for impairment at least yearly.',
+            ],
+            [
+              'Business acquisitions and investments in other companies',
+              'renamed',
+              'Investments in other companies (Stage 3)',
+              'none',
+              'How you account for a stake depends on your say: under 20% at <b>fair value</b>, 20–50% with the <b>equity method</b>, over 50% <b>consolidated</b>. Buying control triggers acquisition accounting: the target’s assets and liabilities go on at fair value and any premium becomes goodwill.',
+            ],
+            [
+              'Provisions and contingencies',
+              'moved',
+              'Stage 4',
+              'none',
+              'A likely loss that can be measured, such as a warranty or lawsuit, is recorded as a liability; a possible one is only described in the notes.',
+            ],
+            [
+              'Leases',
+              'moved',
+              'Stage 4',
+              'old',
+              'Renting an asset for years is really borrowing to buy the right to use it. Most leases put a right-of-use asset and a lease liability on the balance sheet.',
+            ],
+            [
+              'Bonds and long-term debt',
+              'moved',
+              'Stage 4',
+              'none',
+              'Debt is recorded at the present value of what will be repaid. Interest expense = market rate × opening book value, which moves the book value toward face value at maturity.',
+            ],
+            [
+              'Deferred tax',
+              'moved',
+              'Stage 4',
+              'old',
+              'Tax rules and accounting rules sometimes recognise the same item in different years. The timing gap is recorded as a deferred tax liability or asset.',
+            ],
+            [
+              'Stock-based compensation',
+              'moved',
+              'Stage 4',
+              'none',
+              'Paying staff in shares or options is still a cost, measured at fair value on the grant date and spread over the vesting period.',
+            ],
+          ],
+        },
+        {
+          name: 'Evaluating Operating Performance and Cash Flows',
+          focus:
+            'Translating financial statements into cash flow analysis, ROIC, and overall performance evaluation.',
+          topics: [
+            [
+              'Cash flow statement',
+              'moved',
+              'Stage 2',
+              'old',
+              'Profit is not cash. This statement tracks real cash in three places: operating, investing and financing. The indirect method starts from net income and adjusts for non-cash items and working capital.',
+            ],
+            [
+              'Analyzing the cash flow statement',
+              'new',
+              '',
+              'none',
+              'Reading the three sections together. Healthy firms usually generate cash from operations, spend it on investment, and use financing to borrow, repay or return cash to owners. <b>Free cash flow = operating cash flow − capital expenditure</b>: the cash left for lenders and owners.',
+            ],
+            [
+              'Return on Invested Capital (ROIC) and its components',
+              'new',
+              '',
+              'none',
+              '<b>ROIC = NOPAT ÷ invested capital</b>, where NOPAT is operating profit after tax and invested capital is the operating assets funded by debt and equity. It splits into <b>operating margin</b> (NOPAT ÷ revenue) × <b>capital turnover</b> (revenue ÷ invested capital).',
+            ],
+            [
+              'Ratio analysis and DuPont',
+              'moved',
+              'Stage 5',
+              'old',
+              'Return on equity = net margin × asset turnover × leverage. Splitting it shows whether a high return comes from pricing power, efficiency or borrowing.',
+            ],
+            [
+              'Liquidity and solvency ratios',
+              'moved',
+              'Stage 5',
+              'none',
+              'Liquidity: can you pay the bills due soon? Solvency: can you carry your debt over the long run? Current ratio, interest cover, debt-to-equity.',
+            ],
+            [
+              'Earnings quality',
+              'moved',
+              'Stage 5',
+              'old',
+              'Profit that turns into cash is high-quality profit. Warning signs: profit far above operating cash flow, receivables or inventory growing faster than sales, frequent one-off charges.',
+            ],
+          ],
+        },
+      ];
+      // The old roadmap, in order, with where each topic now sits.
+      const OLD = [
+        [
+          '1 · The system',
+          [
+            'What financial statements are for',
+            'Accounting equation',
+            'The balance sheet',
+            'Debits, credits and T-accounts',
+            'The income statement',
+          ],
+        ],
+        [
+          '2 · Recognition',
+          [
+            'Accruals',
+            'Revenue recognition',
+            'Cash flow statement',
+            'How the three statements link',
+          ],
+        ],
+        [
+          '3 · Assets',
+          [
+            'Receivables and bad debts',
+            'Inventory methods',
+            'Depreciation',
+            'Asset impairment',
+            'Goodwill and intangibles',
+            'Investments in other companies',
+          ],
+        ],
+        [
+          '4 · Liabilities and equity',
+          [
+            'Bonds and long-term debt',
+            'Leases',
+            'Provisions and contingencies',
+            'Deferred tax',
+            'Shareholders’ equity',
+            'Stock-based compensation',
+          ],
+        ],
+        [
+          '5 · Analysis',
+          ['Ratio analysis and DuPont', 'Liquidity and solvency ratios', 'Earnings quality'],
+        ],
+      ];
+      const RENAMED = {
+        'What financial statements are for': 'Accounting information',
+        Accruals: 'Key accounting principles and accruals',
+        'How the three statements link': 'How the financial statements link',
+        Depreciation: 'Long-lived assets and depreciation',
+        'Investments in other companies':
+          'Business acquisitions and investments in other companies',
+        'Shareholders’ equity': 'Stockholders’ equity statement',
+      };
+
+      const CHANGE = {
+        same: ['t-same', 'Same'],
+        moved: ['t-moved', 'Moved'],
+        renamed: ['t-renamed', 'Renamed'],
+        new: ['t-new', 'New'],
+      };
+      const ART = {
+        new: ['a-new', '✓ New-design article'],
+        old: ['a-old', 'Article (old design)'],
+        none: ['a-none', 'No article yet'],
+      };
+      const tag = ([cls, text]) => `<span class="tag ${cls}">${text}</span>`;
+
+      // Roadmap columns.
+      const where = {};
+      document.getElementById('stages').innerHTML = STAGES.map(
+        (s, si) => `
+        <section class="stage" aria-labelledby="st${si}">
+          <div class="stage-head">
+            <span class="no">STAGE ${si + 1} · ${s.topics.length} TOPICS</span>
+            <h3 id="st${si}">${s.name}</h3>
+            <p>${s.focus}</p>
+          </div>
+          <ol class="topics">${s.topics
+            .map(([name, ch, was, art, concept], ti) => {
+              where[name] = `Stage ${si + 1} · ${ti + 1}`;
+              return `<li class="topic ${art === 'new' ? 'done' : ''}"><details>
+              <summary>
+                <span class="row"><span class="n">${si + 1}.${ti + 1}</span><span class="name">${name}</span></span>
+                ${ch === 'renamed' || ch === 'moved' ? `<span class="was">was: ${was}</span>` : ''}
+                <span class="tags">${tag(CHANGE[ch])}${tag(ART[art])}</span>
+              </summary>
+              <p class="concept">${concept}</p>
+            </details></li>`;
+            })
+            .join('')}</ol>
+        </section>`,
+      ).join('');
+
+      // Old → new table.
+      const rows = [];
+      for (const [stage, names] of OLD)
+        names.forEach((n, i) => {
+          const now = RENAMED[n] ?? n;
+          const st = STAGES.flatMap((s) => s.topics).find((t) => t[0] === now);
+          rows.push(
+            `<tr><td>${i === 0 ? `<b>${stage}</b><br>` : ''}${n}</td><td class="arrow">→</td><td>${now}<br><span class="fine">${where[now]}</span></td><td>${tag(CHANGE[st[1]])}</td></tr>`,
+          );
+        });
+      for (const t of STAGES.flatMap((s) => s.topics).filter((t) => t[1] === 'new'))
+        rows.push(
+          `<tr><td class="fine">(none)</td><td class="arrow">→</td><td>${t[0]}<br><span class="fine">${where[t[0]]}</span></td><td>${tag(CHANGE.new)}</td></tr>`,
+        );
+      document.getElementById('map').innerHTML = rows.join('');
+
+      // Build order and stats.
+      const all = STAGES.flatMap((s) => s.topics);
+      document.getElementById('order').innerHTML = all
+        .map(
+          ([name, , , art]) =>
+            `<li>${name} ${art === 'new' ? tag(ART.new) : art === 'old' ? tag(['a-old', 'rebuild']) : tag(['a-none', 'write'])}</li>`,
+        )
+        .join('');
+      const count = (f) => all.filter(f).length;
+      document.getElementById('stats').innerHTML = [
+        [STAGES.length, 'stages (was 5)'],
+        [all.length, `topics (was 24): ${count((t) => t[1] === 'new')} new`],
+        [count((t) => t[1] === 'renamed'), 'renamed or widened'],
+        [count((t) => t[3] === 'new'), 'article in the new design'],
+        [count((t) => t[3] === 'old'), 'old-design articles to rebuild'],
+        [count((t) => t[3] === 'none'), 'articles to write'],
+      ]
+        .map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`)
+        .join('');
+
+      // Controls.
+      const root = document.documentElement;
+      document.getElementById('theme').addEventListener('click', (e) => {
+        const dark = root.dataset.theme === 'light';
+        root.dataset.theme = dark ? 'dark' : 'light';
+        e.target.textContent = dark ? 'Switch to light' : 'Switch to dark';
+      });
+      document.getElementById('expand').addEventListener('click', (e) => {
+        const open = e.target.textContent.startsWith('Open');
+        document.querySelectorAll('.topic details').forEach((d) => (d.open = open));
+        e.target.textContent = open ? 'Close all explanations' : 'Open all explanations';
+      });
+    </script>
+  </body>
+</html>

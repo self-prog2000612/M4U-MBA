@@ -6,58 +6,62 @@
   "type": "Core",
   "mostRequested": false,
   "overview": "How prices are set and how firms compete.",
+  "searchHint": "Search topics, e.g. elasticity, nash, auctions",
   "stages": [
+    {
+      "name": "Thinking like an economist",
+      "topics": [
+        {
+          "id": "t-opportunity-cost-and-marginal-thinking",
+          "name": "Opportunity cost and marginal thinking",
+          "concept": "The real cost of a choice is the best alternative you give up. Good decisions compare the extra benefit of one more unit with its extra cost, and ignore sunk costs.",
+          "aliases": "opportunity cost marginal analysis sunk cost cost benefit"
+        },
+        {
+          "id": "t-willingness-to-pay-and-consumer-surplus",
+          "name": "Willingness to pay and consumer surplus",
+          "concept": "Each buyer has a maximum price they’d pay. It comes from their preferences and budget. Line buyers up by willingness to pay and you get the demand curve; the gap between what they’d pay and the price is consumer surplus.",
+          "aliases": "wtp consumer surplus demand curve reservation price utility budget constraint consumer choice"
+        }
+      ]
+    },
     {
       "name": "Demand and cost",
       "topics": [
         {
           "id": "t-supply-and-demand",
           "name": "Supply and demand",
+          "key": "0-0",
           "concept": "Price settles where the quantity buyers want equals what sellers offer.",
+          "aliases": "equilibrium market price",
           "visual": "curves-sd"
         },
         {
           "id": "t-elasticity",
           "name": "Elasticity",
+          "key": "0-1",
           "concept": "How much quantity responds to price. With elastic demand, raising price cuts revenue.",
+          "aliases": "ped price elasticity of demand elastic inelastic cross price income",
           "visual": "curves-el"
+        },
+        {
+          "id": "t-estimating-demand",
+          "name": "Estimating demand",
+          "concept": "Use sales data, experiments or surveys to measure how demand responds to price, income and rivals’ prices, while watching for other factors that moved at the same time.",
+          "aliases": "demand estimation regression conjoint"
         },
         {
           "id": "t-cost-curves",
           "name": "Cost curves",
-          "concept": "Marginal cost, not average cost, drives the output decision."
-        }
-      ]
-    },
-    {
-      "name": "Pricing",
-      "topics": [
-        {
-          "id": "t-profit-maximising-output",
-          "name": "Profit-maximising output",
-          "concept": "Produce where marginal revenue equals marginal cost.",
-          "visual": "curves-mrmc"
+          "key": "0-2",
+          "concept": "How total, average and marginal cost change with output, and how the production function and short- vs long-run choices shape cost. Marginal cost, not average cost, drives the output decision; fixed costs never change the best output, and only avoidable ones affect whether to operate.",
+          "aliases": "marginal cost average cost fixed variable mc ac production function short run long run returns to scale"
         },
         {
-          "id": "t-price-discrimination",
-          "name": "Price discrimination",
-          "concept": "Charge different customers different prices based on what they're willing to pay."
-        }
-      ]
-    },
-    {
-      "name": "Strategic interaction",
-      "topics": [
-        {
-          "id": "t-nash-equilibrium",
-          "name": "Nash equilibrium",
-          "concept": "A set of choices where no player can do better by changing strategy alone.",
-          "visual": "matrix"
-        },
-        {
-          "id": "t-cournot-and-bertrand",
-          "name": "Cournot and Bertrand",
-          "concept": "Competing on quantity keeps prices above cost. Competing on price can push them down to cost."
+          "id": "t-economies-of-scale-and-scope",
+          "name": "Economies of scale and scope",
+          "concept": "Scale: average cost falls as you make more of one thing. Scope: it’s cheaper to make several things together than separately.",
+          "aliases": "eos scale scope learning curve"
         }
       ]
     },
@@ -65,19 +69,118 @@
       "name": "Market structure",
       "topics": [
         {
-          "id": "t-entry-and-deterrence",
-          "name": "Entry and deterrence",
-          "concept": "Incumbents use capacity, pricing and reputation to keep entrants out."
+          "id": "t-profit-maximising-output",
+          "name": "Profit-maximising output",
+          "key": "1-0",
+          "concept": "Produce where marginal revenue equals marginal cost.",
+          "aliases": "mr mc marginal revenue profit maximisation maximization",
+          "visual": "curves-mrmc"
         },
         {
           "id": "t-competition-vs-monopoly",
           "name": "Competition vs monopoly",
-          "concept": "Competition pushes price toward marginal cost. A monopolist restricts output to raise price."
+          "key": "3-1",
+          "concept": "Competition pushes price toward marginal cost. A monopolist restricts output to raise price.",
+          "aliases": "perfect competition monopoly market power"
+        },
+        {
+          "id": "t-market-efficiency-and-intervention",
+          "name": "Market efficiency and intervention",
+          "concept": "Without externalities or information problems, competitive markets maximise total surplus. Taxes, binding price caps and quotas create deadweight loss, and who bears a tax depends on elasticities, not on who legally pays it.",
+          "aliases": "dwl deadweight loss tax incidence price ceiling floor quota surplus"
         },
         {
           "id": "t-externalities",
           "name": "Externalities",
-          "concept": "Costs or benefits that fall on others, such as pollution, which markets don't price on their own."
+          "key": "3-2",
+          "concept": "Costs or benefits that fall on others, such as pollution, which markets don't price on their own.",
+          "aliases": "pollution pigouvian tax coase"
+        }
+      ]
+    },
+    {
+      "name": "Pricing",
+      "topics": [
+        {
+          "id": "t-price-discrimination",
+          "name": "Price discrimination",
+          "key": "1-1",
+          "concept": "Charge different customers different prices based on what they're willing to pay.",
+          "aliases": "first second third degree versioning"
+        },
+        {
+          "id": "t-bundling-and-two-part-tariffs",
+          "name": "Bundling and two-part tariffs",
+          "concept": "Selling products together, or charging an entry fee plus a per-use price, can capture more of customers’ willingness to pay.",
+          "aliases": "bundling two part tariff membership fee"
+        }
+      ]
+    },
+    {
+      "name": "Strategic interaction",
+      "topics": [
+        {
+          "id": "t-game-basics-and-dominant-strategies",
+          "name": "Game basics and dominant strategies",
+          "concept": "A game has players, strategies and payoffs. A dominant strategy is best whatever rivals do; the prisoner’s dilemma shows how everyone playing their dominant strategy can leave all worse off than cooperating.",
+          "aliases": "game theory prisoners dilemma dominant strategy payoff matrix"
+        },
+        {
+          "id": "t-nash-equilibrium",
+          "name": "Nash equilibrium",
+          "key": "2-0",
+          "concept": "A set of choices where no player can do better by changing strategy alone.",
+          "aliases": "nash best response",
+          "visual": "matrix"
+        },
+        {
+          "id": "t-cournot-and-bertrand",
+          "name": "Cournot and Bertrand",
+          "key": "2-1",
+          "concept": "Competing on quantity keeps prices above cost. Competing on price with identical products can push them down to cost.",
+          "aliases": "oligopoly quantity price competition duopoly"
+        },
+        {
+          "id": "t-sequential-games-and-commitment",
+          "name": "Sequential games and commitment",
+          "concept": "When players move in turn, look ahead and reason back. Moving first, or making a credible commitment, can change what rivals do.",
+          "aliases": "game tree backward induction first mover stackelberg credible threat"
+        },
+        {
+          "id": "t-repeated-games-and-cooperation",
+          "name": "Repeated games and cooperation",
+          "concept": "When firms meet again and again, the threat of future punishment can sustain cooperation, like avoiding price wars.",
+          "aliases": "tit for tat collusion cartel"
+        },
+        {
+          "id": "t-entry-and-deterrence",
+          "name": "Entry and deterrence",
+          "key": "3-0",
+          "concept": "Incumbents use capacity, pricing and reputation to keep entrants out, but only credible threats deter.",
+          "aliases": "barriers to entry limit pricing predation"
+        },
+        {
+          "id": "t-auctions",
+          "name": "Auctions",
+          "concept": "How auction rules (English, first-price sealed-bid, second-price) shape bidding, and why, when the item’s true value is uncertain, the winner tends to be whoever overestimated it most: the winner’s curse.",
+          "aliases": "winners curse bidding vickrey sealed bid"
+        }
+      ]
+    },
+    {
+      "name": "Information and incentives",
+      "topics": [
+        {
+          "id": "t-adverse-selection-and-signalling",
+          "name": "Adverse selection and signalling",
+          "concept": "When one side knows more before a deal, like a used-car seller, good cars or customers get driven out. Warranties, degrees and screening help separate them.",
+          "aliases": "asymmetric information lemons signaling screening"
+        },
+        {
+          "id": "t-moral-hazard-and-incentives",
+          "name": "Moral hazard and incentives",
+          "concept": "When behaviour can’t be watched after a deal, people take less care. Contracts tie pay to results to align interests, at the cost of loading risk onto the agent.",
+          "aliases": "principal agent incentive contracts"
         }
       ]
     }

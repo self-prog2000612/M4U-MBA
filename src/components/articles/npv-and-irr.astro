@@ -1,0 +1,258 @@
+---
+/** Body of the NPV and IRR article. */
+import Viz from '../Viz.astro';
+---
+
+<Viz name="discount" area="fin" />
+<p class="fine">
+  $110 a year for 5 years, discounted at 10%, is worth about $100, $91, $83, $75 and $68 today: the
+  later the cash, the less it counts.
+</p>
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    Net present value (NPV) is the value today of all a project’s cash flows, in and out, discounted
+    at the return investors require. A positive NPV means the project earns more than that return
+    and creates value. The internal rate of return (IRR) is the discount rate at which NPV is
+    exactly zero.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>A project is a set of cash flows at different dates.</b> Money goes out now, and comes back
+    later.
+  </li>
+  <li>
+    <b>Move them all to today.</b> Divide each future cash flow by (1 + r)ᵗ, where r is the return
+    investors could earn elsewhere at similar risk.
+  </li>
+  <li>
+    <b>Add them up, including the cost.</b> The total is the NPV: how much richer the project makes
+    the owners, in today’s money.
+  </li>
+  <li>
+    <b>Accept if NPV &gt; 0.</b> It beats the alternative. NPV = 0 means it earns exactly the
+    required return, no more.
+  </li>
+  <li>
+    <b>IRR asks the question the other way round.</b> Instead of “what is it worth at 10%?”, it asks
+    “at what rate does it break even?” Accept if the IRR beats the required return.
+  </li>
+</ol>
+<h3 id="formula">The formulas</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  NPV = −Investment + Σ Cash flowₜ ÷ (1 + r)ᵗ
+  <br />
+  IRR = the r at which NPV = 0
+</section>
+<p>
+  For a simple project (spend first, receive later) NPV and IRR give the same accept-or-reject
+  answer. They can disagree when you must choose between projects, and then NPV is the one to trust.
+</p>
+
+<h2 id="example">2. Example: the coffee machine</h2>
+<p>
+  A café can buy a coffee machine for ₹50,000 that will save ₹20,000 a year on bought-in coffee for
+  three years. The owner’s money earns 10% elsewhere. Year by year the savings are worth ₹18,182,
+  ₹16,529 and ₹15,026 today: ₹49,737 in total. The NPV is <b>−₹263</b>. ₹60,000 of savings look
+  bigger than ₹50,000, but once timing is counted the machine barely misses.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: two investment decisions</h2>
+<p class="fine">Made-up projects, chosen so every step can be checked with a calculator.</p>
+
+<h3>Step 1 · NPV of a single project</h3>
+<p>
+  A project costs $1,000 today and pays $400 a year for three years. The required return is 10%.
+</p>
+<section class="tablebox" tabindex="0" aria-label="NPV table">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Year</th>
+        <th scope="col" class="num">
+          Cash flow
+        </th>
+        <th scope="col" class="num">
+          Discount factor
+        </th>
+        <th scope="col" class="num">
+          Present value
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>0</td>
+        <td class="num">−$1,000</td>
+        <td class="num">1.000</td>
+        <td class="num">−$1,000.0</td>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td class="num">$400</td>
+        <td class="num">0.9091</td>
+        <td class="num">$363.6</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td class="num">$400</td>
+        <td class="num">0.8264</td>
+        <td class="num">$330.6</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td class="num">$400</td>
+        <td class="num">0.7513</td>
+        <td class="num">$300.5</td>
+      </tr>
+      <tr class="total">
+        <td>NPV</td>
+        <td class="num"></td>
+        <td class="num"></td>
+        <td class="num">−$5.3</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  The project returns $1,200 in total, more than it costs, yet its NPV is slightly negative. Its IRR
+  is about 9.7%, just below the 10% investors require. Both rules say: reject. IRR has no simple
+  formula: you find it by trial and error, or with a spreadsheet’s IRR function. At 9.7% the three
+  present values add up to $1,000.
+</p>
+
+<h3>Step 2 · When NPV and IRR disagree</h3>
+<p>
+  You can do only one of two projects (they are <em>mutually exclusive</em>). The required return is
+  10%.
+</p>
+<section class="tablebox" tabindex="0" aria-label="Small versus large project">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Project</th>
+        <th scope="col" class="num">
+          Cost today
+        </th>
+        <th scope="col" class="num">
+          Cash back
+        </th>
+        <th scope="col" class="num">
+          IRR
+        </th>
+        <th scope="col" class="num">
+          NPV at 10%
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Small</td>
+        <td class="num">$1,000</td>
+        <td class="num">$1,300 in year 1</td>
+        <td class="num">30.0%</td>
+        <td class="num">$181.82</td>
+      </tr>
+      <tr>
+        <td>Large</td>
+        <td class="num">$5,000</td>
+        <td class="num">$2,000 a year for 4 years</td>
+        <td class="num">21.9%</td>
+        <td class="num">$1,339.73</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  IRR prefers Small: 30% beats 21.9%. NPV prefers Large: it adds <b>$1,339.73</b> of value against
+  $181.82. A high percentage on a small sum is worth less than a lower percentage on a large one.
+  Owners spend dollars, not percentages, so choose Large.
+</p>
+
+<h3>Step 3 · Why the rules split</h3>
+<p>
+  The extra cash in Large (spend $4,000 more today; get $700 more in year 1, then $2,000 in each of
+  years 2 to 4) has its own IRR of about 21.1%, above the 10% required. Its NPV at 10% is $1,157.91,
+  exactly the gap between the two NPVs ($1,339.73 − $181.82). So the extra investment is worth
+  making, even though it pulls Large’s average IRR below Small’s.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> when projects compete, rank them by NPV. Use IRR only as a check, and be wary of
+  it when projects differ in size or timing, or when cash flows change sign more than once: such
+  projects can have two IRRs or none.
+</p>
+
+<h2 id="real-company">4. Real company: the Channel Tunnel</h2>
+<p>
+  The tunnel between England and France is an engineering triumph that shows what happens to NPV
+  when the forecasts behind it are wrong.
+</p>
+<ol>
+  <li>
+    <b>Cost overran.</b> In 1985 prices the tunnel was forecast to cost £2.6 billion; it cost £4.65
+    billion, an overrun of <b>80%</b>. Financing costs were 140% higher than forecast.
+  </li>
+  <li>
+    <b>Cash in fell short.</b> Planners predicted 15.9 million Eurostar passengers in the first
+    year. In 1995, the first full year, there were a little over 2.9 million.
+  </li>
+  <li>
+    <b>The owner nearly went under.</b> The tunnel opened on 6 May 1994. Its owner suspended debt
+    payments in September 1995, was restructured in 1997–98, and in August 2006, with debt still
+    about £6.2 billion, was placed under bankruptcy protection by a French court. It lost £925
+    million in its first year and reported its first small net profit only in 2007.
+  </li>
+  <li>
+    <b>The verdict.</b> A later cost-benefit study, cited on the same page, concluded that the
+    British economy would have been better off if the tunnel had not been built. In other words (our
+    reading), the NPV was positive on paper only.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> NPV is only as good as the cash flows you feed it. Higher costs and lower
+  revenue than forecast both cut NPV, and when they come together they can turn a positive NPV
+  deeply negative. Test your forecasts as hard as your arithmetic.
+</p>
+<p class="fine">
+  Source:{' '}
+  <a
+    class="textlink"
+    href="https://en.wikipedia.org/wiki/Channel_Tunnel"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    “Channel Tunnel”, Wikipedia, citing B. Flyvbjerg and others, Megaprojects and Risk (2003), and a
+    later cost-benefit study{' '}
+  </a>{' '}
+  and{' '}
+  <a
+    class="textlink"
+    href="https://en.wikipedia.org/wiki/Getlink"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    {' '}
+    “Getlink”, Wikipedia{' '}
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>NPV discounts every cash flow to today and adds them up, including the cost.</li>
+  <li>Accept projects with a positive NPV: they earn more than investors require.</li>
+  <li>IRR is the discount rate that makes NPV zero; accept if it beats the required return.</li>
+  <li>When choosing between projects, trust NPV: it measures value in money, not percentages.</li>
+  <li>NPV is only as reliable as the cash-flow forecasts behind it.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Adding cash flows without discounting them.</li>
+  <li>Discounting accounting profit instead of cash flow.</li>
+  <li>Choosing between mutually exclusive projects by IRR instead of NPV.</li>
+  <li>Using one company-wide rate for projects of very different risk.</li>
+  <li>Trusting optimistic forecasts because the spreadsheet is precise.</li>
+</ol>

@@ -1,0 +1,184 @@
+---
+/** Body of the sensitivity tables article. */
+---
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    A sensitivity table shows how a valuation changes when two key assumptions change together, such
+    as the discount rate and the long-run growth rate. Instead of one number, it gives a grid of
+    values, so you can see how much the answer depends on what you assumed.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>Every valuation rests on guesses.</b> Nobody knows the right discount rate or growth rate to
+    a tenth of a percent.
+  </li>
+  <li>
+    <b>Some guesses matter more than others.</b> In a DCF, the discount rate and the terminal growth
+    rate (or exit multiple) usually move the answer most.
+  </li>
+  <li>
+    <b>So vary them, two at a time.</b> Put one on the rows and the other on the columns, and work
+    out the value in every cell.
+  </li>
+  <li>
+    <b>The middle cell is your base case.</b> The corners show the most and least optimistic
+    combinations.
+  </li>
+  <li>
+    <b>Scenarios go further.</b> A scenario changes several assumptions together, in a way that
+    tells one consistent story, such as a recession (bear case) or a boom (bull case).
+  </li>
+</ol>
+<h3 id="formula">What to show</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Rows: assumption 1 (e.g. WACC) · Columns: assumption 2 (e.g. growth g) · Cells: value per share
+  <br />
+  Expected value of scenarios = Σ (probability × value in that scenario), where Σ means “add up over
+  all scenarios”
+</section>
+
+<h2 id="example">2. Example: planning a trip budget</h2>
+<p>
+  Your trip costs depend on two things you do not know yet: the flight price and the number of
+  nights. A small grid, with flights at ₹8,000, ₹10,000 and ₹12,000 down the side and 4, 5 and 6
+  nights at ₹3,000 a night across the top, shows every total at once. You quickly see that an extra
+  night matters more than a cheaper flight, and what the worst case would cost.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: a DCF under different assumptions</h2>
+<p class="fine">A made-up company, chosen so every step can be checked with a calculator.</p>
+<p>
+  This is the company from the DCF article: free cash flow of $100m, $110m, $120m, $130m and $140m
+  over five years, then growth g for ever. Net debt is $300m and there are 100m shares. The base
+  case, a WACC of 10% and g of 3%, gives <b>$14.27 a share</b>.
+</p>
+
+<h3>Step 1 · The grid (value per share)</h3>
+<section class="tablebox" tabindex="0" aria-label="Sensitivity table">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">WACC ↓ · Growth →</th>
+        <th scope="col" class="num">
+          2%
+        </th>
+        <th scope="col" class="num">
+          3%
+        </th>
+        <th scope="col" class="num">
+          4%
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">9%</th>
+        <td class="num">$14.86</td>
+        <td class="num">$17.22</td>
+        <td class="num">$20.53</td>
+      </tr>
+      <tr>
+        <th scope="row">10%</th>
+        <td class="num">$12.56</td>
+        <td class="num">$14.27</td>
+        <td class="num">$16.54</td>
+      </tr>
+      <tr>
+        <th scope="row">11%</th>
+        <td class="num">$10.77</td>
+        <td class="num">$12.06</td>
+        <td class="num">$13.70</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  One cell worked through: at a WACC of 9% and g of 3%, the terminal value is 140 × 1.03 ÷ 6% =
+  $2,403.33m. Discounting everything at 9% gives an enterprise value of $2,022.08m; less $300m of
+  net debt, $1,722.08m, or <b>$17.22</b> a share.
+</p>
+
+<h3>Step 2 · Read the grid</h3>
+<p>
+  Moving the WACC one point either way, at 3% growth, moves the value from $12.06 to $17.22.
+  Together, the two assumptions span <b>$10.77 to $20.53</b>, almost a factor of two. If the shares
+  trade at $15, only three of the nine cells are above that price (a WACC of 9% with growth of 3% or
+  4%, and a WACC of 10% with growth of 4%). Whether they are cheap depends on which assumptions you
+  believe.
+</p>
+
+<h3>Step 3 · Scenarios</h3>
+<p>
+  Suppose a full model gives $10.00 a share in a bear case (a recession cuts sales and margins),
+  $14.00 in a base case and $20.00 in a bull case, with probabilities of 25%, 50% and 25%. The
+  expected value is 25% × 10 + 50% × 14 + 25% × 20 = <b>$14.50</b>.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> keep the ranges realistic. A grid that runs the WACC from 5% to 15% shows nothing
+  useful; choose ranges you could defend.
+</p>
+
+<h2 id="real-company">4. Real company: Activision Blizzard</h2>
+<p>
+  When Microsoft offered <b>$95.00 a share</b> for Activision Blizzard in 2022, the adviser to
+  Activision’s board, Allen &amp; Company, ran a DCF and reported the result as a range, not a
+  point.
+</p>
+<ol>
+  <li>
+    <b>The two assumptions.</b> Discount rates from 6.50% to 8.00%, and long-run growth from 2.25%
+    to 2.75%: a grid of two assumptions, as in Step 1.
+  </li>
+  <li>
+    <b>The corners (our reading of the published range).</b> The least favourable combination gave{' '}
+    <b>$84.73</b> a share and the most favourable <b>$123.87</b>: a range of almost $40 from a
+    1.5-point spread in the discount rate and a 0.5-point spread in growth.
+  </li>
+  <li>
+    <b>Where the offer sat.</b> The $95 offer was inside the grid, towards the lower end.
+  </li>
+  <li>
+    <b>What was published.</b> Like most proxy statements, it gives the inputs and the low and high
+    values, not every cell of the grid.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> the board saw how much the value depended on two assumptions no one could know
+  precisely, and judged the offer against the whole range.
+</p>
+<p class="fine">
+  Source:{' '}
+  <a
+    class="textlink"
+    href="https://www.sec.gov/Archives/edgar/data/718877/000110465922036155/tm225196-4_defm14a.htm"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Activision Blizzard, definitive merger proxy statement (Schedule 14A), 21 March 2022, opinion of
+    Allen &amp; Company
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>A sensitivity table shows value across two assumptions at once.</li>
+  <li>Choose the assumptions that move the answer most, usually the discount rate and growth.</li>
+  <li>Report a range, with the base case in the middle.</li>
+  <li>Scenarios move several assumptions together to tell a consistent story.</li>
+  <li>Weight scenarios by probability to get an expected value.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Showing one precise number as if it were certain.</li>
+  <li>Ranges so wide or so narrow that the grid means nothing.</li>
+  <li>Varying assumptions that hardly matter while fixing the ones that do.</li>
+  <li>Letting growth reach or exceed the discount rate in a cell.</li>
+  <li>
+    Scenarios whose assumptions contradict each other, such as a recession with record margins.
+  </li>
+</ol>

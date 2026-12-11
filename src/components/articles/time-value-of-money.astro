@@ -1,0 +1,175 @@
+---
+/** Body of the time value of money article. */
+import Viz from '../Viz.astro';
+---
+
+<Viz name="compound" area="fin" />
+<p class="fine">
+  Money left to compound grows faster each year, because each year’s interest also earns interest.
+  Here every bar is about 25% taller than the one before.
+</p>
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    The time value of money is the idea that a sum of money today is worth more than the same sum in
+    the future, because money you have now can be invested to earn a return. To compare amounts at
+    different dates, move them to the same date by compounding (forward) or discounting (back).
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>Money today can earn a return.</b> Put $100 in a deposit paying 6% and you have $106 in a
+    year. So $100 today and $106 in a year are worth the same to you.
+  </li>
+  <li>
+    <b>Interest earns interest.</b> In the second year you earn 6% on $106, not on $100: $112.36.
+    This snowball is <em>compounding</em>.
+  </li>
+  <li>
+    <b>Run it forward to get future value.</b> After n years, $100 becomes $100 × 1.06ⁿ.
+  </li>
+  <li>
+    <b>Run it backwards to get present value.</b> $106 in a year is worth $106 ÷ 1.06 = $100 today.
+    Dividing by (1 + r) for each year is <em>discounting</em>.
+  </li>
+  <li>
+    <b>Only compare amounts at the same date.</b> Adding or comparing dollars from different years
+    without moving them to one date is like adding rupees and dollars.
+  </li>
+</ol>
+<h3 id="formula">The formulas</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Future value: FV = PV × (1 + r)ⁿ
+  <br />
+  Present value: PV = FV ÷ (1 + r)ⁿ
+  <br />
+  With m compounding periods a year (r is the quoted annual rate): FV = PV × (1 + r ÷ m)^(n × m)
+  <br />
+  Rule of 72: years to double ≈ 72 ÷ interest rate in %
+</section>
+<p>
+  The rate r is the return you could earn elsewhere on an investment of similar risk: your
+  <em>opportunity cost</em> of capital. Riskier cash flows are discounted at higher rates.
+</p>
+
+<h2 id="example">2. Example: the birthday money</h2>
+<p>
+  Your aunt offers ₹10,000 today or ₹10,000 next year. Everyone takes it today, and the reason is
+  the whole topic. A bank deposit pays 7%, so ₹10,000 today becomes ₹10,700 next year. The offer of
+  “₹10,000 next year” is really worth only ₹10,000 ÷ 1.07 = ₹9,346 today.
+</p>
+<p>
+  Now she offers ₹10,000 today or ₹11,000 next year. ₹11,000 ÷ 1.07 = ₹10,280 today, more than
+  ₹10,000, so waiting wins, as long as you trust her to pay and don’t need the money sooner.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: Maya’s savings</h2>
+<p class="fine">
+  Maya is made-up; the numbers are chosen so every step can be checked with a calculator.
+</p>
+
+<h3>Step 1 · Future value</h3>
+<section class="formula" tabindex="0" aria-label="Future value">
+  $10,000 at 6% a year for 10 years: $10,000 × 1.06¹⁰ = $17,908
+  <br />
+  Simple interest (no compounding): $10,000 + 10 × $600 = $16,000
+  <br />
+  Compounded monthly: $10,000 × (1 + 0.06 ÷ 12)¹²⁰ = $18,194
+</section>
+<p>
+  Compounding adds $1,908 over simple interest; compounding monthly adds another $286, because
+  interest starts earning interest sooner. 6% compounded monthly is the same as earning (1 + 0.06 ÷
+  12)¹² − 1 = 6.17% once a year: the <em>effective annual rate</em> (EAR).
+</p>
+
+<h3>Step 2 · Present value</h3>
+<p>Maya wants $20,000 for a course in 8 years. How much must she put aside today at 6%?</p>
+<section class="formula" tabindex="0" aria-label="Present value">
+  PV = $20,000 ÷ 1.06⁸ = $12,548
+</section>
+
+<h3>Step 3 · Compare two offers</h3>
+<p>
+  A buyer offers Maya $9,000 today or $10,000 in 2 years for her old car. At 6%, the $10,000 is
+  worth $10,000 ÷ 1.06² = <b>$8,900</b> today, so $9,000 now is better. The two offers are equal at
+  a rate of ($10,000 ÷ $9,000)^½ − 1 = <b>5.41%</b>; below that rate, waiting would win.
+</p>
+
+<h3>Step 4 · The rule of 72</h3>
+<p>
+  At 6%, money doubles in about 72 ÷ 6 = <b>12 years</b>. The exact answer is 11.9 years: close
+  enough for a quick check.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> before you add, subtract or compare any two amounts of money, ask “are these at
+  the same date?” If not, move one of them first.
+</p>
+
+<h2 id="real-company">4. Real company: the $2.04 billion Powerball jackpot</h2>
+<p>
+  In November 2022 a single ticket sold in California won a Powerball jackpot advertised as
+  <b>$2.04 billion</b>, the largest lottery prize ever won. But the winner did not get $2.04 billion
+  in any sense that matters today.
+</p>
+<ol>
+  <li>
+    <b>Two choices.</b> The winner could take an annuity of $2.04 billion or a lump sum of
+    <b>$997.6 million</b> in cash, both before tax. The annuity is one payment now and 29 more
+    yearly payments, each 5% bigger than the last.
+  </li>
+  <li>
+    <b>The headline adds dollars from different years.</b> $2.04 billion is the simple total of 30
+    payments spread over 29 years. That breaks the test at the end of section 3. Our own
+    calculation: the first payment is about $30.7 million, rising to about $126 million in the last
+    year.
+  </li>
+  <li>
+    <b>Discount it and the headline shrinks.</b> Discount the 30 payments at 5% and they are worth
+    about
+    <b>$921 million</b> today, less than the cash option. At 4% they are worth about $1,062 million,
+    more than the cash option. The two are equal at a rate of about <b>4.4%</b>.
+  </li>
+  <li>
+    <b>So the choice is a time value question.</b> If the winner can earn more than about 4.4% a
+    year on the cash at similar risk, the lump sum is worth more; if not, the annuity is. (Tax and
+    the risk of spending it all too soon matter too, but they are separate questions.)
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> “$2.04 billion” and “$997.6 million” are both true, but only the second is a
+  present value. The headline number is half the story until you discount it.
+</p>
+<p class="fine">
+  Source:{' '}
+  <a
+    class="textlink"
+    href="https://www.powerball.com/ticket-california-wins-world-record-204-billion-powerball-jackpot"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Powerball, “Ticket in California Wins World Record $2.04 Billion Powerball Jackpot”, 8 November
+    2022
+  </a>
+  . The first payment, the present values and the 4.4% rate are our own calculations from the prize
+  terms in that release.
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>Money today is worth more than the same amount later, because it can earn a return.</li>
+  <li>Compound forward with (1 + r)ⁿ; discount back by dividing by (1 + r)ⁿ.</li>
+  <li>The discount rate is the return on the best alternative of similar risk.</li>
+  <li>More frequent compounding means a slightly higher effective rate.</li>
+  <li>Only compare amounts that have been moved to the same date.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Adding cash flows from different years as if they were worth the same.</li>
+  <li>Using simple interest when interest compounds.</li>
+  <li>Mixing periods: an annual rate with monthly periods, without dividing the rate by 12.</li>
+  <li>Using the same discount rate for a safe and a risky payment.</li>
+  <li>Comparing headline amounts (“$1 billion!”) instead of their present values.</li>
+</ol>

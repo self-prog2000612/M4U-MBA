@@ -1,0 +1,136 @@
+---
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+import ArticleWide from '../../components/ArticleWide.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import WaLink from '../../components/WaLink.astro';
+import Base from '../../layouts/Base.astro';
+import { ARTICLES, type Article } from '../../lib/articles';
+import { loadContent } from '../../lib/data';
+import { articleMessage } from '../../lib/messages';
+import type { Subject } from '../../lib/schemas';
+import { withBase } from '../../lib/url';
+
+/** Article bodies, one component per slug: src/components/articles/<slug>.astro. */
+const BODIES: Record<string, AstroComponentFactory> = Object.fromEntries(
+  Object.entries(
+    import.meta.glob<{ default: AstroComponentFactory }>('../../components/articles/*.astro', {
+      eager: true,
+    }),
+  ).map(([path, mod]) => [path.replace(/^.*\/(.+)\.astro$/, '$1'), mod.default]),
+);
+
+export async function getStaticPaths() {
+  const { subjects } = await loadContent();
+  return ARTICLES.map((article) => ({
+    params: { slug: article.slug },
+    props: {
+      article,
+      subject: subjects.find((s) => s.slug === article.subject)!,
+      siblings: ARTICLES.filter((a) => a.subject === article.subject),
+    },
+  }));
+}
+
+interface Props {
+  article: Article;
+  subject: Subject;
+  siblings: Article[];
+}
+const { article, subject, siblings } = Astro.props;
+const Body = BODIES[article.slug];
+if (!Body) throw new Error(`No body for article "${article.slug}"`);
+
+const flat = subject.stages.flatMap((stage, stageIndex) =>
+  stage.topics.map((topic) => ({ topic, stageIndex, stageName: stage.name })),
+);
+const at = flat.findIndex((e) => e.topic.id === article.topic);
+const { topic, stageIndex, stageName } = flat[at]!;
+const next = flat[at + 1]?.topic;
+const subjectHref = withBase(`/subjects/${subject.slug}/`);
+const wide = article.wide ? { ...article, wide: article.wide } : undefined;
+---
+
+<Base
+  title={`${article.title} · m4u`}
+  description={article.summary}
+  path={`/articles/${article.slug}/`}
+  ogImage={`subject-${subject.slug}`}
+  inSubjects
+>
+  {wide ? (
+    <ArticleWide
+      article={wide}
+      subject={subject}
+      siblings={siblings}
+      topicName={topic.name}
+      topicId={topic.id}
+      stageLabel={`Stage ${stageIndex + 1} · ${stageName}`}
+      next={next}
+    >
+      <Body />
+    </ArticleWide>
+  ) : (
+    <div class="wrap">
+      <div class="page" data-area={subject.area} data-article={article.slug}>
+        <div class="page-head">
+          <Crumbs trail={[['Home', withBase('/')], [subject.name, subjectHref], [topic.name]]} />
+          <span class="meta">
+            <span class="dot"></span>
+            {subject.name} · Article · Stage {stageIndex + 1} · {stageName}
+          </span>
+          <h1 class="h-guide">{article.title}</h1>
+          <p class="lede">{article.description}</p>
+        </div>
+        <div class="topic">
+          <article class="prose">
+            <Body />
+            {next && (
+              <a class="textlink" href={`${subjectHref}#${next.id}`}>
+                Next topic: {next.name} →
+              </a>
+            )}
+            <a class="textlink" href={`${subjectHref}#${topic.id}`}>
+              ← Back to the {subject.name} roadmap
+            </a>
+          </article>
+          <aside class="side" aria-label="More help">
+            <div class="box ink">
+              <h2 class="side-title">Still stuck?</h2>
+              <p>Amit can walk you through it 1:1 with your own practice problem.</p>
+              <WaLink class="btn btn-wa btn-sm" message={articleMessage(topic.name)}>
+                Message Amit
+              </WaLink>
+            </div>
+            <div class="box">
+              <p class="kicker">On this page</p>
+              <nav class="toc" id="pageToc" aria-label="On this page">
+                {article.toc.map(([id, label]) => (
+                  <a href={`#${id}`}>{label}</a>
+                ))}
+              </nav>
+            </div>
+            {siblings.length > 1 && (
+              <div class="box">
+                <p class="kicker">{subject.name} articles</p>
+                <nav class="toc" aria-label={`${subject.name} articles`}>
+                  {siblings.map((a) => (
+                    <a
+                      href={withBase(`/articles/${a.slug}/`)}
+                      aria-current={a.slug === article.slug ? 'page' : undefined}
+                    >
+                      {a.title}
+                    </a>
+                  ))}
+                </nav>
+              </div>
+            )}
+          </aside>
+        </div>
+      </div>
+    </div>
+  )}
+</Base>
+
+<script>
+  import '../../scripts/article';
+</script>
