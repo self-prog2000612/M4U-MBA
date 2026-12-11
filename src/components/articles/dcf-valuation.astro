@@ -1,0 +1,212 @@
+---
+/** Body of the DCF valuation article. */
+import Viz from '../Viz.astro';
+---
+
+<Viz name="dcf" area="fin" />
+<p class="fine">
+  A DCF forecasts a few years of cash flow, adds a terminal value for everything after, and
+  discounts it all back to today.
+</p>
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    A discounted cash flow (DCF) valuation says a business is worth the present value of the free
+    cash flows it will produce. You forecast free cash flow for a number of years, estimate a
+    terminal value for all the years after, and discount both to today at the cost of capital.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>A business is worth the cash it can generate for its owners.</b> An investor who owns it gets
+    its cash, so value comes from cash flows, not from accounting profit.
+  </li>
+  <li>
+    <b>Use free cash flow.</b> Free cash flow (to the firm) is the cash left after tax, investment
+    in equipment and buildings (capex) and extra cash tied up in stock and unpaid customer bills
+    (working capital), before paying lenders or shareholders. It belongs to both.
+  </li>
+  <li>
+    <b>Money later is worth less than money now.</b> Each year’s cash flow is divided by (1 + r) for
+    each year you wait.
+  </li>
+  <li>
+    <b>Use the rate that fits the cash.</b> Cash flows to all investors are discounted at the WACC,
+    the blended return lenders and shareholders require.
+  </li>
+  <li>
+    <b>You cannot forecast for ever.</b> After 5–10 years, a terminal value captures all later cash
+    flows in one number.
+  </li>
+  <li>
+    <b>The result is enterprise value.</b> Subtract net debt (and any other claims ahead of
+    shareholders, such as minority interests or preferred shares) to find what the shares are worth.
+  </li>
+</ol>
+<h3 id="formula">The formula</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Enterprise value = FCF₁ ÷ (1 + WACC) + FCF₂ ÷ (1 + WACC)² + … + FCFₙ ÷ (1 + WACC)ⁿ + TV ÷ (1 +
+  WACC)ⁿ
+  <br />
+  TV (terminal value) = FCFₙ × (1 + g) ÷ (WACC − g)
+  <br />
+  Equity value = Enterprise value − Net debt
+</section>
+
+<h2 id="example">2. Example: buying a rented flat</h2>
+<p>
+  A flat earns ₹300,000 a year in rent after costs. What should you pay for it? Not the price of the
+  bricks, but the value today of all the rent it will bring, plus what you could sell it for later.
+  If you need an 8% return and the rent grows 3% a year for ever, the flat is worth about ₹300,000 ×
+  1.03 ÷ (8% − 3%) = ₹6,180,000. That is a DCF in one line.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: valuing a company</h2>
+<p class="fine">A made-up company, chosen so every step can be checked with a calculator.</p>
+<p>
+  The company is forecast to generate free cash flow of $100m, $110m, $120m, $130m and $140m over
+  the next five years. After that, cash flow grows 3% a year for ever. Its WACC is 10%, its net debt
+  is $300m and it has 100m shares.
+</p>
+
+<h3>Step 1 · Discount the forecast years</h3>
+<p class="fine">Each year’s cash is assumed to arrive at the end of the year.</p>
+<section class="tablebox" tabindex="0" aria-label="Discounting the forecast">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Year</th>
+        <th scope="col" class="num">
+          Free cash flow
+        </th>
+        <th scope="col" class="num">
+          Discount factor at 10%
+        </th>
+        <th scope="col" class="num">
+          Present value
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td class="num">100</td>
+        <td class="num">0.9091</td>
+        <td class="num">90.91</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td class="num">110</td>
+        <td class="num">0.8264</td>
+        <td class="num">90.91</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td class="num">120</td>
+        <td class="num">0.7513</td>
+        <td class="num">90.16</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td class="num">130</td>
+        <td class="num">0.6830</td>
+        <td class="num">88.79</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td class="num">140</td>
+        <td class="num">0.6209</td>
+        <td class="num">86.93</td>
+      </tr>
+      <tr class="total">
+        <td>Total</td>
+        <td class="num"></td>
+        <td class="num"></td>
+        <td class="num">447.70</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<h3>Step 2 · Terminal value</h3>
+<p>
+  TV at the end of Year 5 = 140 × 1.03 ÷ (10% − 3%) = 144.2 ÷ 0.07 = <b>$2,060m</b>. Discounted five
+  years: 2,060 × 0.6209 = <b>$1,279.10m</b>.
+</p>
+
+<h3>Step 3 · From enterprise value to a share price</h3>
+<p>
+  Enterprise value = 447.70 + 1,279.10 = <b>$1,726.80m</b>. Subtract net debt of $300m: equity value
+  is $1,426.80m. Divided by 100m shares, that is <b>$14.27 a share</b>.
+</p>
+<p>
+  Notice that 74.1% of the value comes from the terminal value. That is normal, and it is why the
+  terminal assumptions deserve the most care.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> cash flows to all investors go with the WACC and give enterprise value; only
+  after subtracting net debt do you have a value per share.
+</p>
+
+<h2 id="real-company">4. Real company: Twitter</h2>
+<p>
+  In April 2022 Elon Musk agreed to buy Twitter for <b>$54.20 a share</b> in cash. Twitter’s board
+  asked two banks, Goldman Sachs and J.P. Morgan, whether that price was fair, and both ran a DCF.
+  Their work was published in the proxy statement sent to shareholders.
+</p>
+<ol>
+  <li>
+    <b>The forecasts.</b> Management’s plan had revenue rising from $5.9 billion in 2022 to $12.9
+    billion in 2027, and free cash flow (after counting share-based pay as a cost) turning from
+    −$303m to +$2,099m.
+  </li>
+  <li>
+    <b>Goldman Sachs</b> discounted these at 10–12% and ended with an exit multiple (valuing the
+    business in 2027 at 10–15 times its EBITDA, earnings before interest, tax, depreciation and
+    amortisation). Result: <b>$39.10 to $60.90</b> a share.
+  </li>
+  <li>
+    <b>J.P. Morgan</b> used discount rates of 10.25–11.25% and long-run growth of 6–7%, then added
+    Twitter’s net cash of $1,364m. Result: <b>$36.50 to $57.60</b> a share.
+  </li>
+  <li>
+    <b>The answer.</b> The $54.20 offer sat inside both ranges, in their upper half. Two banks, the
+    same forecasts, slightly different inputs: ranges about $20 wide.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> a real DCF is the same steps as section 3, done with care, and its honest
+  output is a range rather than a single price.
+</p>
+<p class="fine">
+  Source:{' '}
+  <a
+    class="textlink"
+    href="https://www.sec.gov/Archives/edgar/data/1418091/000119312522202163/d283119ddefm14a.htm"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Twitter, definitive merger proxy statement (Schedule 14A), 26 July 2022, opinions of Goldman
+    Sachs and J.P. Morgan
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>A DCF values a business as the present value of its future free cash flows.</li>
+  <li>Forecast a few years explicitly, then use a terminal value for the rest.</li>
+  <li>Discount free cash flow to the firm at the WACC to get enterprise value.</li>
+  <li>Subtract net debt and divide by diluted shares to get a value per share.</li>
+  <li>The terminal value is usually most of the answer, so test its assumptions.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Discounting profit instead of free cash flow.</li>
+  <li>Mixing cash flows to all investors with the cost of equity, or the other way round.</li>
+  <li>A terminal growth rate above the long-run growth of the economy.</li>
+  <li>Forgetting to discount the terminal value back to today.</li>
+  <li>Treating the single answer as precise instead of showing a range.</li>
+</ol>

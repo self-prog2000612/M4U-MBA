@@ -1,0 +1,277 @@
+---
+/** Body of the relevant costs article. */
+import Viz from '../Viz.astro';
+---
+
+<Viz name="relevant-costs" area="acc" />
+<p class="fine">
+  One special order, two situations. With spare capacity it adds $20,000 of profit. With the plant
+  running full it displaces regular sales and costs $15,000.
+</p>
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    A relevant cost is a future cost that differs between the options you are choosing from. Costs
+    already spent (sunk costs) and costs that stay the same whichever option you pick are not
+    relevant. The benefit you give up by not taking the next-best option, the opportunity cost, is
+    relevant even though it never appears in the accounts.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>A decision chooses between futures.</b> You cannot change the past, so only what happens from
+    now on can differ between the options.
+  </li>
+  <li>
+    <b>Money already spent is sunk.</b> It is gone whichever option you pick, so it cannot help you
+    choose, however painful it feels.
+  </li>
+  <li>
+    <b>Future costs that are the same in every option cancel out.</b> If the factory rent is paid
+    either way, it does not affect which option is better.
+  </li>
+  <li>
+    <b>What is left is the difference.</b> Compare only the revenues and costs that change: the
+    <em>incremental</em> or <em>differential</em> amounts.
+  </li>
+  <li>
+    <b>Add what you give up.</b> If a resource is fully used, putting it to one use means losing the
+    profit from its best other use. That opportunity cost belongs in the comparison.
+  </li>
+</ol>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Relevant = future AND different between the options
+  <br />
+  Change in profit = Incremental revenue − Incremental costs − Opportunity cost
+</section>
+
+<h2 id="example">2. Example: the concert ticket</h2>
+<p>
+  You paid ₹2,000 for a non-refundable concert ticket. On the night you feel unwell, it is raining,
+  and a friend invites you to a free dinner at home instead.
+</p>
+<ul>
+  <li>
+    <b>The ₹2,000 is sunk.</b> You have spent it whether you go or not, so it should not decide your
+    evening. “I paid, so I must go” is the sunk-cost trap.
+  </li>
+  <li>
+    <b>Relevant:</b> the taxi, ₹600 each way (₹1,200), which you pay only if you go, and how much
+    you would enjoy each evening.
+  </li>
+  <li>
+    <b>Opportunity cost:</b> going to the concert means giving up the dinner with your friend.
+  </li>
+</ul>
+<p>
+  If you would rather have the dinner, stay home. The ₹2,000 was lost the moment you got sick; going
+  anyway only adds the taxi fare and a miserable evening to the loss.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: Kestrel Valves</h2>
+<p class="fine">
+  Kestrel is a made-up company for teaching; the numbers are chosen so every step can be checked by
+  hand.
+</p>
+<p>
+  Kestrel sells a valve for <b>$65</b>. Each one uses <b>$30</b> of materials, labour and power, and
+  the accounts add <b>$15</b> of allocated fixed overhead (factory rent, management), so the “full
+  cost” is <b>$45</b>. A new customer offers <b>$50</b> each for a one-off order of <b>1,000</b>{' '}
+  valves. Last year Kestrel also spent $8,000 designing a valve for this customer, which it never
+  ordered.
+</p>
+
+<h3>Step 1 · Sort the costs</h3>
+<section class="tablebox" tabindex="0" aria-label="Which costs are relevant">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Item</th>
+        <th scope="col">Relevant?</th>
+        <th scope="col">Why</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>$50 price × 1,000</td>
+        <td>Yes</td>
+        <td>Only received if Kestrel accepts</td>
+      </tr>
+      <tr>
+        <td>$30 variable cost × 1,000</td>
+        <td>Yes</td>
+        <td>Only spent if Kestrel accepts</td>
+      </tr>
+      <tr>
+        <td>$15 allocated fixed overhead</td>
+        <td>No</td>
+        <td>Rent and salaries are paid either way</td>
+      </tr>
+      <tr>
+        <td>$8,000 of design work done last year</td>
+        <td>No</td>
+        <td>Sunk</td>
+      </tr>
+      <tr>
+        <td>Regular sales lost, if the plant is full</td>
+        <td>Yes</td>
+        <td>Opportunity cost</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<h3>Step 2 · Compare, with and without spare capacity</h3>
+<section class="tablebox" tabindex="0" aria-label="Special order analysis">
+  <table>
+    <thead>
+      <tr>
+        <td></td>
+        <th scope="col" class="num">
+          Spare capacity
+        </th>
+        <th scope="col" class="num">
+          Running full
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Extra revenue (1,000 × $50)</td>
+        <td class="num">$50,000</td>
+        <td class="num">$50,000</td>
+      </tr>
+      <tr>
+        <td>Extra variable cost (1,000 × $30)</td>
+        <td class="num">−$30,000</td>
+        <td class="num">−$30,000</td>
+      </tr>
+      <tr>
+        <td>Lost regular sales (1,000 × $35 contribution)</td>
+        <td class="num">$0</td>
+        <td class="num">−$35,000</td>
+      </tr>
+      <tr class="total">
+        <td>Change in profit</td>
+        <td class="num">+$20,000</td>
+        <td class="num">−$15,000</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  With spare capacity, <b>accept</b>, even though $50 is only $5 above the $45 “full cost”, and
+  would be accepted even at $31. The fixed costs are there either way. When the plant is full,
+  <b>reject</b>: each special valve replaces a regular one that earns $35 of contribution ($65 −
+  $30).
+</p>
+
+<h3>Step 3 · The lowest acceptable price</h3>
+<section class="formula" tabindex="0" aria-label="Minimum price">
+  Minimum price = Variable cost + Opportunity cost per unit
+  <br />
+  Spare capacity: $30 + $0 = $30
+  <br />
+  Running full: $30 + $35 = $65, the regular price
+</section>
+
+<h3>Step 4 · A sunk cost in disguise: replace the old machine?</h3>
+<p>
+  Kestrel bought a machine two years ago for $100,000; it is in the books at $60,000. A new one
+  costs $50,000 and would cut running costs by $15,000 a year for 5 years. The old machine could
+  also keep running for the same 5 years, worth nothing at the end, or be sold today for $10,000.
+  Ignoring taxes and the time value of money to keep it simple:
+</p>
+<section class="formula" tabindex="0" aria-label="Replace the machine">
+  Cost of the new machine: −$50,000
+  <br />
+  Sale of the old machine: +$10,000
+  <br />
+  Savings: 5 × $15,000 = +$75,000
+  <br />
+  Net benefit of replacing = +$35,000
+</section>
+<p>
+  The $60,000 book value never enters the sum. It is what is left of a past purchase, and it is the
+  same whatever Kestrel decides. (With taxes, book value does matter in one way: it sets the tax
+  saved on the loss on disposal, which is a future cash flow.) Managers often resist replacing
+  because the sale “books a $50,000 loss” ($60,000 − $10,000), but that loss is just the sunk cost
+  showing up in the accounts.
+</p>
+
+<h2 id="real-company">4. Real company: Concorde</h2>
+<p>
+  The supersonic airliner Concorde was developed jointly by the British and French governments. It
+  gave its name to the <b>Concorde fallacy</b>, another name for the sunk-cost fallacy.
+</p>
+<ol>
+  <li>
+    <b>What happened.</b> The two governments continued to fund the costly project even after it
+    became clear that there was no longer an economic case for the aircraft.
+  </li>
+  <li>
+    <b>The reasoning.</b> They took their past spending on the jet as a reason to keep going, rather
+    than cutting their losses.
+  </li>
+  <li>
+    <b>The verdict.</b> The British government privately regarded the project as a commercial
+    disaster that should never have been started.
+  </li>
+  <li>
+    <b>The other reason.</b> Political and legal issues also made it impossible for either
+    government to pull out. Not every decision to keep going is only a thinking error: sometimes
+    there are real costs of stopping, and those are relevant.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> ask only “from today, which option leaves us better off?” Past spending is the
+  same in every answer. The costs of stopping (penalties, contracts, reputation) are future costs
+  and count; the money already spent does not.
+</p>
+<p class="fine">
+  Source:{' '}
+  <a
+    class="textlink"
+    href="https://en.wikipedia.org/wiki/Sunk_cost"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Sunk cost, Wikipedia (the Concorde fallacy)
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>Relevant = future and different between the options.</li>
+  <li>
+    Sunk costs are never relevant, including the book value of old assets (except for its effect on
+    tax when they are sold).
+  </li>
+  <li>
+    Materials already in stock cost what it would take to replace them, or their scrap value if they
+    will not be replaced, not what was paid for them.
+  </li>
+  <li>Allocated fixed costs that continue either way are not relevant.</li>
+  <li>Opportunity cost matters most when a resource is fully used.</li>
+  <li>
+    With spare capacity the minimum price is the variable cost; when full, add the contribution
+    given up.
+  </li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Comparing an offer with full cost, including allocated fixed overhead.</li>
+  <li>Including sunk costs, such as equipment already bought or research already done.</li>
+  <li>Forgetting the opportunity cost when capacity is tight.</li>
+  <li>
+    Treating every fixed cost as irrelevant. A fixed cost that changes because of the decision (an
+    extra supervisor, a rented machine) is relevant.
+  </li>
+  <li>
+    Ignoring non-financial effects: will regular customers find out about the cheap price and ask
+    for it too?
+  </li>
+</ol>

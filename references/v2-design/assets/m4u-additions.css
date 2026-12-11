@@ -1,0 +1,5 @@
+/* m4u additions: topic search on subject pages, and article tables on phones. Uses only the site's existing design tokens. */
+@media (width<=560px){.prose .tablebox table{font-size:.8rem}.prose .tablebox th,.prose .tablebox td{padding:8px}.prose .tablebox td.num{white-space:nowrap}.prose .tablebox{background:linear-gradient(to left,var(--sunk),transparent 18px) right/18px 100% no-repeat local,var(--surface)}}
+.tsearch{gap:8px;margin-bottom:26px;display:grid}
+.tsearch .search{max-width:none}
+.node mark{background:var(--signal-soft);color:inherit;border-radius:3px;padding:0 1px}

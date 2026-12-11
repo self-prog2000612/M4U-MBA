@@ -1,0 +1,221 @@
+---
+/** Body of the capital structure article. */
+---
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    Capital structure is the mix of debt and equity a company uses to fund itself. Debt saves tax,
+    because interest is deductible, but too much of it raises the risk and cost of financial
+    distress (trouble paying lenders). The best mix balances the two: borrow while the tax saving
+    outweighs the expected distress costs, and stop when it no longer does. This is the trade-off
+    theory.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>Start from Modigliani-Miller.</b> In a perfect market the mix does not matter. So look for
+    what makes it matter.
+  </li>
+  <li>
+    <b>Taxes favour debt.</b> Each dollar of interest cuts taxable profit, so the government
+    effectively pays part of the interest bill.
+  </li>
+  <li>
+    <b>Distress costs favour equity.</b> A firm struggling to pay its lenders loses customers,
+    suppliers and staff, pays lawyers, and passes up good investments. The more debt, the likelier
+    and costlier this becomes.
+  </li>
+  <li>
+    <b>Value = all-equity value + tax shield − distress costs.</b> At first the tax saving wins.
+    Past some point, the extra distress cost of another dollar of debt is larger than its tax
+    saving.
+  </li>
+  <li>
+    <b>Different businesses, different answers.</b> Firms with steady cash and assets that keep
+    their value (utilities, property) can carry more debt than firms with volatile cash and
+    intangible assets (software, biotech).
+  </li>
+  <li>
+    <b>Other forces.</b> Managers often prefer to fund from retained cash first, then debt, and
+    issue new shares last, because investors may read a share issue as a sign the shares are
+    overpriced (the <em>pecking-order theory</em>). Debt also disciplines managers: cash must go to
+    lenders rather than to pet projects.
+  </li>
+</ol>
+<h3 id="formula">The formulas</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Value with debt = Value all-equity + PV of tax shield − PV of distress costs
+  <br />
+  PV of tax shield (permanent debt) = tax rate × debt
+  <br />
+  Interest coverage = EBIT ÷ interest
+</section>
+<p>
+  Distress costs cannot be read off a formula; they depend on how likely trouble is and how much it
+  would cost. Interest coverage is one common warning light: the lower it is, the thinner the
+  cushion.
+</p>
+
+<h2 id="example">2. Example: the bakery’s second oven</h2>
+<p>
+  A bakery that clears ₹100,000 a month can easily borrow to buy a second oven: the interest is
+  small, and the tax saving helps. But if it borrows so much that repayments take ₹90,000 a month,
+  one slow month means a missed payment, a supplier who demands cash up front, and an owner who
+  spends their time talking to the bank instead of baking. The bakery is worth less, not more, even
+  though its tax bill is lower.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: finding the best mix</h2>
+<p class="fine">A made-up firm, figures in $ million, chosen so every step can be checked.</p>
+
+<h3>Step 1 · The all-equity firm</h3>
+<p>
+  EBIT is $200m a year, forever, the tax rate is 25% and the required return on the business is 10%.
+  Value with no debt = $200m × (1 − 25%) ÷ 10% = <b>$1,500m</b>.
+</p>
+
+<h3>Step 2 · Add debt</h3>
+<p>
+  For each debt level, the tax shield is 25% × debt. (Whatever the interest rate, the value of the
+  tax saving on permanent debt is still 25% × debt, because the saving is discounted at that same
+  rate.) The distress costs are estimates: present value of the expected cost of trouble.
+</p>
+<section class="tablebox" tabindex="0" aria-label="Value by debt level">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Debt</th>
+        <th scope="col" class="num">
+          All-equity value
+        </th>
+        <th scope="col" class="num">
+          + Tax shield
+        </th>
+        <th scope="col" class="num">
+          − Distress costs
+        </th>
+        <th scope="col" class="num">
+          Firm value
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>$0</td>
+        <td class="num">1,500</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+        <td class="num">1,500</td>
+      </tr>
+      <tr>
+        <td>$500m</td>
+        <td class="num">1,500</td>
+        <td class="num">125</td>
+        <td class="num">10</td>
+        <td class="num">1,615</td>
+      </tr>
+      <tr class="total">
+        <td>$1,000m</td>
+        <td class="num">1,500</td>
+        <td class="num">250</td>
+        <td class="num">120</td>
+        <td class="num">1,630</td>
+      </tr>
+      <tr>
+        <td>$1,500m</td>
+        <td class="num">1,500</td>
+        <td class="num">375</td>
+        <td class="num">400</td>
+        <td class="num">1,475</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  Value peaks around <b>$1,000m</b> of debt at $1,630m. Going to $1,500m adds $125m of tax shield
+  but $280m of distress costs, and the firm ends up worth less than with no debt at all.
+</p>
+
+<h3>Step 3 · Check the cushion</h3>
+<p>
+  At $1,000m of debt at 6%, interest is $60m and coverage is $200m ÷ $60m = <b>3.33 times</b>. At
+  $1,500m, lenders want 8%, interest is $120m and coverage falls to <b>1.67 times</b>: a 40% fall in
+  EBIT would leave nothing at all after interest.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> ask what happens in a bad year. If a plausible fall in profit would leave the
+  company unable to pay its interest, the tax saving is not worth the risk.
+</p>
+
+<h2 id="real-company">4. Real company: Toys “R” Us</h2>
+<p>
+  Toys “R” Us shows what happens when a company carries more debt than its business can support.
+</p>
+<ol>
+  <li>
+    <b>The buyout.</b> In 2005 the investment firms KKR and Bain Capital and the property company
+    Vornado Realty Trust took Toys “R” Us private for <b>$6.6 billion</b>, funded largely with debt.
+    The buyout left the company with about $4.9 billion of debt.
+  </li>
+  <li>
+    <b>The interest bill.</b> By 2017 the company was paying about <b>$400 million</b> a year in
+    interest, cash that went to lenders instead of into the business.
+  </li>
+  <li>
+    <b>The collapse.</b> After a seven-month effort to find relief from its $5.2 billion of debt,
+    the company filed for bankruptcy in September 2017.
+  </li>
+  <li>
+    <b>The end.</b> In March 2018 it began liquidating its US business, closing or selling its
+    roughly 800 US stores.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> debt saves tax only if the business survives to use it. Our reading:
+  competition from online and discount stores hurt the business, and $400 million a year of interest
+  left it little room to respond. The distress costs of heavy debt outweighed the tax shield, as in
+  Step 2’s last row.
+</p>
+<p class="fine">
+  Sources:{' '}
+  <a
+    class="textlink"
+    href="https://www.foxbusiness.com/markets/toys-r-us-bankruptcy-how-5b-debt-caught-up-to-toy-retailer"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Reuters report republished by Fox Business, “Toys ‘R’ Us bankruptcy: How $5B debt caught up to
+    toy retailer”, 20 September 2017
+  </a>{' '}
+  and{' '}
+  <a
+    class="textlink"
+    href="https://www.cnbc.com/2018/03/15/toys-r-us-submits-plan-to-close-or-sell-us-store-base.html"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    CNBC, “Toys R Us submits plan to liquidate its US business”, 15 March 2018
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>Debt adds value through the tax shield and destroys value through distress costs.</li>
+  <li>The best mix is where an extra dollar of debt adds as much distress cost as tax saving.</li>
+  <li>Steady, asset-heavy businesses can carry more debt than volatile, intangible ones.</li>
+  <li>Interest coverage is a quick check on how close a firm is to trouble.</li>
+  <li>The answer is a range, not a precise number, because distress costs are estimates.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Counting the tax shield and ignoring distress costs.</li>
+  <li>Assuming the interest rate stays the same as debt rises.</li>
+  <li>Using one target debt ratio for every industry.</li>
+  <li>Testing the debt load only in a normal year, not a bad one.</li>
+  <li>
+    Forgetting that distress costs start before bankruptcy: lost customers, suppliers and staff.
+  </li>
+</ol>

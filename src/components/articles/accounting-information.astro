@@ -1,0 +1,1245 @@
+---
+/**
+ * Body of the accounting information article, built to the wide interactive design
+ * (design/article-redesign/PROMPT.md; prototype: design/article-redesign/accounting-information.html).
+ * All text is here; src/scripts/accounting-information.ts only adds the interactions, so the page
+ * still reads in full without JavaScript. Text marked **like this** is shown in bold.
+ *
+ * Colours in this article mean statements, not sides of the equation: balance sheet teal ('a'),
+ * income statement amber ('l'), cash flow statement violet ('e'), equity statement and notes
+ * neutral ('o').
+ */
+const fmt = (n: number) => n.toLocaleString('en-US');
+/** Splits "a **b** c" into ['a ', 'b', ' c']: odd indexes are bold. */
+const bold = (s: string) => s.split(/\*\*(.+?)\*\*/);
+
+const ST = {
+  bs: ['a', 'Balance sheet', 'What it has and owes on one date'],
+  is: ['l', 'Income statement', 'Sales and costs over a period'],
+  cf: ['e', 'Cash flow statement', 'Cash in and out over a period'],
+  eq: ['o', 'Equity statement and notes', 'What owners took out, plus the detail'],
+} as const;
+type StKey = keyof typeof ST;
+
+// The taco truck, made up, $. Every card ties to the others (checked in tests/unit/accuracy.test.ts).
+// Rows: [row id, label, amount, kind]; kind 's' = total, 'n' = a note with no amount.
+const CARDS: Record<StKey, readonly (readonly [string, string, string, string?])[]> = {
+  bs: [
+    ['bs-truck', 'Truck and kitchen', '30,000'],
+    ['bs-stock', 'Food in stock', '2,000'],
+    ['bs-cash', 'Cash', '5,000'],
+    ['bs-ta', 'Total assets', '37,000', 's'],
+    ['bs-loan', 'Truck loan', '15,000'],
+    ['bs-eq', 'Owner’s equity', '22,000'],
+    ['bs-tle', 'Loan + equity', '37,000', 's'],
+  ],
+  is: [
+    ['is-sales', 'Sales', '120,000'],
+    ['is-costs', 'Costs: food, fuel, wages, interest', '(102,000)'],
+    ['is-profit', 'Profit for the year', '18,000', 's'],
+  ],
+  cf: [
+    ['cf-start', 'Cash at the start of the year', '7,000'],
+    ['cf-op', 'From running the truck', '+16,000'],
+    ['cf-inv', 'New equipment bought', '−6,000'],
+    ['cf-loan', 'Loan repaid', '−4,000'],
+    ['cf-draw', 'Paid out to the owner', '−8,000'],
+    ['cf-end', 'Cash at the end of the year', '5,000', 's'],
+  ],
+  eq: [
+    ['eq-open', 'Equity at the start', '12,000'],
+    ['eq-profit', '+ Profit for the year', '18,000'],
+    ['eq-draw', '− Paid out to the owner', '(8,000)'],
+    ['eq-close', 'Equity at the end', '22,000', 's'],
+    [
+      'eq-note',
+      'Note 4: a customer claims up to $10,000 over a food-poisoning case. The owner expects to win.',
+      '',
+      'n',
+    ],
+  ],
+};
+
+// Question, statement, rows to light up, why.
+const MATCH: readonly (readonly [string, StKey, string, string])[] = [
+  [
+    'How much cash does the truck have at the end of the year?',
+    'bs',
+    'bs-cash',
+    'The balance sheet is a snapshot on one date. The cash flow statement ends on the same $5,000.',
+  ],
+  [
+    'Did the truck make a profit this year?',
+    'is',
+    'is-profit',
+    'The income statement takes sales minus costs for the period: $18,000 of profit.',
+  ],
+  [
+    'How much does the owner still owe on the truck loan?',
+    'bs',
+    'bs-loan',
+    'Amounts owed on the year-end date sit on the balance sheet: $15,000.',
+  ],
+  [
+    'Profit was $18,000, yet cash fell from $7,000 to $5,000. Where did the money go?',
+    'cf',
+    'cf-inv,cf-loan,cf-draw',
+    'Only the cash flow statement shows it: $6,000 on equipment, $4,000 to the bank and $8,000 to the owner.',
+  ],
+  [
+    'How much did the owner take out of the business?',
+    'eq',
+    'eq-draw',
+    'The equity statement shows what owners put in and took out: $8,000. (The cash flow statement shows the same payment.)',
+  ],
+  [
+    'Is there anything that could cost money later but is not in the numbers?',
+    'eq',
+    'eq-note',
+    'Notes explain the numbers and disclose risks, like this lawsuit. Skipping the notes is a classic mistake.',
+  ],
+  [
+    'What were the truck’s total sales?',
+    'is',
+    'is-sales',
+    'Sales (also called revenue) are the top line of the income statement: $120,000.',
+  ],
+  [
+    'How much did the truck spend on new equipment?',
+    'cf',
+    'cf-inv',
+    'Buying long-lived assets is an investing cash flow: $6,000.',
+  ],
+];
+
+const QUALS = [
+  [
+    'Fundamental',
+    'Relevant',
+    'It could change a decision. Includes materiality: would leaving it out matter?',
+  ],
+  [
+    'Fundamental',
+    'Faithful',
+    'Complete, neutral and free from error: it shows what really happened.',
+  ],
+  [
+    'Enhancing',
+    'Comparable',
+    'Same rules every year and across companies, so you can line them up.',
+  ],
+  ['Enhancing', 'Verifiable', 'Two independent experts would reach roughly the same number.'],
+  ['Enhancing', 'Timely', 'Available while it can still affect decisions.'],
+  ['Enhancing', 'Understandable', 'Clear to a reader with reasonable business knowledge.'],
+] as const;
+
+const VS = [
+  ['Who reads it', 'Outsiders: investors, lenders, regulators', 'Insiders: managers'],
+  ['Rules', 'Must follow US GAAP or IFRS', 'None required: whatever helps decisions'],
+  ['How often', 'Quarterly and yearly (10-Q, 10-K)', 'Daily, weekly, whenever needed'],
+  ['Focus', 'The whole company, past results', 'Products, teams, plans and forecasts'],
+  ['Checked by', 'An independent auditor', 'Nobody outside the company'],
+  ['Example', 'NVIDIA’s 10-K', 'A store manager’s daily sales report'],
+] as const;
+
+// Materiality at Northwind Tools (made up), $ thousands. Profit before tax 2,000; 5% = 100.
+const PBT = 2000;
+const MSTEPS = [
+  {
+    t: 'Shipping costs booked in the wrong year',
+    short: 'Shipping costs',
+    v: 30,
+    material: false,
+    why: 'Below 5% of profit. On its own, not material: noted, but the accounts can be signed.',
+  },
+  {
+    t: 'Stock count overstated, so profit is too high',
+    short: 'Stock count',
+    v: 150,
+    material: true,
+    why: 'Above 5%. Material: it must be corrected before the accounts are published.',
+  },
+  {
+    t: 'Year-end sales bonuses not recorded',
+    short: 'Sales bonuses',
+    v: 90,
+    material: false,
+    why: 'Below 5%, but close. Not material on its own.',
+  },
+  {
+    t: 'Errors 1 and 3 both left uncorrected',
+    short: '1 + 3 together',
+    v: 120,
+    material: true,
+    why: 'Each was small, but together they pass 5%. Material in aggregate, so at least one must be fixed.',
+  },
+  {
+    t: 'A $40k cost pushed into next year',
+    short: 'Pushed cost',
+    v: 40,
+    material: true,
+    why: 'Only 2.0%, yet the bank loan requires profit of at least $1,980k. Corrected profit is $1,960k, so the loan terms are broken. Material for a qualitative reason.',
+  },
+];
+const pct = (v: number) => `${((v / PBT) * 100).toFixed(1)}%`;
+
+const SLIDERS = [
+  [
+    'pbt',
+    'Profit before tax (as reported)',
+    'What the company says it earned',
+    200,
+    5000,
+    50,
+    2000,
+    '$',
+    'k',
+  ],
+  ['err', 'Error that overstates profit', 'How much too high profit is', 0, 400, 5, 90, '$', 'k'],
+  [
+    'thr',
+    'Your starting threshold',
+    'Share of profit you treat as material',
+    1,
+    10,
+    0.5,
+    5,
+    '',
+    '%',
+  ],
+] as const;
+
+const FLAGS = [
+  ['cov', 'It hides a broken loan agreement', 'It hides a broken loan agreement.'],
+  [
+    'fc',
+    'It lets the company meet analysts’ forecasts',
+    'It lets the company meet analysts’ forecasts.',
+  ],
+  ['pay', 'It raises managers’ bonuses', 'It raises managers’ bonuses.'],
+  [
+    'fraud',
+    'It was done on purpose (fraud)',
+    'It was done on purpose. Fraud is material whatever the size.',
+  ],
+] as const;
+
+// NVIDIA, $ millions, GAAP: [fiscal year, revenue, net income, cash from operations, total assets,
+// total liabilities, equity]. FY2024 and FY2025 from the Q4 FY2025 release; FY2026 from the Q4 FY2026 release.
+const NV = [
+  ['FY2024', 60922, 29760, 28090, 65728, 22750, 42978],
+  ['FY2025', 130497, 72880, 64089, 111601, 32274, 79327],
+  ['FY2026', 215938, 120067, 102718, 206803, 49510, 157293],
+] as const;
+const NV_ROWS = [
+  [
+    'Income statement',
+    'l',
+    [
+      ['Revenue', 1, 'rev'],
+      ['Net income', 2, 'ni'],
+    ],
+  ],
+  ['Cash flow statement', 'e', [['Cash from operations', 3, 'ocf']]],
+  [
+    'Balance sheet (year-end date)',
+    'a',
+    [
+      ['Total assets', 4, ''],
+      ['Total liabilities', 5, ''],
+      ['Shareholders’ equity', 6, ''],
+    ],
+  ],
+] as const;
+
+// 10-K parts: [id, colour ('' = none), name, what it holds].
+const TENK = [
+  ['item1', '', 'Item 1 · Business', 'What NVIDIA sells and to whom'],
+  ['item1a', '', 'Item 1A · Risk factors', 'What could go wrong'],
+  ['item7', '', 'Item 7 · MD&A', 'Management explains the numbers'],
+  ['is', 'l', 'Item 8 · Income statement', 'Revenue, costs, profit'],
+  ['bs', 'a', 'Item 8 · Balance sheet', 'Assets, liabilities, equity'],
+  ['cf', 'e', 'Item 8 · Cash flow statement', 'Cash in and out'],
+  ['eq', 'o', 'Item 8 · Shareholders’ equity statement', 'Buybacks, dividends, share pay'],
+  ['notes', 'o', 'Item 8 · Notes', 'Policies, debt, lawsuits, detail'],
+  ['aud', '', 'Item 8 · Auditor’s report', 'PwC’s opinion on the statements'],
+  ['item9a', '', 'Item 9A · Controls', 'Are the bookkeeping systems sound?'],
+] as const;
+
+// Readers: [name, their question, 10-K parts they read, what NVIDIA's numbers say].
+const LENSES = [
+  [
+    'Shareholder',
+    'Is it growing, and how much profit is there for me?',
+    'item1,item7,is,cf,eq,aud',
+    'In FY2025 revenue rose 114% to **$130,497m** and net income 145% to **$72,880m** (our calculation of the growth). Equity, the owners’ book stake, reached **$79,327m**.',
+  ],
+  [
+    'Lender',
+    'Can it pay me back?',
+    'item1a,item7,bs,cf,notes,aud',
+    'Cash, cash equivalents and marketable securities were **$43,210m**, more than total liabilities of **$32,274m**. Running the business brought in **$64,089m** of cash in the year.',
+  ],
+  [
+    'Supplier',
+    'Will my invoices be paid, and will orders keep growing?',
+    'item1a,bs,cf',
+    'Inventories almost doubled, from **$5,282m** to **$10,080m**: NVIDIA is buying far more (our reading). **$43,210m** of cash and securities covers its bills many times over.',
+  ],
+  [
+    'Employee',
+    'Is the business strong, and what could go wrong?',
+    'item1,item1a,is',
+    'Item 1 explains what NVIDIA sells; Item 1A lists the risks, such as export rules on selling chips to some countries and reliance on outside manufacturers (our summary).',
+  ],
+  [
+    'Regulator',
+    'Were the rules followed, on time?',
+    'aud,item9a,notes',
+    'PwC’s audit report is dated **26 Feb 2025**, and the 10-K was filed the same day: **31 days** after the year end, well inside the 60-day limit.',
+  ],
+] as const;
+
+const TIMELINE = [
+  [31, 'NVIDIA filed', true],
+  [60, 'Limit: largest companies', false],
+  [75, 'Mid-size', false],
+  [90, 'Smaller', false],
+] as const;
+
+const MYTHS = [
+  [
+    'Financial statements show what a company is worth.',
+    'They show book values, mostly at cost. NVIDIA’s equity was $79bn while the stock market valued it in the trillions.',
+  ],
+  [
+    'An audit guarantees there is no fraud.',
+    'Auditors test samples and give reasonable assurance, not a guarantee.',
+  ],
+  [
+    'Managers run the business from the published accounts.',
+    'They use managerial accounting: internal reports with no required format, often daily.',
+  ],
+  [
+    'IFRS and US GAAP always give the same numbers.',
+    'They differ on inventory (LIFO), impairment reversals and development costs, among others.',
+  ],
+  [
+    'Material means a big dollar amount.',
+    'A small error can be material if it hides a broken loan agreement or turns a loss into a profit.',
+  ],
+  [
+    'Profit is all you need to look at.',
+    'Profit can rise while cash falls, like the taco truck. Read the cash flow statement and the notes too.',
+  ],
+] as const;
+
+const IV: {
+  tag: string;
+  lvl: string;
+  q: string;
+  lines?: readonly (readonly [string, string])[];
+  sum?: string;
+  text: readonly string[];
+  tests: string;
+}[] = [
+  {
+    tag: 'Classic',
+    lvl: 'Easy',
+    q: 'Walk me through the three main financial statements and how they link.',
+    text: [
+      '**Income statement:** performance over a period. Revenue minus expenses gives net income.',
+      '**Balance sheet:** a snapshot on one date. Assets = liabilities + equity.',
+      '**Cash flow statement:** cash in and out over the period, split into operating, investing and financing.',
+      '**The links:** net income flows into retained earnings (equity) on the balance sheet and is the first line of the cash flow statement. The cash flow statement’s ending cash equals cash on the balance sheet.',
+    ],
+    tests: 'Whether you see three views of one business, not three separate tables.',
+  },
+  {
+    tag: 'Judgement',
+    lvl: 'Medium',
+    q: 'You can see only one statement before deciding to invest. Which one, and why?',
+    text: [
+      'A common strong answer is the **cash flow statement**: cash is harder to flatter than profit, and it shows whether profit is turning into cash. NVIDIA’s FY2025 net income of $72,880m came with $64,089m of operating cash flow, a healthy match.',
+      'A lender might pick the balance sheet instead, to see debt and assets. Any answer works if you defend it and name what you would miss.',
+    ],
+    tests: 'Knowing what each statement can and cannot tell you.',
+  },
+  {
+    tag: 'Concepts',
+    lvl: 'Easy',
+    q: 'What is the difference between financial and managerial accounting?',
+    text: [
+      '**Financial accounting** is for outsiders (investors, lenders, regulators). It must follow US GAAP or IFRS, covers the whole company, is published quarterly and yearly, and is audited.',
+      '**Managerial accounting** is for insiders. No outside rules apply: any format, any frequency, often by product or team, and often looking forward (budgets, forecasts).',
+    ],
+    tests: 'Separating reporting to the market from information for running the business.',
+  },
+  {
+    tag: 'Materiality',
+    lvl: 'Medium',
+    q: 'Profit before tax is $2m. You find a $90k error that overstates profit. Do you insist it is corrected?',
+    lines: [
+      ['Error ÷ profit before tax', '90 ÷ 2,000'],
+      ['Size', '4.5%'],
+      ['Common starting threshold', '5%'],
+    ],
+    sum: 'Below 5%, so check the qualitative factors before deciding',
+    text: [
+      'On size alone it falls below the usual 5% starting point. But the SEC’s guidance says 5% is only a first step. Ask: does it hide a broken loan agreement, turn a loss into a profit, let the company hit forecasts, raise bonuses, or add up with other errors? Any yes can make it material.',
+    ],
+    tests: 'Judgement, not just arithmetic.',
+  },
+  {
+    tag: 'Global',
+    lvl: 'Hard',
+    q: 'Name three differences between US GAAP and IFRS.',
+    text: [
+      '**Inventory:** US GAAP allows LIFO; IFRS bans it.',
+      '**Impairment:** IFRS lets most asset write-downs be reversed if values recover (never goodwill); US GAAP does not allow reversals for assets in use.',
+      '**Development costs:** IFRS capitalises them once strict tests are met; US GAAP generally expenses research and development as incurred.',
+      'Bonus: under IFRS interest paid can be shown as operating or financing cash flow; US GAAP puts it in operating.',
+    ],
+    tests: 'Knowing that the same business can report different numbers under different rules.',
+  },
+  {
+    tag: 'Real companies',
+    lvl: 'Medium',
+    q: 'NVIDIA filed its 10-K 31 days after its year end, with a clean audit opinion. What does each fact tell you?',
+    text: [
+      '**Speed:** large listed US companies must file within 60 days. Old information is less useful, so timeliness is part of what makes information decision-useful.',
+      '**The audit:** an unqualified (clean) opinion gives reasonable assurance that the statements are free of material misstatement. It is not a guarantee against fraud, and it says nothing about whether the shares are a good buy.',
+    ],
+    tests: 'What an audit does and does not promise.',
+  },
+];
+
+const QUIZ = [
+  {
+    q: 'A bank is deciding whether to lend. What does it care about most?',
+    o: [
+      'Next year’s share price',
+      'Whether the company can repay: cash, debts and cash flow',
+      'The company’s marketing plans',
+    ],
+    a: 1,
+    x: 'Lenders read the balance sheet and cash flow statement to judge whether they will be repaid.',
+  },
+  {
+    q: 'Which statement shows a company’s position on one date?',
+    o: ['Income statement', 'Cash flow statement', 'Balance sheet'],
+    a: 2,
+    x: 'The balance sheet is a snapshot. The other two cover a period.',
+  },
+  {
+    q: 'Profit before tax is $2m. A $30k error (1.5%) is found. Is it material?',
+    o: [
+      'Never: it is under 5%',
+      'It can be, if it hides a broken loan agreement',
+      'Always: every error is material',
+    ],
+    a: 1,
+    x: 'Size is only the starting point. A small error that changes how readers judge the company can be material.',
+  },
+];
+
+const SRC = {
+  k25: 'https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm',
+  k26: 'https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm',
+  pr25: 'https://www.sec.gov/Archives/edgar/data/1045810/000104581025000021/q4fy25pr.htm',
+  pr26: 'https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026',
+  pwc25:
+    'https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/consentofindependentregist.htm',
+  sec10k: 'https://www.sec.gov/fast-answers/answers-form10khtm.html',
+  sab99: 'https://www.sec.gov/interps/account/sab99.htm',
+};
+---
+
+<section class="fx-part" aria-labelledby="definition">
+  <h2 class="fx-h2" id="definition">
+    <span class="fx-n">
+      1<span class="fx-sr">.</span>
+    </span>{' '}
+    Definition
+  </h2>
+  <div class="fx-cols">
+    <div class="fx-stack">
+      <div class="fx-card fx-idea">
+        <p class="fx-kicker">The one idea</p>
+        <p>
+          Accounting information is the set of numbers and explanations a company publishes so that{' '}
+          <b>people outside it</b> can judge how it is doing. Because everyone follows the{' '}
+          <b>same rules</b>, one company can be compared with another, and with its own past.
+        </p>
+      </div>
+      <p class="fx-formula">
+        Useful = Relevant + Faithful
+        <small>made better by: comparable · verifiable · timely · understandable</small>
+      </p>
+    </div>
+    <div>
+      <h3 class="fx-h3">Build it from first principles</h3>
+      <div class="fx-blocks">
+        <div class="fx-block">
+          <span class="fx-k">01 · THE PROBLEM</span>
+          <h4>Outsiders cannot see inside</h4>
+          <p>Managers know far more than the shareholders and lenders who fund the company.</p>
+        </div>
+        <div class="fx-block">
+          <span class="fx-k">02 · THE PRODUCT</span>
+          <h4>Financial statements</h4>
+          <p>
+            Balance sheet, income statement, cash flow statement and equity statement, plus notes
+            that explain them.
+          </p>
+        </div>
+        <div class="fx-block">
+          <span class="fx-k">03 · THE RULES</span>
+          <h4>US GAAP and IFRS</h4>
+          <p>
+            US GAAP is set by the FASB for US companies. IFRS, set by the IASB, is used in most
+            other countries.
+          </p>
+        </div>
+        <div class="fx-block">
+          <span class="fx-k">04 · THE CHECK</span>
+          <h4>An independent audit</h4>
+          <p>An outside auditor gives an opinion on whether the statements are fairly presented.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="fx-cols fx-gap">
+    <div>
+      <h3 class="fx-h3">What makes information useful</h3>
+      <ul class="fx-quals">
+        {QUALS.map(([kind, name, desc]) => (
+          <li class="fx-block">
+            <span class="fx-k">{kind.toUpperCase()}</span>
+            <h4>{name}</h4>
+            <p>{desc}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h3 class="fx-h3">Two kinds of accounting information</h3>
+      <div class="fx-scroll">
+        <table class="fx-tbl">
+          <thead>
+            <tr>
+              <th scope="col">
+                <span class="fx-sr">Feature</span>
+              </th>
+              <th scope="col">Financial accounting</th>
+              <th scope="col">Managerial accounting</th>
+            </tr>
+          </thead>
+          <tbody>
+            {VS.map(([what, fin, man]) => (
+              <tr>
+                <th scope="row">{what}</th>
+                <td>{fin}</td>
+                <td>{man}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="fx-fine">This article, and this subject, is about financial accounting.</p>
+    </div>
+  </div>
+</section>
+
+<section class="fx-part" aria-labelledby="example">
+  <h2 class="fx-h2" id="example">
+    <span class="fx-n">
+      2<span class="fx-sr">.</span>
+    </span>{' '}
+    Example: lending to a friend’s taco truck
+  </h2>
+  <div class="fx-cols fx-wl">
+    <div class="fx-stack">
+      <p>
+        A friend asks you to lend $20,000 to their taco truck. Before you say yes, you want answers:
+        Does it make money? What does it own and owe? Where does the cash go? Has the owner been
+        taking money out?
+      </p>
+      <p>
+        Each question has a home. A company answers them in a small set of reports that always fit
+        together, and the same four reports exist for a taco truck and for NVIDIA.
+      </p>
+      <div class="fx-lesson">
+        <p class="fx-kicker">Notice how they link</p>
+        <p>
+          Profit of $18,000 on the income statement feeds equity: $12,000 + $18,000 − $8,000 =
+          $22,000. Cash of $5,000 at the end of the cash flow statement is the cash on the balance
+          sheet. And the balance sheet balances: $37,000 = $15,000 + $22,000.
+        </p>
+      </div>
+    </div>
+    <div class="fx-card fx-asks">
+      <p class="fx-kicker">What a lender wants to know</p>
+      <ol>
+        <li>
+          <b>Can it repay me?</b> Cash and debts: <span class="fx-a">balance sheet</span>.
+        </li>
+        <li>
+          <b>Does it earn money?</b> Sales and costs: <span class="fx-l">income statement</span>.
+        </li>
+        <li>
+          <b>Does profit become cash?</b> <span class="fx-e">Cash flow statement</span>.
+        </li>
+        <li>
+          <b>Is the owner draining it?</b> <span class="fx-o">Equity statement</span>.
+        </li>
+        <li>
+          <b>Any hidden risks?</b> The <span class="fx-o">notes</span>.
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="fx-ws" id="fxMatch">
+    <div class="fx-wshead">
+      <h3 class="fx-h3">Interactive 1 · Which statement answers it?</h3>
+      <span>
+        <span class="fx-unit">TACO TRUCK · $ · ONE YEAR</span>{' '}
+        <span class="fx-tag fx-js" id="fxMatchScore"></span>
+      </span>
+    </div>
+    <div class="fx-askbar fx-js">
+      <p class="fx-kicker" id="fxMatchNum">
+        Question 1 of {MATCH.length}
+      </p>
+      <p class="fx-ask" id="fxMatchQ" aria-live="polite"></p>
+      <p class="fx-why" id="fxMatchWhy" aria-live="polite"></p>
+      <button class="fx-btn" type="button" id="fxMatchNext" hidden>
+        Next question →
+      </button>
+    </div>
+    <div class="fx-cards">
+      {(['bs', 'is', 'cf', 'eq'] as const).map((k) => {
+        const [c, name, desc] = ST[k];
+        return (
+          <div class={`fx-stmt fx-${c}`} data-st={k}>
+            <div class="fx-stmthead">
+              <span class="fx-stmtname">
+                <span class={`fx-sq fx-${c}`} />
+                {name}
+              </span>
+              <button
+                class="fx-btn fx-ghost fx-pick fx-js"
+                type="button"
+                data-st={k}
+                aria-label={`Pick: ${name}`}
+                disabled
+              >
+                Pick
+              </button>
+            </div>
+            <p class="fx-stmtdesc">{desc}</p>
+            <table class="fx-tbl fx-mini">
+              <caption class="fx-sr">Taco truck {name.toLowerCase()}, $</caption>
+              <tbody>
+                {CARDS[k].map(([id, label, v, kind]) =>
+                  kind === 'n' ? (
+                    <tr data-row={id} class="fx-note">
+                      <td colspan="2">{label}</td>
+                    </tr>
+                  ) : (
+                    <tr data-row={id} class={kind === 's' ? 'fx-sub' : undefined}>
+                      <td>{label}</td>
+                      <td class="num">{v}</td>
+                    </tr>
+                  ),
+                )}
+              </tbody>
+            </table>
+          </div>
+        );
+      })}
+    </div>
+    <details class="fx-nojs">
+      <summary>All {MATCH.length} questions and where to look</summary>
+      <ol class="fx-fine" id="fxMatchList">
+        {MATCH.map(([q, k, rows, why]) => (
+          <li data-st={k} data-rows={rows} data-why={why}>
+            <span class="fx-mq">{q}</span> <b>{ST[k][1]}.</b> {why}
+          </li>
+        ))}
+      </ol>
+    </details>
+  </div>
+</section>
+
+<section class="fx-part" aria-labelledby="numerical-example">
+  <h2 class="fx-h2" id="numerical-example">
+    <span class="fx-n">
+      3<span class="fx-sr">.</span>
+    </span>{' '}
+    Numerical example: is this error big enough to matter?
+  </h2>
+  <p class="fx-intro">
+    Information is only relevant if leaving it out would change a decision. Accountants call that{' '}
+    <b>materiality</b>. Northwind Tools is a made-up company with profit before tax of $2,000k. Its
+    auditor starts with a common rule of thumb: 5% of profit, or $100k. All figures in $ thousands.
+  </p>
+
+  <div class="fx-ws" id="fxMat" data-pbt={PBT}>
+    <div class="fx-wshead">
+      <h3 class="fx-h3">Interactive 2 · Five findings at year end</h3>
+      <span>
+        <span class="fx-unit">$ THOUSANDS</span>{' '}
+        <span class="fx-tag fx-js">· ← → keys or the buttons</span>
+      </span>
+    </div>
+    <div class="fx-stepper">
+      <ol class="fx-steps">
+        {MSTEPS.map((st, i) => (
+          <li>
+            <button
+              type="button"
+              data-v={st.v}
+              data-material={st.material ? '1' : '0'}
+              data-why={st.why}
+            >
+              <span class="fx-num">{i + 1}</span>
+              {st.t}
+            </button>
+          </li>
+        ))}
+      </ol>
+      <div class="fx-js">
+        <div class="fx-gaugewrap">
+          <div class="fx-gaugelbl">
+            <span>Error found</span>
+            <b id="fxMatV"></b>
+          </div>
+          <div class="fx-gauge" id="fxMatGauge" aria-hidden="true">
+            <div class="fx-gfill"></div>
+            <div class="fx-gline">
+              <span>5% = $100k</span>
+            </div>
+          </div>
+          <div class="fx-gscale" aria-hidden="true">
+            <span>0</span>
+            <span>50</span>
+            <span>100</span>
+            <span>150</span>
+            <span>200</span>
+          </div>
+        </div>
+        <p class="fx-liveeq" id="fxMatEq"></p>
+        <p class="fx-why" id="fxMatWhy" aria-live="polite"></p>
+        <div class="fx-controls">
+          <span class="fx-check" id="fxMatVerdict"></span>
+          <span>
+            <button class="fx-btn fx-ghost" type="button" id="fxMatPrev">
+              ← Back
+            </button>
+            <button class="fx-btn" type="button" id="fxMatNext">
+              Next finding →
+            </button>
+          </span>
+        </div>
+      </div>
+      <div class="fx-ledger">
+        <p class="fx-kicker">All five findings</p>
+        <div class="fx-scroll">
+          <table class="fx-tbl" id="fxMatLedger">
+            <thead>
+              <tr>
+                <th scope="col">Finding</th>
+                <th scope="col" class="num">
+                  $k
+                </th>
+                <th scope="col" class="num">
+                  Of profit
+                </th>
+                <th scope="col">Verdict</th>
+              </tr>
+            </thead>
+            <tbody>
+              {MSTEPS.map((st, i) => (
+                <tr>
+                  <td>
+                    {i + 1}. {st.short}
+                  </td>
+                  <td class="num">{st.v}</td>
+                  <td class="num">{pct(st.v)}</td>
+                  <td class={st.material ? 'fx-bad' : 'fx-good'}>
+                    {st.material ? 'Material' : 'Not material'}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="fx-fine">
+          Each percentage is the error ÷ $2,000k of profit before tax. Finding 5 is below 5% but
+          material because it hides a broken loan agreement (the bank requires at least $1,980k of
+          profit; corrected profit is $2,000k − $40k = $1,960k).
+        </p>
+        <div class="fx-lesson">
+          <p class="fx-kicker">The test</p>
+          <p>
+            Size first, then ask: would a reader decide differently if they knew? 5% is where the
+            thinking starts, not where it ends.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fx-ws fx-js" id="fxMs">
+    <div class="fx-wshead">
+      <h3 class="fx-h3">Interactive 3 · You are the auditor</h3>
+      <span>
+        <span class="fx-unit">$ THOUSANDS</span>{' '}
+        <button class="fx-btn fx-ghost" type="button" id="fxMsReset">
+          Reset
+        </button>
+      </span>
+    </div>
+    <div class="fx-sandbox">
+      <div>
+        {SLIDERS.map(([k, label, hint, min, max, step, v, pre, suf]) => (
+          <div class="fx-slider">
+            <div class="fx-sliderhead">
+              <label for={`fxM-${k}`}>{label}</label>
+              <output id={`fxMO-${k}`} for={`fxM-${k}`}>
+                {pre}
+                {fmt(v)}
+                {suf}
+              </output>
+            </div>
+            <input
+              type="range"
+              id={`fxM-${k}`}
+              data-k={k}
+              data-v={v}
+              data-pre={pre}
+              data-suf={suf}
+              min={min}
+              max={max}
+              step={step}
+              value={v}
+              aria-describedby={`fxMH-${k}`}
+            />
+            <small id={`fxMH-${k}`}>{hint}</small>
+          </div>
+        ))}
+        <fieldset class="fx-flags">
+          <legend>Does the error also…</legend>
+          {FLAGS.map(([k, label, reason]) => (
+            <label>
+              <input type="checkbox" data-f={k} data-reason={reason} /> {label}
+            </label>
+          ))}
+        </fieldset>
+      </div>
+      <div>
+        <div class="fx-gaugewrap">
+          <div class="fx-gaugelbl">
+            <span>Error as a share of profit</span>
+            <b id="fxMsPct"></b>
+          </div>
+          <div class="fx-gauge" id="fxMsGauge" aria-hidden="true">
+            <div class="fx-gfill"></div>
+            <div class="fx-gline">
+              <span id="fxMsLine"></span>
+            </div>
+          </div>
+          <div class="fx-gscale" id="fxMsScale" aria-hidden="true"></div>
+        </div>
+        <div class="fx-profit" aria-hidden="true">
+          <div class="fx-pt">
+            <span></span>
+          </div>
+          <div class="fx-pe">
+            <span></span>
+          </div>
+        </div>
+        <p class="fx-liveeq" id="fxMsEq"></p>
+        <p class="fx-verdict" id="fxMsVerdict" aria-live="polite"></p>
+      </div>
+      <div class="fx-sbnote">
+        <p class="fx-kicker">Why</p>
+        <ul class="fx-reasons" id="fxMsWhy"></ul>
+        <div class="fx-lesson">
+          <p class="fx-kicker">Challenge</p>
+          <p>
+            Set the error to $40k. It is tiny on size alone. Now tick “hides a broken loan
+            agreement”. Same dollars, different answer: that is why materiality needs judgement.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fx-part" aria-labelledby="real-company">
+  <h2 class="fx-h2" id="real-company">
+    <span class="fx-n">
+      4<span class="fx-sr">.</span>
+    </span>{' '}
+    Real company: NVIDIA’s annual report
+  </h2>
+  <p class="fx-intro">
+    A US listed company publishes its accounting information in an annual report called the{' '}
+    <b>Form 10-K</b>. It is one document with many readers. Pick a reader below and see which parts
+    of NVIDIA’s 10-K they go to, and what the numbers tell them.
+  </p>
+  <div class="fx-casehead">
+    <div class="fx-logo" aria-hidden="true">
+      NVDA
+    </div>
+    <div>
+      <p class="fx-co">NVIDIA Corporation</p>
+      <p class="fx-casemeta">
+        NASDAQ: NVDA · Form 10-K · year to 26 Jan 2025 · $ millions · US GAAP
+      </p>
+    </div>
+    <dl class="fx-facts">
+      <div>
+        <dt>Revenue</dt>
+        <dd>
+          <b>$130,497m</b>
+        </dd>
+      </div>
+      <div>
+        <dt>Net income</dt>
+        <dd>
+          <b>$72,880m</b>
+        </dd>
+      </div>
+      <div>
+        <dt>Total assets</dt>
+        <dd>
+          <b>$111,601m</b>
+        </dd>
+      </div>
+    </dl>
+    <a class="fx-src" href={SRC.k25} target="_blank" rel="noopener noreferrer">
+      Source: SEC filing ↗
+    </a>
+  </div>
+  <div class="fx-casebody">
+    <div class="fx-lensgrid" id="fxLens">
+      <div>
+        <p class="fx-kicker">Step 1 · Who are you?</p>
+        <div class="fx-lenses fx-js">
+          {LENSES.map(([name], i) => (
+            <button
+              class="fx-btn"
+              type="button"
+              aria-pressed={i === 0 ? 'true' : 'false'}
+              data-lens={i}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+        <div class="fx-lensq fx-js">
+          <p class="fx-kicker">Their question</p>
+          <p class="fx-ask" id="fxLensQ" aria-live="polite"></p>
+        </div>
+        <ul class="fx-fine fx-nojs" id="fxLensList">
+          {LENSES.map(([name, q, items, a]) => (
+            <li data-q={q} data-items={items} data-a={a}>
+              <b>{name}:</b> “{q}” {bold(a).map((part, i) => (i % 2 ? <b>{part}</b> : part))}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <p class="fx-kicker">Step 2 · Where they look in the 10-K</p>
+        <ol class="fx-10k" id="fx10k">
+          {TENK.map(([k, c, name, desc]) => (
+            <li data-item={k}>
+              <span class={`fx-sq ${c ? `fx-${c}` : 'fx-o'}`} />
+              <span>
+                <b>{name}</b>
+                <small>{desc}</small>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="fx-side">
+        <div class="fx-js">
+          <p class="fx-kicker">Step 3 · What the numbers say</p>
+          <p class="fx-explain" id="fxLensA" aria-live="polite"></p>
+        </div>
+        <div class="fx-lesson">
+          <p class="fx-kicker">The lesson</p>
+          <p>
+            Nobody reads a 10-K cover to cover. Each reader goes straight to the part that answers
+            their question, and trusts it because the rules and the audit are the same for every
+            company.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="fx-cols fx-gap">
+      <div>
+        <p class="fx-kicker">Step 4 · Three years at a glance ($ millions)</p>
+        <div class="fx-bars fx-js" id="fxBars" aria-hidden="true"></div>
+        <div class="fx-legend fx-js" aria-hidden="true">
+          <span>
+            <span class="fx-sw fx-l"></span>Revenue
+          </span>
+          <span>
+            <span class="fx-sw fx-l fx-solid"></span>Net income
+          </span>
+          <span>
+            <span class="fx-sw fx-e"></span>Cash from operations
+          </span>
+        </div>
+        <div class="fx-scroll">
+          <table class="fx-tbl" id="fxNvTbl">
+            <caption class="fx-sr">NVIDIA, three fiscal years, $ millions</caption>
+            <thead>
+              <tr>
+                <th scope="col">$ millions</th>
+                {NV.map((r) => (
+                  <th scope="col" class="num">
+                    {r[0]}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {NV_ROWS.map(([group, c, rows]) => (
+                <>
+                  <tr class="fx-grp">
+                    <td colspan="4">
+                      <span class={`fx-sq fx-${c}`} />
+                      {group}
+                    </td>
+                  </tr>
+                  {rows.map(([label, idx, bar]) => (
+                    <tr data-bar={bar || undefined}>
+                      <th scope="row">{label}</th>
+                      {NV.map((r) => (
+                        <td class="num" data-v={r[idx]}>
+                          ${fmt(r[idx])}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="fx-fine">
+          Each year’s balance sheet balances: 22,750 + 42,978 = 65,728; 32,274 + 79,327 = 111,601;
+          49,510 + 157,293 = 206,803.
+        </p>
+      </div>
+      <div>
+        <p class="fx-kicker">Step 5 · How fast did the information arrive?</p>
+        <div class="fx-tl fx-js" id="fxTl" aria-hidden="true">
+          <div class="fx-tltrack">
+            <div class="fx-tlfill"></div>
+          </div>
+          {TIMELINE.map(([d, label, good]) => (
+            <div class:list={['fx-tlm', { 'fx-tlgood': good }]} data-d={d}>
+              <b>{d}</b>
+              <span>{label}</span>
+            </div>
+          ))}
+          <div class="fx-tlax">
+            <span>Year end · 26 Jan</span>
+            <span>100 days</span>
+          </div>
+        </div>
+        <p>
+          NVIDIA’s year ended on <b>26 Jan 2025</b>, and its 10-K was filed on <b>26 Feb 2025</b>:
+          31 days later. Large listed US companies must file within 60 days; smaller ones get 75 or
+          90. In FY2026 it did the same: year end 25 Jan 2026, filed 25 Feb 2026.
+        </p>
+        <div class="fx-lesson">
+          <p class="fx-kicker">Why it matters</p>
+          <p>
+            Timeliness is one of the qualities from section 1. A perfect report that arrives a year
+            late cannot help anyone decide.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="fx-fine">
+    Sources: NVIDIA Form 10-K for the years to{' '}
+    <a class="textlink" href={SRC.k25} target="_blank" rel="noopener noreferrer">
+      26 January 2025
+    </a>{' '}
+    and{' '}
+    <a class="textlink" href={SRC.k26} target="_blank" rel="noopener noreferrer">
+      25 January 2026
+    </a>
+    ; results releases for{' '}
+    <a class="textlink" href={SRC.pr25} target="_blank" rel="noopener noreferrer">
+      fiscal 2025
+    </a>{' '}
+    and{' '}
+    <a class="textlink" href={SRC.pr26} target="_blank" rel="noopener noreferrer">
+      fiscal 2026
+    </a>{' '}
+    (FY2024 comparatives from the fiscal 2025 release);{' '}
+    <a class="textlink" href={SRC.pwc25} target="_blank" rel="noopener noreferrer">
+      PwC consent, 26 February 2025
+    </a>
+    ;{' '}
+    <a class="textlink" href={SRC.sec10k} target="_blank" rel="noopener noreferrer">
+      SEC: Form 10-K deadlines
+    </a>
+    . Growth rates and readings marked “our” are our own.
+  </p>
+</section>
+
+<section class="fx-part" aria-labelledby="key-takeaways">
+  <h2 class="fx-h2" id="key-takeaways">
+    <span class="fx-n">
+      5<span class="fx-sr">.</span>
+    </span>{' '}
+    Key takeaways
+  </h2>
+  <ul class="fx-take">
+    <li class="fx-card">
+      <b>01</b>Financial statements let outsiders judge a company they cannot see inside.
+    </li>
+    <li class="fx-card">
+      <b>02</b>Four statements plus notes, and they always link together.
+    </li>
+    <li class="fx-card">
+      <b>03</b>Shared rules (US GAAP, IFRS) make companies comparable.
+    </li>
+    <li class="fx-card">
+      <b>04</b>Useful information is relevant and faithful; materiality decides what counts.
+    </li>
+    <li class="fx-card">
+      <b>05</b>An audit gives reasonable, not absolute, assurance.
+    </li>
+  </ul>
+</section>
+
+<section class="fx-part" aria-labelledby="common-mistakes">
+  <h2 class="fx-h2" id="common-mistakes">
+    <span class="fx-n">
+      6<span class="fx-sr">.</span>
+    </span>{' '}
+    Common mistakes
+  </h2>
+  <ul class="fx-myths">
+    {MYTHS.map(([myth, fact]) => (
+      <li class="fx-myth">
+        <p class="fx-no">
+          <span class="fx-lbl">✗ Myth</span>
+          {myth}
+        </p>
+        <p class="fx-yes">
+          <span class="fx-lbl">✓ Fact</span>
+          {fact}
+        </p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<section class="fx-part" aria-labelledby="interview">
+  <h2 class="fx-h2" id="interview">
+    <span class="fx-n">?</span> Interview questions
+  </h2>
+  <p class="fx-intro">
+    Questions like these open many finance and consulting interviews, and appear as short-answer
+    exam questions. Say your answer out loud first, then open the worked answer.
+  </p>
+  <div class="fx-iv">
+    {IV.map((it, i) => (
+      <article class="fx-q">
+        <p class="fx-qmeta">
+          <span>
+            Q{i + 1} · {it.tag}
+          </span>
+          <span class="fx-lvl">{it.lvl}</span>
+        </p>
+        <h3>{it.q}</h3>
+        <details>
+          <summary>Show the worked answer</summary>
+          <div class="fx-ans">
+            {it.lines && (
+              <div class="fx-ws fx-tight">
+                <div class="fx-scroll">
+                  <table class="fx-tbl">
+                    <tbody>
+                      {it.lines.map(([item, v]) => (
+                        <tr>
+                          <td>{item}</td>
+                          <td class="num">{v}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p class="fx-sum">{it.sum}</p>
+              </div>
+            )}
+            {it.text.map((t) => (
+              <p>{bold(t).map((part, j) => (j % 2 ? <b>{part}</b> : part))}</p>
+            ))}
+            <p class="fx-tests">
+              <b>What it tests:</b> {it.tests}
+            </p>
+          </div>
+        </details>
+      </article>
+    ))}
+  </div>
+  <p class="fx-fine">
+    Sources:{' '}
+    <a
+      class="textlink"
+      href="https://www.sec.gov/interps/account/sab99.htm"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      SEC Staff Accounting Bulletin 99 on materiality
+    </a>
+    ;{' '}
+    <a class="textlink" href={SRC.sec10k} target="_blank" rel="noopener noreferrer">
+      SEC: Form 10-K deadlines
+    </a>
+    .
+  </p>
+</section>
+
+<section class="fx-part" aria-labelledby="check-yourself">
+  <h2 class="fx-h2" id="check-yourself">
+    <span class="fx-n">✓</span> Check yourself
+  </h2>
+  <div class="fx-quiz" id="fxQuiz">
+    {QUIZ.map((it, i) => (
+      <fieldset data-answer={it.a}>
+        <legend>
+          {i + 1}. {it.q}
+        </legend>
+        {it.o.map((o, j) => (
+          <label>
+            <input type="radio" name={`fxq${i}`} value={j} />
+            {o}
+          </label>
+        ))}
+        <p class="fx-fb" aria-live="polite" data-x={it.x} />
+      </fieldset>
+    ))}
+  </div>
+  <p class="fx-score" id="fxScore" aria-live="polite"></p>
+</section>
+
+<script>
+  import '../../scripts/accounting-information';
+</script>

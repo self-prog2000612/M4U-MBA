@@ -1,8 +1,8 @@
 # m4u · mentor 4 u
 
-A static website for 1:1 MBA mentoring by Amit Kumar Mohanty: 24 subject roadmaps (210 topics),
-10 free guides with two calculators, animated concept visuals, and contact through pre-filled
-WhatsApp links. No server code, no database. The build output is a folder of plain files.
+A static website for 1:1 MBA mentoring by Amit Kumar Mohanty: 24 subject roadmaps (519 topics),
+66 full articles (Managerial & Cost Accounting, Corporate Finance, Valuation & Financial Modelling, Financial Accounting, Business Statistics), two calculators, animated
+concept visuals, and contact through pre-filled WhatsApp links. No server code, no database. The build output is a folder of plain files.
 
 ## Requirements
 
@@ -33,22 +33,23 @@ An invalid value stops the build with a message naming the variable.
 
 ## npm scripts
 
-| Script            | What it does                                                                      |
-| ----------------- | --------------------------------------------------------------------------------- |
-| `dev`             | Development server                                                                |
-| `build`           | Static build into `dist/` (`BASE_PATH` and `OUT_DIR` are optional)                |
-| `preview`         | Serves `dist/` with `deploy/_headers` on port 4321                                |
-| `start`           | `build` then `preview`                                                            |
-| `lint` / `format` | ESLint and Prettier: check / rewrite                                              |
-| `typecheck`       | `astro check`, including content schemas                                          |
-| `test:unit`       | Vitest                                                                            |
-| `build:verify`    | Builds base `/` into `dist/` and base `/m4u/` into `dist-m4u/` with test settings |
-| `test:static`     | HTML validity, links, security rules, content policy, page weight on both builds  |
-| `test:e2e`        | Playwright in Chromium, Firefox and WebKit                                        |
-| `test:lighthouse` | Lighthouse CI with minimum scores                                                 |
-| `verify`          | All of the above, in order                                                        |
-| `extract`         | Regenerates `src/content` from the prototype (**overwrites your content edits**)  |
-| `icons`           | Regenerates favicons from `public/favicon.svg`                                    |
+| Script            | What it does                                                                                        |
+| ----------------- | --------------------------------------------------------------------------------------------------- |
+| `dev`             | Development server                                                                                  |
+| `build`           | Static build into `dist/` (`BASE_PATH` and `OUT_DIR` are optional)                                  |
+| `preview`         | Serves `dist/` with `deploy/_headers` on port 4321                                                  |
+| `start`           | `build` then `preview`                                                                              |
+| `lint` / `format` | ESLint and Prettier: check / rewrite                                                                |
+| `typecheck`       | `astro check`, including content schemas                                                            |
+| `test:unit`       | Vitest                                                                                              |
+| `build:verify`    | Builds base `/` into `dist/` and base `/m4u/` into `dist-m4u/` with test settings                   |
+| `test:static`     | HTML validity, links, security rules, content policy, page weight on both builds                    |
+| `test:e2e`        | Playwright in Chromium, Firefox and WebKit                                                          |
+| `test:lighthouse` | Lighthouse CI with minimum scores                                                                   |
+| `verify`          | All of the above, in order                                                                          |
+| `extract`         | Regenerates `src/content` from the prototype (**overwrites your content edits**)                    |
+| `extract:v2`      | Regenerates subjects and v2 visuals from `references/v2-design` (**overwrites your content edits**) |
+| `icons`           | Regenerates favicons from `public/favicon.svg`                                                      |
 
 `verify` builds with test settings, so run `npm run build` again before deploying `dist/` by hand.
 
@@ -75,6 +76,13 @@ Areas: `fin acc quant econ ops mkt strat people career`.
 **A guide:** add `src/content/guides/<slug>.md` with frontmatter `slug`, `order`, `subject`,
 `title`, `description`, and optionally `visual` and `calculator` (`transfer-pricing` or `roi-ri`).
 Then point a topic at it with `"guide": "<slug>"`.
+
+**An article:** add an entry to `src/lib/articles.ts` (slug, subject, topic id, title, the six
+sections) and its body as `src/components/articles/<slug>.astro`, then point the topic at it with
+`"article": "<slug>"`. Every article has six numbered sections in this order: Definition,
+Example, Numerical example, Real company, Key takeaways, Common mistakes. If it replaces a free
+guide, set `replaces: "<guide slug>"` and delete the guide file: the old address then forwards to
+the article.
 
 The tests assert the migrated counts and wording, so update `tests/unit/content.test.ts` when you
 intentionally move away from the prototype, and add every new worked-example number to

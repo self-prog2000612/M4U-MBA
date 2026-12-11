@@ -6,56 +6,147 @@
   "type": "Elective",
   "mostRequested": false,
   "overview": "Finding what the numbers really say about performance.",
+  "searchHint": "Search topics, e.g. roe, accruals, z-score",
   "stages": [
     {
-      "name": "Profitability",
+      "name": "Foundations",
       "topics": [
         {
-          "id": "t-dupont-analysis",
-          "name": "DuPont analysis",
-          "concept": "Return on equity split into margin, turnover and leverage.",
-          "visual": "tree-dupont"
+          "id": "t-how-the-statements-link",
+          "name": "How the statements link",
+          "concept": "Net income, less dividends, flows into retained earnings on the balance sheet, and the cash flow statement explains the change in cash. Analysis starts by tracing how one company event shows up in all three.",
+          "aliases": "three statements articulation statement linkages"
         },
+        {
+          "id": "t-business-strategy-analysis",
+          "name": "Business strategy analysis",
+          "concept": "Before the numbers, understand the industry and how the company competes (cost leader or differentiator). Strategy tells you which ratios should look strong and which numbers to question.",
+          "aliases": "industry analysis porter competitive strategy"
+        },
+        {
+          "id": "t-common-size-and-trend-analysis",
+          "name": "Common-size and trend analysis",
+          "concept": "Restating income-statement lines as a percentage of sales and balance-sheet lines as a percentage of total assets, and indexing each line to a base year. It makes companies of different sizes, and different years, comparable.",
+          "aliases": "vertical analysis horizontal analysis common size"
+        }
+      ]
+    },
+    {
+      "name": "Profitability and efficiency",
+      "topics": [
         {
           "id": "t-margin-analysis",
           "name": "Margin analysis",
-          "concept": "Compare gross, operating and net margins over time and against peers."
-        }
-      ]
-    },
-    {
-      "name": "Quality",
-      "topics": [
-        {
-          "id": "t-earnings-quality",
-          "name": "Earnings quality",
-          "concept": "Compare profit with operating cash flow. A widening gap is a warning sign.",
-          "visual": "cmp-eq"
+          "key": "0-1",
+          "concept": "Compare gross, operating and net margins over time and against peers, and find which costs drive the changes.",
+          "aliases": "gross margin operating margin net margin ebitda margin"
         },
         {
-          "id": "t-red-flags",
-          "name": "Red flags",
-          "concept": "Rising receivables, capitalised costs and frequent one-off items."
+          "id": "t-asset-turnover-and-working-capital",
+          "name": "Asset turnover and working capital",
+          "concept": "How much revenue each dollar of assets generates, and how many days it takes to collect from customers, sell inventory and pay suppliers. Days to collect plus days to sell, minus days to pay, gives the cash conversion cycle.",
+          "aliases": "asset turnover dso dio dpo days sales outstanding inventory days cash conversion cycle ccc"
+        },
+        {
+          "id": "t-dupont-analysis",
+          "name": "DuPont analysis",
+          "key": "0-0",
+          "concept": "Return on equity split into profit margin, asset turnover and financial leverage, so you can see what really drives ROE.",
+          "aliases": "roe return on equity dupont sustainable growth rate",
+          "visual": "tree-dupont"
+        },
+        {
+          "id": "t-operating-returns-roic",
+          "name": "Return on invested capital (ROIC)",
+          "concept": "Separating operating from financing items to measure the return on the capital the business uses (NOPAT ÷ invested capital). Growth creates value only when ROIC exceeds the cost of capital.",
+          "aliases": "roic rnoa roce return on invested capital nopat penman reformulation"
         }
       ]
     },
     {
-      "name": "Cash and forecasting",
+      "name": "Cash and accounting quality",
       "topics": [
         {
           "id": "t-cash-flow-analysis",
           "name": "Cash flow analysis",
-          "concept": "Operating, investing and financing cash flows tell the real story."
+          "key": "2-0",
+          "concept": "Reading operating, investing and financing cash flows together to see how a company really funds itself, and what free cash flow it generates.",
+          "aliases": "cash from operations operating cash flow free cash flow fcf capex"
         },
         {
-          "id": "t-forecasting-statements",
-          "name": "Forecasting statements",
-          "concept": "Project the three statements from a few key drivers."
+          "id": "t-earnings-quality",
+          "name": "Earnings quality",
+          "key": "1-0",
+          "concept": "Whether reported profit reflects lasting, cash-backed performance. Profit running persistently above operating cash flow (high accruals) is a warning sign.",
+          "aliases": "accruals accrual ratio sustainable earnings",
+          "visual": "cmp-eq"
+        },
+        {
+          "id": "t-accounting-choices-and-adjustments",
+          "name": "Accounting choices and adjustments",
+          "concept": "Managers choose how to recognise revenue, value inventory, depreciate assets and capitalise costs. Analysts adjust for these choices so companies can be compared fairly.",
+          "aliases": "accounting adjustments accounting policy choices capitalised costs comparability revenue recognition"
+        },
+        {
+          "id": "t-non-gaap-and-one-off-items",
+          "name": "Non-GAAP and one-off items",
+          "concept": "Company-defined measures such as adjusted EBITDA or adjusted EPS that exclude items management calls one-off. Useful when the items are genuinely unusual; misleading when the same exclusions recur every year.",
+          "aliases": "adjusted ebitda pro forma non-recurring exceptional items"
+        },
+        {
+          "id": "t-red-flags",
+          "name": "Red flags",
+          "key": "1-1",
+          "concept": "Warning signs of aggressive accounting: receivables or inventory growing faster than sales, more costs being capitalised, frequent one-off items and auditor or policy changes.",
+          "aliases": "aggressive accounting earnings management fraud beneish m-score"
+        }
+      ]
+    },
+    {
+      "name": "Risk analysis",
+      "topics": [
+        {
+          "id": "t-liquidity-and-solvency",
+          "name": "Liquidity and solvency",
+          "concept": "Liquidity is the ability to pay bills due soon (current and quick ratios); solvency is the ability to carry debt over the long run (e.g. debt-to-equity).",
+          "aliases": "current ratio quick ratio acid test solvency debt to equity"
         },
         {
           "id": "t-credit-analysis",
           "name": "Credit analysis",
-          "concept": "Leverage, interest cover and cash flow tell lenders whether debt will be repaid."
+          "key": "2-2",
+          "concept": "A lender’s overall judgement of whether debt will be repaid, using leverage (debt-to-EBITDA), interest cover, cash flow and covenants. Credit ratings summarise the same judgement.",
+          "aliases": "interest coverage credit rating debt ebitda lending covenants"
+        },
+        {
+          "id": "t-distress-prediction",
+          "name": "Distress prediction",
+          "concept": "Models such as the Altman Z-score combine several ratios into one score that flags a higher risk of bankruptcy. They are a screen, not a verdict.",
+          "aliases": "altman z-score zscore bankruptcy default risk"
+        }
+      ]
+    },
+    {
+      "name": "Forecasting and valuation",
+      "topics": [
+        {
+          "id": "t-forecasting-statements",
+          "name": "Forecasting statements",
+          "key": "2-1",
+          "concept": "Projecting the three statements from a few key drivers, such as sales growth, margins and asset turnover, while keeping them consistent with each other.",
+          "aliases": "projected statements financial forecast three-statement forecast"
+        },
+        {
+          "id": "t-residual-income-valuation",
+          "name": "Residual income valuation",
+          "concept": "Equity value equals today’s book value plus the present value of future residual income: profit above the return shareholders require on that book value. It links accounting numbers directly to value.",
+          "aliases": "abnormal earnings residual income model economic profit book value of equity"
+        },
+        {
+          "id": "t-reading-market-expectations",
+          "name": "Reading market expectations",
+          "concept": "Working backwards from today’s share price to the growth and returns it implies, then checking them against your own forecast.",
+          "aliases": "reverse dcf implied growth market implied"
         }
       ]
     }

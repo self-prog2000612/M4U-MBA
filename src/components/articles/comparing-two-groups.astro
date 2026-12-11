@@ -1,0 +1,168 @@
+---
+/** Body of the comparing two groups article. */
+---
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    Comparing two groups asks whether a difference between them, in an average or a percentage, is
+    bigger than chance would produce. The test divides the difference by its standard error, which
+    combines the uncertainty in both groups. Groups formed at random (as in an experiment) let you
+    say the difference was caused by what the groups received; groups that chose themselves do not.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>Each group’s average is an estimate</b> with its own standard error, so the gap between two
+    averages is uncertain too.
+  </li>
+  <li>
+    <b>The uncertainties add.</b> For two independent groups, the variance of a difference is the
+    sum of the two variances, so the standard error of the gap is the square root of the two squared
+    standard errors added.
+  </li>
+  <li>
+    <b>Then test as usual:</b> gap ÷ standard error of the gap. Around 2 or more is significant at
+    5%.
+  </li>
+  <li>
+    <b>Report the size of the gap with a range</b>, not only “significant or not”: a confidence
+    interval for the difference shows how big the effect could plausibly be.
+  </li>
+  <li>
+    <b>How the groups were formed matters as much as the maths.</b> If customers chose the new
+    product themselves, they may differ in ways that explain the gap. Random assignment removes that
+    problem.
+  </li>
+</ol>
+<h3 id="formula">The formulas</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Standard error of the difference = √(s₁² ÷ n₁ + s₂² ÷ n₂)
+  <br />
+  Test statistic = (Mean₁ − Mean₂) ÷ Standard error of the difference
+  <br />
+  95% interval for the difference = (Mean₁ − Mean₂) ± 1.96 × Standard error
+  <br />
+  For percentages: standard error of the difference = √[p₁(1 − p₁) ÷ n₁ + p₂(1 − p₂) ÷ n₂]
+</section>
+<p class="fine">
+  With small groups, use the t distribution (Welch’s t-test) instead of 1.96. When the same people
+  are measured twice, before and after, use a paired test on each person’s change instead.
+</p>
+
+<h2 id="example">2. Example: two branches</h2>
+<p>
+  Branch A’s customers rate it 4.3 out of 5 on average; Branch B’s rate it 4.1. Is A better? If each
+  average is based on five reviews, a gap of 0.2 is easily chance. If each is based on 5,000
+  reviews, and ratings typically vary by about a star, it almost certainly is not. And even then, A
+  may simply serve a different kind of customer: the gap is real, but its cause is not proven.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: does the training work?</h2>
+<p class="fine">A made-up company, chosen so every step can be checked with a calculator.</p>
+<p>
+  A company picks 100 sales reps and assigns 50 at random to a new training course. Next quarter,
+  the trained reps sell an average of <b>120</b> units (standard deviation 20); the others sell an
+  average of <b>110</b> (standard deviation 20).
+</p>
+<section class="tablebox" tabindex="0" aria-label="Two-group comparison">
+  <table>
+    <tbody>
+      <tr>
+        <td>Difference in means: 120 − 110</td>
+        <td class="num">10</td>
+      </tr>
+      <tr>
+        <td>Standard error: √(20² ÷ 50 + 20² ÷ 50) = √(8 + 8)</td>
+        <td class="num">4</td>
+      </tr>
+      <tr>
+        <td>Test statistic: 10 ÷ 4</td>
+        <td class="num">2.5</td>
+      </tr>
+      <tr>
+        <td>p-value (two-sided)</td>
+        <td class="num">0.012</td>
+      </tr>
+      <tr class="total">
+        <td>95% interval for the difference: 10 ± 1.96 × 4</td>
+        <td class="num">2.16 to 17.84</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  The trained reps sold 10 more units, and a gap that large would arise by chance only about 1.2% of
+  the time if training made no difference. Because the reps were assigned at random, the course is
+  the likely cause. The interval is wide, though: the true gain could be as little as 2 units or as
+  much as 18. That range, compared with the course’s cost, is what management should decide on.
+</p>
+<p class="fine">
+  With groups of 50 the t distribution gives almost the same answer (critical value 1.98 rather than
+  1.96, and p ≈ 0.014 rather than 0.012).
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> before believing a difference between two groups, ask how the groups were formed.
+  If people chose their own group, the gap may come from who they are, not what they received.
+</p>
+
+<h2 id="real-company">4. Real company: Pfizer and BioNTech</h2>
+<p>In 2020 Pfizer and BioNTech tested their Covid-19 vaccine with a large two-group comparison.</p>
+<ol>
+  <li>
+    <b>Random groups.</b> 43,548 people aged 16 and over were assigned at random to the vaccine or
+    to a salt-water placebo, so, apart from chance, the two groups differed only in the injection.
+  </li>
+  <li>
+    <b>The count.</b> From seven days after the second dose, there were <b>8</b> Covid-19 cases
+    among 17,411 vaccinated people at risk and <b>162</b> among 17,511 on placebo: 0.046% against
+    0.925% (our calculation).
+  </li>
+  <li>
+    <b>The measure.</b> The researchers compared case rates per 1,000 person-years of follow-up, to
+    allow for slightly different follow-up time: 8 ÷ 2.214 = 3.61 against 162 ÷ 2.222 = 72.9 (our
+    calculation). Efficacy = 1 − 3.61 ÷ 72.9 = <b>95%</b>, with a 95% credible interval (a Bayesian
+    version of a confidence interval) of 90.3% to 97.6%.
+  </li>
+  <li>
+    <b>Chance or real?</b> As a two-proportion test, the gap is about 12 standard errors (our
+    calculation, using the percentage version of the formula above), far beyond the 2 needed for
+    significance. Because the groups were formed at random, the vaccine is by far the likeliest
+    cause (our reading).
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> randomisation plus large groups turned a difference of less than one percentage
+  point into an answer nobody could put down to chance.
+</p>
+<p class="fine">
+  Source:{' '}
+  <a
+    class="textlink"
+    href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7745181/"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Polack and others, “Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine”, New England
+    Journal of Medicine, December 2020
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>A difference between two groups is uncertain because each group’s figure is.</li>
+  <li>The standard error of the difference combines both groups’ uncertainty.</li>
+  <li>Give the size of the effect with a confidence interval, not just a p-value.</li>
+  <li>Random assignment lets a difference be read as cause and effect.</li>
+  <li>Use a paired test when the same people are measured twice.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Comparing groups that chose themselves and calling the gap an effect.</li>
+  <li>Adding the standard errors instead of adding their squares.</li>
+  <li>Using a two-group test on before-and-after data from the same people.</li>
+  <li>Calling a gap “no difference” because a small test did not reach significance.</li>
+  <li>Reporting relative changes (“twice as many”) without the absolute numbers.</li>
+</ol>

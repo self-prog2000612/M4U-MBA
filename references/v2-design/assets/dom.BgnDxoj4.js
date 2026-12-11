@@ -1,0 +1,1 @@
+var e=(e,t=document)=>t.querySelector(e),t=(e,t=document)=>[...t.querySelectorAll(e)],n=()=>matchMedia(`(prefers-reduced-motion: reduce)`).matches;export{t as n,n as r,e as t};

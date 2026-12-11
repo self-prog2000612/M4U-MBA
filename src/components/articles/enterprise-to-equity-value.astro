@@ -1,0 +1,209 @@
+---
+/** Body of the enterprise value to equity value article. */
+---
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    Enterprise value is the value of a company’s operating business, owned by all its investors
+    together. Equity value is the part that belongs to shareholders. To get from one to the other,
+    add non-operating assets such as surplus cash, and subtract every claim that ranks ahead of
+    shareholders: debt, leases, pension deficits and minority interests. Divide by the diluted
+    number of shares, including employee options, to get a value per share.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>
+      A discounted cash flow (DCF) valuation of free cash flow to the firm gives enterprise value.
+    </b>{' '}
+    Those cash flows are before paying lenders, so they belong to lenders and shareholders together.
+  </li>
+  <li>
+    <b>Think of buying a house with a mortgage.</b> The house is the enterprise value; your share is
+    what is left after the mortgage.
+  </li>
+  <li>
+    <b>Cash is extra.</b> Surplus cash and investments that are not part of the operations were not
+    counted in the operating cash flows, so add them.
+  </li>
+  <li>
+    <b>Every other claim comes off.</b> Debt, lease obligations, pension deficits, and the share of
+    subsidiaries owned by outsiders (minority interests) are paid before shareholders, and so are
+    preferred shares.
+  </li>
+  <li>
+    <b>Count every share.</b> Employee options and convertible bonds will become shares; leave them
+    out and the value per share is too high. Count a convertible either as debt or as shares, never
+    both.
+  </li>
+</ol>
+<h3 id="formula">The bridge</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Equity value = Enterprise value + Cash and non-operating assets − Debt − Leases − Pension deficit
+  − Minority interests − Preferred shares <br />
+  Value per share = Equity value ÷ Diluted shares
+</section>
+
+<h2 id="example">2. Example: selling a house</h2>
+<p>
+  Your house is worth ₹8,000,000. You still owe ₹3,000,000 on the mortgage and ₹200,000 on a home
+  improvement loan, and you have ₹100,000 in the house account. If you sell, you keep 8,000,000 +
+  100,000 − 3,000,000 − 200,000 = ₹4,900,000. The house price is the enterprise value; what you keep
+  is the equity value.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: from enterprise value to a share price</h2>
+<p class="fine">A made-up company, chosen so every step can be checked with a calculator.</p>
+<p>A DCF values the company’s operations at $1,700m.</p>
+
+<h3>Step 1 · The bridge</h3>
+<section class="tablebox" tabindex="0" aria-label="Enterprise value to equity value bridge">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Item</th>
+        <th scope="col" class="num">
+          $m
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Enterprise value</td>
+        <td class="num">1,700</td>
+      </tr>
+      <tr>
+        <td>Add surplus cash</td>
+        <td class="num">150</td>
+      </tr>
+      <tr>
+        <td>Less debt</td>
+        <td class="num">(400)</td>
+      </tr>
+      <tr>
+        <td>Less lease obligations</td>
+        <td class="num">(100)</td>
+      </tr>
+      <tr>
+        <td>Less pension deficit</td>
+        <td class="num">(30)</td>
+      </tr>
+      <tr>
+        <td>Less minority interests</td>
+        <td class="num">(60)</td>
+      </tr>
+      <tr class="total">
+        <td>Equity value</td>
+        <td class="num">1,260</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<h3>Step 2 · Diluted shares</h3>
+<p>
+  There are 100m shares, and employees hold 10m options that let them buy shares at $6. Using the
+  treasury stock method: if the options are exercised, the company receives 10m × $6 = $60m. At a
+  share price of $12 that money buys back $60m ÷ $12 = 5m shares, so the options add a net
+  <b>5m</b> shares. Diluted shares = <b>105m</b>.
+</p>
+
+<h3>Step 3 · Value per share</h3>
+<p>
+  1,260 ÷ 105 = <b>$12.00 a share</b>, consistent with the $12 used in Step 2. (Because the price
+  depends on the share count and the share count on the price, analysts solve the two together, or
+  iterate.) Ignoring the options would give 1,260 ÷ 100 = $12.60: 5% too high.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> whatever you subtract must be consistent with the cash flows. If lease payments
+  were already deducted as a cost in the free cash flow, do not subtract the lease debt again.
+</p>
+
+<h2 id="real-company">4. Real company: Microsoft and Activision Blizzard</h2>
+<p>
+  Headlines said Microsoft bought the video-game maker Activision Blizzard for $68.7 billion.
+  Microsoft’s own accounts say it paid $75.4 billion. Both are right: they measure different things.
+</p>
+<ol>
+  <li>
+    <b>The offer.</b> In January 2022 Microsoft agreed to pay <b>$95.00 a share</b> in cash, “valued
+    at $68.7 billion, inclusive of Activision Blizzard’s net cash”. Our reading: because it nets off
+    the cash, this is close to enterprise value.
+  </li>
+  <li>
+    <b>Equity value (our calculation).</b> Activision had 779.2 million shares, so $95 × 779.2m ≈
+    <b>$74.0 billion</b> for the shares alone.
+  </li>
+  <li>
+    <b>The bridge (our calculation).</b> At the end of 2021 Activision held $10,423m of cash and
+    $3,608m of long-term debt: net cash of about $6.8 billion. 74.0 − 6.8 ≈ <b>$67.2 billion</b> for
+    the business itself. Microsoft did not publish its own bridge. Our reading: the remaining gap of
+    about $1.5 billion is probably employee share awards and options (about 16m extra shares at
+    $95), though a different balance-sheet date could also play a part. It is a reminder to count
+    diluted shares.
+  </li>
+  <li>
+    <b>At completion.</b> The deal closed in October 2023, later than the June 2023 target in the
+    announcement, after regulatory review; Microsoft’s 2024 annual report notes that the US Federal
+    Trade Commission was still challenging it. Microsoft’s accounts show a total purchase price of{' '}
+    <b>$75.4 billion</b>, with $12,976m of cash acquired and $2,799m of long-term debt taken on. Our
+    calculation: 75.4 − 13.0 + 2.8 ≈ $65.2 billion for the business itself; the $75.4 billion is the
+    equity price, and Activision’s cash had grown by closing.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> a cash-rich target is cheaper to buy than its share price suggests, because the
+  buyer gets the cash too. Always ask whether a headline price is equity value or enterprise value.
+</p>
+<p class="fine">
+  Sources:{' '}
+  <a
+    class="textlink"
+    href="https://news.microsoft.com/source/2022/01/18/microsoft-to-acquire-activision-blizzard-to-bring-the-joy-and-community-of-gaming-to-everyone-across-every-device/"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Microsoft, announcement of the acquisition, 18 January 2022
+  </a>
+  ,{' '}
+  <a
+    class="textlink"
+    href="https://www.sec.gov/Archives/edgar/data/718877/000162828022003992/atvi-20211231.htm"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Activision Blizzard, annual report (Form 10-K) for 2021
+  </a>{' '}
+  and{' '}
+  <a
+    class="textlink"
+    href="https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Microsoft, annual report (Form 10-K) for the year to June 2024, note on business combinations
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>Enterprise value belongs to all investors; equity value to shareholders alone.</li>
+  <li>Add cash and non-operating assets; subtract debt and every other prior claim.</li>
+  <li>Leases, pension deficits and minority interests are claims too.</li>
+  <li>
+    Divide by diluted shares, including options whose exercise price is below the share price
+    (in-the-money options).
+  </li>
+  <li>The same bridge, run backwards, turns a share price into enterprise value.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Dividing enterprise value by the number of shares.</li>
+  <li>Forgetting leases, pensions or minority interests.</li>
+  <li>Counting the same claim twice, in the cash flows and in the bridge.</li>
+  <li>Using basic instead of diluted shares.</li>
+  <li>Adding back cash the business needs to operate day to day.</li>
+</ol>

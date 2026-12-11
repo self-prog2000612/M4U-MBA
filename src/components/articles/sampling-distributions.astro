@@ -1,0 +1,185 @@
+---
+/** Body of the sampling distributions article. */
+import Viz from '../Viz.astro';
+---
+
+<Viz name="bell-samp" area="quant" />
+<p class="fine">
+  Take many samples and the sample means cluster around the true mean. Yours is one of them, and the
+  width of the cluster says how far from the truth it is likely to be.
+</p>
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    A sampling distribution is the pattern you would get if you took many samples of the same size
+    and worked out the same figure, such as the mean, for each. The sample mean varies from sample
+    to sample; its standard deviation, called the standard error, shrinks as the sample grows. The
+    central limit theorem says that for samples that are not too small, the sample mean follows a
+    roughly normal curve, whatever the shape of the data.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>You almost never see the whole population.</b> You see a sample and use it to estimate the
+    population’s mean.
+  </li>
+  <li>
+    <b>A different sample would give a different answer.</b> The estimate is itself uncertain, so it
+    has its own distribution.
+  </li>
+  <li>
+    <b>Bigger samples vary less.</b> Extreme values in a large sample tend to be balanced by others,
+    so the sample mean lands closer to the truth.
+  </li>
+  <li>
+    <b>But only with the square root of the size.</b> Four times the sample halves the standard
+    error; a hundred times the sample cuts it to a tenth.
+  </li>
+  <li>
+    <b>The averages are close to normal even if the data are not.</b> This is the central limit
+    theorem, and it is why the normal curve appears in so many tests and confidence intervals. A
+    common rule of thumb is a sample of at least 30, more if the data are very lopsided.
+  </li>
+</ol>
+<h3 id="formula">The formula</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Standard error of the mean = σ ÷ √n
+  <br />
+  (σ = standard deviation of individual values, n = sample size)
+  <br />
+  In practice σ is unknown, so you use the sample’s standard deviation, s.
+</section>
+
+<h2 id="example">2. Example: tasting the soup</h2>
+<p>
+  A cook tastes a spoonful to judge a whole pot of soup. If the pot is well stirred, one spoonful is
+  a fair sample, and two spoonfuls are more reliable than one. A spoonful tells you nothing about an
+  unstirred pot, however carefully you taste it: a sample only works if it is drawn fairly. The size
+  of the pot hardly matters; what matters is the size of the spoon and the stirring.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: how much does a sample mean wobble?</h2>
+<p class="fine">A made-up company, chosen so every step can be checked with a calculator.</p>
+<p>
+  A delivery firm’s delivery times have a true mean of <b>30 minutes</b> and a standard deviation of{' '}
+  <b>12 minutes</b>. Assume the times themselves are roughly normal, so the normal curve works even
+  for small samples. A manager checks the average of a random sample of deliveries.
+</p>
+<section class="tablebox" tabindex="0" aria-label="Standard error by sample size">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Sample size n</th>
+        <th scope="col" class="num">
+          Standard error = 12 ÷ √n
+        </th>
+        <th scope="col" class="num">
+          Chance sample mean is over 36
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>4</td>
+        <td class="num">6</td>
+        <td class="num">15.9% (z = 1)</td>
+      </tr>
+      <tr>
+        <td>36</td>
+        <td class="num">2</td>
+        <td class="num">0.13% (z = 3)</td>
+      </tr>
+      <tr class="total">
+        <td>144</td>
+        <td class="num">1</td>
+        <td class="num">almost nil (z = 6)</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  <b>Small samples mislead.</b> With only 4 deliveries, about one sample in six averages more than
+  36 minutes even though nothing is wrong. With 36 deliveries that happens about once in 740
+  samples.
+</p>
+<p>
+  <b>Where 95% of sample means land.</b> With n = 36, 95% of sample means lie within 1.96 standard
+  errors of 30: 30 ± 1.96 × 2 = 30 ± 3.92, from <b>26.08 to 33.92</b> minutes. A sample mean outside
+  that range is a sign that the true mean is no longer 30.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> before ranking branches, schools or salespeople on averages, check how many cases
+  each average is based on. The smallest groups will crowd both the top and the bottom of the list.
+</p>
+
+<h2 id="real-company">4. Real company: the Gates Foundation’s small schools</h2>
+<p>
+  From the late 1990s the Bill &amp; Melinda Gates Foundation backed a plan to replace big high
+  schools with small ones.
+</p>
+<ol>
+  <li>
+    <b>The evidence that seemed to support it.</b> Small schools were over-represented among the
+    best scorers on tests. The statistician Howard Wainer showed why that evidence misleads, using
+    5th-grade scores from 1,662 schools in Pennsylvania: the smallest 3% made up <b>12%</b> of the
+    top 50, four times their share.
+  </li>
+  <li>
+    <b>The other end of the list.</b> The smallest schools also made up <b>18%</b> of the bottom 50.
+    Small schools were not better on average; their averages simply varied more (our reading).
+  </li>
+  <li>
+    <b>Why.</b> A school’s average score is the mean of a sample of pupils, and its standard error
+    is σ ÷ √n. A school with a quarter of the pupils has twice the standard error, so its average
+    lands at the extremes, high or low, far more often.
+  </li>
+  <li>
+    <b>The outcome.</b> In its 2009 annual letter the foundation said it had made over $2 billion of
+    grants for schools over about nine years, and that “many of the small schools that we invested
+    in did not improve students’ achievement in any significant way.”
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> Wainer called σ ÷ √n “the most dangerous equation” because ignoring it is so
+  costly. Before copying the top performers, check whether they are simply the smallest.
+</p>
+<p class="fine">
+  Sources:{' '}
+  <a
+    class="textlink"
+    href="https://www.americanscientist.org/article/the-most-dangerous-equation"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Howard Wainer, “The Most Dangerous Equation”, American Scientist, May–June 2007
+  </a>{' '}
+  and{' '}
+  <a
+    class="textlink"
+    href="https://www.gatesfoundation.org/ideas/annual-letters/annual-letter-2009"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Bill &amp; Melinda Gates Foundation, 2009 annual letter
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>A sample mean varies from sample to sample; its spread is the standard error.</li>
+  <li>Standard error = σ ÷ √n: four times the sample halves it.</li>
+  <li>Sample means are roughly normal for reasonable sample sizes (central limit theorem).</li>
+  <li>Small groups produce the most extreme averages, at both ends.</li>
+  <li>A sample must be drawn fairly; size cannot fix a biased sample.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Confusing the standard deviation of the data with the standard error of the mean.</li>
+  <li>Expecting a sample twice as large to be twice as precise; it is only about 1.4 times.</li>
+  <li>Reading the best and worst performers in a ranking without checking group sizes.</li>
+  <li>Believing a huge but biased sample beats a smaller random one.</li>
+  <li>Applying the central limit theorem to tiny samples of very lopsided data.</li>
+</ol>

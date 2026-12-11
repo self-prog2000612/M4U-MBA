@@ -6,25 +6,44 @@
   "type": "Core",
   "mostRequested": false,
   "overview": "Structuring decisions and finding the best answer under constraints.",
+  "searchHint": "Search topics, e.g. evpi, solver, simulation",
   "stages": [
     {
       "name": "Decisions under uncertainty",
       "topics": [
         {
+          "id": "t-modelling-a-decision-in-a-spreadsheet",
+          "name": "Modelling a decision in a spreadsheet",
+          "concept": "Separate what you control (decisions), what you don’t (uncertain inputs) and what you care about (the output), then test what-if changes. Tornado charts and break-even points show which inputs matter most.",
+          "aliases": "spreadsheet model what if sensitivity analysis data table tornado break even influence diagram"
+        },
+        {
           "id": "t-decision-trees",
           "name": "Decision trees",
+          "key": "0-0",
           "concept": "Map your choices and the chance events, then roll back expected values to pick the best path.",
+          "aliases": "expected value rollback emv decision analysis",
           "visual": "tree-dec"
+        },
+        {
+          "id": "t-updating-with-new-information",
+          "name": "Updating with new information",
+          "concept": "Use Bayes’ rule to revise the chances in a decision tree after a test, survey or forecast comes in.",
+          "aliases": "bayes bayesian posterior conditional probability"
         },
         {
           "id": "t-value-of-information",
           "name": "Value of information",
-          "concept": "The most you should pay to learn the outcome before deciding."
+          "key": "0-1",
+          "concept": "The most you should pay for information before deciding. Perfect information sets the ceiling (EVPI); real tests and surveys are imperfect and worth no more.",
+          "aliases": "evpi evsi perfect sample information"
         },
         {
           "id": "t-risk-attitude",
           "name": "Risk attitude",
-          "concept": "Expected value picks the best average; a risk-averse decision maker may prefer a safer option with a lower average."
+          "key": "0-2",
+          "concept": "Expected value picks the best average; a risk-averse decision maker may prefer a safer option with a lower average.",
+          "aliases": "utility risk averse certainty equivalent"
         }
       ]
     },
@@ -32,15 +51,31 @@
       "name": "Simulation",
       "topics": [
         {
+          "id": "t-modelling-uncertain-inputs",
+          "name": "Modelling uncertain inputs",
+          "concept": "Describe each uncertain input with a distribution that fits the data or expert judgement, such as normal, triangular or discrete, and allow for inputs that move together.",
+          "aliases": "distributions triangular input distributions correlation"
+        },
+        {
           "id": "t-monte-carlo-simulation",
           "name": "Monte Carlo simulation",
+          "key": "1-0",
           "concept": "Run thousands of random scenarios to see the full range of outcomes, not just the average.",
+          "aliases": "simulation montecarlo random scenarios @risk",
           "visual": "bell-mc"
         },
         {
           "id": "t-risk-profiles",
           "name": "Risk profiles",
-          "concept": "Compare options by their chance of loss as well as their expected value."
+          "key": "1-1",
+          "concept": "The spread of possible outcomes for an option. Compare options by their chance of loss as well as their expected value.",
+          "aliases": "probability of loss cumulative distribution var"
+        },
+        {
+          "id": "t-using-simulation-to-choose",
+          "name": "Using simulation to choose",
+          "concept": "Run the simulation for each option, such as different order sizes or prices, and pick the one with the best mix of average result and risk.",
+          "aliases": "newsvendor order quantity compare options"
         }
       ]
     },
@@ -50,18 +85,53 @@
         {
           "id": "t-linear-programming",
           "name": "Linear programming",
-          "concept": "Maximise or minimise an objective subject to constraints. The best answer sits at a corner of the feasible region.",
+          "key": "2-0",
+          "concept": "Maximise or minimise an objective subject to constraints. A best answer can always be found at a corner of the feasible region.",
+          "aliases": "lp linear optimisation optimization formulation feasible region",
           "visual": "curves-lp"
         },
         {
           "id": "t-excel-solver",
           "name": "Excel Solver",
-          "concept": "Set the objective cell, the decision cells and the constraints, then solve."
+          "key": "2-1",
+          "concept": "Set the objective cell, the decision cells and the constraints, then solve.",
+          "aliases": "solver spreadsheet"
         },
         {
           "id": "t-shadow-prices",
           "name": "Shadow prices",
-          "concept": "How much the objective improves if a constraint is relaxed by one unit."
+          "key": "2-2",
+          "concept": "How much the objective changes if a constraint is relaxed by one unit. It is zero for constraints that aren’t binding and holds only within the range in Solver’s sensitivity report.",
+          "aliases": "dual value sensitivity report reduced cost allowable range"
+        },
+        {
+          "id": "t-network-models",
+          "name": "Network models",
+          "concept": "Transportation, assignment and supply-chain flow problems written as linear programs: ship from sources to destinations at least cost.",
+          "aliases": "transportation assignment network flow logistics"
+        }
+      ]
+    },
+    {
+      "name": "Beyond linear models",
+      "topics": [
+        {
+          "id": "t-integer-and-binary-decisions",
+          "name": "Integer and binary decisions",
+          "concept": "When decisions are yes/no or whole units, such as which projects to fund or which plants to open, use integer programming. It’s harder to solve and has no simple shadow prices.",
+          "aliases": "integer programming ip mip binary capital budgeting facility location"
+        },
+        {
+          "id": "t-nonlinear-optimisation",
+          "name": "Nonlinear optimisation",
+          "concept": "Use nonlinear optimisation when the objective or constraints curve, as with pricing (demand falls as price rises) or portfolio risk. Solvers may find a local, not global, best.",
+          "aliases": "nlp nonlinear optimization pricing portfolio"
+        },
+        {
+          "id": "t-optimisation-under-uncertainty",
+          "name": "Optimisation under uncertainty",
+          "concept": "Combine simulation and optimisation to find decisions that do well across many possible futures, not just the average one.",
+          "aliases": "stochastic optimization simulation optimization robust"
         }
       ]
     }

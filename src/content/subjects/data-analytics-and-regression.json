@@ -6,20 +6,62 @@
   "type": "Core",
   "mostRequested": false,
   "overview": "Building and reading models that explain and predict business outcomes.",
+  "searchHint": "Search topics, e.g. dummy, logit, overfitting",
   "stages": [
+    {
+      "name": "Working with data",
+      "topics": [
+        {
+          "id": "t-the-analytics-workflow",
+          "name": "The analytics workflow",
+          "concept": "Start from the business decision, then get data, explore it, model it and check the result. A precise answer to the wrong question is worthless.",
+          "aliases": "process crisp dm business question"
+        },
+        {
+          "id": "t-excel-r-or-python",
+          "name": "Excel, R or Python",
+          "key": "3-0",
+          "concept": "The same model in different tools. Use the one your course uses.",
+          "aliases": "software tools excel r python"
+        },
+        {
+          "id": "t-data-cleaning-and-preparation",
+          "name": "Data cleaning and preparation",
+          "concept": "Fix missing values, duplicates, wrong units and outliers before modelling. Most of the work in real analytics happens here.",
+          "aliases": "missing values outliers data wrangling cleaning"
+        },
+        {
+          "id": "t-data-visualisation",
+          "name": "Data visualisation",
+          "key": "3-2",
+          "concept": "Pick the chart that answers the question and label it so the insight is obvious.",
+          "aliases": "charts eda exploratory data analysis plots"
+        }
+      ]
+    },
     {
       "name": "Regression basics",
       "topics": [
         {
+          "id": "t-least-squares-and-the-regression-line",
+          "name": "Least squares and the regression line",
+          "concept": "The fitted line is the one with the smallest total of squared vertical distances (residuals). The slope says how much y changes, on average, when x rises by one.",
+          "aliases": "ols simple regression slope intercept"
+        },
+        {
           "id": "t-multiple-regression",
           "name": "Multiple regression",
-          "concept": "Each coefficient is the effect of one variable while the others are held fixed.",
+          "key": "0-0",
+          "concept": "Each coefficient is the average change in y linked to a one-unit change in that variable, holding the others fixed.",
+          "aliases": "multivariate regression coefficients",
           "visual": "scatter-multi"
         },
         {
           "id": "t-reading-the-output",
           "name": "Reading the output",
-          "concept": "Coefficients, standard errors, t-statistics and R² tell you size, confidence and fit."
+          "key": "0-1",
+          "concept": "Coefficients, standard errors, t-statistics and R² tell you size, confidence and fit.",
+          "aliases": "r squared r2 t stat p value standard error prediction interval"
         }
       ]
     },
@@ -29,53 +71,98 @@
         {
           "id": "t-dummy-variables",
           "name": "Dummy variables",
-          "concept": "Turn categories into 0/1 columns and leave one out as the baseline."
+          "key": "1-0",
+          "concept": "Turn categories into 0/1 columns and leave one out as the baseline.",
+          "aliases": "categorical indicator"
         },
         {
           "id": "t-interaction-terms",
           "name": "Interaction terms",
-          "concept": "Let the effect of one variable depend on the level of another."
+          "key": "1-1",
+          "concept": "Let the effect of one variable depend on the level of another.",
+          "aliases": "interaction moderation"
+        },
+        {
+          "id": "t-transformations",
+          "name": "Transformations",
+          "concept": "Logs and squares let a straight-line model fit curved relationships. With log y, a coefficient is roughly the percentage change in y per unit of x; with logs on both sides it is an elasticity.",
+          "aliases": "log polynomial elasticity"
         },
         {
           "id": "t-regression-diagnostics",
           "name": "Regression diagnostics",
-          "concept": "Check residuals, multicollinearity and outliers before trusting the coefficients."
-        }
-      ]
-    },
-    {
-      "name": "Beyond straight lines",
-      "topics": [
-        {
-          "id": "t-logistic-regression",
-          "name": "Logistic regression",
-          "concept": "Predicts the probability of a yes/no outcome, always between 0 and 1.",
-          "visual": "scurve"
-        },
-        {
-          "id": "t-forecasting",
-          "name": "Forecasting",
-          "concept": "Trend, seasonality and moving averages for data over time."
-        }
-      ]
-    },
-    {
-      "name": "In practice",
-      "topics": [
-        {
-          "id": "t-excel-r-or-python",
-          "name": "Excel, R or Python",
-          "concept": "The same model in different tools. Use the one your course uses."
+          "key": "1-2",
+          "concept": "Check residuals, multicollinearity and outliers before trusting the coefficients.",
+          "aliases": "residuals multicollinearity vif heteroskedasticity outliers"
         },
         {
           "id": "t-overfitting",
           "name": "Overfitting",
-          "concept": "A model that fits old data perfectly can fail on new data. Always test on data it hasn't seen."
+          "key": "3-1",
+          "concept": "A model that fits old data too closely can fail on new data. Always test on data it hasn’t seen.",
+          "aliases": "train test validation cross validation"
         },
         {
-          "id": "t-data-visualisation",
-          "name": "Data visualisation",
-          "concept": "Pick the chart that answers the question and label it so the insight is obvious."
+          "id": "t-model-selection",
+          "name": "Model selection",
+          "concept": "Choose which variables to keep by balancing fit against complexity, using adjusted R², AIC/BIC or performance on held-out data.",
+          "aliases": "stepwise aic bic adjusted r squared"
+        },
+        {
+          "id": "t-regularisation",
+          "name": "Regularisation",
+          "concept": "LASSO and ridge regression shrink coefficients to stop a model chasing noise when there are many variables. LASSO can set some to exactly zero, so it also picks variables.",
+          "aliases": "lasso ridge regularization"
+        },
+        {
+          "id": "t-correlation-vs-causation",
+          "name": "Correlation vs causation",
+          "concept": "A coefficient shows association, not cause. Omitted variables can mislead; experiments and natural experiments are how you get closer to cause.",
+          "aliases": "causal causality causation inference omitted variable bias experiment ab test a/b randomised"
+        }
+      ]
+    },
+    {
+      "name": "Prediction and classification",
+      "topics": [
+        {
+          "id": "t-logistic-regression",
+          "name": "Logistic regression",
+          "key": "2-0",
+          "concept": "Predicts the probability of a yes/no outcome, always between 0 and 1.",
+          "aliases": "logit classification probability",
+          "visual": "scurve"
+        },
+        {
+          "id": "t-judging-a-classifier",
+          "name": "Judging a classifier",
+          "concept": "A confusion matrix counts right and wrong predictions. Choose the cut-off by the cost of each mistake; the ROC curve and AUC compare models across cut-offs.",
+          "aliases": "confusion matrix roc auc precision recall accuracy"
+        },
+        {
+          "id": "t-decision-trees-and-random-forests",
+          "name": "Decision trees and random forests",
+          "concept": "Trees split data with simple yes/no questions and are easy to explain. Random forests average many trees for better predictions.",
+          "aliases": "cart tree random forest rf boosting xgboost gradient boosting machine learning"
+        },
+        {
+          "id": "t-clustering",
+          "name": "Clustering",
+          "concept": "Group similar customers or products without a target to predict, for example with k-means. Useful for segmentation.",
+          "aliases": "k means segmentation unsupervised"
+        },
+        {
+          "id": "t-forecasting",
+          "name": "Forecasting",
+          "key": "2-1",
+          "concept": "Predict future values of a series by modelling trend and seasonality, with moving averages, exponential smoothing or regression on time and lagged values (watch for autocorrelation), and check accuracy on the most recent data.",
+          "aliases": "time series exponential smoothing seasonality trend"
+        },
+        {
+          "id": "t-bias-and-responsible-models",
+          "name": "Bias and responsible models",
+          "concept": "Models learn the patterns in past data, including unfair ones. Check who a model gets wrong and whether its use is fair and explainable.",
+          "aliases": "fairness ethics algorithmic bias"
         }
       ]
     }

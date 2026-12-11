@@ -1,0 +1,207 @@
+---
+/** Body of the valuing stocks article. */
+---
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    A share is worth the present value of the cash it will pay its owners: its future dividends,
+    discounted at the return shareholders require. If dividends grow at a steady rate forever, the
+    value is next year’s dividend divided by (required return − growth).
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>A share pays you in two ways.</b> Dividends while you hold it, and a price when you sell.
+  </li>
+  <li>
+    <b>The selling price is itself a present value.</b> The next buyer pays for the dividends
+    <em>they</em> expect, and so on. Follow the chain and the price is the value of all future
+    dividends.
+  </li>
+  <li>
+    <b>Discount at the required return.</b> Shareholders take more risk than lenders, so they want a
+    higher return, r.
+  </li>
+  <li>
+    <b>Steady growth gives a short formula.</b> If dividends grow at g a year forever, the stream is
+    a growing perpetuity: price = D₁ ÷ (r − g). This is the <em>dividend discount model</em>, or
+    Gordon growth model.
+  </li>
+  <li>
+    <b>Small changes in r or g move the price a lot.</b> The bottom of the fraction, r − g, is
+    small, so a one-point change in either changes it by a large share.
+  </li>
+  <li>
+    <b>Growth comes from reinvested profit.</b> g ≈ return on equity × share of profits kept. A firm
+    earning 11.4% on equity that keeps 35% of its profits grows about 4% a year. Growth adds value
+    only if the reinvested profit earns more than r.
+  </li>
+</ol>
+<h3 id="formula">The formulas</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Price = D₁ ÷ (r − g), where D₁ = D₀ × (1 + g)
+  <br />
+  Required return = D₁ ÷ Price + g (dividend yield + growth)
+  <br />
+  P/E = Price ÷ Earnings per share
+</section>
+<p>
+  The model needs r &gt; g. Firms that pay no dividend, or grow very fast for a while, are valued in
+  stages or from free cash flow instead, but the idea is the same: price is the present value of
+  future cash to owners. Companies that also buy back shares return cash that way too; then value
+  all the cash paid to owners, not only dividends.
+</p>
+
+<h2 id="example">2. Example: the corner shop</h2>
+<p>
+  A friend offers you a share in her corner shop. It will pay you ₹10,000 next year, and she expects
+  that to rise by 5% a year as the area grows. You could earn 12% investing in similar small
+  businesses. What is the share worth?
+</p>
+<p>
+  ₹10,000 ÷ (12% − 5%) = <b>₹142,857</b>. If you doubted the growth and assumed 3%, it would be
+  worth ₹10,000 ÷ 9% = ₹111,111. Same shop, same first dividend: the growth assumption is worth over
+  ₹30,000.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: a steady dividend payer</h2>
+<p class="fine">A made-up company, chosen so every step can be checked with a calculator.</p>
+
+<h3>Step 1 · The base case</h3>
+<p>
+  The company just paid a dividend of $2.00 a share (D₀). Dividends are expected to grow 4% a year
+  and shareholders require 9%.
+</p>
+<section class="formula" tabindex="0" aria-label="Base case">
+  D₁ = $2.00 × 1.04 = $2.08
+  <br />
+  Price = $2.08 ÷ (9% − 4%) = $41.60
+</section>
+
+<h3>Step 2 · Change one input at a time</h3>
+<section class="tablebox" tabindex="0" aria-label="Sensitivity">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Case</th>
+        <th scope="col" class="num">
+          D₁
+        </th>
+        <th scope="col" class="num">
+          r − g
+        </th>
+        <th scope="col" class="num">
+          Price
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Base: r 9%, g 4%</td>
+        <td class="num">$2.08</td>
+        <td class="num">5%</td>
+        <td class="num">$41.60</td>
+      </tr>
+      <tr>
+        <td>Riskier: r 10%, g 4%</td>
+        <td class="num">$2.08</td>
+        <td class="num">6%</td>
+        <td class="num">$34.67</td>
+      </tr>
+      <tr>
+        <td>Faster growth: r 9%, g 5%</td>
+        <td class="num">$2.10</td>
+        <td class="num">4%</td>
+        <td class="num">$52.50</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  One point more on the required return cuts the price by 17%; one point more of growth adds 26%.
+  This is why analysts argue so much about r and g.
+</p>
+
+<h3>Step 3 · Link to the P/E ratio</h3>
+<p>
+  Earnings per share expected next year are $3.20 (a P/E based on next year’s earnings is called a
+  forward P/E) and the company pays out 65% of them: $3.20 × 65% = $2.08, the dividend above. The
+  price of $41.60 is $41.60 ÷ $3.20 = <b>13 times earnings</b>. In formula form, P/E = payout ratio
+  ÷ (r − g) = 65% ÷ 5% = 13. A P/E is just this model in shorthand: a higher P/E means investors
+  expect more growth or see less risk.
+</p>
+
+<h3>Step 4 · Run it backwards</h3>
+<p>
+  If the share trades at $41.60, the return the market expects is $2.08 ÷ $41.60 + 4% = 5% + 4% =
+  <b>9%</b>: a dividend yield of 5% plus 4% growth.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> check that you used next year’s dividend (D₁), not last year’s, and that r is
+  above g. If growth is close to the required return, the formula gives absurd prices.
+</p>
+
+<h2 id="real-company">4. Real company: Coca-Cola</h2>
+<p>
+  The dividend discount model suits companies whose dividends grow steadily, and few are steadier
+  than Coca-Cola.
+</p>
+<ol>
+  <li>
+    <b>The track record.</b> In February 2025 Coca-Cola raised its dividend for the
+    <b>63rd</b> year in a row: from $0.485 to $0.51 a quarter, an annual $2.04 against $1.94 in
+    2024. That is a rise of about 5%.
+  </li>
+  <li>
+    <b>The scale.</b> The company paid out $8.4 billion in dividends in 2024.
+  </li>
+  <li>
+    <b>The model at work (an illustration, not a forecast).</b> The $2.04 is the dividend declared
+    for the coming year, so it is D₁. Assume 4% growth. At a required return of 8%, the model gives
+    $2.04 ÷ 4% = <b>$51</b> a share. At 7% it gives $2.04 ÷ 3% = <b>$68</b>.
+  </li>
+  <li>
+    <b>So the inputs matter more than the formula.</b> Cutting the required return by one point,
+    from 8% to 7%, raises the value by a third, from $51 to $68. A long, steady dividend record
+    gives you more confidence in g, but you still have to judge r.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> for a mature, steady payer, a share really is a growing perpetuity. The hard
+  part is not the arithmetic but choosing a required return and a growth rate you can defend.
+</p>
+<p class="fine">
+  Source:{' '}
+  <a
+    class="textlink"
+    href="https://investors.coca-colacompany.com/news-events/press-releases/detail/1129/board-of-directors-of-the-coca-cola-company-approves-63rd-consecutive-annual-dividend-increase"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    The Coca-Cola Company, dividend increase press release, 20 February 2025
+  </a>
+  . The 4% growth and the 7% and 8% required returns are our own illustrative assumptions.
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>A share is worth the present value of the cash it will pay its owners.</li>
+  <li>With steady growth forever: price = D₁ ÷ (r − g), only when r &gt; g.</li>
+  <li>Expected return = dividend yield + growth.</li>
+  <li>The price is very sensitive to r and g, because r − g is small.</li>
+  <li>A P/E ratio is a shorthand for the same growth and risk assumptions.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Using the dividend just paid (D₀) instead of next year’s (D₁).</li>
+  <li>Using a growth rate at or above the required return.</li>
+  <li>Assuming a short burst of fast growth lasts forever.</li>
+  <li>
+    Discounting at the interest rate the company pays on its debt instead of the return shareholders
+    require (the cost of equity).
+  </li>
+  <li>Treating a model value as precise when small input changes swing it widely.</li>
+</ol>

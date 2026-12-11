@@ -1,0 +1,161 @@
+---
+/** Body of the confidence intervals article. */
+---
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    A confidence interval is a range of believable values for the true population figure, built from
+    a sample. A 95% confidence interval comes from a method that captures the true value in 95% of
+    samples. It is the estimate plus or minus a margin of error, and the margin shrinks as the
+    sample grows.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>A sample gives an estimate, not the truth.</b> 60% of the customers you asked are satisfied;
+    the true figure for all customers is probably close to 60%, but not exactly.
+  </li>
+  <li>
+    <b>The standard error says how far off a typical estimate is.</b> It comes from the sampling
+    distribution in the previous article.
+  </li>
+  <li>
+    <b>Go about 2 standard errors either side.</b> Sample estimates fall within 1.96 standard errors
+    of the truth 95% of the time, so the range “estimate ± 1.96 standard errors” catches the truth
+    95% of the time.
+  </li>
+  <li>
+    <b>Want more confidence? Widen the range.</b> A 99% interval uses 2.58 standard errors instead
+    of 1.96.
+  </li>
+  <li>
+    <b>Want a narrower range? Take a bigger sample.</b> Because the standard error falls with √n,
+    halving the margin needs four times the sample.
+  </li>
+</ol>
+<h3 id="formula">The formulas</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  95% interval for a proportion = p ± 1.96 × √[p × (1 − p) ÷ n]
+  <br />
+  95% interval for a mean = Sample mean ± t × (s ÷ √n)
+</section>
+<p class="fine">
+  For a mean, t comes from the t distribution, a slightly wider cousin of the normal curve that
+  allows for s being estimated from the sample; it is a little above 1.96 for small samples (2.03
+  for a sample of 36). s is the sample’s standard deviation. The proportion formula needs a random
+  sample and at least about 10 “yes” and 10 “no” answers.
+</p>
+
+<h2 id="example">2. Example: an election poll</h2>
+<p>
+  A poll reports that 52% of voters back a candidate, “with a margin of error of 3 points”. That
+  gives a range of believable values for true support: 49% to 55%. The headline “candidate leads” is
+  not safe: support could be below half. The margin of error is the most important number in the
+  report, and often the least read.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: customer satisfaction</h2>
+<p class="fine">A made-up company, chosen so every step can be checked with a calculator.</p>
+<h3>Step 1 · A proportion</h3>
+<p>
+  A company surveys a random sample of <b>400 customers</b>; <b>240</b> say they are satisfied, so p
+  = 240 ÷ 400 = 0.60.
+</p>
+<section class="tablebox" tabindex="0" aria-label="Interval for a proportion">
+  <table>
+    <tbody>
+      <tr>
+        <td>Standard error = √(0.60 × 0.40 ÷ 400) = √0.0006</td>
+        <td class="num">0.0245</td>
+      </tr>
+      <tr>
+        <td>Margin of error = 1.96 × 0.0245</td>
+        <td class="num">0.048, or 4.8 points</td>
+      </tr>
+      <tr class="total">
+        <td>95% confidence interval</td>
+        <td class="num">55.2% to 64.8%</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  With <b>1,600</b> customers and the same 60%, the margin would be 1.96 × √(0.24 ÷ 1,600) = 2.4
+  points: four times the sample, half the margin.
+</p>
+<h3>Step 2 · A mean</h3>
+<p>
+  The company also times 36 deliveries: the mean is <b>32.4 minutes</b> with a standard deviation of
+  6. The standard error is 6 ÷ √36 = 1. With t = 2.03 for a sample of 36, the 95% interval is 32.4 ±
+  2.03, from <b>30.37 to 34.43 minutes</b>. The promised 30 minutes is outside the interval: the
+  data suggest deliveries really are slower than promised. The hypothesis tests article reaches the
+  same conclusion from the other direction.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> whenever someone quotes a survey figure, ask for the sample size and the margin
+  of error. A change smaller than the margin may be just noise; the margin for a change between two
+  polls is even wider than for one.
+</p>
+
+<h2 id="real-company">4. Real company: Gallup</h2>
+<p>Gallup, the polling company, publishes a margin of error with its poll results.</p>
+<ol>
+  <li>
+    <b>The poll.</b> From 2 to 16 September 2025 Gallup interviewed “a random sample of 1,000
+    adults” in the US. <b>63%</b> said the economy was getting worse.
+  </li>
+  <li>
+    <b>The margin.</b> Gallup states a margin of sampling error of <b>±4 percentage points</b> at
+    the 95% confidence level. So, in our reading, a believable range is about 59% to 67% of American
+    adults.
+  </li>
+  <li>
+    <b>Why 4 and not 3.</b> The simple formula, 1.96 × √(0.5 × 0.5 ÷ 1,000), gives about ±3.1
+    points. Gallup weights its sample to match the population, and says its margins “include the
+    computed design effects for weighting”. Weighting adds uncertainty: here it makes 1,000
+    interviews about as precise as roughly 600 simple random ones (our calculation).
+  </li>
+  <li>
+    <b>What it leaves out.</b> Gallup also notes that question wording and practical difficulties in
+    running a survey can add error. The margin covers only the luck of who was sampled.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> a good survey tells you how far its headline number might be from the truth. A
+  rise from 61% to 63% between two such polls is well within the margin and proves nothing.
+</p>
+<p class="fine">
+  Source:{' '}
+  <a
+    class="textlink"
+    href="https://news.gallup.com/file/poll/695522/2025_09_02%20Governance%20Topline_Trump_Satisfaction_ECI_MIP.pdf"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Gallup, poll results and methods, September 2025
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>A confidence interval is an estimate plus or minus a margin of error.</li>
+  <li>A 95% interval comes from a method that catches the true value 95% of the time.</li>
+  <li>Higher confidence means a wider interval.</li>
+  <li>Halving the margin of error needs four times the sample.</li>
+  <li>The margin covers random sampling error only, not biased questions or samples.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>
+    Saying there is a 95% chance the true value is in this particular interval. The 95% describes
+    the method: across many samples, 95% of intervals built this way catch the truth, while any one
+    interval either does or does not.
+  </li>
+  <li>Treating a change smaller than the margin of error as a real change.</li>
+  <li>Forgetting that a subgroup, such as one region, has a much wider margin.</li>
+  <li>Believing the margin of error covers bias from who answered or how questions were worded.</li>
+  <li>Reporting an estimate with no interval at all.</li>
+</ol>

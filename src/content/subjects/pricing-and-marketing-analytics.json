@@ -6,52 +6,171 @@
   "type": "Elective",
   "mostRequested": false,
   "overview": "Using data to set prices and measure marketing.",
+  "searchHint": "Search topics, e.g. elasticity, conjoint, RFM, MMM",
   "stages": [
     {
-      "name": "Pricing",
+      "name": "Pricing fundamentals",
       "topics": [
+        {
+          "id": "t-value-and-willingness-to-pay",
+          "name": "Value and willingness to pay",
+          "concept": "A customer's willingness to pay is the most they would pay for something, set by the value they see in it compared with the next-best alternative. Variable cost sets the lowest sensible price, willingness to pay sets the highest.",
+          "aliases": "wtp reservation price economic value to the customer evc"
+        },
+        {
+          "id": "t-costs-margins-and-break-even",
+          "name": "Costs, margins and break-even",
+          "concept": "Unit contribution is price minus variable cost. Break-even volume is fixed cost ÷ unit contribution. A price cut of ΔP needs volume to rise by at least ΔP ÷ (unit contribution − ΔP) just to keep total contribution unchanged. For example, a cut of 10 on a unit contribution of 40 needs about 33% more units.",
+          "aliases": "contribution margin break even breakeven markup fixed cost variable cost"
+        },
         {
           "id": "t-price-elasticity",
           "name": "Price elasticity",
-          "concept": "Measure how sales respond to price before you change it.",
+          "key": "0-0",
+          "concept": "Measure how sales respond to price before you change it. Elasticity is the % change in quantity ÷ the % change in price. If demand is elastic (magnitude above 1) a price rise lowers revenue; if inelastic (below 1) it raises it.",
+          "aliases": "elasticity of demand price sensitivity elastic inelastic",
           "visual": "curves-el"
+        },
+        {
+          "id": "t-profit-maximising-price",
+          "name": "Profit-maximising price",
+          "concept": "Profit is highest where the extra revenue from one more unit equals its extra cost. With constant unit cost, and elasticity measured at the optimal price, this gives the markup rule: (price − cost) ÷ price = 1 ÷ |elasticity|. It only applies when demand is elastic (|elasticity| above 1). The less price-sensitive customers are, the higher the margin the firm can support.",
+          "aliases": "profit maximizing price optimal price marginal revenue lerner markup rule"
+        }
+      ]
+    },
+    {
+      "name": "Measuring customer response",
+      "topics": [
+        {
+          "id": "t-measuring-willingness-to-pay",
+          "name": "Measuring willingness to pay",
+          "concept": "Asking people directly 'what would you pay?' gives unreliable answers: they may state a low number to bargain or a high one because nothing is at stake. Methods give them realistic tradeoffs instead: Van Westendorp price questions (an acceptable price range), Gabor-Granger stepwise purchase-intent questions (a demand curve) and choice tasks. Stated answers still need checking against what people actually buy.",
+          "aliases": "van westendorp price sensitivity meter psm gabor granger stated preference wtp survey"
+        },
+        {
+          "id": "t-conjoint-analysis",
+          "name": "Conjoint analysis",
+          "key": "1-0",
+          "concept": "Shows how much customers value each feature and what they'd pay for it. Customers choose among product profiles that vary in features and price, and the analysis splits their choices into a value for each feature level (part-worths).",
+          "aliases": "conjoint part-worths choice-based conjoint discrete choice multinomial logit",
+          "visual": "cmp-conj"
+        },
+        {
+          "id": "t-estimating-demand-from-sales-data",
+          "name": "Estimating demand from sales data",
+          "concept": "Regress log quantity on log price (with promotions, seasonality and competitor prices as controls); the price coefficient is the elasticity. Past prices were not set at random, since firms raise prices when demand is strong, so a naive fit can show price rises with no fall in sales. Use price changes that were not driven by demand, or a test, to get a trustworthy estimate.",
+          "aliases": "demand estimation regression log-log own-price elasticity pass-through endogeneity"
+        },
+        {
+          "id": "t-a-b-testing",
+          "name": "A/B testing",
+          "key": "2-0",
+          "concept": "Show two versions to random groups and test if the difference is real. Random assignment makes the groups alike on average, so a difference in results can be put down to the change. A p-value is how surprising a gap this big would be if there were no real difference; it is not the chance that B is better. Fix the sample size beforehand to detect the smallest difference that matters, and be wary when many variants or metrics are tested.",
+          "aliases": "ab test split test randomised randomized experiment significance sample size p-value",
+          "visual": "cmp-ab"
         },
         {
           "id": "t-price-testing",
           "name": "Price testing",
-          "concept": "Run controlled tests across regions or customers."
+          "key": "0-1",
+          "concept": "Run controlled tests across regions or customers. Test price in one set of stores or users, hold others constant, and compare sales and profit, not just units. Watch for customers who notice the different prices.",
+          "aliases": "pricing experiment price test geo test"
         }
       ]
     },
     {
-      "name": "Customer preferences",
+      "name": "Pricing strategy and tactics",
       "topics": [
         {
-          "id": "t-conjoint-analysis",
-          "name": "Conjoint analysis",
-          "concept": "Shows how much customers value each feature and what they'd pay for it.",
-          "visual": "cmp-conj"
+          "id": "t-price-discrimination-and-segmented-pricing",
+          "name": "Price discrimination and segmented pricing",
+          "concept": "Charging different prices to groups with different willingness to pay. It pays when groups differ in price sensitivity: charge more to the less sensitive. It needs groups you can tell apart and a way to stop buyers reselling or trading down (fences). Student fares are group pricing; business versus economy is versioning, where customers sort themselves.",
+          "aliases": "price discrimination versioning fences coupons student discount"
+        },
+        {
+          "id": "t-bundling-and-nonlinear-pricing",
+          "name": "Bundling and nonlinear pricing",
+          "concept": "Bundling sells items together at one price. It works best when customers' valuations of the items are negatively related (those who love one item care less about the other), because the bundle's total value then varies less across customers. Mixed bundling offers both the bundle and the separate items. Nonlinear pricing, such as quantity discounts or a fixed fee plus a per-unit charge (a two-part tariff), captures more value than a single flat price.",
+          "aliases": "bundle bundling two-part tariff quantity discount block pricing mixed bundling"
+        },
+        {
+          "id": "t-pricing-psychology",
+          "name": "Pricing psychology",
+          "concept": "People judge a price against a reference point rather than in isolation. Anchors, decoy options, charm prices (such as 9.99) and framing change what a price feels like, so test them rather than assume.",
+          "aliases": "anchoring reference price decoy charm pricing framing behavioural pricing"
+        },
+        {
+          "id": "t-dynamic-pricing-and-revenue-management",
+          "name": "Dynamic pricing and revenue management",
+          "concept": "For fixed, perishable capacity such as seats or rooms, adjust prices over time and by demand, and ration the cheap units so some stay for later buyers willing to pay more. Keep a unit for the later, higher-paying buyer as long as the chance of selling it at the high price, times that price, beats the low price available now (Littlewood's rule).",
+          "aliases": "yield management surge pricing airline hotel markdown pricing overbooking"
+        },
+        {
+          "id": "t-competitive-pricing",
+          "name": "Competitive pricing",
+          "concept": "Rivals react to your price. When each firm gains by cutting but all lose when everyone cuts (a prisoner's dilemma), matching cuts can start a price war. Before moving, ask how rivals will respond, whether you can compete on value instead, and whether signalling or agreeing prices with rivals is illegal collusion.",
+          "aliases": "price war price matching competitor pricing game theory"
+        },
+        {
+          "id": "t-promotion-analytics",
+          "name": "Promotion analytics",
+          "concept": "Judge a sale by comparing sales with a baseline of what would have sold anyway. Extra units can be pulled forward from later weeks, taken from your own other products, or bought by customers who would have paid full price, so measure profit, not just volume.",
+          "aliases": "promotion sale discount baseline pull-forward cannibalization trade promotion"
         }
       ]
     },
     {
-      "name": "Measurement",
+      "name": "Customer analytics",
       "topics": [
         {
-          "id": "t-a-b-testing",
-          "name": "A/B testing",
-          "concept": "Show two versions to random groups and test if the difference is real.",
-          "visual": "cmp-ab"
+          "id": "t-segmentation-and-rfm",
+          "name": "Customer segmentation and RFM",
+          "concept": "Grouping customers by how they behave, using data; clustering finds segments from the data itself. RFM scores each customer on recency (how recently they bought), frequency (how often) and monetary value (how much). It ranks customers by past behaviour only: it shows who is valuable, not who an offer would change.",
+          "aliases": "rfm recency frequency monetary clustering k-means customer segmentation"
+        },
+        {
+          "id": "t-predictive-models-for-marketing",
+          "name": "Predictive models for marketing",
+          "concept": "Regression and classification models that score customers on how likely they are to buy, respond or leave. Test the model on held-out data it was not trained on (for example with lift or AUC) before using it to pick who to contact. A high score means likely to act, not likely to be influenced: someone certain to buy anyway gains nothing from an offer (see incrementality).",
+          "aliases": "churn prediction propensity model logistic regression lead scoring classification"
+        },
+        {
+          "id": "t-customer-lifetime-value-analytics",
+          "name": "Estimating customer lifetime value",
+          "concept": "Estimate lifetime value from data rather than from one assumed rate. Build retention curves by cohort and estimate each segment's future purchases and margins. Discount them to present value (the shortcut m × r ÷ (1 + d − r) is the constant-rate special case). If customers can leave without telling you, as in retail, you must model whether they are still active rather than read it off the data. Use the result to cap spend on winning and keeping each segment.",
+          "aliases": "clv ltv customer lifetime value cohort retention curve"
+        }
+      ]
+    },
+    {
+      "name": "Marketing effectiveness",
+      "topics": [
+        {
+          "id": "t-incrementality-and-causal-lift",
+          "name": "Incrementality and causal lift",
+          "concept": "Incremental effect is the sales that would not have happened without the marketing. Compare people (or regions) randomly chosen to see the ads with a randomly chosen held-out group. Matching on 'similar' customers is not enough, because people who see ads are often those already likely to buy, so raw comparisons overstate impact. Incremental ROAS = extra revenue the ads caused ÷ ad spend.",
+          "aliases": "incrementality incremental lift holdout control group geo experiment causal inference uplift ghost ads difference in differences"
         },
         {
           "id": "t-attribution",
           "name": "Attribution",
-          "concept": "Work out which channels really drove the sale."
+          "key": "2-1",
+          "concept": "Work out which channels really drove the sale. Rules such as last-click or linear split credit across touchpoints; data-driven models estimate each one's contribution. Credit given is not always cause, so check with experiments.",
+          "aliases": "multi-touch attribution last click first click linear touchpoint shapley"
         },
         {
           "id": "t-marketing-mix-modelling",
           "name": "Marketing mix modelling",
-          "concept": "Uses past data to estimate how much each channel and spend level drives sales."
+          "key": "2-2",
+          "concept": "Uses past data to estimate how much each channel and spend level drives sales. A regression on aggregate data that allows for carry-over (adstock), diminishing returns and outside factors such as seasonality and price. It needs no user-level tracking. Channels that move together and spend that follows demand can distort results, so calibrate against experiments.",
+          "aliases": "mmm marketing mix modeling media mix model adstock saturation econometric"
+        },
+        {
+          "id": "t-marketing-budget-allocation",
+          "name": "Marketing budget allocation",
+          "concept": "Because each extra unit of spend on a channel earns less than the one before, the best split puts the next unit where the extra profit return (contribution margin, not revenue) is highest and equalises it across channels. The total budget is right where that marginal return equals the money spent. Use incrementality tests and model results to estimate those returns.",
+          "aliases": "budget optimisation budget optimization marginal return diminishing returns media planning"
         }
       ]
     }

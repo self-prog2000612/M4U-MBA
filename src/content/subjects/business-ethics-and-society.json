@@ -6,19 +6,42 @@
   "type": "Core",
   "mostRequested": false,
   "overview": "How business decisions affect society, and how to make them responsibly.",
+  "searchHint": "Search topics, e.g. stakeholder, bribery, ESG, whistleblowing",
   "stages": [
     {
       "name": "Ethics",
       "topics": [
         {
+          "id": "t-why-business-ethics-matters",
+          "name": "Why business ethics matters",
+          "concept": "Ethics asks what we owe to others when we make decisions. Something can be legal yet unethical, and the law sets only a minimum. Ethical lapses cost firms fines, lost trust, talented people and customers, while a record of integrity builds trust that makes dealing with others cheaper over time.",
+          "aliases": "business case for ethics legal vs ethical trust integrity reputation"
+        },
+        {
           "id": "t-ethical-frameworks",
           "name": "Ethical frameworks",
-          "concept": "Consequences, duties and character give different lenses on the same decision."
+          "key": "0-0",
+          "concept": "Three classic lenses give different answers to the same decision. Consequentialism (utilitarianism) judges actions by their results for everyone affected. Duty-based ethics (deontology) asks whether the action respects rules, rights and duties such as honesty. Virtue ethics asks what a person of good character would do. Using all three exposes what one lens alone may hide.",
+          "aliases": "utilitarianism deontology virtue ethics kant consequentialism moral philosophy justice rights relativism"
+        },
+        {
+          "id": "t-ethical-decision-making",
+          "name": "Ethical decision-making",
+          "concept": "A practical process: spot the ethical issue, gather the facts, identify who is affected, test the options against the frameworks, decide, then check how you would feel if the decision were made public. Ordinary people often fail not from bad intent but because biases blind them: they see their own acts as fairer than they are, or are pulled along by what others do.",
+          "aliases": "moral reasoning ethical blind spots bounded ethicality decision process newspaper test"
         },
         {
           "id": "t-dilemmas-at-work",
           "name": "Dilemmas at work",
-          "concept": "Spot pressure, conflicts of interest and rationalisations before they lead to bad decisions."
+          "key": "0-1",
+          "concept": "Real dilemmas pit two things that matter against each other, such as loyalty to a boss against honesty. Warning signs are pressure to hit targets, conflicts of interest (a personal interest that could sway your judgement) and rationalisations such as 'everyone does it' or 'nobody gets hurt'. Spotting these early is easier than undoing a bad decision.",
+          "aliases": "conflict of interest rationalisation pressure ethical dilemma"
+        },
+        {
+          "id": "t-speaking-up-and-whistleblowing",
+          "name": "Speaking up and whistleblowing",
+          "concept": "Speaking up means raising a concern about wrongdoing, usually first inside the firm and, if that fails, outside it. Whistleblowers risk their careers, so firms need safe, trusted reporting channels and a firm rule against retaliation. Many countries protect whistleblowers by law, but the protection varies.",
+          "aliases": "whistleblower retaliation speak up hotline wrongdoing misconduct vigil mechanism"
         }
       ]
     },
@@ -26,14 +49,54 @@
       "name": "Business and society",
       "topics": [
         {
+          "id": "t-purpose-of-the-firm",
+          "name": "The purpose of the firm",
+          "concept": "Why does a company exist? One view, associated with Milton Friedman, is to make profit for owners within the law and ethical custom. Another is that firms exist to create value for society, and profit is the reward when they do it well. The answer shapes every later choice about whom a firm serves.",
+          "aliases": "friedman shareholder primacy corporate purpose reason firms exist triple bottom line b corp benefit corporation"
+        },
+        {
           "id": "t-stakeholders-vs-shareholders",
           "name": "Stakeholders vs shareholders",
-          "concept": "Who a company should serve, and how the two views can align over the long run."
+          "key": "1-0",
+          "concept": "Shareholders own shares in the company; stakeholders are anyone who can affect or is affected by it, including employees, customers, suppliers, communities and the environment. Shareholder primacy says managers should maximise owner value. Stakeholder theory (Freeman) says a firm must balance the interests of all groups. The two often align in the long run, because mistreated employees, customers or communities eventually hurt returns, but they can conflict in the short run.",
+          "aliases": "freeman stakeholder theory stakeholder capitalism shareholder value"
+        },
+        {
+          "id": "t-corporate-social-responsibility",
+          "name": "Corporate social responsibility",
+          "concept": "CSR is a firm's responsibility for its impact on society, beyond maximising profit. Carroll's pyramid describes four layers: economic, legal, ethical and philanthropic. Shared value is the idea that firms can do well by solving social problems. In India, Companies Act section 135 requires qualifying companies to spend 2% of average net profit on CSR.",
+          "aliases": "csr carroll pyramid shared value philanthropy social responsibility section 135 schedule vii"
         },
         {
           "id": "t-market-failure",
           "name": "Market failure",
-          "concept": "When prices don't reflect social costs, regulation or new markets may step in."
+          "key": "1-1",
+          "concept": "Markets work well when prices reflect all costs and benefits. A market fails when they do not. An externality is a cost or benefit to others that the price ignores, such as pollution. Other failures include public goods, information gaps and market power. Responses include regulation, taxes or charges on harm (such as carbon pricing) and creating new markets (such as emissions trading).",
+          "aliases": "externality externalities public goods pigouvian tax cap and trade information asymmetry market power monopoly"
+        },
+        {
+          "id": "t-business-and-government",
+          "name": "Business and government",
+          "concept": "Firms and governments shape each other. Regulation sets the rules, but firms can influence them through lobbying and political spending, which raises questions of fairness and transparency. Responsible firms comply with the spirit of the rules, not just the letter, and are open about how they try to influence policy.",
+          "aliases": "lobbying political spending regulation public policy"
+        },
+        {
+          "id": "t-bribery-and-corruption",
+          "name": "Bribery and corruption",
+          "concept": "A bribe is giving or taking something of value to gain an improper advantage. Corruption distorts markets and harms trust. Laws such as the US Foreign Corrupt Practices Act, the UK Bribery Act and India's Prevention of Corruption Act can punish firms for what agents and intermediaries do on their behalf, so firms need due diligence and clear gift and hospitality rules. These laws reach conduct abroad, and the UK Act also covers bribery between private firms.",
+          "aliases": "bribe fcpa uk bribery act facilitation payment gifts hospitality kickback"
+        },
+        {
+          "id": "t-technology-data-and-ai-ethics",
+          "name": "Technology, data and AI ethics",
+          "concept": "Digital products create new ethical risks: collecting and selling personal data, algorithms that treat groups unfairly, systems nobody can explain, and tools that can mislead or manipulate. Firms need clear rules on consent and privacy, testing for bias, human oversight, and someone accountable when automated decisions cause harm.",
+          "aliases": "privacy data protection gdpr algorithmic bias artificial intelligence ai ethics responsible ai surveillance misinformation"
+        },
+        {
+          "id": "t-human-rights-and-labour-in-supply-chains",
+          "name": "Human rights and labour in supply chains",
+          "concept": "Firms can be linked to harm through suppliers, such as unsafe factories, child labour or forced labour. The UN Guiding Principles on Business and Human Rights (a voluntary global standard) say firms should respect human rights and carry out due diligence. Practical tools include supplier codes of conduct, audits (which have limits), and building longer relationships with suppliers rather than just pressing on price.",
+          "aliases": "child labour forced labour modern slavery supplier standards due diligence ungp rana plaza sweatshop"
         }
       ]
     },
@@ -41,14 +104,36 @@
       "name": "Sustainability and governance",
       "topics": [
         {
+          "id": "t-sustainability-and-climate-risk",
+          "name": "Sustainability and climate risk",
+          "concept": "Sustainability means meeting present needs without harming the ability of future generations to meet theirs. For firms, climate change brings physical risks (floods, heat) and transition risks (carbon prices, new rules, changing demand). Companies measure emissions in three scopes: their own direct emissions (scope 1), emissions from the electricity and heat they buy (scope 2) and everything else in their value chain, from suppliers to customers (scope 3).",
+          "aliases": "climate change net zero scope 1 2 3 emissions carbon footprint transition risk physical risk sdgs sustainable development goals triple bottom line"
+        },
+        {
           "id": "t-esg",
           "name": "ESG",
-          "concept": "Environmental, social and governance factors investors use to judge long-term risk."
+          "key": "2-0",
+          "concept": "ESG groups three kinds of factors: environmental (emissions, resource use), social (workers, customers, communities) and governance (board, pay, controls). Investors use ESG information to judge long-term risk and opportunity. Ratings from different providers often disagree because they measure different things, so ESG scores should be read with care.",
+          "aliases": "environmental social governance esg ratings esg investing"
+        },
+        {
+          "id": "t-greenwashing-and-sustainability-reporting",
+          "name": "Greenwashing and sustainability reporting",
+          "concept": "Greenwashing means making a product or firm look more environmentally friendly than it is. Reporting standards push firms to disclose comparable, verifiable information. The ISSB's IFRS S1 and S2 (general sustainability and climate disclosures) serve investors. The GRI covers a firm's wider impact on people and the environment. In India, SEBI's BRSR is required of the largest listed companies. Good reporting is specific, measured against targets and, ideally, independently assured.",
+          "aliases": "greenwash issb ifrs s1 s2 gri brsr sustainability disclosure assurance tcfd csrd"
         },
         {
           "id": "t-corporate-governance",
           "name": "Corporate governance",
-          "concept": "Boards, incentives and controls that keep managers accountable to owners."
+          "key": "2-1",
+          "concept": "Corporate governance is the system of boards, incentives and controls that keeps managers accountable to owners and other stakeholders. Shareholders elect a board, the board appoints and oversees management, and auditors check the accounts. Common problems arise when managers' interests differ from owners' (the agency problem), such as pay that rewards short-term results, or when a founder or a single person holds too much control.",
+          "aliases": "board of directors agency problem independent directors executive pay audit committee satyam enron sox sarbanes oxley dual class"
+        },
+        {
+          "id": "t-ethical-culture-and-compliance",
+          "name": "Ethical culture and compliance",
+          "concept": "Rules alone do not make a firm ethical. A compliance programme sets the rules, trains people, monitors and enforces; an ethical culture means people actually follow them when no one is watching. Leaders shape culture most by what they reward and tolerate, so a code of conduct without leader behaviour behind it often fails.",
+          "aliases": "code of conduct compliance programme tone at the top staff training"
         }
       ]
     }

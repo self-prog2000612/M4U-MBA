@@ -1,0 +1,209 @@
+---
+/** Body of the probability distributions article. */
+import Viz from '../Viz.astro';
+---
+
+<Viz name="bell-dist" area="quant" />
+<p class="fine">
+  A distribution shows how likely each possible outcome is. In many everyday ones, most outcomes
+  cluster near the average and extreme ones are rare.
+</p>
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    A probability distribution lists every outcome an uncertain quantity can take and how likely
+    each one is. A few shapes appear again and again: the binomial (how many successes in a fixed
+    number of yes-or-no tries), the Poisson (how many events in a stretch of time, such as calls an
+    hour), the uniform (every value equally likely, such as a delivery equally likely to arrive at
+    any minute between 2 and 4 pm) and the normal (the bell curve). Knowing which shape fits lets
+    you work out probabilities without waiting to observe them.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>An uncertain number has many possible values.</b> Tomorrow’s sales, the number of passengers
+    who turn up, the time a delivery takes.
+  </li>
+  <li>
+    <b>For counts, a distribution gives each value a probability</b>, and all the probabilities add
+    up to 1. Counts (0, 1, 2 …) are <em>discrete</em>; measurements such as time are{' '}
+    <em>continuous</em>, where you ask about ranges rather than exact values.
+  </li>
+  <li>
+    <b>Binomial:</b> n independent tries, each a success with the same probability p. Expected
+    successes = n × p. Example: of 100 ticket holders, how many turn up?
+  </li>
+  <li>
+    <b>Poisson:</b> events that happen at random at an average rate, such as customers arriving or
+    machines failing. Its mean and its variance are equal.
+  </li>
+  <li>
+    <b>Normal:</b> the symmetric bell curve. Sums and averages of many small independent effects
+    tend towards it, which is why it is everywhere. The next article covers it in detail.
+  </li>
+</ol>
+<h3 id="formula">The formulas</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Binomial: P(exactly k successes) = C(n, k) × pᵏ × (1 − p)ⁿ⁻ᵏ · Mean = n × p · Variance = n × p ×
+  (1 − p)
+  <br />
+  Poisson with average rate λ: P(exactly k) = e^(−λ) × λᵏ ÷ k! · Mean = Variance = λ
+</section>
+<p class="fine">
+  C(n, k) is the number of ways to choose which k of the n tries are the successes. Spreadsheets do
+  the arithmetic: BINOM.DIST and POISSON.DIST in Excel or Google Sheets.
+</p>
+
+<h2 id="example">2. Example: calls to a help desk</h2>
+<p>
+  A help desk gets on average 4 calls an hour, arriving at random. With a Poisson distribution, the
+  chance of a completely quiet hour is e⁻⁴ ≈ 1.8%, and the chance of 8 or more calls is about 5%. So
+  about one hour in twenty will be at least twice as busy as average. Staffing for the average of 4
+  means long queues in those hours; the distribution tells the manager how much spare capacity to
+  keep.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: how many seats to oversell</h2>
+<p class="fine">A made-up airline, chosen so every step can be checked with a spreadsheet.</p>
+<p>
+  A plane has 100 seats. Each ticket holder turns up with probability 0.95, independently of the
+  others, so the number who turn up follows a binomial distribution. How many tickets should the
+  airline sell?
+</p>
+<section class="tablebox" tabindex="0" aria-label="Overbooking">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Tickets sold</th>
+        <th scope="col" class="num">
+          Expected to turn up (n × 0.95)
+        </th>
+        <th scope="col" class="num">
+          Chance more than 100 turn up
+        </th>
+        <th scope="col" class="num">
+          Expected passengers bumped
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>100</td>
+        <td class="num">95.0</td>
+        <td class="num">0%</td>
+        <td class="num">0</td>
+      </tr>
+      <tr>
+        <td>102</td>
+        <td class="num">96.9</td>
+        <td class="num">3.4%</td>
+        <td class="num">0.04</td>
+      </tr>
+      <tr>
+        <td>104</td>
+        <td class="num">98.8</td>
+        <td class="num">23.1%</td>
+        <td class="num">0.37</td>
+      </tr>
+      <tr>
+        <td>106</td>
+        <td class="num">100.7</td>
+        <td class="num">56.2%</td>
+        <td class="num">1.29</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  <b>Reading the table.</b> Selling exactly 100 tickets leaves 5 seats empty on an average flight.
+  Selling 104 fills most of them but means that on about <b>23%</b> of flights at least one
+  passenger has no seat. The “expected passengers bumped” column averages over all flights,
+  including the many with nobody bumped: 0.37 means roughly 37 people bumped per 100 flights.
+</p>
+<p>
+  <b>The decision.</b> An empty seat loses the fare; a bumped passenger costs compensation, a
+  rebooking and goodwill. The airline compares the expected cost of each and picks the number of
+  tickets where selling one more would add more expected bumping cost than expected fare.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> the binomial assumes each passenger decides independently. A group booking or a
+  connecting flight that arrives late breaks that: no-shows come in clumps, so the spread is wider
+  and bumping can be much more likely than the table suggests.
+</p>
+
+<h2 id="real-company">4. Real company: United Airlines</h2>
+<p>
+  Airlines oversell flights because some passengers never turn up, exactly as in section 3. When
+  more people hold seats than the plane can take, someone has to give one up. In April 2017 that
+  process went wrong in public.
+</p>
+<ol>
+  <li>
+    <b>The incident.</b> On 9 April 2017 United needed seats on Flight 3411 for its own crew. A
+    seated passenger was removed from the plane involuntarily and injured. United’s chief executive
+    later told the US Congress: “We rebooked crew at the very last minute. We didn’t offer enough
+    compensation or travel options to incentivize a passenger to give up a seat.”
+  </li>
+  <li>
+    <b>The changes.</b> United raised the payment it offers volunteers to give up their seats to
+    <b>up to $10,000</b>, stopped removing seated passengers, and said it would “reduce its amount
+    of overbooking”, especially on smaller aircraft and the last flight of the day to a destination.
+  </li>
+  <li>
+    <b>Why those flights (our reading).</b> United pointed to flights that “historically have
+    experienced lower volunteer rates”. On a small plane, or with no later flight, there is less
+    room for error: in the binomial terms of section 3, the chance that more passengers turn up than
+    there are seats has to be kept lower, because bumping is more costly.
+  </li>
+  <li>
+    <b>How rare bumping is.</b> In the last quarter of 2024 the ten US airlines that report these
+    figures bumped
+    <b>0.25</b> passengers per 10,000 against their will, according to the US Department of
+    Transportation.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> overbooking is a calculated trade-off between empty seats and bumped
+  passengers. The distribution sets the odds; the costs, including reputation, decide where to draw
+  the line.
+</p>
+<p class="fine">
+  Sources:{' '}
+  <a
+    class="textlink"
+    href="https://transportation.house.gov/UploadedFiles/2017-05-02_-_Munoz_Testimony.pdf"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    United Airlines chief executive, testimony to the House Transportation Committee, 2 May 2017
+  </a>{' '}
+  and{' '}
+  <a
+    class="textlink"
+    href="https://content.govdelivery.com/accounts/USDOT/bulletins/3d6f0ea"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    US Department of Transportation, Air Travel Consumer Report release, March 2025
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>A distribution lists the possible outcomes and how likely each one is.</li>
+  <li>Binomial: successes in n independent yes-or-no tries, with mean n × p.</li>
+  <li>Poisson: random events at an average rate, with mean equal to variance.</li>
+  <li>Normal: the bell curve that sums and averages of many small effects tend towards.</li>
+  <li>The right shape turns a business question into a probability you can calculate.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Using a distribution whose assumptions do not hold, such as independence.</li>
+  <li>Planning for the average and ignoring how often outcomes are far from it.</li>
+  <li>Treating a count (discrete) as if it could take any value, or the reverse.</li>
+  <li>Assuming everything is normal when outcomes are skewed or have long tails.</li>
+  <li>Forgetting that the probabilities of all outcomes must add up to 1.</li>
+</ol>

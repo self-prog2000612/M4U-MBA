@@ -1,0 +1,267 @@
+---
+/** Body of the valuing high-growth and loss-making firms article. */
+---
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    A young, fast-growing company that loses money cannot be valued from today’s profits, because
+    there are none. Instead, start from revenue, forecast how fast it grows and how the margin
+    improves to a normal level, model the cash needed to fund that growth, and allow for the chance
+    that the company does not survive.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>Today’s earnings are the wrong starting point.</b> A P/E ratio (share price ÷ earnings per
+    share) is meaningless when earnings are negative, and today’s losses say little about the
+    future.
+  </li>
+  <li>
+    <b>Revenue is the anchor.</b> Ask how big the market is, what share the company can win, and how
+    fast growth slows as it gets bigger.
+  </li>
+  <li>
+    <b>Margins move towards a mature level.</b> Look at established companies in the same business
+    to set the target margin, and decide how many years it takes to get there.
+  </li>
+  <li>
+    <b>Growth eats cash.</b> Each extra dollar of revenue needs investment. A sales-to-capital ratio
+    of 2 means $1 of new investment supports $2 of extra revenue.
+  </li>
+  <li>
+    <b>Some young firms fail.</b> A discounted cash flow (DCF) valuation assumes the business
+    survives, so weight it by the chance of survival, and add what is left if it fails.
+  </li>
+</ol>
+<h3 id="formula">The approach</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Each year: Revenue → Operating profit = Revenue × margin → Reinvestment = Increase in revenue ÷
+  Sales-to-capital → FCF = Operating profit after tax − Reinvestment
+  <br />
+  Value = P(survive) × DCF value + P(fail) × Value if it fails
+</section>
+
+<h2 id="example">2. Example: a medical student</h2>
+<p>
+  A medical student earns nothing and pays fees for years. Judged on this year’s income, she is
+  worth less than nothing. But her future earnings as a doctor are large, so a lender may well fund
+  her. The lender asks: how much will she earn once qualified, how long until then, how much more
+  must be spent to get there, and what is the chance she does not finish? That is exactly how to
+  value a loss-making start-up.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: from losses to profits</h2>
+<p class="fine">A made-up company, chosen so every step can be checked with a calculator.</p>
+<p>
+  Revenue is $100m and the company loses money. We assume revenue growth slows from 50% to 10% over
+  five years, the operating margin climbs from −10% to 15% (the level of mature peers), and each $1
+  of new investment supports $2 of extra revenue. The discount rate is 12%. To keep the arithmetic
+  short, tax is ignored in the table. This flatters the answer, as Step 3 shows.
+</p>
+
+<h3>Step 1 · Five years of forecasts ($m)</h3>
+<section class="tablebox" tabindex="0" aria-label="Five-year forecast">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Year</th>
+        <th scope="col" class="num">
+          Growth
+        </th>
+        <th scope="col" class="num">
+          Revenue
+        </th>
+        <th scope="col" class="num">
+          Margin
+        </th>
+        <th scope="col" class="num">
+          Op. profit
+        </th>
+        <th scope="col" class="num">
+          Reinvestment
+        </th>
+        <th scope="col" class="num">
+          FCF
+        </th>
+        <th scope="col" class="num">
+          PV at 12%
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td class="num">50%</td>
+        <td class="num">150.00</td>
+        <td class="num">−10%</td>
+        <td class="num">−15.00</td>
+        <td class="num">25.00</td>
+        <td class="num">−40.00</td>
+        <td class="num">−35.71</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td class="num">40%</td>
+        <td class="num">210.00</td>
+        <td class="num">0%</td>
+        <td class="num">0.00</td>
+        <td class="num">30.00</td>
+        <td class="num">−30.00</td>
+        <td class="num">−23.92</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td class="num">30%</td>
+        <td class="num">273.00</td>
+        <td class="num">5%</td>
+        <td class="num">13.65</td>
+        <td class="num">31.50</td>
+        <td class="num">−17.85</td>
+        <td class="num">−12.71</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td class="num">20%</td>
+        <td class="num">327.60</td>
+        <td class="num">10%</td>
+        <td class="num">32.76</td>
+        <td class="num">27.30</td>
+        <td class="num">5.46</td>
+        <td class="num">3.47</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td class="num">10%</td>
+        <td class="num">360.36</td>
+        <td class="num">15%</td>
+        <td class="num">54.05</td>
+        <td class="num">16.38</td>
+        <td class="num">37.67</td>
+        <td class="num">21.38</td>
+      </tr>
+      <tr class="total">
+        <td>Total</td>
+        <td class="num"></td>
+        <td class="num"></td>
+        <td class="num"></td>
+        <td class="num"></td>
+        <td class="num"></td>
+        <td class="num"></td>
+        <td class="num">−47.49</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>Reinvestment is each year’s increase in revenue ÷ 2. The first three years burn cash.</p>
+
+<h3>Step 2 · Terminal value</h3>
+<p>
+  From Year 6 the company grows 3% a year. Year 6 revenue is 360.36 × 1.03 = $371.17m, operating
+  profit at 15% is $55.68m, and reinvestment is (371.17 − 360.36) ÷ 2 = $5.41m, so FCF is $50.27m.
+  TV = 50.27 ÷ (12% − 3%) = $558.56m, worth <b>$316.94m</b> today.
+</p>
+
+<h3>Step 3 · Value, then allow for failure</h3>
+<p>
+  If it survives, the business is worth −47.49 + 316.94 = <b>$269.45m</b>. More than all of the
+  value comes from after Year 5: the first five years subtract $47.49m. If there is a 20% chance it
+  fails and is worth nothing, the value is 80% × 269.45 = <b>$215.56m</b>.
+</p>
+<p>
+  <b>Now add tax.</b> Past losses here total only $15m, so most later profits would be taxed. With
+  25% tax from Year 6, Year 6 cash flow is 55.68 × 0.75 − 5.41 = $36.35m, the terminal value is
+  $229.19m today, and the final value falls from $215.56m to <b>$145.36m</b>. In a full model, the
+  discount rate would also fall towards a mature company’s level as the firm grows up.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> check what your forecast implies. Here revenue grows 3.6 times in five years and
+  the margin reaches 15%. Is there a market that big, and do mature peers really earn 15%?
+</p>
+
+<h2 id="real-company">4. Real company: Uber</h2>
+<p>
+  When Uber went public in May 2019 it was growing fast and losing billions, exactly the kind of
+  company this method is for.
+</p>
+<ol>
+  <li>
+    <b>Growth and losses.</b> In 2018 Uber’s revenue rose 42% to $11.3 billion, and customers booked
+    nearly $50 billion of rides and meals through it. But it lost <b>$3.0 billion</b> from
+    operations. (Its net income was positive only because of one-off gains on selling businesses and
+    on investments.)
+  </li>
+  <li>
+    <b>The market price.</b> Uber sold shares at $45 in its IPO, valuing it at about $75 billion, or
+    $82 billion counting all shares and options.
+  </li>
+  <li>
+    <b>A revenue-first DCF.</b> Valuation teacher Aswath Damodaran built the kind of model in
+    section 3: a total market, a share of it, growth that slows, and margins that rise towards a
+    mature level. His DCF valued the operating business at $44.4 billion; adding Uber’s stakes in
+    other ride-hailing firms and its cash (including the IPO proceeds), less debt, gave equity of
+    about <b>$61.7 billion</b>, about $54 a share.
+  </li>
+  <li>
+    <b>Why multiples were no help.</b> He noted that pricing Uber off its rival Lyft gave anything
+    from $47 billion to $124 billion for its equity, depending on which measure you used.
+  </li>
+  <li>
+    <b>Share count matters.</b> When news reports put the share count at 1.8–2 billion rather than
+    the roughly 1.2 billion he had used, his value per share fell to about $30–33, with the total
+    equity value unchanged. Lesson (our reading): count every share, option and convertible bond.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> for a loss-making firm the answer rests on a story about market size and future
+  margins. Write the story down, so you can test it, and count every share.
+</p>
+<p class="fine">
+  Sources:{' '}
+  <a
+    class="textlink"
+    href="https://www.sec.gov/Archives/edgar/data/1543151/000119312519103850/d647752ds1.htm"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Uber, registration statement (Form S-1), 11 April 2019
+  </a>
+  ,{' '}
+  <a
+    class="textlink"
+    href="https://www.cnbc.com/2019/05/09/uber-ipo-pricing.html"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    CNBC, “Uber prices IPO at $45 a share”, 9 May 2019
+  </a>{' '}
+  and{' '}
+  <a
+    class="textlink"
+    href="https://aswathdamodaran.blogspot.com/2019/04/ubers-coming-out-party-personal.html"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Aswath Damodaran, “Uber’s Coming out Party: Personal Mobility Pioneer or Car Service on
+    Steroids?”, 15 April 2019 (with 26 April update)
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>Start from revenue, not from today’s losses.</li>
+  <li>Move the margin towards what mature peers earn, over a realistic number of years.</li>
+  <li>Model the reinvestment growth needs; early cash flows are often negative.</li>
+  <li>Most or all of the value sits in the later years.</li>
+  <li>Allow for the chance the company does not survive.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Applying a P/E or EV/EBITDA multiple to negative earnings.</li>
+  <li>Assuming high growth with no investment to fund it.</li>
+  <li>Forecasting a margin no company in the industry has ever reached.</li>
+  <li>Ignoring the chance of failure.</li>
+  <li>Forgetting future share issues and employee options, which dilute today’s shareholders.</li>
+</ol>

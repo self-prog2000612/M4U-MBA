@@ -1,0 +1,245 @@
+---
+/** Body of the simple regression article. */
+import Viz from '../Viz.astro';
+---
+
+<Viz name="scatter-reg" area="quant" />
+<p class="fine">
+  Each dot is one observation. The regression line is the straight line that sits closest to all of
+  them, and it is used to predict y from x.
+</p>
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    Simple regression fits the straight line y = a + b × x that best predicts one quantity (y) from
+    another (x). “Best” means the line that makes the squared vertical gaps between the points and
+    the line as small as possible (least squares). The slope b says how much y changes, on average,
+    for each one-unit rise in x; R² says what share of the variation in y the line explains.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>Correlation says how strong a straight-line pattern is.</b> Regression goes further and finds
+    the line itself, so you can make predictions.
+  </li>
+  <li>
+    <b>Every line misses some points.</b> The miss for each point, actual minus predicted, is its
+    residual.
+  </li>
+  <li>
+    <b>Choose the line with the smallest total squared miss.</b> Squaring stops misses above and
+    below the line from cancelling, and punishes big misses most.
+  </li>
+  <li>
+    <b>Read the slope as an average relationship in this data.</b> It describes how y and x moved
+    together; it shows cause only if x was set at random in an experiment.
+  </li>
+  <li>
+    <b>Predict only within the range you observed.</b> A line that fits well between 1 and 5 may be
+    nonsense at 20.
+  </li>
+</ol>
+<h3 id="formula">The formulas</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Slope b = Sum of [(x − mean of x) × (y − mean of y)] ÷ Sum of (x − mean of x)²
+  <br />
+  Intercept a = mean of y − b × mean of x
+  <br />
+  R² = 1 − Sum of squared residuals ÷ Sum of (y − mean of y)²
+</section>
+<p class="fine">In a spreadsheet, SLOPE, INTERCEPT and RSQ do the arithmetic.</p>
+
+<h2 id="example">2. Example: taxi fares</h2>
+<p>
+  A city’s taxi fares are ₹50 to start plus ₹20 a kilometre. Plot fares against distance and the
+  points lie on the line fare = 50 + 20 × kilometres: the intercept is the starting fee and the
+  slope is the price per kilometre. Real data are messier, because of traffic and waiting time, so
+  the points scatter around the line, and regression recovers the line from the scatter.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: predicting sales from advertising</h2>
+<p class="fine">A made-up company, chosen so every step can be checked with a calculator.</p>
+<p>Five months of advertising spend (x) and sales (y), both in ₹ lakh.</p>
+<section class="tablebox" tabindex="0" aria-label="Regression calculation">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">x</th>
+        <th scope="col" class="num">
+          y
+        </th>
+        <th scope="col" class="num">
+          x − 3
+        </th>
+        <th scope="col" class="num">
+          y − 18
+        </th>
+        <th scope="col" class="num">
+          Product
+        </th>
+        <th scope="col" class="num">
+          Predicted 9.3 + 2.9x
+        </th>
+        <th scope="col" class="num">
+          Residual
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td class="num">12</td>
+        <td class="num">−2</td>
+        <td class="num">−6</td>
+        <td class="num">12</td>
+        <td class="num">12.2</td>
+        <td class="num">−0.2</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td class="num">15</td>
+        <td class="num">−1</td>
+        <td class="num">−3</td>
+        <td class="num">3</td>
+        <td class="num">15.1</td>
+        <td class="num">−0.1</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td class="num">19</td>
+        <td class="num">0</td>
+        <td class="num">1</td>
+        <td class="num">0</td>
+        <td class="num">18.0</td>
+        <td class="num">1.0</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td class="num">20</td>
+        <td class="num">1</td>
+        <td class="num">2</td>
+        <td class="num">2</td>
+        <td class="num">20.9</td>
+        <td class="num">−0.9</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td class="num">24</td>
+        <td class="num">2</td>
+        <td class="num">6</td>
+        <td class="num">12</td>
+        <td class="num">23.8</td>
+        <td class="num">0.2</td>
+      </tr>
+      <tr class="total">
+        <td>Total (x = 15)</td>
+        <td class="num">90</td>
+        <td class="num"></td>
+        <td class="num"></td>
+        <td class="num">29</td>
+        <td class="num">90</td>
+        <td class="num">0</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<ol>
+  <li>
+    <b>Slope:</b> the products add up to 29 and the squared x distances to 4 + 1 + 0 + 1 + 4 = 10,
+    so b = 29 ÷ 10 = <b>2.9</b>. Each extra ₹1 lakh of advertising goes with ₹2.9 lakh more sales.
+  </li>
+  <li>
+    <b>Intercept:</b> a = 18 − 2.9 × 3 = <b>9.3</b>, the predicted sales with no advertising (a
+    prediction outside the data, so treat it with care).
+  </li>
+  <li>
+    <b>Fit:</b> the squared residuals add up to 0.04 + 0.01 + 1 + 0.81 + 0.04 = 1.9; the squared y
+    distances add up to 36 + 9 + 1 + 4 + 36 = 86. R² = 1 − 1.9 ÷ 86 = <b>0.978</b>: the line
+    explains about 98% of the variation in sales across these five months.
+  </li>
+  <li>
+    <b>Prediction:</b> at ₹6 lakh of advertising, predicted sales are 9.3 + 2.9 × 6 ={' '}
+    <b>₹26.7 lakh</b>, just beyond the data. At ₹20 lakh the line says ₹67.3 lakh, but no month came
+    close to that spend, and the market may be saturated long before.
+  </li>
+</ol>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> a high R² says the line fits the past, not that x causes y or that the line holds
+  outside the data you have.
+</p>
+
+<h2 id="real-company">4. Real company: the Big Mac index</h2>
+<p>
+  The Economist’s Big Mac index compares the dollar price of a McDonald’s Big Mac across countries
+  to judge whether currencies are cheap or dear. Its “GDP-adjusted” version is a simple regression.
+</p>
+<ol>
+  <li>
+    <b>The problem.</b> Burgers are cheaper in poorer countries, partly because wages and rents are
+    lower. A cheap Big Mac in India does not by itself mean the rupee is undervalued.
+  </li>
+  <li>
+    <b>The regression.</b> For each survey, The Economist regresses the dollar price of a Big Mac
+    (y) on GDP per person (x) across countries (since July 2022, GDP is converted to dollars using
+    Big Mac prices rather than official exchange rates), and treats the fitted line as the “fair”
+    price for a country of that income.
+  </li>
+  <li>
+    <b>January 2026.</b> Re-running its published data (our calculation, which reproduces its fitted
+    prices) gives: fair price = <b>$4.49 + $0.197 × (GDP per person in $10,000s)</b>, about 20 cents
+    more for each extra $10,000, across 69 countries. For India the line predicts $4.60; the actual
+    price was $2.51. The raw index says the rupee is 59% undervalued against the dollar; adjusted
+    for income, 44.8%. Switzerland’s $9.08 Big Mac is about 50% above its fitted $6.06; compared
+    with the US, which sits 1% below its own line, the index calls the franc 51.5% overvalued.
+  </li>
+  <li>
+    <b>How much does income explain?</b> In the same data R² is only about <b>0.12</b> (our
+    calculation): income explains about 12% of the variation in Big Mac prices. Other things,
+    perhaps local taxes, rents, competition and swings in exchange rates (our reading), account for
+    the rest.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> a regression line gives a fair benchmark for comparison, but a low R² says most
+  of the story lies elsewhere.
+</p>
+<p class="fine">
+  Sources:{' '}
+  <a
+    class="textlink"
+    href="https://github.com/TheEconomist/big-mac-data"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    The Economist, Big Mac index data and method (GitHub)
+  </a>{' '}
+  and{' '}
+  <a
+    class="textlink"
+    href="https://www.economist.com/big-mac-index"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    The Economist, The Big Mac index
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>Regression fits the line y = a + b × x that minimises squared residuals.</li>
+  <li>The slope is the average change in y for a one-unit rise in x.</li>
+  <li>R² is the share of variation in y that the line explains.</li>
+  <li>Predictions are safest within the range of the data.</li>
+  <li>A fitted slope shows association, not cause, unless x came from an experiment.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Reading the slope as the effect of x when other factors move with x.</li>
+  <li>Predicting far outside the range of the data.</li>
+  <li>Judging a model on R² alone, without plotting the residuals.</li>
+  <li>Interpreting an intercept that lies far outside the data.</li>
+  <li>Fitting a straight line to a curved relationship.</li>
+</ol>

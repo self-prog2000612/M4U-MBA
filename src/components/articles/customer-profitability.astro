@@ -1,0 +1,434 @@
+---
+/** Body of the customer profitability article. */
+import Viz from '../Viz.astro';
+---
+
+<Viz name="customer-profitability" area="acc" />
+<p class="fine">
+  The whale curve. Customers are ranked from most to least profitable and their profit is added up.
+  The best customers take cumulative profit well above 100%; the loss-makers at the end bring it
+  back down to the company’s actual profit.
+</p>
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    Customer profitability analysis works out the profit each customer actually earns for the
+    business: the margin on what they buy, after any price discounts, minus the cost of serving
+    them: orders, deliveries, returns and support.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>Two customers can buy the same amount and cost very different amounts to serve.</b> One
+    places a few large, planned orders. The other places many small rush orders, returns a lot and
+    calls for help every week.
+  </li>
+  <li>
+    <b>Most cost systems never see this.</b> Order handling, delivery, returns and sales visits sit
+    in overhead and are spread by sales value, so service costs look proportional to sales, and a
+    customer’s real cost to serve stays hidden.
+  </li>
+  <li>
+    <b>Cost the activities each customer causes.</b> Find a rate for each service activity (per
+    order, per delivery, per return) and charge each customer for what they used. This is
+    activity-based costing applied to customers.
+  </li>
+  <li>
+    <b>Customer profit = gross margin on their purchases − their cost to serve.</b>
+  </li>
+  <li>
+    <b>Rank customers and look at the whale curve.</b> It usually shows that a minority of customers
+    earn more than all the profit and some customers lose money.
+  </li>
+</ol>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Cost to serve = Σ (Activity rate × Times the customer used that activity)
+  <br />
+  Customer profit = Revenue − Cost of goods sold − Cost to serve
+</section>
+
+<h2 id="example">2. Example: two gym members</h2>
+<p>
+  Two members pay a gym ₹2,000 a month. Anil comes at 6 a.m., uses the free weights and leaves. Bela
+  books four personal-training sessions a month, included in the plan, takes classes at peak time
+  and asks the front desk to freeze her membership every few months.
+</p>
+<p>
+  The gym’s accounts show two members earning ₹2,000 each. But Bela uses trainers’ time, peak
+  capacity and admin, while Anil uses almost nothing. If each included training session costs the
+  gym ₹400 in trainer pay, Bela’s four sessions alone cost ₹1,600 of her ₹2,000. Same revenue, very
+  different profit. A gym that only looks at revenue per member will keep designing plans that
+  attract more Belas.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: Harbour Supplies</h2>
+<p class="fine">
+  Harbour is a made-up wholesaler for teaching; the numbers are chosen so every step can be checked
+  by hand.
+</p>
+<p>
+  Harbour sells office supplies to businesses. To keep the example simple, every customer buys the
+  same mix, at a 25% gross margin. It has measured the cost of its service activities:
+</p>
+<section class="tablebox" tabindex="0" aria-label="Activity rates">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Activity</th>
+        <th scope="col" class="num">
+          Rate
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Process an order</td>
+        <td class="num">$50 per order</td>
+      </tr>
+      <tr>
+        <td>Standard delivery</td>
+        <td class="num">$100 per delivery</td>
+      </tr>
+      <tr>
+        <td>Rush delivery (extra)</td>
+        <td class="num">$250 per rush</td>
+      </tr>
+      <tr>
+        <td>Handle a return</td>
+        <td class="num">$40 per return</td>
+      </tr>
+      <tr>
+        <td>Sales visit</td>
+        <td class="num">$200 per visit</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<h3>Step 1 · What each customer did this year</h3>
+<section class="tablebox" tabindex="0" aria-label="Customer activity">
+  <table>
+    <thead>
+      <tr>
+        <td></td>
+        <th scope="col" class="num">
+          A
+        </th>
+        <th scope="col" class="num">
+          B
+        </th>
+        <th scope="col" class="num">
+          C
+        </th>
+        <th scope="col" class="num">
+          D
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Revenue</td>
+        <td class="num">$200,000</td>
+        <td class="num">$150,000</td>
+        <td class="num">$50,000</td>
+        <td class="num">$30,000</td>
+      </tr>
+      <tr>
+        <td>Orders</td>
+        <td class="num">20</td>
+        <td class="num">200</td>
+        <td class="num">12</td>
+        <td class="num">120</td>
+      </tr>
+      <tr>
+        <td>Deliveries</td>
+        <td class="num">20</td>
+        <td class="num">150</td>
+        <td class="num">12</td>
+        <td class="num">100</td>
+      </tr>
+      <tr>
+        <td>Rush deliveries</td>
+        <td class="num">0</td>
+        <td class="num">30</td>
+        <td class="num">0</td>
+        <td class="num">20</td>
+      </tr>
+      <tr>
+        <td>Returns</td>
+        <td class="num">5</td>
+        <td class="num">60</td>
+        <td class="num">2</td>
+        <td class="num">40</td>
+      </tr>
+      <tr>
+        <td>Sales visits</td>
+        <td class="num">6</td>
+        <td class="num">24</td>
+        <td class="num">2</td>
+        <td class="num">12</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<h3>Step 2 · Customer profit and loss</h3>
+<section class="tablebox" tabindex="0" aria-label="Customer profit and loss">
+  <table>
+    <thead>
+      <tr>
+        <td></td>
+        <th scope="col" class="num">
+          A
+        </th>
+        <th scope="col" class="num">
+          B
+        </th>
+        <th scope="col" class="num">
+          C
+        </th>
+        <th scope="col" class="num">
+          D
+        </th>
+        <th scope="col" class="num">
+          Total
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Gross margin (25%)</td>
+        <td class="num">$50,000</td>
+        <td class="num">$37,500</td>
+        <td class="num">$12,500</td>
+        <td class="num">$7,500</td>
+        <td class="num">$107,500</td>
+      </tr>
+      <tr>
+        <td>Orders</td>
+        <td class="num">−$1,000</td>
+        <td class="num">−$10,000</td>
+        <td class="num">−$600</td>
+        <td class="num">−$6,000</td>
+        <td class="num">−$17,600</td>
+      </tr>
+      <tr>
+        <td>Deliveries</td>
+        <td class="num">−$2,000</td>
+        <td class="num">−$15,000</td>
+        <td class="num">−$1,200</td>
+        <td class="num">−$10,000</td>
+        <td class="num">−$28,200</td>
+      </tr>
+      <tr>
+        <td>Rush deliveries</td>
+        <td class="num">$0</td>
+        <td class="num">−$7,500</td>
+        <td class="num">$0</td>
+        <td class="num">−$5,000</td>
+        <td class="num">−$12,500</td>
+      </tr>
+      <tr>
+        <td>Returns</td>
+        <td class="num">−$200</td>
+        <td class="num">−$2,400</td>
+        <td class="num">−$80</td>
+        <td class="num">−$1,600</td>
+        <td class="num">−$4,280</td>
+      </tr>
+      <tr>
+        <td>Sales visits</td>
+        <td class="num">−$1,200</td>
+        <td class="num">−$4,800</td>
+        <td class="num">−$400</td>
+        <td class="num">−$2,400</td>
+        <td class="num">−$8,800</td>
+      </tr>
+      <tr>
+        <td>Cost to serve</td>
+        <td class="num">−$4,400</td>
+        <td class="num">−$39,700</td>
+        <td class="num">−$2,280</td>
+        <td class="num">−$25,000</td>
+        <td class="num">−$71,380</td>
+      </tr>
+      <tr class="total">
+        <td>Customer profit</td>
+        <td class="num">$45,600</td>
+        <td class="num">−$2,200</td>
+        <td class="num">$10,220</td>
+        <td class="num">−$17,500</td>
+        <td class="num">$36,120</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<h3>Step 3 · What the old system showed</h3>
+<p>
+  Harbour used to spread the $71,380 of service cost by revenue. That is 16.6% of every dollar of
+  sales, so every customer appeared to earn the same 8.4% margin ($36,120 ÷ $430,000):
+</p>
+<section class="tablebox" tabindex="0" aria-label="Old view versus cost to serve">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Customer</th>
+        <th scope="col" class="num">
+          Old view (8.4% of revenue)
+        </th>
+        <th scope="col" class="num">
+          Cost-to-serve view
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>A</td>
+        <td class="num">$16,800</td>
+        <td class="num">$45,600</td>
+      </tr>
+      <tr>
+        <td>B</td>
+        <td class="num">$12,600</td>
+        <td class="num">−$2,200</td>
+      </tr>
+      <tr>
+        <td>C</td>
+        <td class="num">$4,200</td>
+        <td class="num">$10,220</td>
+      </tr>
+      <tr>
+        <td>D</td>
+        <td class="num">$2,520</td>
+        <td class="num">−$17,500</td>
+      </tr>
+      <tr class="total">
+        <td>Total</td>
+        <td class="num">$36,120</td>
+        <td class="num">$36,120</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>The total is the same; the picture is not. B, Harbour’s second-biggest customer, loses money.</p>
+
+<h3>Step 4 · Draw the whale curve</h3>
+<p>Rank the customers from most to least profitable and add up their profit:</p>
+<section class="formula" tabindex="0" aria-label="Whale curve points">
+  A: $45,600 = 126% of total profit
+  <br />
+  A + C: $55,820 = 155%
+  <br />
+  A + C + B: $53,620 = 148%
+  <br />A + C + B + D: $36,120 = 100%
+</section>
+<p>Half of the customers earn 155% of the profit; the other half give back 55 points of it.</p>
+
+<h3>Step 5 · Which costs really go away?</h3>
+<p>
+  Not every cost to serve disappears with the customer. Sort them by level: <b>order-level</b> costs
+  (processing, delivery) vary with each order; <b>customer-level</b> costs (sales visits, an account
+  manager) go only if the whole customer goes; <b>channel</b> and <b>company-wide</b> costs (the
+  warehouse, head office) stay whatever happens to one customer. Activity rates also treat capacity
+  costs as if they were variable: a $50 order cost is only saved if the clerks’ hours are actually
+  cut or used elsewhere.
+</p>
+
+<h3>Step 6 · Decide, carefully</h3>
+<ul>
+  <li>
+    <b>Fix the cause before firing the customer.</b> D places 120 small orders. If it agreed to 30
+    orders and 30 deliveries a year, with no rush deliveries, 10 returns and 4 visits, its cost to
+    serve would fall to $5,700 and it would earn $1,800.
+  </li>
+  <li>
+    <b>Price the service.</b> Charging B the $250 cost of each rush delivery would recover $7,500 if
+    it kept ordering the same way, turning its −$2,200 into +$5,300. More likely it would plan ahead
+    and order fewer rushes, which helps too.
+  </li>
+  <li>
+    <b>Protect A.</b> A is worth more than all of Harbour’s profit. Competitors would like it too.
+  </li>
+  <li>
+    <b>Dropping a customer only helps if its costs go away.</b> If the delivery van and the order
+    clerk stay, dropping D loses its $7,500 of margin and saves little.
+  </li>
+</ul>
+
+<h2 id="real-company">4. Real company: Best Buy</h2>
+<p>
+  In 2004 the US electronics retailer Best Buy said it would try to discourage its least profitable
+  customers, according to a UPI report of a Wall Street Journal story.
+</p>
+<ol>
+  <li>
+    <b>The “devils”.</b> The report’s name for customers who bought products, applied for the
+    rebates, returned the goods and then bought them back at returned-merchandise discounts. Others
+    loaded up on heavily discounted items meant to draw shoppers in and resold them on eBay, or
+    demanded that Best Buy match the lowest prices they found online.
+  </li>
+  <li>
+    <b>How many.</b> About 100 million of its 500 million customer visits a year were by these
+    customers, the report said.
+  </li>
+  <li>
+    <b>The “angels”.</b> Customers who boost profits by buying high-definition TVs, portable
+    electronics and new DVDs at full price, without waiting for markdowns or rebates.
+  </li>
+  <li>
+    <b>What it did.</b> It began cutting back on the promotions and sales tactics that drew the
+    devils in and removing them from its marketing lists, while stocking more merchandise and
+    offering better service to attract more angels.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> revenue is not profit. Best Buy concluded that some customers added nothing to
+  profit despite their sales, and changed its marketing to match: less for the customers who cost
+  it, more for the ones who pay.
+</p>
+<p class="fine">
+  Source:{' '}
+  <a
+    class="textlink"
+    href="https://www.upi.com/Business_News/2004/11/08/Best-Buy-to-exorcise-devil-customers/31251099945963/"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    UPI, “Best Buy to exorcise devil customers”, 8 November 2004
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>
+    Customer profit = gross margin after discounts − cost to serve (orders, deliveries, returns,
+    visits).
+  </li>
+  <li>Spreading service costs by revenue hides how much each customer really costs to serve.</li>
+  <li>The whale curve usually shows a few customers earning more than 100% of profit.</li>
+  <li>Big customers are not always profitable: they can demand costly service.</li>
+  <li>
+    First change prices, order sizes and service levels; drop a customer only if the costs really go
+    away.
+  </li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Judging customers on revenue or gross margin alone.</li>
+  <li>
+    Treating every cost to serve as avoidable. Shared costs, like the warehouse, often stay when a
+    customer leaves.
+  </li>
+  <li>Looking at one year only. A new customer may be costly now and profitable later.</li>
+  <li>
+    Forgetting discounts, rebates and payment terms, which are part of the cost of a customer.
+  </li>
+  <li>
+    Firing customers before asking why they are costly. A price for the service often changes their
+    behaviour.
+  </li>
+</ol>

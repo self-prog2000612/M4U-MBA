@@ -855,3 +855,48 @@ footer nav {
 footer a {
   color: var(--muted);
 }
+
+/* v2: topic search on subject pages. */
+.tsearch {
+  gap: 8px;
+  margin-bottom: 26px;
+  display: grid;
+}
+.tsearch .search {
+  max-width: none;
+}
+.node mark {
+  background: var(--signal-soft);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 1px;
+}
+
+/* v2: "Read the full article" button, in the subject's colour. */
+.btn-area {
+  background: var(--c);
+}
+
+/* v2: article calculator bar, in the warning colour. */
+.bar i.signal {
+  background: var(--signal);
+}
+
+/* v2: article tables on phones. */
+@media (width <= 560px) {
+  [data-article] .prose .tablebox table {
+    font-size: 0.8rem;
+  }
+  [data-article] .prose .tablebox th,
+  [data-article] .prose .tablebox td {
+    padding: 8px;
+  }
+  [data-article] .prose .tablebox td.num {
+    white-space: nowrap;
+  }
+  [data-article] .prose .tablebox {
+    background:
+      linear-gradient(to left, var(--sunk), transparent 18px) right / 18px 100% no-repeat local,
+      var(--surface);
+  }
+}

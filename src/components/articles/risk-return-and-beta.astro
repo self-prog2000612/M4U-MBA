@@ -1,0 +1,205 @@
+---
+/** Body of the risk, return and beta article. */
+import Viz from '../Viz.astro';
+---
+
+<Viz name="sml" area="fin" />
+<p class="fine">
+  The security market line: the return investors require rises in a straight line with beta, from
+  the risk-free rate at a beta of 0.
+</p>
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    Investors demand a higher return for taking more risk, but only for risk they cannot remove by
+    diversifying. Beta measures that remaining risk: how much a share tends to move when the whole
+    market moves. The capital asset pricing model (CAPM) turns beta into a required return: the
+    risk-free rate plus beta times the market risk premium.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>Risk must be paid for.</b> If a risky share offered the same return as a safe government
+    bill, nobody would hold it. So riskier assets must offer more, on average.
+  </li>
+  <li>
+    <b>Some risk disappears in a portfolio.</b> A failed product at one firm is offset by a hit at
+    another. Holding many shares cancels out most firm-specific risk, at almost no cost.
+  </li>
+  <li>
+    <b>Market risk does not disappear.</b> Recessions and interest-rate shocks hit nearly every
+    share at once. That is the risk a diversified investor still bears.
+  </li>
+  <li>
+    <b>So only market risk earns a reward.</b> Nobody pays you for a risk you could have removed for
+    free. Beta measures each share’s exposure to market risk: the market itself has a beta of 1.
+  </li>
+  <li>
+    <b>Required return rises in a straight line with beta.</b> Beta 0: the risk-free rate. Beta 1:
+    the market return. Beta 2: twice the market’s premium on top of the risk-free rate.
+  </li>
+</ol>
+<h3 id="formula">The formulas</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  CAPM: Required return = r<sub>f</sub> + β × (r<sub>m</sub> − r<sub>f</sub>)
+  <br />
+  β = Covariance(share, market) ÷ Variance(market)
+  <br />
+  Alpha = expected return − CAPM required return
+</section>
+<p>
+  Variance measures how much the market’s return swings. Covariance measures how far the share
+  swings together with the market. Beta is simply the slope of a line through a chart of the share’s
+  returns against the market’s.
+</p>
+<p>
+  r<sub>f</sub> is the risk-free rate (a government bond yield) and r<sub>m</sub> − r<sub>f</sub>
+  is the market risk premium: the extra return investors expect from the whole stock market over the
+  risk-free rate.
+</p>
+
+<h2 id="example">2. Example: umbrellas and ice cream</h2>
+<p>
+  One shop sells umbrellas, another ice cream. Each has a risky year depending on the weather. Own
+  both, and a rainy summer that hurts one helps the other: the weather risk largely cancels. But if
+  a recession hits, people buy less of both. That shared risk is what beta measures, and it is the
+  only risk an investor holding both shops is paid to carry.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: three shares on one line</h2>
+<p class="fine">Made-up figures, chosen so every step can be checked with a calculator.</p>
+
+<h3>Step 1 · Required returns from CAPM</h3>
+<p>The risk-free rate is 4% and the market risk premium is 5.5%.</p>
+<section class="tablebox" tabindex="0" aria-label="CAPM required returns">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Share</th>
+        <th scope="col" class="num">
+          Beta
+        </th>
+        <th scope="col" class="num">
+          Required return
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Utility</td>
+        <td class="num">0.5</td>
+        <td class="num">4% + 0.5 × 5.5% = 6.75%</td>
+      </tr>
+      <tr>
+        <td>Market-like</td>
+        <td class="num">1.0</td>
+        <td class="num">4% + 1.0 × 5.5% = 9.5%</td>
+      </tr>
+      <tr>
+        <td>Tech firm</td>
+        <td class="num">1.5</td>
+        <td class="num">4% + 1.5 × 5.5% = 12.25%</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<h3>Step 2 · Estimate a beta</h3>
+<p>
+  From past returns (expressed per year), the covariance of a share with the market is 0.024 and the
+  variance of the market is 0.02. β = 0.024 ÷ 0.02 = <b>1.2</b>: when the market moves 1%, this
+  share tends to move 1.2%. Its required return is 4% + 1.2 × 5.5% = <b>10.6%</b>.
+</p>
+
+<h3>Step 3 · Is it a bargain?</h3>
+<p>
+  An analyst expects this share to return 13%. CAPM says investors need only 10.6% for its risk. The
+  difference, 13% − 10.6% = <b>+2.4%</b>, is its alpha: if the forecast is right, the share is
+  priced too low and plots above the line. In a competitive market such gaps tend to close as
+  investors buy, pushing the price up and the expected return down. (CAPM is a model: real-world
+  tests support it only partly, but it remains the most widely used way to set a cost of equity.)
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> a share with a high total volatility does not necessarily have a high beta. Ask
+  how much of its risk moves with the market; the rest can be diversified away and earns nothing.
+</p>
+
+<h2 id="real-company">4. Real company: betas across US industries</h2>
+<p>
+  Aswath Damodaran of NYU Stern publishes betas for every US industry. The figures for January 2026
+  show the pattern the theory predicts.
+</p>
+<ol>
+  <li>
+    <b>Steady businesses have low betas.</b> Water utilities: 0.41. Power: 0.48. Food processing:
+    0.61. People pay their water bills and buy food in a recession.
+  </li>
+  <li>
+    <b>Cyclical and fast-growing businesses have high betas.</b> Software (systems and
+    applications): 1.28. Semiconductors: 1.52. Spending on chips and software swings with the
+    economy.
+  </li>
+  <li>
+    <b>What it means for the cost of equity.</b> Using Step 1’s 4% and 5.5% as an illustration, a
+    water utility needs about 4% + 0.41 × 5.5% = <b>6.3%</b>; a chipmaker about 4% + 1.52 × 5.5% =
+    <b>12.4%</b>. Same market, nearly double the required return.
+  </li>
+  <li>
+    <b>The long-run reward for risk.</b> Damodaran’s historical data show $100 put into US shares
+    (the S&amp;P 500, with dividends) at the start of 1928 grew to about $1.16 million by the end of
+    2025, against about $2,578 in three-month Treasury bills. Over the long run, bearing market risk
+    has paid.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> beta explains why a power company and a chipmaker face very different costs of
+  equity. What drives it is not how risky the business feels but how closely it moves with the
+  economy.
+</p>
+<p class="fine">
+  Sources:{' '}
+  <a
+    class="textlink"
+    href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/Betas.html"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    A. Damodaran, “Betas by Sector (US)”, January 2026
+  </a>{' '}
+  and{' '}
+  <a
+    class="textlink"
+    href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    A. Damodaran, “Historical Returns on Stocks, Bonds and Bills”, January 2026
+  </a>
+  . The 6.3% and 12.4% are our own illustration.
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>Investors are paid only for risk they cannot diversify away: market risk.</li>
+  <li>Beta measures how much a share moves with the market; the market’s beta is 1.</li>
+  <li>CAPM: required return = risk-free rate + beta × market risk premium.</li>
+  <li>The required return is the cost of equity used in valuations and the WACC.</li>
+  <li>Alpha is the gap between an expected return and the CAPM required return.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Using total volatility instead of beta to set a required return.</li>
+  <li>Multiplying beta by the market return instead of by the market risk premium.</li>
+  <li>
+    Using a company’s own beta for a project in a different industry; use the beta of firms in that
+    industry instead, adjusted for the project’s debt.
+  </li>
+  <li>Treating a beta estimate as exact when it depends on the period and the data used.</li>
+  <li>
+    Using a short-term government rate (such as a 3-month bill) as the risk-free rate for a
+    long-term investment.
+  </li>
+</ol>

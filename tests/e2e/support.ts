@@ -1,15 +1,19 @@
 /** Shared page list, viewports and browser-side layout checks. */
-import { readdirSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { expect, type Page } from '@playwright/test';
 
-const names = (dir: string) => readdirSync(dir).map((f) => f.replace(/\.\w+$/, ''));
+// A folder may be gone once all its items moved (every guide became an article).
+const names = (dir: string) =>
+  (existsSync(dir) ? readdirSync(dir) : []).map((f) => f.replace(/\.\w+$/, ''));
 export const SUBJECT_SLUGS = names('src/content/subjects');
 export const GUIDE_SLUGS = names('src/content/guides');
+export const ARTICLE_SLUGS = names('src/components/articles');
 
 export const PAGES = [
   '/',
   ...SUBJECT_SLUGS.map((s) => `/subjects/${s}/`),
   ...GUIDE_SLUGS.map((s) => `/guides/${s}/`),
+  ...ARTICLE_SLUGS.map((s) => `/articles/${s}/`),
   '/policies/',
   '/404.html',
 ];
@@ -99,7 +103,10 @@ export function layoutProblems(page: Page): Promise<string[]> {
           (n) => n.nodeType === 3 && n.textContent!.trim(),
         );
       if (isInlineText) continue;
-      const target = el.matches('input[type="checkbox"]') ? (el.closest('label') ?? el) : el;
+      // A checkbox or radio is tapped through its label, so the label is the target.
+      const target = el.matches('input[type="checkbox"], input[type="radio"]')
+        ? (el.closest('label') ?? el)
+        : el;
       const isControl = el.matches(
         'button, input, select, textarea, summary, nav a, .btn, .chip, .subject, .node',
       );

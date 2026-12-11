@@ -1,5 +1,5 @@
 /** Reads the content files directly, so tests do not need an Astro build. */
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { guideSchema, subjectSchema } from '../../src/lib/schemas';
 
@@ -10,7 +10,9 @@ export const subjectFiles = readdirSync('src/content/subjects').map((file) => ({
   raw: JSON.parse(read(join('src/content/subjects', file))) as unknown,
 }));
 
-export const guideFiles = readdirSync('src/content/guides').map((file) => {
+// Every guide has been replaced by an article, so the folder may not exist.
+const GUIDE_DIR = 'src/content/guides';
+export const guideFiles = (existsSync(GUIDE_DIR) ? readdirSync(GUIDE_DIR) : []).map((file) => {
   const source = read(join('src/content/guides', file));
   const match = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(source);
   if (!match) throw new Error(`${file}: missing frontmatter`);

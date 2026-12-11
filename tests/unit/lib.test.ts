@@ -6,7 +6,13 @@ import { normalizeBase, parseSiteConfig } from '../../src/lib/config';
 import { resolveTopic } from '../../src/lib/deeplink';
 import { own } from '../../src/lib/lookup';
 import { builderMessage } from '../../src/lib/messages';
-import { doneTopics, parseProgress, PROGRESS_KEY, setTopicDone } from '../../src/lib/progress';
+import {
+  doneTopics,
+  parseProgress,
+  progressKey,
+  PROGRESS_KEY,
+  setTopicDone,
+} from '../../src/lib/progress';
 import { matchesFilter } from '../../src/lib/search';
 import { slugify } from '../../src/lib/slug';
 import { readJson, writeJson, type KeyValueStore } from '../../src/lib/storage';
@@ -101,6 +107,10 @@ describe('storage and progress', () => {
     expect(doneTopics('s', store)).toEqual(['0-1']);
     setTopicDone('s', '0-1', false, store);
     expect(doneTopics('s', store)).toEqual([]);
+  });
+  it('keeps old keys for prototype topics and gives new topics "n-" keys', () => {
+    expect(progressKey({ id: 't-wacc', key: '2-1' })).toBe('2-1');
+    expect(progressKey({ id: 't-paper-lbo' })).toBe('n-paper-lbo');
   });
 });
 

@@ -1,0 +1,640 @@
+---
+/** Body of the activity-based costing article, from the v2 design (references/v2-design/article.html). */
+import Viz from '../Viz.astro';
+---
+
+<Viz name="abc-flow" area="acc" />
+<p class="fine">
+  Resources (top) feed activities (middle), and each activity charges the products (bottom) that use
+  it. Amber dots go to the low-volume Custom pump: it causes most of the setups and inspections.
+</p>
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    Activity-based costing assigns indirect costs to products, services or customers in proportion
+    to the activities each one actually uses, instead of spreading them by a single volume measure
+    such as units or labour hours.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>A product’s cost has two parts.</b> Direct costs you can trace (the steel in a pump, the
+    hours a worker spends on it) and indirect costs you can’t (machine setups, quality checks,
+    planning, IT, factory rent).
+  </li>
+  <li>
+    <b>Indirect costs must be shared out somehow.</b> Prices, product decisions and bonuses all
+    depend on “what does this product cost?”, so the shared pool has to be split using some rule.
+  </li>
+  <li>
+    <b>The traditional rule uses one volume measure.</b> Divide all overhead by total labour or
+    machine hours and charge every product the same rate per hour. A product that uses 10% of the
+    hours gets 10% of the overhead.
+  </li>
+  <li>
+    <b>But much overhead isn’t caused by volume.</b> A machine setup costs the same whether the
+    batch is 10 units or 10,000. Designing a custom part costs the same however many you sell. A
+    volume rule ignores this, so high-volume simple products get overcharged and low-volume complex
+    ones get a free ride.
+  </li>
+  <li>
+    <b>So ask a better question: what activity causes this cost?</b> Group overhead by activity,
+    measure each activity with a <em>cost driver</em> (number of setups, inspections, orders), and
+    charge each product for the drivers it uses. That is ABC.
+  </li>
+</ol>
+<h3>The cost hierarchy: where overhead really comes from</h3>
+<section class="tablebox" tabindex="0" aria-label="Cost hierarchy table">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Level</th>
+        <th scope="col">Rises with</th>
+        <th scope="col">Examples</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <b>Unit-level</b>
+        </td>
+        <td>Every unit made</td>
+        <td>Machine power, packaging</td>
+      </tr>
+      <tr>
+        <td>
+          <b>Batch-level</b>
+        </td>
+        <td>Every batch, whatever its size</td>
+        <td>Setups, material moves, first-piece checks</td>
+      </tr>
+      <tr>
+        <td>
+          <b>Product-sustaining</b>
+        </td>
+        <td>Each product that exists</td>
+        <td>Design changes, specifications, part numbers</td>
+      </tr>
+      <tr>
+        <td>
+          <b>Customer-level</b>
+        </td>
+        <td>Each order or customer served</td>
+        <td>Order handling, special deliveries, technical support</td>
+      </tr>
+      <tr>
+        <td>
+          <b>Facility-level</b>
+        </td>
+        <td>Keeping the plant open</td>
+        <td>Rent, plant manager, security</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  A volume-based system treats every row as if it were the first one. ABC gives each row its own
+  driver, and it works for customers as well as products: the Kanthal case below is about customers.
+</p>
+<h3 id="formula">The two formulas</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Activity rate = Activity cost pool ÷ Total quantity of the driver
+  <br />
+  Overhead to a product = Σ (Activity rate × Driver units that product used)
+</section>
+
+<h2 id="example">2. Example: the dinner bill</h2>
+<p>
+  Four friends go out. Asha has a ₹300 soup. Ben, Chen and Dev each have ₹1,500 of starters, mains
+  and dessert. The bill is ₹4,800.
+</p>
+<section class="tablebox" tabindex="0" aria-label="Dinner bill table">
+  <table>
+    <thead>
+      <tr>
+        <td></td>
+        <th scope="col" class="num">
+          Asha
+        </th>
+        <th scope="col" class="num">
+          Ben
+        </th>
+        <th scope="col" class="num">
+          Chen
+        </th>
+        <th scope="col" class="num">
+          Dev
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>What each ate</td>
+        <td class="num">₹300</td>
+        <td class="num">₹1,500</td>
+        <td class="num">₹1,500</td>
+        <td class="num">₹1,500</td>
+      </tr>
+      <tr>
+        <td>Split equally</td>
+        <td class="num">₹1,200</td>
+        <td class="num">₹1,200</td>
+        <td class="num">₹1,200</td>
+        <td class="num">₹1,200</td>
+      </tr>
+      <tr class="total">
+        <td>Over (+) or under (−) paid</td>
+        <td class="num">+₹900</td>
+        <td class="num">−₹300</td>
+        <td class="num">−₹300</td>
+        <td class="num">−₹300</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  Splitting equally is one blunt averaging rule, like a single overhead rate: Asha quietly pays for
+  everyone else’s dessert. Splitting by what each person ordered is ABC. The total is still ₹4,800;
+  only who pays changes.
+</p>
+<p>
+  Now swap the people for products. Asha is your simple standard product: made in long runs, so it
+  triggers few setups and inspections. The others are custom products: short runs, frequent setups,
+  lots of checking. Under a volume rule, the standard product pays for the custom products’ setups.
+  That hidden transfer is called <b>cross-subsidisation</b>. It leads managers to underprice custom
+  work and overprice the product that actually makes the money.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> if one product is high-volume and simple, another is low-volume and complex, and
+  overhead is a large share of total cost, a single volume rate is almost certainly distorting your
+  product costs.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: Crestline Pumps</h2>
+<p class="fine">
+  Crestline is a made-up company for teaching; the numbers are chosen so every step can be checked
+  by hand.
+</p>
+<p>
+  Crestline makes a <b>Standard</b> pump in long runs and a <b>Custom</b> pump built to order.
+  Annual manufacturing overhead is <b>$600,000</b>. The CEO wants to know which product to push.
+</p>
+<section class="tablebox" tabindex="0" aria-label="Crestline data">
+  <table>
+    <thead>
+      <tr>
+        <td></td>
+        <th scope="col" class="num">
+          Standard
+        </th>
+        <th scope="col" class="num">
+          Custom
+        </th>
+        <th scope="col" class="num">
+          Total
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Units sold</td>
+        <td class="num">10,000</td>
+        <td class="num">1,000</td>
+        <td class="num">11,000</td>
+      </tr>
+      <tr>
+        <td>Price per unit</td>
+        <td class="num">$110</td>
+        <td class="num">$220</td>
+        <td class="num"></td>
+      </tr>
+      <tr>
+        <td>Direct cost per unit</td>
+        <td class="num">$50</td>
+        <td class="num">$80</td>
+        <td class="num"></td>
+      </tr>
+      <tr>
+        <td>Machine hours (2 and 4 per unit)</td>
+        <td class="num">20,000</td>
+        <td class="num">4,000</td>
+        <td class="num">24,000</td>
+      </tr>
+      <tr>
+        <td>Machine setups</td>
+        <td class="num">20</td>
+        <td class="num">60</td>
+        <td class="num">80</td>
+      </tr>
+      <tr>
+        <td>Quality inspections</td>
+        <td class="num">100</td>
+        <td class="num">300</td>
+        <td class="num">400</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<h3>Step 1 · The traditional answer</h3>
+<p>
+  One plant-wide rate based on machine hours: $600,000 ÷ 24,000 hours = <b>$25 per machine hour</b>.
+</p>
+<section class="tablebox" tabindex="0" aria-label="Traditional costing">
+  <table>
+    <thead>
+      <tr>
+        <td></td>
+        <th scope="col" class="num">
+          Standard
+        </th>
+        <th scope="col" class="num">
+          Custom
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Overhead per unit</td>
+        <td class="num">2 h × $25 = $50</td>
+        <td class="num">4 h × $25 = $100</td>
+      </tr>
+      <tr>
+        <td>Full cost per unit</td>
+        <td class="num">$100</td>
+        <td class="num">$180</td>
+      </tr>
+      <tr class="total">
+        <td>Profit per unit</td>
+        <td class="num">$10 (9%)</td>
+        <td class="num">$40 (18%)</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  Verdict under this system: Custom is the star, Standard is a thin-margin commodity. Sales is told
+  to push Custom.
+</p>
+
+<h3>Step 2 · Find the activities and their drivers</h3>
+<p>Interviews with the plant team show the $600,000 is really three kinds of work:</p>
+<section class="tablebox" tabindex="0" aria-label="Activity pools">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Activity</th>
+        <th scope="col">Level</th>
+        <th scope="col">Driver</th>
+        <th scope="col" class="num">
+          Cost pool
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Machine setups</td>
+        <td>Batch</td>
+        <td>Number of setups</td>
+        <td class="num">$240,000</td>
+      </tr>
+      <tr>
+        <td>Quality inspections</td>
+        <td>Batch</td>
+        <td>Number of inspections</td>
+        <td class="num">$120,000</td>
+      </tr>
+      <tr>
+        <td>Machining</td>
+        <td>Unit</td>
+        <td>Machine hours</td>
+        <td class="num">$240,000</td>
+      </tr>
+      <tr class="total">
+        <td>Total</td>
+        <td></td>
+        <td></td>
+        <td class="num">$600,000</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<h3>Step 3 · Work out a rate for each activity</h3>
+<section class="formula" tabindex="0" aria-label="Activity rates">
+  Setups: $240,000 ÷ 80 setups = $3,000 per setup
+  <br />
+  Inspections: $120,000 ÷ 400 = $300 per inspection
+  <br />
+  Machining: $240,000 ÷ 24,000 h = $10 per machine hour
+</section>
+
+<h3>Step 4 · Charge each product for what it used</h3>
+<section class="tablebox" tabindex="0" aria-label="ABC overhead">
+  <table>
+    <thead>
+      <tr>
+        <td></td>
+        <th scope="col" class="num">
+          Standard
+        </th>
+        <th scope="col" class="num">
+          Custom
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Setups</td>
+        <td class="num">20 × $3,000 = $60,000</td>
+        <td class="num">60 × $3,000 = $180,000</td>
+      </tr>
+      <tr>
+        <td>Inspections</td>
+        <td class="num">100 × $300 = $30,000</td>
+        <td class="num">300 × $300 = $90,000</td>
+      </tr>
+      <tr>
+        <td>Machining</td>
+        <td class="num">20,000 × $10 = $200,000</td>
+        <td class="num">4,000 × $10 = $40,000</td>
+      </tr>
+      <tr>
+        <td>Total overhead</td>
+        <td class="num">$290,000</td>
+        <td class="num">$310,000</td>
+      </tr>
+      <tr class="total">
+        <td>Overhead per unit</td>
+        <td class="num">$29</td>
+        <td class="num">$310</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  Check: $290,000 + $310,000 = $600,000. ABC never changes the total; it changes who carries it.
+</p>
+
+<h3>Step 5 · Compare the two pictures</h3>
+<section class="tablebox" tabindex="0" aria-label="Traditional vs ABC">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Product · method</th>
+        <th scope="col" class="num">
+          Cost/unit
+        </th>
+        <th scope="col" class="num">
+          Profit/unit
+        </th>
+        <th scope="col" class="num">
+          Product profit
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Standard · traditional</td>
+        <td class="num">$100</td>
+        <td class="num">$10</td>
+        <td class="num">$100,000</td>
+      </tr>
+      <tr>
+        <td>Standard · ABC</td>
+        <td class="num">$79</td>
+        <td class="num">$31</td>
+        <td class="num">$310,000</td>
+      </tr>
+      <tr>
+        <td>Custom · traditional</td>
+        <td class="num">$180</td>
+        <td class="num">$40</td>
+        <td class="num">$40,000</td>
+      </tr>
+      <tr>
+        <td>Custom · ABC</td>
+        <td class="num">$390</td>
+        <td class="num">−$170</td>
+        <td class="num">−$170,000</td>
+      </tr>
+      <tr class="total">
+        <td>Company profit, both methods</td>
+        <td class="num"></td>
+        <td class="num"></td>
+        <td class="num">$140,000</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  The story flips. Standard earns 28% per unit, not 9%. Custom loses $170 on every pump. The volume
+  rule moved $210,000 of setup and inspection cost from Custom onto Standard (Standard’s profit
+  rises from $100,000 to $310,000).
+</p>
+
+<h3>Step 6 · Decide, carefully</h3>
+<ul>
+  <li>
+    <b>Don’t drop Custom on the spot.</b> ABC costs are not all avoidable. Dropping Custom gives up
+    $140,000 of contribution ($220,000 of revenue minus $80,000 of direct cost). It only pays if
+    more than $140,000 of its $310,000 overhead actually goes away, and it won’t if the setup crew
+    and inspectors stay on payroll. Use relevant-cost analysis before cutting anything.
+  </li>
+  <li>
+    <b>Reprice the cause.</b> Add a setup charge per custom order, or a minimum order size, so
+    customers pay for the activities they trigger.
+  </li>
+  <li>
+    <b>Cut the driver.</b> Bigger custom batches mean fewer setups; standard components mean fewer
+    inspections.
+  </li>
+  <li>
+    <b>Defend Standard.</b> If a rival prices a standard pump at $95, the old system says “we lose
+    $5 a unit, walk away”. ABC says you still make $16 a unit.
+  </li>
+</ul>
+
+<div class="calc js-only" id="abcCalc">
+  <h3>Try it: how much do Custom’s activities matter?</h3>
+  <p class="fine">
+    Each setup costs $3,000 and each inspection $300. The calculator assumes setup and inspection
+    spending falls in step with the number of setups and inspections. Volumes and prices stay as
+    above.
+  </p>
+  <div class="fields">
+    <label>
+      Custom setups a year
+      <input id="cSet" type="number" inputmode="numeric" min="0" max="200" step="5" value="60" />
+    </label>
+    <label>
+      Custom inspections a year
+      <input id="cIns" type="number" inputmode="numeric" min="0" max="1000" step="25" value="300" />
+    </label>
+    <label>
+      Costing method
+      <select id="cMeth">
+        <option value="abc" selected>
+          Activity-based
+        </option>
+        <option value="trad">Traditional (machine hours)</option>
+      </select>
+    </label>
+  </div>
+  <div class="out" role="status" aria-live="polite">
+    <div>
+      <span>Standard cost per unit</span>
+      <b id="oSC">$79</b>
+    </div>
+    <div>
+      <span>Custom cost per unit</span>
+      <b id="oCC">$390</b>
+    </div>
+    <div>
+      <span>Standard profit a year</span>
+      <b id="oSP">$310,000</b>
+    </div>
+    <div>
+      <span>Custom profit a year</span>
+      <b id="oCP">−$170,000</b>
+    </div>
+  </div>
+  <div>
+    <p class="fine" id="oBarL">
+      Custom cost is 177% of its $220 price (full bar = at or above price)
+    </p>
+    <div class="bar" aria-hidden="true">
+      <i id="oBar" class="signal"></i>
+    </div>
+  </div>
+  <p class="verdict" id="oV" data-tone="bad">
+    Custom loses $170 on every unit. A single machine-hour rate would hide $210,000 of its setup and
+    inspection cost inside Standard.
+  </p>
+</div>
+
+<h2 id="real-company">4. Real company: Kanthal</h2>
+<p>
+  Kanthal is a Swedish maker of metallic heating elements. Robert S. Kaplan wrote up its experience
+  as a teaching case, <i>Kanthal (A)</i>, published in 1989. The work was done before activity-based
+  costing was widely used.
+</p>
+<ol>
+  <li>
+    <b>Symptom.</b> Still profitable, but profit was slipping. Production costs were stable; sales
+    and administration costs kept rising.
+  </li>
+  <li>
+    <b>Blind spot.</b> Those costs sat in one account labelled “overhead”, and the existing KPIs
+    gave too little insight into where to act.
+  </li>
+  <li>
+    <b>Measure.</b> Interviews with employees clarified what they actually did, and the overhead was
+    charged to individual order rows. The new cost system charged every customer order a fee, plus a
+    surcharge when the item ordered was not normally stocked.
+  </li>
+  <li>
+    <b>Insight.</b> Profit was hugely concentrated: 20% of customers produced 225% of the profit.
+    The largest customer, seen as the most important, was the most unprofitable.
+  </li>
+  <li>
+    <b>Action.</b> Automated order handling for selected customers turned them profitable, and the
+    analysis became a tool in customer relations.
+  </li>
+</ol>
+<h3>The whale curve</h3>
+<p>
+  Rank every customer from most to least profitable and plot cumulative profit. If the best 20%
+  produce 225% of the profit, the rest must together give back 125 points to land at 100%.
+</p>
+<Viz name="whale" area="acc" />
+<p class="fine">
+  Stylised curve. The 20% → 225% point is Kanthal’s; the flat middle and the drop at the end follow
+  the typical pattern Kaplan and Narayanan describe, where the middle 60–70% of customers roughly
+  break even and the least profitable 10–20% lose 50–200% of total profit.
+</p>
+<p>
+  What it means: the company’s reported profit was the small part left after its best customers’
+  profits paid for its worst customers’ losses. Even the largest customers can be the least
+  profitable, because they can demand costly service that a volume-based system never charges for.
+</p>
+<p class="verdict">
+  <b>The lesson:</b> Kanthal’s problem wasn’t the factory. It was the cost of serving certain
+  orders, which no one had measured. ABC turned an invisible overhead lump into a list of specific
+  orders and customers that someone could act on.
+</p>
+<p class="fine">
+  Sources:{' '}
+  <a
+    class="textlink"
+    href="https://sam.se/cases/kanthal-profitability-analysis/"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    SAM, Kanthal profitability analysis
+  </a>{' '}
+  ·{' '}
+  <a
+    class="textlink"
+    href="https://store.hbr.org/product/kanthal-a/190002"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    R. S. Kaplan, Kanthal (A), case 190-002 (1989)
+  </a>{' '}
+  ·{' '}
+  <a
+    class="textlink"
+    href="https://en.wikipedia.org/wiki/Customer_profitability_analysis"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Customer profitability analysis, citing Kaplan and Narayanan (2001)
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>
+    Overhead is caused by activities: setups, inspections, orders, designs. Not just by volume.
+  </li>
+  <li>
+    ABC = pool costs by activity, set a rate per driver, charge each product for the drivers it
+    uses.
+  </li>
+  <li>It changes who carries the cost, never the total.</li>
+  <li>Simple high-volume products are usually overcosted; complex low-volume ones undercosted.</li>
+  <li>Act on the cause (price, batch size, design, service level) before dropping anything.</li>
+  <li>
+    ABC is worth it when overhead is large and products or customers differ a lot. It costs time to
+    build and keep up, relies on staff estimates, and not every cost it assigns goes away when a
+    product does.
+  </li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>
+    Getting different total profit under the two methods. When everything produced is sold, as here,
+    both must add up to the same total; if yours differ, an allocation is wrong.
+  </li>
+  <li>
+    Choosing a driver because the data is easy to get, not because it causes the cost. If some
+    inspections take minutes and others take hours, count inspection hours, not inspections.
+  </li>
+  <li>
+    Forcing facility-level costs (rent, the plant manager) onto units. They have no honest driver,
+    and many courses leave them unallocated.
+  </li>
+  <li>
+    Setting each rate on the driver volume actually used instead of what the activity can handle.
+    Idle capacity then inflates the rates of under-used activities and hides the cost of unused
+    capacity. Base rates on practical capacity, as time-driven ABC does.
+  </li>
+  <li>
+    Treating a per-unit ABC cost as the cost of one more unit. It is an average. Use it for pricing
+    and product mix, not short-run special orders.
+  </li>
+</ol>

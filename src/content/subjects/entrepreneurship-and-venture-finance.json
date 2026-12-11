@@ -6,55 +6,169 @@
   "type": "Elective",
   "mostRequested": false,
   "overview": "Building a new venture and funding it.",
+  "searchHint": "Search topics, e.g. SAFE, dilution, term sheet, burn",
   "stages": [
     {
-      "name": "Business model",
+      "name": "Finding and testing an idea",
       "topics": [
         {
-          "id": "t-customer-discovery-and-mvp",
-          "name": "Customer discovery and MVP",
-          "concept": "Test your riskiest assumptions with real customers using the smallest possible product."
+          "id": "t-opportunity-recognition",
+          "name": "Opportunity recognition",
+          "concept": "A good venture idea starts from a real problem that a specific group of customers has and cannot solve well today. Look for changes in technology, rules or behaviour that make a better solution possible now.",
+          "aliases": "idea generation problem solution fit startup idea"
+        },
+        {
+          "id": "t-market-sizing",
+          "name": "Market sizing",
+          "concept": "Estimating how big the opportunity is. TAM is everyone who could buy, SAM is the part your product and channels can serve, and SOM is the share you can realistically win. Build it bottom-up (customers × annual revenue per customer, for example 50,000 clinics × 6,000 a year = 300m) rather than quoting a slice of a huge market.",
+          "aliases": "tam sam som total addressable market bottom-up market sizing"
         },
         {
           "id": "t-business-model",
           "name": "Business model",
-          "concept": "Who pays, for what, and how the business makes money."
+          "key": "0-1",
+          "concept": "Who pays, for what, and how the business makes money. It covers the customer, the offer, the price, the costs and how the firm reaches customers.",
+          "aliases": "business model canvas revenue model value proposition"
         },
         {
-          "id": "t-unit-economics",
-          "name": "Unit economics",
-          "concept": "Each customer must be worth more than it costs to acquire.",
-          "visual": "cmp-ltv"
+          "id": "t-legal-structure-and-ip",
+          "name": "Legal structure and intellectual property",
+          "concept": "Choosing how to set up the company (for example a company or LLC, which affects tax, liability and investor appetite) and making sure it owns what it builds. Founders and staff should assign their work and inventions to the company in writing.",
+          "aliases": "c-corp llc delaware incorporation ip assignment intellectual property"
+        },
+        {
+          "id": "t-customer-discovery-and-mvp",
+          "name": "Customer discovery and MVP",
+          "key": "0-0",
+          "concept": "Test your riskiest assumptions with real customers using the smallest possible product (a minimum viable product, or MVP). Learn from what customers do, not just what they say.",
+          "aliases": "mvp minimum viable product lean startup customer interviews customer validation"
         }
       ]
     },
     {
-      "name": "Funding",
+      "name": "Economics of the venture",
       "topics": [
         {
-          "id": "t-cap-tables-and-dilution",
-          "name": "Cap tables and dilution",
-          "concept": "Each round sells part of the company, so founders own a smaller share of a bigger pie."
+          "id": "t-unit-economics",
+          "name": "Unit economics",
+          "key": "0-2",
+          "concept": "Each customer must be worth more than it costs to acquire. Compare the profit a customer brings over their life (lifetime value, using gross margin, not revenue) with the cost of winning them. Example: a customer pays 50 a month at 70% gross margin and stays 20 months, so LTV = 50 × 0.7 × 20 = 700; with an acquisition cost of 200, LTV:CAC = 3.5 and payback is about 6 months.",
+          "aliases": "ltv cac ltv:cac contribution margin cac payback churn cohort arr mrr",
+          "visual": "cmp-ltv"
         },
         {
-          "id": "t-term-sheets",
-          "name": "Term sheets",
-          "concept": "Valuation, liquidation preference and control rights."
+          "id": "t-burn-runway-and-financial-projections",
+          "name": "Burn, runway and financial projections",
+          "concept": "Gross burn is the cash a startup spends each month; net burn is that spending minus cash coming in. Runway is how many months the cash lasts: cash ÷ net burn (for example, 1.2m of cash at a net burn of 100k a month gives 12 months). Projections turn the model into a plan for revenue, costs and cash, so founders know how much to raise and when. Founders usually raise enough for 18 to 24 months of runway and start raising with at least 6 months left.",
+          "aliases": "burn rate net burn gross burn cash runway startup financial model"
+        }
+      ]
+    },
+    {
+      "name": "Funding the venture",
+      "topics": [
+        {
+          "id": "t-sources-of-startup-funding",
+          "name": "Sources of startup funding",
+          "concept": "Founders' own money (bootstrapping), friends and family, angel investors, venture capital, loans and grants. Each suits a different stage and risk level, and equity funding means giving up part of the company. Non-dilutive options include grants, venture debt and revenue-based financing, and crowdfunding can be equity or rewards.",
+          "aliases": "bootstrapping angel investor seed funding crowdfunding venture debt grants revenue-based financing"
+        },
+        {
+          "id": "t-how-venture-capital-works",
+          "name": "How venture capital works",
+          "concept": "A VC fund (typically about ten years long) raises money from limited partners, invests in a portfolio and takes a management fee (typically about 2% a year) plus a share of profits (carry, typically 20%). Most startups return little, so funds depend on a few big winners and look for businesses that can become very large.",
+          "aliases": "vc fund vc limited partners carried interest vc management fee power law fund returns"
+        },
+        {
+          "id": "t-staged-financing-and-milestones",
+          "name": "Staged financing and milestones",
+          "concept": "Money is raised in rounds (seed, Series A, B and so on), each tied to milestones that cut risk. Investors limit losses by funding in stages and can refuse to follow if goals are missed; founders aim to raise when value is higher.",
+          "aliases": "series a series b seed round funding rounds milestones"
+        }
+      ]
+    },
+    {
+      "name": "Ownership and valuation",
+      "topics": [
+        {
+          "id": "t-founder-equity-and-vesting",
+          "name": "Founder equity and vesting",
+          "concept": "How ownership is split among co-founders, based on roles, contribution and commitment. Vesting means shares are earned over time. A common schedule is four years with a one-year cliff: nothing vests in the first year, 25% vests at month 12, and the rest vests monthly. A founder who leaves keeps only the vested shares; the company can buy back the rest.",
+          "aliases": "co-founder split vesting cliff founder agreement"
         },
         {
           "id": "t-pre-money-and-post-money",
           "name": "Pre-money and post-money",
-          "concept": "Post-money = pre-money + new investment. The investor's stake = investment ÷ post-money."
+          "key": "1-2",
+          "concept": "Post-money = pre-money + new investment. The investor's stake = investment ÷ post-money. For example, 2 invested at an 8 pre-money gives a post-money of 10 and a 20% stake.",
+          "aliases": "pre money post money pre-money valuation post-money valuation ownership percentage"
+        },
+        {
+          "id": "t-cap-tables-and-dilution",
+          "name": "Cap tables and dilution",
+          "key": "1-0",
+          "concept": "A cap table lists who owns what. Each round sells part of the company, so founders own a smaller share of a bigger pie: if founders hold 100% and a new investor buys 20%, they keep 80%; after a second 20% round, 64%. An employee option pool created or enlarged before a round is counted in the pre-money, so it dilutes existing owners but not the new investor.",
+          "aliases": "cap table capitalization table dilution option pool esop fully diluted"
+        },
+        {
+          "id": "t-employee-stock-options",
+          "name": "Employee stock options",
+          "concept": "The right to buy company shares at a fixed strike price once vested. They pay off only if the share value rises above that price, which lets a startup reward staff with equity instead of cash. They are drawn from the option pool.",
+          "aliases": "esop stock options strike price exercise option grant"
+        },
+        {
+          "id": "t-early-stage-valuation",
+          "name": "Early-stage valuation",
+          "concept": "With little revenue, DCF is not reliable. The venture capital method works backwards from the exit: (1) estimate the company's value at exit; (2) divide by the multiple the investor needs (often 10x or more, high because most investments fail) to get today's post-money value; (3) adjust for later dilution, because the investor must own more today to hold the needed stake at exit. Example: 2m invested, 100m exit, 10x target. Required stake at exit = 20m ÷ 100m = 20%. If later rounds halve the investor's stake (retention 50%), they need 40% today, so post-money = 2m ÷ 40% = 5m and pre-money = 3m. Comparable deals and negotiation also help set the price.",
+          "aliases": "venture capital method vc method startup valuation target return multiple"
         }
       ]
     },
     {
-      "name": "Pitch",
+      "name": "Instruments and deal terms",
+      "topics": [
+        {
+          "id": "t-convertible-notes-and-safes",
+          "name": "Convertible notes and SAFEs",
+          "concept": "Ways to take early money without setting a valuation yet. The investor's money converts into shares at the next priced round, at whichever is lower: the price implied by the valuation cap, or the round price less a discount. Example: 1m on a SAFE with a 10m post-money cap owns 10% before the new round's money is added. A note is debt with interest and a maturity date, so it must be repaid or renegotiated if no round happens by then; a SAFE is not debt and has neither interest nor maturity.",
+          "aliases": "safe convertible note valuation cap conversion discount post-money safe yc"
+        },
+        {
+          "id": "t-term-sheets",
+          "name": "Term sheets",
+          "key": "1-1",
+          "concept": "A summary of the proposed deal that is mostly non-binding (confidentiality and exclusivity clauses usually bind). Valuation, liquidation preference, anti-dilution protection (which adjusts the investor's conversion price if a later round is priced lower, a down round) and control rights (board seats, vetoes) matter as much as the headline price.",
+          "aliases": "term sheet board seat protective provisions pro rata rights exclusivity no-shop"
+        },
+        {
+          "id": "t-preferred-stock-and-liquidation-preferences",
+          "name": "Preferred stock and liquidation preferences",
+          "concept": "Investors usually buy preferred shares; founders and employees hold common. At an exit, preferred is paid first. A 1x non-participating preference lets the investor take their money back or convert to common, whichever is higher; a participating one takes the money back and then also shares in what is left. Example: 2m buys 20%. At a 5m exit the investor takes 2m (converting would give only 1m). At 20m a non-participating investor converts and gets 4m, while a participating one gets 2m + 20% of the remaining 18m = 5.6m.",
+          "aliases": "liquidation preference participating preferred non-participating preferred liquidation waterfall series a preferred anti-dilution"
+        },
+        {
+          "id": "t-down-rounds-and-anti-dilution",
+          "name": "Down rounds and anti-dilution",
+          "concept": "A down round prices new shares below the previous round. Anti-dilution protection lowers an earlier investor's conversion price: full ratchet resets it to the new price, while weighted average (the common form) adjusts it only partly. Founders and employees bear most of the extra dilution.",
+          "aliases": "down round anti-dilution full ratchet weighted average bridge round"
+        }
+      ]
+    },
+    {
+      "name": "Pitch and exit",
       "topics": [
         {
           "id": "t-pitch-deck",
           "name": "Pitch deck",
-          "concept": "Problem, solution, market, traction, team and the ask."
+          "key": "2-0",
+          "concept": "Problem, solution, market, traction, team and the ask. Keep it short and show evidence that customers want the product.",
+          "aliases": "investor pitch demo day fundraising deck"
+        },
+        {
+          "id": "t-exits-ipo-and-acquisition",
+          "name": "Exits: IPO and acquisition",
+          "concept": "Investors and founders cash out through a sale to another company (acquisition), a stock market listing (IPO) or selling shares to other investors. How much each holder receives depends on liquidation preferences, any debt, and the strike price of options, not just ownership percentage.",
+          "aliases": "startup exit exit strategy ipo trade sale secondary sale acquihire"
         }
       ]
     }

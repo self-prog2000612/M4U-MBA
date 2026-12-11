@@ -1,0 +1,221 @@
+---
+/** Body of the cash flow statement article. */
+import Viz from '../Viz.astro';
+---
+
+<Viz name="cash-flow-statement" area="acc" />
+<p class="fine">
+  Opening cash of 20, plus 50 from operations, minus 30 invested and 10 paid out in financing,
+  leaves closing cash of 30. Section 3 builds these numbers.
+</p>
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    The cash flow statement shows where a company’s cash came from and where it went during a
+    period, in three groups: operating activities (running the business), investing activities
+    (buying and selling long-term assets) and financing activities (borrowing, repaying and dealing
+    with owners). It explains the change from opening to closing cash.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>Profit is not cash.</b> Accrual accounting records revenue when earned and costs when
+    incurred, so a profitable company can still run out of cash.
+  </li>
+  <li>
+    <b>
+      Operating cash flow starts from profit, adds back non-cash costs and adjusts for timing
+      differences.
+    </b>{' '}
+    Add back depreciation (a cost with no cash leaving), subtract money newly tied up in receivables
+    and stock (inventory), and add any increase in what the company owes suppliers.
+  </li>
+  <li>
+    <b>Investing shows spending on the future:</b> buying machines and buildings (capex) is a cash
+    outflow; selling them is an inflow.
+  </li>
+  <li>
+    <b>Financing shows dealings with lenders and owners:</b> new loans in, repayments out, new
+    shares in, dividends and buybacks out.
+  </li>
+  <li>
+    <b>The three add up to the change in cash</b>, which ties to the cash on the balance sheet.
+  </li>
+</ol>
+<h3 id="formula">The formula</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Operating = Net income + Depreciation − Increase in receivables and stock + Increase in payables
+  <br />
+  Closing cash = Opening cash + Operating + Investing + Financing
+</section>
+<p class="fine">
+  This is the indirect method, used by most companies. The direct method lists cash received from
+  customers and paid to suppliers instead; the total is the same. Under IFRS (IAS 7) interest and
+  dividends paid can be shown in operating or financing, and interest received in operating or
+  investing; US GAAP puts interest in operating.
+</p>
+
+<h2 id="example">2. Example: a month of household cash</h2>
+<p>
+  You start the month with ₹20,000. Your salary minus living costs adds ₹50,000 (operating). You buy
+  a ₹30,000 laptop (investing). You repay ₹10,000 of a loan (financing). You end with ₹30,000. Your
+  bank statement lists every payment but does not group them; grouping them tells you whether your
+  everyday life pays for itself, which it does here, and how you spent the surplus.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: building the statement</h2>
+<p class="fine">A made-up company, chosen so every step can be checked with a calculator.</p>
+<p>
+  The company starts the year with cash of 20. It earns net income of 35 after depreciation of 15.
+  Receivables rise by 8 and payables rise by 8. It buys equipment for 40 and sells an old van for 10
+  (its value in the accounts, so there is no gain or loss). It borrows 15, repays 5 of old debt, and
+  pays dividends of 20.
+</p>
+<section class="tablebox" tabindex="0" aria-label="Cash flow statement">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Line</th>
+        <th scope="col" class="num">
+          Amount
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Net income</td>
+        <td class="num">35</td>
+      </tr>
+      <tr>
+        <td>Add back depreciation</td>
+        <td class="num">15</td>
+      </tr>
+      <tr>
+        <td>Increase in receivables</td>
+        <td class="num">(8)</td>
+      </tr>
+      <tr>
+        <td>Increase in payables</td>
+        <td class="num">8</td>
+      </tr>
+      <tr class="total">
+        <td>Cash from operating activities</td>
+        <td class="num">50</td>
+      </tr>
+      <tr>
+        <td>Buy equipment</td>
+        <td class="num">(40)</td>
+      </tr>
+      <tr>
+        <td>Sell old van</td>
+        <td class="num">10</td>
+      </tr>
+      <tr class="total">
+        <td>Cash from investing activities</td>
+        <td class="num">(30)</td>
+      </tr>
+      <tr>
+        <td>New loan</td>
+        <td class="num">15</td>
+      </tr>
+      <tr>
+        <td>Repay old loan</td>
+        <td class="num">(5)</td>
+      </tr>
+      <tr>
+        <td>Dividends paid</td>
+        <td class="num">(20)</td>
+      </tr>
+      <tr class="total">
+        <td>Cash from financing activities</td>
+        <td class="num">(10)</td>
+      </tr>
+      <tr class="total">
+        <td>Change in cash</td>
+        <td class="num">10</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  Closing cash = 20 + 50 − 30 − 10 = <b>30</b>. The story: the business generated 50 of cash from
+  running itself, enough to pay for 30 of net investment and 10 of net payments to lenders and
+  owners.
+</p>
+<p>
+  Notice the working-capital lines (working capital: money tied up in receivables and stock, less
+  what is owed to suppliers). Customers owing 8 more means 8 of profit has not yet arrived as cash,
+  so it is subtracted. Owing suppliers 8 more means 8 of costs have not yet been paid, so it is
+  added back.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> a healthy, mature company usually produces operating cash flow close to or above
+  its net income. Profit well above operating cash, year after year, is a warning sign.
+</p>
+
+<h2 id="real-company">4. Real company: NVIDIA</h2>
+<p>
+  NVIDIA’s year to 26 January 2025, a year of very fast growth for the chip designer, shows all
+  three groups at work (millions of dollars).
+</p>
+<ol>
+  <li>
+    <b>Operating: +$64,089m.</b> Net income was $72,880m. Non-cash costs were added back, including
+    $4,737m of stock-based pay and $1,864m of depreciation and amortisation, but operating cash was
+    still lower, mainly because $13,063m went into receivables (customers owing more) and $4,781m
+    into inventories.
+  </li>
+  <li>
+    <b>Investing: −$20,421m.</b> Mostly net purchases of marketable securities (short-term
+    investments such as government bonds), about $14.9 billion; spending on property, equipment and
+    intangible assets was only about $3.2 billion.
+  </li>
+  <li>
+    <b>Financing: −$42,359m.</b> Mostly $33,706m of share buybacks, plus $6,930m of tax paid on
+    employees’ share awards, $1,250m of debt repaid and $834m of dividends.
+  </li>
+  <li>
+    <b>The tie-out.</b> 64,089 − 20,421 − 42,359 = <b>+1,309</b>. Cash rose from $7,280m to
+    <b>$8,589m</b>, exactly the balance-sheet figure.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> even a hugely profitable company converts less of its profit into cash in a
+  fast-growth year (here operating cash was about 88% of net income, our calculation), and the
+  statement shows where the cash went: here, mostly back to shareholders.
+</p>
+<p class="fine">
+  Source:{' '}
+  <a
+    class="textlink"
+    href="https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    NVIDIA, annual report (Form 10-K) for the year to 26 January 2025, consolidated statement of
+    cash flows
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>The cash flow statement explains the change in cash in three groups.</li>
+  <li>
+    Operating cash flow starts from net income, adds back non-cash costs and adjusts for timing
+    differences.
+  </li>
+  <li>More receivables or stock uses cash; more payables frees cash.</li>
+  <li>Investing shows capex; financing shows borrowing, repayments and payouts.</li>
+  <li>The closing figure ties to cash on the balance sheet.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Treating depreciation as a source of cash rather than a non-cash cost added back.</li>
+  <li>Getting the working-capital signs the wrong way round.</li>
+  <li>Putting the purchase of equipment in operating instead of investing.</li>
+  <li>Judging a company on net income without looking at its cash.</li>
+  <li>Ignoring that one large asset sale can flatter a single year’s cash.</li>
+</ol>

@@ -1,0 +1,207 @@
+---
+/** Body of the WACC article. */
+import Viz from '../Viz.astro';
+---
+
+<Viz name="donut" area="fin" />
+<p class="fine">
+  A company is funded partly by shareholders and partly by lenders. The WACC weights each one’s
+  required return by its share of the funding.
+</p>
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    The weighted average cost of capital (WACC) is the blended return a company must earn to satisfy
+    all its investors, lenders and shareholders together. Each source’s cost is weighted by its
+    share of the company’s market value, and debt is counted after tax because interest is
+    tax-deductible. It is the discount rate for projects with the same risk as the company as a
+    whole.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>Every dollar of funding has an owner who wants a return.</b> Lenders want interest;
+    shareholders want dividends and a rising share price.
+  </li>
+  <li>
+    <b>Shareholders want more than lenders.</b> They are paid last and bear more risk, so their
+    required return (the cost of equity) is higher. CAPM gives a way to estimate it (see the risk,
+    return and beta article).
+  </li>
+  <li>
+    <b>Debt is cheaper after tax.</b> Interest reduces taxable profit, so at a 25% tax rate a 6%
+    loan really costs 6% × (1 − 25%) = 4.5%.
+  </li>
+  <li>
+    <b>Weight by market value.</b> Investors could sell their shares and loans today at market
+    prices, so that is the money they are choosing to leave in the company; so use what the shares
+    and debt are worth now, not what they were recorded at.
+  </li>
+  <li>
+    <b>A project must clear the blend.</b> If it earns less than the WACC, the company cannot pay
+    its investors what they require for that risk.
+  </li>
+</ol>
+<h3 id="formula">The formula</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  WACC = (E ÷ V) × Cost of equity + (D ÷ V) × Cost of debt × (1 − tax rate)
+  <br />V = E + D, using market values
+</section>
+<p>
+  The WACC only fits projects as risky as the company’s average business. A riskier project needs a
+  higher rate, a safer one a lower rate.
+</p>
+
+<h2 id="example">2. Example: buying a flat</h2>
+<p>
+  You buy a ₹10,000,000 flat with ₹2,000,000 of your own money and an ₹8,000,000 home loan at 9%.
+  Your own money could earn 12% in shares. Your blended cost is 20% × 12% + 80% × 9% = 2.4% + 7.2% =
+  9.6%. If the flat’s rent plus rising value earns less than 9.6% a year, the deal does not pay for
+  the money in it. (Personal home loans often carry no tax relief, so there is no tax adjustment
+  here; for a company there usually is.)
+</p>
+
+<h2 id="numerical-example">3. Numerical example: a company’s WACC</h2>
+<p class="fine">A made-up company, chosen so every step can be checked with a calculator.</p>
+<p>
+  The company’s shares are worth $600m and its debt $400m. Lenders charge 6% and the tax rate is
+  25%.
+</p>
+
+<h3>Step 1 · Cost of equity</h3>
+<p>
+  The risk-free rate is 3.6%, the market risk premium 7% and the company’s beta 1.2. Cost of equity
+  = 3.6% + 1.2 × 7% = <b>12.0%</b>.
+</p>
+
+<h3>Step 2 · Weight and blend</h3>
+<section class="tablebox" tabindex="0" aria-label="WACC table">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Source</th>
+        <th scope="col" class="num">
+          Weight
+        </th>
+        <th scope="col" class="num">
+          Cost
+        </th>
+        <th scope="col" class="num">
+          Contribution
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Equity</td>
+        <td class="num">60%</td>
+        <td class="num">12.0%</td>
+        <td class="num">7.2%</td>
+      </tr>
+      <tr>
+        <td>Debt (after tax: 6% × 0.75)</td>
+        <td class="num">40%</td>
+        <td class="num">4.5%</td>
+        <td class="num">1.8%</td>
+      </tr>
+      <tr class="total">
+        <td>WACC</td>
+        <td class="num">100%</td>
+        <td class="num"></td>
+        <td class="num">9.0%</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<h3>Step 3 · Book values give the wrong answer</h3>
+<p>
+  The balance sheet shows equity at only $300m, because it records what shareholders put in years
+  ago, not what the shares are worth now. With book weights, debt’s book value is close to its
+  market value, $400m, so equity is 300 ÷ 700 of funding and the WACC falls to <b>7.71%</b>. Too low
+  a rate makes weak projects look good.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> use market-value weights, the after-tax cost of debt, and a cost of equity above
+  the cost of debt. If your WACC is below the company’s after-tax cost of debt, something is wrong.
+</p>
+
+<h2 id="real-company">4. Real company: Ofwat’s allowed return</h2>
+<p>
+  In England and Wales the water regulator, Ofwat, uses a WACC to set what water companies may
+  charge. Every five years it decides the return investors are allowed to earn, and bills are set so
+  companies can earn it.
+</p>
+<ol>
+  <li>
+    <b>The answer.</b> For 2025–2030 Ofwat set an allowed return of <b>4.03%</b> in its December
+    2024 final decisions. This is a real rate (after inflation), so it is far lower than a typical
+    company WACC quoted in money terms, and water is a low-risk business.
+  </li>
+  <li>
+    <b>The weights.</b> Ofwat assumes 55% debt and 45% equity, a “notional” mix rather than any one
+    company’s actual one.
+  </li>
+  <li>
+    <b>The costs.</b> A cost of equity of 5.10%. Ofwat’s CAPM, with a risk-free rate of 1.52%, a
+    total market return of 6.68–6.98% and an equity beta of 0.59–0.65, gave a range of 4.58–5.07%,
+    and Ofwat chose the rounded top of that range. The cost of debt is 3.15%.
+  </li>
+  <li>
+    <b>The blend.</b> 45% × 5.10% + 55% × 3.15% = 2.30% + 1.73% = 4.03%. Notice there is no (1 − tax
+    rate) on the debt: Ofwat uses the cost of debt before tax, so its figure is not directly
+    comparable with Step 2’s.
+  </li>
+  <li>
+    <b>Why it matters.</b> Companies had asked for more: the median of their proposed costs of
+    equity was 5.7%. A small change in the allowed return changes what every household pays. Five
+    companies asked the Competition and Markets Authority to decide again; in March 2026 it allowed
+    them more revenue than Ofwat had, largely because of higher financing costs.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> the WACC is not just a classroom number. For a regulated utility it directly
+  sets prices, and every input, from the weights to the beta, is argued over.
+</p>
+<p class="fine">
+  Sources:{' '}
+  <a
+    class="textlink"
+    href="https://www.ofwat.gov.uk/wp-content/uploads/2024/12/PR24-final-determinations-Aligning-risk-and-return-Allowed-return-Appendix.pdf"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Ofwat, “PR24 final determinations: Aligning risk and return – allowed return appendix”, December
+    2024 (amended March 2025){' '}
+  </a>{' '}
+  and{' '}
+  <a
+    class="textlink"
+    href="https://www.gov.uk/government/news/final-decision-on-disputed-price-controls-for-5-water-companies"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    {' '}
+    Competition and Markets Authority, final decision for 5 water companies, 10 March 2026{' '}
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>WACC blends the cost of equity and the after-tax cost of debt.</li>
+  <li>Weight each source by its market value, not its book value.</li>
+  <li>The cost of equity is above the cost of debt; CAPM is one way to estimate it.</li>
+  <li>Use the WACC only for projects as risky as the company’s average business.</li>
+  <li>Keep the rate and the cash flows consistent: both real, or both in money terms.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Using book values instead of market values for the weights.</li>
+  <li>Forgetting the tax shield on debt.</li>
+  <li>Using the company’s WACC for a project much riskier than the company.</li>
+  <li>Using the coupon on old debt instead of today’s borrowing rate.</li>
+  <li>Discounting money-terms cash flows at a real WACC, or the other way round.</li>
+</ol>

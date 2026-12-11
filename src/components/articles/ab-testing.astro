@@ -1,0 +1,196 @@
+---
+/** Body of the A/B testing article. */
+---
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    An A/B test is a randomised experiment that compares two versions of something, such as a web
+    page, an email or a price, by showing each to a randomly chosen group of real users and
+    measuring which performs better on an agreed metric. Because chance alone decides who sees which
+    version, a significant difference can be credited to the change itself rather than to who
+    happened to see it (though about 1 test in 20 of a change with no real effect will still look
+    significant at the 5% level).
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>Opinions about what users want are often wrong.</b> Measuring what they actually do settles
+    the argument.
+  </li>
+  <li>
+    <b>Split users at random.</b> Version A (the current one, the <em>control</em>) and version B
+    (the change, the <em>treatment</em>) then face the same mix of users, days and devices.
+  </li>
+  <li>
+    <b>Agree the metric and sample size in advance.</b> For example: the share of visitors who buy,
+    with enough visitors to detect the smallest lift worth having.
+  </li>
+  <li>
+    <b>Test the gap as a difference in two proportions</b>, as in the article on comparing two
+    groups. The null hypothesis is that there is no real difference.
+  </li>
+  <li>
+    <b>Run it to the planned end.</b> Checking every day and stopping as soon as the result looks
+    significant greatly raises the false-alarm rate.
+  </li>
+</ol>
+<h3 id="formula">The formulas</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Pooled rate p = Total conversions ÷ Total visitors
+  <br />
+  Standard error = √[p × (1 − p) × (1 ÷ n_A + 1 ÷ n_B)] · z = (Rate_B − Rate_A) ÷ Standard error
+</section>
+<p class="fine">
+  The pooled rate is used for the test because the null hypothesis says the two versions convert
+  equally well.
+</p>
+
+<h2 id="example">2. Example: two subject lines</h2>
+<p>
+  A shop is torn between two email subject lines. Instead of debating, it sends each to a random
+  half of 20,000 customers and counts who opens the email. One line wins by a margin far bigger than
+  chance. Next week it tests the body of the email. Small, cheap experiments, repeated, replace
+  guesswork with evidence.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: a new checkout button</h2>
+<p class="fine">A made-up company, chosen so every step can be checked with a calculator.</p>
+<p>
+  An online shop shows its current checkout page (A) to 2,000 random visitors and a new version (B)
+  to another 2,000.
+</p>
+<section class="tablebox" tabindex="0" aria-label="A/B test result">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Version</th>
+        <th scope="col" class="num">
+          Visitors
+        </th>
+        <th scope="col" class="num">
+          Purchases
+        </th>
+        <th scope="col" class="num">
+          Conversion rate
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>A (current)</td>
+        <td class="num">2,000</td>
+        <td class="num">62</td>
+        <td class="num">3.1%</td>
+      </tr>
+      <tr>
+        <td>B (new)</td>
+        <td class="num">2,000</td>
+        <td class="num">88</td>
+        <td class="num">4.4%</td>
+      </tr>
+      <tr class="total">
+        <td>Both</td>
+        <td class="num">4,000</td>
+        <td class="num">150</td>
+        <td class="num">3.75%</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<ol>
+  <li>
+    <b>The gap:</b> 4.4% − 3.1% = 1.3 percentage points, a relative lift of <b>42%</b> (1.3 ÷ 3.1).
+  </li>
+  <li>
+    <b>Standard error:</b> √(0.0375 × 0.9625 × (1 ÷ 2,000 + 1 ÷ 2,000)) = 0.0060, or 0.60 points.
+  </li>
+  <li>
+    <b>Test statistic:</b> 1.3 ÷ 0.60 = <b>2.16</b>, a two-sided p-value of about 0.03. Version B
+    wins at the 5% level.
+  </li>
+  <li>
+    <b>How big is the win?</b> The 95% interval for the gap is 1.3 ± 1.96 × 0.60, about 0.1 to 2.5
+    points. (For the interval we use each version’s own rate rather than the pooled one, which gives
+    almost the same standard error here.) The new button helps, but the true lift could be as small
+    as 0.1 points or as large as 2.5.
+  </li>
+</ol>
+<p>
+  <b>The same rates with half the traffic.</b> With 1,000 visitors each (31 against 44 purchases),
+  the standard error rises to 0.85 points and the test statistic falls to 1.53 (p ≈ 0.13): not
+  significant. Same rates, different conclusion. That is why the sample size is fixed before the
+  test starts.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> agree the metric, the sample size and the end date before launching, and do not
+  stop early because the numbers look good.
+</p>
+
+<h2 id="real-company">4. Real company: Microsoft Bing</h2>
+<p>Microsoft’s search engine, Bing, runs thousands of A/B tests. One of them became famous.</p>
+<ol>
+  <li>
+    <b>An ignored idea.</b> In 2012 an employee suggested making the headline of each search ad
+    longer, by joining it to the first line of text below. Nobody rated it highly, and it sat in the
+    backlog for more than six months.
+  </li>
+  <li>
+    <b>A cheap test.</b> An engineer built it in a few days and ran an A/B test: randomly chosen
+    users saw the new layout, the rest the old one. Within hours an alert fired because revenue
+    looked too high to be true.
+  </li>
+  <li>
+    <b>The result.</b> It was real. Revenue rose <b>12%</b>, which the authors put at over
+    <b>$100 million a year</b> in the US alone, without significantly hurting measures of the user
+    experience. The test was repeated several times to make sure.
+  </li>
+  <li>
+    <b>The scale.</b> By 2020 Bing was running over <b>10,000 experiments a year</b>; wins this
+    large come only once every few years. Microsoft’s own blog reported over 250 experiments running
+    on a typical day in 2013.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson (our reading):</b> the people closest to a product often cannot tell a great idea
+  from a dud. Cheap, randomised tests can.
+</p>
+<p class="fine">
+  Sources:{' '}
+  <a
+    class="textlink"
+    href="https://assets.cambridge.org/97811087/24265/excerpt/9781108724265_excerpt.pdf"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Kohavi, Tang and Xu, Trustworthy Online Controlled Experiments (2020), chapter 1
+  </a>{' '}
+  and{' '}
+  <a
+    class="textlink"
+    href="https://blogs.bing.com/search-quality-insights/2013/08/08/large-scale-experimentation-at-bing"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Bing blog, “Large Scale Experimentation at Bing”, August 2013
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>An A/B test randomly splits real users between two versions.</li>
+  <li>Randomisation lets a significant difference be credited to the change.</li>
+  <li>The result is a test of two proportions, with a confidence interval for the lift.</li>
+  <li>Small lifts need large samples; plan the size before starting.</li>
+  <li>Most ideas do not win, which is exactly why testing pays.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Stopping the test as soon as it looks significant (peeking).</li>
+  <li>Testing many metrics and declaring victory on whichever one moved.</li>
+  <li>Running a test too short to cover weekly patterns, such as weekends.</li>
+  <li>Optimising a short-term metric, like clicks, that hurts a long-term one.</li>
+  <li>Splitting users unevenly by mistake and not checking the group sizes.</li>
+</ol>

@@ -6,40 +6,128 @@
   "type": "Core",
   "mostRequested": false,
   "overview": "How the whole economy, policy and currencies affect business.",
+  "searchHint": "Search topics, e.g. gdp, inflation, ppp",
   "stages": [
     {
       "name": "Measuring the economy",
       "topics": [
         {
+          "id": "t-circular-flow-and-national-accounts",
+          "name": "Circular flow and national accounts",
+          "concept": "One person’s spending is another’s income, so an economy’s output, income and spending add up to the same total. National accounts measure it three ways, and GDP = C + I + G + (X − M).",
+          "aliases": "national income accounting gdp identity expenditure approach c+i+g+nx"
+        },
+        {
           "id": "t-gdp-and-growth",
           "name": "GDP and growth",
-          "concept": "Total output. It grows with more labour, more capital and higher productivity."
+          "key": "0-0",
+          "concept": "The market value of all final goods and services produced in a country over a period, usually a quarter or a year. Real GDP strips out price changes; its growth rate is the headline measure of how the economy is doing.",
+          "aliases": "gross domestic product real gdp output nominal gdp gnp"
         },
         {
           "id": "t-inflation",
           "name": "Inflation",
-          "concept": "A general rise in prices. Many central banks target around 2%, though some emerging economies aim higher."
+          "key": "0-1",
+          "concept": "A general rise in prices, measured by indices such as the CPI. Many central banks target around 2%, though some emerging economies aim higher.",
+          "aliases": "cpi price level deflator deflation pce"
         },
         {
           "id": "t-unemployment",
           "name": "Unemployment",
-          "concept": "The share of the labour force looking for work. Very low unemployment can push up wages and inflation."
+          "key": "0-2",
+          "concept": "The share of the labour force without a job and actively looking for one. Even a healthy economy has some (the natural rate); unemployment above it signals slack, and below it can push up wages and inflation.",
+          "aliases": "jobless labour market labor participation natural rate nairu"
+        },
+        {
+          "id": "t-nominal-and-real-interest-rates",
+          "name": "Nominal and real interest rates",
+          "concept": "The nominal rate is what a loan pays in money; the real rate is roughly the nominal rate minus expected inflation. Real rates shape saving and investment decisions.",
+          "aliases": "fisher equation real rate"
         }
       ]
     },
     {
-      "name": "Policy",
+      "name": "Long-run growth",
       "topics": [
+        {
+          "id": "t-production-and-productivity",
+          "name": "Production and productivity",
+          "concept": "Output depends on labour, capital and how well they’re used (total factor productivity). Adding capital alone runs into diminishing returns.",
+          "aliases": "production function tfp total factor productivity diminishing returns"
+        },
+        {
+          "id": "t-sources-of-growth",
+          "name": "Sources of growth",
+          "concept": "Over decades, living standards rise mainly through productivity: technology, skills and institutions. Poorer countries can grow faster by catching up, but only if those basics are in place.",
+          "aliases": "solow growth model convergence catch up growth accounting long-run growth"
+        }
+      ]
+    },
+    {
+      "name": "Spending and the short run",
+      "topics": [
+        {
+          "id": "t-consumption-and-saving",
+          "name": "Consumption and saving",
+          "concept": "Households try to smooth spending over time, so consumption tracks expected lifetime income more than current pay. A temporary windfall raises spending less than a permanent pay rise, though cash-strapped households spend more of either.",
+          "aliases": "permanent income life cycle mpc consumer spending savings rate"
+        },
+        {
+          "id": "t-investment",
+          "name": "Investment",
+          "concept": "Firms invest when the expected return on new capital beats its cost. Higher real interest rates and uncertainty hold it back, and it swings more than any other part of GDP.",
+          "aliases": "capex capital spending capital expenditure"
+        },
+        {
+          "id": "t-aggregate-demand-and-supply",
+          "name": "Aggregate demand and supply",
+          "concept": "Total spending (demand) and the economy’s capacity to produce (supply) together set output and the price level. Demand shocks move output and prices the same way; supply shocks move them in opposite directions.",
+          "aliases": "ad-as aggregate demand aggregate supply is-lm supply shock demand shock"
+        },
+        {
+          "id": "t-business-cycles",
+          "name": "Business cycles",
+          "key": "3-0",
+          "concept": "Expansions and recessions around the long-run trend, and the indicators, such as the yield curve and purchasing managers’ surveys, that signal turns.",
+          "aliases": "recession expansion yield curve leading indicators pmi"
+        },
+        {
+          "id": "t-phillips-curve",
+          "name": "Phillips curve",
+          "concept": "In the short run, a tighter labour market tends to come with higher inflation. The trade-off shifts with inflation expectations, so it can’t be exploited for long.",
+          "aliases": "inflation unemployment trade-off expectations"
+        }
+      ]
+    },
+    {
+      "name": "Money and policy",
+      "topics": [
+        {
+          "id": "t-money-and-banking",
+          "name": "Money and banking",
+          "concept": "Money is whatever is widely accepted as payment. Most of it is bank deposits, created when banks lend, and central banks influence it by setting short-term interest rates.",
+          "aliases": "money supply central bank reserves m1 m2 money creation fractional reserve"
+        },
         {
           "id": "t-monetary-policy",
           "name": "Monetary policy",
-          "concept": "Central banks raise rates to cool demand and cut them to support it.",
+          "key": "1-0",
+          "concept": "Central banks raise rates to cool demand and cut them to support it, aiming to keep inflation near target. Effects work through borrowing costs, asset prices and the exchange rate, with long lags.",
+          "aliases": "interest rates fed rbi repo rate policy rate qe quantitative easing inflation targeting taylor rule",
           "visual": "wave-macro"
         },
         {
           "id": "t-fiscal-policy",
           "name": "Fiscal policy",
-          "concept": "Government spending and taxes. Deficits add demand now but add debt."
+          "key": "1-1",
+          "concept": "Government spending and taxes. Deficits add demand now but add to debt; the effect on output depends largely on how much slack the economy has and how the central bank responds.",
+          "aliases": "government spending taxes stimulus multiplier"
+        },
+        {
+          "id": "t-government-debt-and-deficits",
+          "name": "Government debt and deficits",
+          "concept": "A deficit is one year’s borrowing; debt is the total owed. The debt-to-GDP ratio is easier to stabilise when the interest rate on debt is below the economy’s growth rate (r < g).",
+          "aliases": "public debt deficit sovereign debt debt-to-gdp debt sustainability r-g rg"
         }
       ]
     },
@@ -47,35 +135,62 @@
       "name": "Open economy",
       "topics": [
         {
-          "id": "t-exchange-rates",
-          "name": "Exchange rates",
-          "concept": "Move with interest rates, inflation, growth and capital flows."
-        },
-        {
-          "id": "t-interest-rate-parity",
-          "name": "Interest rate parity",
-          "concept": "Higher interest in one currency is offset by the forward rate (covered parity) or by expected depreciation (uncovered parity).",
-          "visual": "range-irp"
+          "id": "t-trade-and-tariffs",
+          "name": "Trade and tariffs",
+          "concept": "Countries gain by specialising in what they produce at relatively lower cost (comparative advantage). Tariffs protect some producers but raise prices and invite retaliation.",
+          "aliases": "comparative advantage protectionism trade war wto"
         },
         {
           "id": "t-balance-of-payments",
           "name": "Balance of payments",
-          "concept": "A current-account deficit is matched by inflows on the capital and financial accounts."
+          "key": "2-2",
+          "concept": "A country’s record of transactions with the rest of the world. A current-account deficit means it invests more than it saves, financed by net inflows on the financial account.",
+          "aliases": "bop current account capital account trade deficit financial account capital flows"
+        },
+        {
+          "id": "t-exchange-rates",
+          "name": "Exchange rates",
+          "key": "2-0",
+          "concept": "The price of one currency in another. They move with interest rates, inflation, growth and capital flows.",
+          "aliases": "fx forex currency"
+        },
+        {
+          "id": "t-purchasing-power-parity",
+          "name": "Purchasing power parity",
+          "concept": "Over long periods, exchange rates tend to drift toward levels where a basket of goods costs about the same in each country, though gaps can last for years. Higher-inflation countries’ currencies tend to weaken.",
+          "aliases": "ppp big mac index real exchange rate"
+        },
+        {
+          "id": "t-interest-rate-parity",
+          "name": "Interest rate parity",
+          "key": "2-1",
+          "concept": "Covered parity: the interest gap between two currencies equals the gap between forward and spot rates. Uncovered parity predicts the higher-rate currency will weaken by that gap, though in practice it often doesn’t (hence the carry trade).",
+          "aliases": "irp covered uncovered carry trade forward rate",
+          "visual": "range-irp"
+        },
+        {
+          "id": "t-exchange-rate-regimes",
+          "name": "Exchange rate regimes",
+          "concept": "Countries let their currency float, peg it or sit in between. A country can’t have a fixed exchange rate, free capital flows and its own monetary policy all at once (the trilemma).",
+          "aliases": "peg float fixed exchange rate trilemma impossible trinity"
         }
       ]
     },
     {
-      "name": "Cycles and crises",
+      "name": "Crises",
       "topics": [
-        {
-          "id": "t-business-cycles",
-          "name": "Business cycles",
-          "concept": "Expansions and recessions, and the indicators that signal turns."
-        },
         {
           "id": "t-financial-crises",
           "name": "Financial crises",
-          "concept": "Too much debt plus a shock can turn into a bank run and a deep recession."
+          "key": "3-1",
+          "concept": "Credit booms leave banks and borrowers fragile; a shock can trigger bank runs and fire sales, and the recessions that follow tend to be deep and slow to heal.",
+          "aliases": "bank run 2008 credit crisis banking crisis lehman svb"
+        },
+        {
+          "id": "t-currency-and-sovereign-debt-crises",
+          "name": "Currency and sovereign debt crises",
+          "concept": "When investors doubt a peg or a government’s ability to pay, capital flees, the currency falls and borrowing costs jump. Debt in foreign currency makes the damage worse.",
+          "aliases": "currency crisis sovereign default asian crisis default imf sudden stop"
         }
       ]
     }

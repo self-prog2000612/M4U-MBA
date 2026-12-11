@@ -1,0 +1,128 @@
+---
+/**
+ * Page frame for articles built to the wide interactive design (design/article-redesign/PROMPT.md):
+ * a two-column hero, a sticky left rail and wide content. The article body is the slot.
+ */
+import '../styles/fx-article.css';
+import type { Article, WideLayout } from '../lib/articles';
+import { articleMessage } from '../lib/messages';
+import type { Subject } from '../lib/schemas';
+import { withBase } from '../lib/url';
+import Crumbs from './Crumbs.astro';
+import WaLink from './WaLink.astro';
+
+interface Props {
+  article: Article & { wide: WideLayout };
+  subject: Subject;
+  siblings: Article[];
+  topicName: string;
+  topicId: string;
+  stageLabel: string;
+  next?: { id: string; name: string } | undefined;
+}
+const { article, subject, siblings, topicName, topicId, stageLabel, next } = Astro.props;
+const { wide } = article;
+const subjectHref = withBase(`/subjects/${subject.slug}/`);
+const links = [...article.toc, ...wide.extra];
+const said = wide.strip.map(([, text]) => text).join(' ');
+---
+
+<div class="fx" data-area={subject.area} data-article={article.slug}>
+  <div class="fx-page">
+    <header class="fx-hero">
+      <div>
+        <Crumbs trail={[['Home', withBase('/')], [subject.name, subjectHref], [topicName]]} />
+        <div class="fx-chips">
+          <span class="fx-chip fx-brand">{subject.name}</span>
+          <span class="fx-chip">{stageLabel}</span>
+          {wide.chips.map((chip) => (
+            <span class="fx-chip">{chip}</span>
+          ))}
+        </div>
+        <h1 class="fx-title">{article.title}</h1>
+        <p class="fx-lede">{article.description}</p>
+      </div>
+      <div class="fx-glance">
+        <p class="fx-kicker">At a glance</p>
+        <p class="fx-strip">
+          <span class="fx-sr">{said}</span>
+          {wide.strip.map(([m, text]) =>
+            m === 'op' ? (
+              <span class="fx-op" aria-hidden="true">
+                {text}
+              </span>
+            ) : (
+              <span class={`fx-tok fx-${m}`} aria-hidden="true">
+                {text}
+              </span>
+            ),
+          )}
+        </p>
+        <p class="fx-sr">You will be able to:</p>
+        <ul class="fx-goals">
+          {wide.goals.map((goal) => (
+            <li>{goal}</li>
+          ))}
+        </ul>
+      </div>
+    </header>
+
+    <div class="fx-shell">
+      <aside class="fx-rail" aria-label="More help">
+        <div class="fx-box fx-toc fx-onpage">
+          <p class="fx-kicker">On this page</p>
+          <nav id="pageToc" aria-label="On this page">
+            {links.map(([id, label]) => (
+              <a href={`#${id}`}>{label}</a>
+            ))}
+          </nav>
+        </div>
+        <div class="fx-box fx-key">
+          <p class="fx-kicker">Colour key</p>
+          {wide.key.map(([m, label]) => (
+            <div>
+              <span class={`fx-sw fx-${m}`} aria-hidden="true" />
+              {label}
+            </div>
+          ))}
+        </div>
+        <div class="fx-help">
+          <h2>Still stuck?</h2>
+          <p>Amit can walk you through it 1:1 with your own practice problem.</p>
+          <WaLink class="btn btn-wa btn-sm" message={articleMessage(topicName)}>
+            Message Amit
+          </WaLink>
+        </div>
+        {siblings.length > 1 && (
+          <div class="fx-box fx-toc">
+            <p class="fx-kicker">{subject.name} articles</p>
+            <nav aria-label={`${subject.name} articles`}>
+              {siblings.map((a) => (
+                <a
+                  href={withBase(`/articles/${a.slug}/`)}
+                  aria-current={a.slug === article.slug ? 'page' : undefined}
+                >
+                  {a.title}
+                </a>
+              ))}
+            </nav>
+          </div>
+        )}
+      </aside>
+
+      <div class="fx-main">
+        <slot />
+        <nav class="fx-next" aria-label="Keep going">
+          {next && (
+            <a class="textlink" href={`${subjectHref}#${next.id}`}>
+              Next topic: {next.name} →
+            </a>
+          )}
+          <a class="textlink" href={`${subjectHref}#${topicId}`}>
+            ← Back to the {subject.name} roadmap
+          </a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</div>

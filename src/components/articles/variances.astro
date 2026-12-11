@@ -1,0 +1,314 @@
+---
+/** Body of the price and efficiency variances article. */
+import Viz from '../Viz.astro';
+---
+
+<Viz name="variances" area="acc" />
+<p class="fine">
+  Material: standard cost $10,000, actual $10,560. Cheaper material saved $440 (favourable); using
+  200 kg too much cost $1,000 (unfavourable). The two bars explain the whole $560 gap.
+</p>
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    A variance is the difference between what something actually cost and what it should have cost
+    for the output achieved. Variance analysis splits that gap into a price part (did we pay more or
+    less per unit of input?) and a quantity or efficiency part (did we use more or less input than
+    the standard allows?).
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>Set a standard for one unit of output.</b> How much input it should use (2 kg of material,
+    half an hour of labour) and what each unit of input should cost ($5 a kg, $20 an hour).
+  </li>
+  <li>
+    <b>Flex the standard to what you actually made.</b> If you made 1,000 units, the yardstick is
+    the cost of 1,000 units at standard, not the original budget.
+  </li>
+  <li>
+    <b>Any cost is a quantity times a price.</b> So a gap between actual and standard can come from
+    paying a different price, using a different quantity, or both.
+  </li>
+  <li>
+    <b>Separate them one at a time.</b> Price variance: the price difference, on the quantity
+    actually bought. Efficiency variance: the quantity difference, valued at the standard price.
+  </li>
+  <li>
+    <b>Label each one.</b> Favourable (F) if it lowered cost, unfavourable (U) if it raised it. Then
+    ask who controls each part and why it happened.
+  </li>
+</ol>
+<h3 id="formula">The formulas</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Price (or rate) variance = (Actual price − Standard price) × Actual quantity
+  <br />
+  Efficiency (or usage) variance = (Actual quantity − Standard quantity allowed) × Standard price
+  <br />
+  Standard quantity allowed = Standard quantity per unit × Actual units made
+  <br />
+  Positive = Unfavourable (cost more); negative = Favourable
+</section>
+
+<h2 id="example">2. Example: the fuel bill</h2>
+<p>
+  You plan a 1,500 km road trip. Your car does 15 km a litre and fuel costs ₹100 a litre, so you
+  budget 100 litres and ₹10,000. You drive exactly 1,500 km, but use 110 litres and pay ₹95 a litre:
+  ₹10,450.
+</p>
+<section class="tablebox" tabindex="0" aria-label="Fuel variances">
+  <table>
+    <tbody>
+      <tr>
+        <td>Price: (₹95 − ₹100) × 110 litres</td>
+        <td class="num">₹550 F</td>
+      </tr>
+      <tr>
+        <td>Quantity: (110 − 100 litres) × ₹100</td>
+        <td class="num">₹1,000 U</td>
+      </tr>
+      <tr class="total">
+        <td>Total: ₹10,450 − ₹10,000</td>
+        <td class="num">₹450 U</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  The total says “₹450 over budget”, which tells you little. The split says the fuel was cheap but
+  the car used 10% too much. Maybe a heavy roof box, maybe the tyres need air. That is something you
+  can act on.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: Fernhill Foods</h2>
+<p class="fine">
+  Fernhill is a made-up company for teaching; the numbers are chosen so every step can be checked by
+  hand.
+</p>
+<p>Fernhill’s standard cost card for one tray of its product:</p>
+<section class="tablebox" tabindex="0" aria-label="Standard cost card">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Input</th>
+        <th scope="col" class="num">
+          Standard quantity
+        </th>
+        <th scope="col" class="num">
+          Standard price
+        </th>
+        <th scope="col" class="num">
+          Standard cost
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Material</td>
+        <td class="num">2 kg</td>
+        <td class="num">$5.00 a kg</td>
+        <td class="num">$10.00</td>
+      </tr>
+      <tr>
+        <td>Labour</td>
+        <td class="num">0.5 hours</td>
+        <td class="num">$20.00 an hour</td>
+        <td class="num">$10.00</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  The budget was for 1,100 trays, but Fernhill actually made <b>1,000</b>. It bought and used 2,200
+  kg of material at $4.80 a kg, and 480 labour hours paid at $21 an hour.
+</p>
+
+<h3>Step 1 · The standard for what was actually made</h3>
+<section class="formula" tabindex="0" aria-label="Standard allowed">
+  Material allowed = 1,000 × 2 kg = 2,000 kg, at $5 = $10,000
+  <br />
+  Labour allowed = 1,000 × 0.5 h = 500 hours, at $20 = $10,000
+</section>
+<p>
+  Use 1,000 trays, not the budgeted 1,100. Making fewer trays is a volume question, not a cost
+  overrun.
+</p>
+
+<h3>Step 2 · Material variances</h3>
+<p class="fine">
+  Here Fernhill bought exactly what it used. When the two differ, many firms take the price variance
+  at purchase, on the quantity bought, and the two variances then no longer add up to the cost of
+  materials used.
+</p>
+<section class="tablebox" tabindex="0" aria-label="Material variances">
+  <table>
+    <tbody>
+      <tr>
+        <td>Price variance: ($4.80 − $5.00) × 2,200</td>
+        <td class="num">$440 F</td>
+      </tr>
+      <tr>
+        <td>Efficiency variance: (2,200 − 2,000) × $5.00</td>
+        <td class="num">$1,000 U</td>
+      </tr>
+      <tr class="total">
+        <td>Total: $10,560 actual − $10,000 standard</td>
+        <td class="num">$560 U</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<h3>Step 3 · Labour variances</h3>
+<section class="tablebox" tabindex="0" aria-label="Labour variances">
+  <table>
+    <tbody>
+      <tr>
+        <td>Rate variance: ($21 − $20) × 480</td>
+        <td class="num">$480 U</td>
+      </tr>
+      <tr>
+        <td>Efficiency variance: (480 − 500) × $20</td>
+        <td class="num">$400 F</td>
+      </tr>
+      <tr class="total">
+        <td>Total: $10,080 actual − $10,000 standard</td>
+        <td class="num">$80 U</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<h3>Step 4 · Explain, don’t just report</h3>
+<ul>
+  <li>
+    <b>Material:</b> purchasing saved $440 by buying cheaper material, but production used 200 kg
+    too much, costing $1,000. Was the cheap material poorer quality, causing more waste? If so,
+    purchasing’s “saving” caused production’s overrun, and the material was a bad buy.
+  </li>
+  <li>
+    <b>Labour:</b> the team was paid $1 an hour more but took 20 fewer hours than standard. Perhaps
+    more experienced, better-paid staff were used. Here that nearly paid for itself: net $80 U.
+  </li>
+  <li>
+    <b>Altogether:</b> $640 U against a standard of $20,000 for the output made, about 3%. Small
+    overall, but the material story is worth a conversation.
+  </li>
+</ul>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> a variance is a question, not an answer. Look for links between them, and check
+  whether the standard itself is still realistic before blaming anyone.
+</p>
+
+<h2 id="real-company">4. Real company: Chipotle</h2>
+<p>
+  Restaurant chains watch food costs as a share of revenue every quarter. Chipotle’s results for the
+  first quarter of 2026 show both kinds of variance at work.
+</p>
+<section class="tablebox" tabindex="0" aria-label="Chipotle first quarter">
+  <table>
+    <thead>
+      <tr>
+        <td></td>
+        <th scope="col" class="num">
+          Q1 2025
+        </th>
+        <th scope="col" class="num">
+          Q1 2026
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Total revenue</td>
+        <td class="num">$2,875 million</td>
+        <td class="num">$3,088 million</td>
+      </tr>
+      <tr>
+        <td>Food, beverage and packaging costs</td>
+        <td class="num">$838 million</td>
+        <td class="num">$913 million</td>
+      </tr>
+      <tr class="total">
+        <td>As a share of revenue</td>
+        <td class="num">29.2%</td>
+        <td class="num">29.6%</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>Chipotle explained the rise in its food cost share in four parts. Read them as variances:</p>
+<ul>
+  <li>
+    <b>Inflation, mainly in beef and freight:</b> paying more per unit of input, an unfavourable
+    price variance.
+  </li>
+  <li>
+    <b>Higher produce usage:</b> using more input per meal. That looks like an unfavourable usage
+    variance, unless it reflects a deliberate change in portions, in which case the standard itself
+    moved.
+  </li>
+  <li>
+    <b>Lower dairy and avocado costs:</b> paying less per unit, a favourable price variance.
+  </li>
+  <li>
+    <b>Menu price increases:</b> these raise revenue, not lower cost, so they shrink cost as a share
+    of revenue. That is a sales price effect, not a cost variance.
+  </li>
+</ul>
+<p>
+  Had food costs stayed at last year’s share of revenue, they would have been about $901 million.
+  The 0.4-point rise cost roughly <b>$13 million</b> in the quarter. Avocados can swing the other
+  way too: in January 2017 Chipotle said higher-than-expected avocado costs had dented its profit.
+</p>
+<p class="verdict">
+  <b>The lesson:</b> one line in the accounts (“food costs up”) hides several different causes. Some
+  are market prices nobody controls; some, like produce usage, are operating choices managers can
+  act on. Splitting the variance tells you which is which.
+</p>
+<p class="fine">
+  Sources:{' '}
+  <a
+    class="textlink"
+    href="https://newsroom.chipotle.com/2026-04-29-CHIPOTLE-ANNOUNCES-FIRST-QUARTER-2026-RESULTS"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Chipotle, first quarter 2026 results, 29 April 2026
+  </a>{' '}
+  ·{' '}
+  <a
+    class="textlink"
+    href="https://fortune.com/2017/01/10/chipotle-profit-earnings-avocado/"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Fortune, “Chipotle profit slammed by higher guacamole costs”, 10 January 2017
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>Compare actual cost with the standard cost of the output actually achieved.</li>
+  <li>
+    Price variance = price gap × actual quantity; efficiency variance = quantity gap × standard
+    price.
+  </li>
+  <li>The two always add up to the total variance.</li>
+  <li>Favourable is not always good: cheap material can cause waste.</li>
+  <li>Use variances to ask why, and to find who can fix it.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Using budgeted output instead of actual output to set the standard quantity.</li>
+  <li>
+    Mixing up the multipliers: the price variance uses the actual quantity; the efficiency variance
+    uses the standard price.
+  </li>
+  <li>Getting the sign backwards. Paying or using more than standard is unfavourable.</li>
+  <li>Judging each variance alone instead of looking for links between them.</li>
+  <li>Reporting variances without explaining what might have caused them.</li>
+</ol>

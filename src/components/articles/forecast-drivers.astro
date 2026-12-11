@@ -1,0 +1,221 @@
+---
+/** Body of the forecast drivers article. */
+---
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    Forecast drivers are the few assumptions that generate a financial forecast: usually revenue
+    growth (or what makes it, such as units and price), margins, capital spending and working
+    capital. Every number in the model should come from a driver, and every driver should have a
+    reason behind it.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>A forecast is a story told in numbers.</b> Each line should trace back to something real: how
+    many customers, how much each one buys, what it costs to serve them.
+  </li>
+  <li>
+    <b>Break revenue into its parts.</b> Revenue = units × price, or stores × sales per store, or
+    members × revenue per member. Each part is easier to judge than the total.
+  </li>
+  <li>
+    <b>Costs follow activity, but not all of them.</b> Variable costs move with revenue; fixed costs
+    (rent, head office) do not, so margins can widen as a company grows. Forecast the two separately
+    when you can.
+  </li>
+  <li>
+    <b>Growth needs investment.</b> New stores, machines and stock cost money before they earn it,
+    so capex and working capital must rise with growth.
+  </li>
+  <li>
+    <b>Check each driver against history and peers.</b> If your margin is twice the best company in
+    the industry, you need a very good reason.
+  </li>
+</ol>
+<h3 id="formula">The driver chain</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Revenue = Volume driver × Value driver (e.g. stores × sales per store)
+  <br />
+  EBITDA = Revenue × EBITDA margin
+  <br />
+  Cash flow before tax = EBITDA − Capex − Increase in working capital
+</section>
+<p class="fine">
+  EBITDA is earnings before interest, tax, depreciation and amortisation: operating profit before
+  the non-cash depreciation charge.
+</p>
+
+<h2 id="example">2. Example: a tea stall’s plan</h2>
+<p>
+  A tea stall sells 400 cups a day at ₹20: ₹8,000 a day. The owner wants a forecast for next year.
+  Instead of guessing “sales up 20%”, she asks: will a second counter serve 100 more cups a day?
+  Will a ₹2 price rise lose customers? Each question is a driver. If sales rise to 500 cups at ₹20,
+  revenue becomes ₹10,000 a day, a 25% rise, and she can explain exactly why.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: growing a store chain</h2>
+<p class="fine">A made-up company, chosen so every step can be checked with a calculator.</p>
+<p>A chain has 100 stores, each selling $2.0m a year: $200m of revenue. Its drivers are:</p>
+<ul>
+  <li>It opens 10 new stores a year; sales per store stay at $2.0m.</li>
+  <li>EBITDA margin: 15% of revenue.</li>
+  <li>
+    Capex: $1.5m to open each new store, plus $0.1m a year to keep each open store up to date.
+  </li>
+  <li>
+    Working capital (mainly stock): 5% of revenue, so it rises by 5% of each revenue increase.
+  </li>
+</ul>
+
+<h3>Step 1 · Base case: 10 new stores a year</h3>
+<section class="tablebox" tabindex="0" aria-label="Base case forecast">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">$m</th>
+        <th scope="col" class="num">
+          Year 1
+        </th>
+        <th scope="col" class="num">
+          Year 2
+        </th>
+        <th scope="col" class="num">
+          Year 3
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Stores at year end</td>
+        <td class="num">110</td>
+        <td class="num">120</td>
+        <td class="num">130</td>
+      </tr>
+      <tr>
+        <td>Revenue (stores × $2.0m)</td>
+        <td class="num">220</td>
+        <td class="num">240</td>
+        <td class="num">260</td>
+      </tr>
+      <tr>
+        <td>EBITDA (15%)</td>
+        <td class="num">33</td>
+        <td class="num">36</td>
+        <td class="num">39</td>
+      </tr>
+      <tr>
+        <td>Capex (10 × $1.5m + stores × $0.1m)</td>
+        <td class="num">(26)</td>
+        <td class="num">(27)</td>
+        <td class="num">(28)</td>
+      </tr>
+      <tr>
+        <td>Increase in working capital (5% × $20m)</td>
+        <td class="num">(1)</td>
+        <td class="num">(1)</td>
+        <td class="num">(1)</td>
+      </tr>
+      <tr class="total">
+        <td>Cash flow before tax</td>
+        <td class="num">6</td>
+        <td class="num">8</td>
+        <td class="num">10</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p class="fine">To keep the example short, every store is assumed open for the whole year.</p>
+
+<h3>Step 2 · Change one driver: 20 new stores a year</h3>
+<p>
+  In Year 1 the chain has 120 stores, so revenue is $240m and EBITDA $36m. But capex is 20 × $1.5m +
+  120 × $0.1m = $42m, and working capital rises by 5% × $40m = $2m. Cash flow is 36 − 42 − 2 =
+  <b>−$8m</b>. Faster growth turns the cash flow negative, even though revenue and EBITDA are
+  higher.
+</p>
+<p>
+  That is not necessarily bad: the new stores should pay back later. But it shows that the growth
+  driver and the investment drivers must move together. A model that grows revenue 20% a year with
+  last year’s capex is telling an impossible story.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> for each driver, can you say where it comes from (history, peers, management
+  plans, the market size) and what has to be true for it to happen?
+</p>
+
+<h2 id="real-company">4. Real company: Netflix</h2>
+<p>
+  Netflix’s revenue can be explained by two drivers it published: how many paying memberships it had
+  on average, and the average revenue per membership each month (ARM).
+</p>
+<ol>
+  <li>
+    <b>The drivers.</b> In 2024 Netflix averaged <b>277.73 million</b> paying memberships, and ARM
+    was <b>$11.70</b> a month.
+  </li>
+  <li>
+    <b>The check.</b> 277.73m × $11.70 × 12 months = $38,993m. Netflix reported revenue of
+    <b>$39,001m</b>, so the two drivers explain almost all of it (our reading: the gap is about what
+    rounding ARM to the cent would produce).
+  </li>
+  <li>
+    <b>What drove growth.</b> Average memberships rose from 240.89 million in 2023, about 15%, while
+    ARM rose only from $11.64 to $11.70. Netflix said ARM was up 4% at constant exchange rates (that
+    is, if currencies had not moved against the dollar); our reading is that a strong dollar hid
+    most of the price rises.
+  </li>
+  <li>
+    <b>How a forecaster uses this.</b> Instead of one revenue growth rate, you forecast member
+    growth, price changes and currency separately, and you can check each against what the company
+    says.
+  </li>
+  <li>
+    <b>A catch.</b> From 2025 Netflix stopped reporting membership numbers and ARM, so analysts now
+    have to estimate these drivers themselves.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> a revenue line that splits into volume and price is easier to forecast and to
+  question than a single growth number.
+</p>
+<p class="fine">
+  Sources:{' '}
+  <a
+    class="textlink"
+    href="https://www.sec.gov/Archives/edgar/data/1065280/000106528025000044/nflx-20241231.htm"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Netflix, annual report (Form 10-K) for 2024, results of operations
+  </a>{' '}
+  and{' '}
+  <a
+    class="textlink"
+    href="https://www.axios.com/2024/04/18/netflix-subscribers-count-stop-quarterly"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Axios, “Netflix will stop reporting subscriber numbers”, 18 April 2024
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>A forecast is only as good as its drivers; every output traces back to a few assumptions.</li>
+  <li>Split revenue into a volume and a value driver you can check.</li>
+  <li>Growth needs capex and working capital, so faster growth can mean less cash for years.</li>
+  <li>Compare each driver with the company’s history and with its peers.</li>
+  <li>Keep assumptions in one place and link every forecast line to them.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Forecasting revenue as one growth rate with no idea what drives it.</li>
+  <li>Growing revenue fast while holding capex and working capital flat.</li>
+  <li>Margins that rise every year with no reason why.</li>
+  <li>Hard-coding numbers inside formulas, so no one can see or change the assumption.</li>
+  <li>Forecasts far above anything the company or its peers have achieved.</li>
+</ol>

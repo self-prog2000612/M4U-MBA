@@ -1,0 +1,209 @@
+---
+/** Body of the annuities and perpetuities article. */
+---
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    An annuity is a series of equal payments at regular intervals for a fixed number of periods. A
+    perpetuity is a series of equal payments that goes on forever. Both have short formulas for
+    their present value, so you do not have to discount every payment one by one.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>Many cash flows repeat.</b> Loan repayments, rent, pensions, bond coupons: the same amount,
+    every period.
+  </li>
+  <li>
+    <b>Start with the simplest: forever.</b> If you put $1,000 in an account paying 5% and take out
+    $50 each year, the $1,000 never shrinks and pays $50 forever. So a perpetuity of $50 a year is
+    worth $1,000 today: $50 ÷ 5%.
+  </li>
+  <li>
+    <b>An annuity is a perpetuity that stops.</b> Payments for years 1 to n = a perpetuity paying
+    from year 1, minus a perpetuity paying from year n + 1. That second one is worth C ÷ r at year
+    n, so (C ÷ r) ÷ (1 + r)ⁿ today. Subtracting gives C ÷ r × [1 − (1 + r)⁻ⁿ].
+  </li>
+  <li>
+    <b>Growth fits the same idea.</b> If the payment grows by g a year forever, the value is the
+    first payment ÷ (r − g). This works only if r is bigger than g.
+  </li>
+  <li>
+    <b>Turn it round to find a payment.</b> If you know the amount borrowed, the rate and the term,
+    the same formula gives the equal payment that pays it off.
+  </li>
+</ol>
+<h3 id="formula">The formulas</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Perpetuity: PV = C ÷ r
+  <br />
+  Growing perpetuity: PV = C₁ ÷ (r − g)
+  <br />
+  Annuity: PV = C × [1 − (1 + r)⁻ⁿ] ÷ r
+  <br />
+  Loan payment: C = PV × r ÷ [1 − (1 + r)⁻ⁿ] <br /> Future value of an annuity (a savings plan): FV
+  = C × [(1 + r)ⁿ − 1] ÷ r
+</section>
+<p>
+  These assume the first payment comes one period from now (an <em>ordinary annuity</em>). If it
+  comes today (an <em>annuity due</em>, like rent paid in advance), multiply the value by (1 + r).
+</p>
+
+<h2 id="example">2. Example: the scholarship fund</h2>
+<p>
+  Your old school wants to give a ₹50,000 scholarship every year, forever. A safe investment pays
+  5%. How much must the alumni raise?
+</p>
+<p>
+  ₹50,000 ÷ 5% = <b>₹1,000,000</b>. The fund earns ₹50,000 a year in interest, pays it out, and the
+  ₹1,000,000 is still there next year. If the school wants the prize to rise 2% a year with
+  inflation, it needs ₹50,000 ÷ (5% − 2%) = ₹1,666,667: two-thirds more, to keep pace forever.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: three everyday annuities</h2>
+<p class="fine">Made-up figures, chosen so every step can be checked with a calculator.</p>
+
+<h3>Step 1 · A car loan</h3>
+<p>Ana borrows $30,000 at 6% a year, repaid over 5 years.</p>
+<section class="formula" tabindex="0" aria-label="Car loan">
+  Annual payments: $30,000 × 0.06 ÷ [1 − 1.06⁻⁵] = $7,121.89 a year
+  <br />
+  Monthly payments: r = 6% ÷ 12 = 0.5%, n = 60 → $30,000 × 0.005 ÷ [1 − 1.005⁻⁶⁰] = $579.98 a month
+</section>
+<p>
+  Over 60 months Ana pays $579.98 × 60 = $34,799, so the loan costs her <b>$4,799</b> in interest.
+</p>
+
+<h3>Step 2 · A pension pot</h3>
+<p>What is a pension of $50,000 a year for 20 years worth today, at 5%?</p>
+<section class="formula" tabindex="0" aria-label="Pension">
+  PV = $50,000 × [1 − 1.05⁻²⁰] ÷ 0.05 = $623,111
+</section>
+<p>
+  Twenty payments total $1,000,000, but they are worth only $623,111 today, because the later ones
+  are heavily discounted.
+</p>
+
+<h3>Step 3 · Forever vs 20 years</h3>
+<section class="tablebox" tabindex="0" aria-label="Annuity versus perpetuity">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">$50,000 a year at 5%</th>
+        <th scope="col" class="num">
+          Value today
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>For 20 years</td>
+        <td class="num">$623,111</td>
+      </tr>
+      <tr>
+        <td>Forever</td>
+        <td class="num">$1,000,000</td>
+      </tr>
+      <tr>
+        <td>Forever, growing 2% a year</td>
+        <td class="num">$1,666,667</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  Payments from year 21 onwards, forever, add only $376,889. Far-off cash is worth little today,
+  which is why a perpetuity has a finite value.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> check when the first payment arrives. The formulas assume one period from now; if
+  it is today, multiply by (1 + r).
+</p>
+
+<h2 id="real-company">4. Real company: the UK’s “forever” bonds</h2>
+<p>
+  For almost a century the UK government owed money it never had to repay. Undated gilts such as 4%
+  Consols and 3½% War Loan paid a fixed coupon every year with no end date: real perpetuities. In
+  2014–15 the Treasury paid them all off.
+</p>
+<ol>
+  <li>
+    <b>The bonds.</b> 4% Consols were first issued in 1927, partly to refinance First World War
+    bonds. 3½% War Loan was issued in 1932 in exchange for the 5% War Loan of 1917. Neither had to
+    be repaid, ever, but the government could choose to repay them, and in 2015 it repaid them at
+    face value (par).
+  </li>
+  <li>
+    <b>A perpetuity, in numbers.</b> The £218 million of 4% Consols cost about £8.7 million a year
+    (£218.4m × 4%), year after year. The Debt Management Office estimated £1.26 billion of interest
+    had been paid on them since 1927, almost six times the amount repaid (our calculation: £1.26bn ÷
+    £218m).
+  </li>
+  <li>
+    <b>Why repay?</b> The value of a perpetuity is C ÷ r. When the government’s own borrowing rate
+    fell well below 4% and 3½%, these bonds became expensive debt. As an illustration: at a 2.5%
+    rate, War Loan’s £67.9 million a year (£1,938.6m × 3½%) is worth £67.9m ÷ 2.5% = £2.7 billion,
+    yet the Treasury could retire it at its face value of £1.9 billion. The Treasury said it could
+    refinance “at lower rates than the 4% it is currently paying.”
+  </li>
+  <li>
+    <b>The finish.</b> £218 million of Consols were repaid on 1 February 2015, £1.9 billion of War
+    Loan on 9 March 2015, two smaller ones in between, and the last four undated gilts on 5 July
+    2015: about £2.6 billion of historical debt in total.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> a perpetuity has a finite value, C ÷ r, and that value rises as rates fall. A
+  borrower who can repay at face value will do so when rates drop, which is exactly what the
+  Treasury did.
+</p>
+<p class="fine">
+  Sources:{' '}
+  <a
+    class="textlink"
+    href="https://www.gov.uk/government/news/chancellor-osborne-to-repay-part-of-our-first-world-war-debt"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    HM Treasury, 31 October 2014
+  </a>
+  ,{' '}
+  <a
+    class="textlink"
+    href="https://www.gov.uk/government/news/chancellor-to-repay-the-nations-first-world-war-debt"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    HM Treasury, 3 December 2014
+  </a>{' '}
+  and{' '}
+  <a
+    class="textlink"
+    href="https://www.gov.uk/government/news/repayment-of-26-billion-historical-debt-to-be-completed-by-government"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    HM Treasury, 27 March 2015
+  </a>
+  . The 2.5% rate is an illustration, not a quoted market rate.
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>Perpetuity = C ÷ r; growing perpetuity = C₁ ÷ (r − g), only when r &gt; g.</li>
+  <li>An annuity is a perpetuity minus a later perpetuity: C × [1 − (1 + r)⁻ⁿ] ÷ r.</li>
+  <li>The same formula, turned round, gives a loan or mortgage payment.</li>
+  <li>Match the rate to the period: monthly payments need a monthly rate.</li>
+  <li>Distant payments are worth little today, so “forever” has a finite value.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Using an annual rate with monthly payments.</li>
+  <li>Using this year’s payment instead of next year’s (C₁) in the growing perpetuity.</li>
+  <li>Applying the growing formula when growth is at or above the discount rate.</li>
+  <li>Forgetting to adjust for payments that start today (annuity due).</li>
+  <li>Adding up the payments and calling it the value.</li>
+</ol>

@@ -103,7 +103,8 @@ You can change a topic's text without touching code, and change the design witho
 |---|---|
 | `/` | Home: hero, subjects, sessions, mentor, message builder, FAQ |
 | `/subjects/<slug>/` | One roadmap per subject (24 pages). `?topic=<id>` or `#<topic-id>` opens a topic |
-| `/guides/<slug>/` | One free guide per page (10 pages) |
+| `/articles/<slug>/` | One full article per page (65 pages), listed in `src/lib/articles.ts` |
+| `/guides/<slug>/` | No guides remain: every free guide was replaced by an article, and its old address forwards to it (10 forwarding pages). The guide page and collection stay for any future guide |
 | `/policies/` | Independence, academic integrity, privacy |
 | `/404.html` | Friendly "not found" page |
 | `/sitemap-index.xml`, `/robots.txt` | For search engines |

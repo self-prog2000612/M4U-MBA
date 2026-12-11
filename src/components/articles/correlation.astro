@@ -1,0 +1,232 @@
+---
+/** Body of the correlation article. */
+---
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    Correlation measures how closely two quantities move together in a straight-line pattern. The
+    correlation coefficient r runs from −1 (a perfect downward line) through 0 (no straight-line
+    pattern) to +1 (a perfect upward line). Correlation describes a pattern in data; it does not
+    show that one thing causes the other.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>Plot the pairs.</b> Each point is one month, one store or one customer, with one quantity
+    across and the other up.
+  </li>
+  <li>
+    <b>Ask whether above-average values go together.</b> If months with above-average advertising
+    tend to have above-average sales, the pattern is positive.
+  </li>
+  <li>
+    <b>Measure it.</b> Multiply each pair’s distances from the two means and add them up (averaged,
+    this is the covariance). Then scale by the spread of each quantity so the answer has no units
+    and lies between −1 and +1.
+  </li>
+  <li>
+    <b>r only sees straight lines.</b> A strong curved pattern can have r near 0, and one extreme
+    point can create or hide a correlation. Always look at the chart.
+  </li>
+  <li>
+    <b>A correlation can have three explanations:</b> A causes B, B causes A, or something else
+    drives both (a confounder). Data alone rarely tell them apart; an experiment can.
+  </li>
+</ol>
+<h3 id="formula">The formula</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  r = Sum of [(x − mean of x) × (y − mean of y)] ÷ √[Sum of (x − mean of x)² × Sum of (y − mean of
+  y)²]
+</section>
+<p class="fine">
+  r² is the share of the variation in one quantity that the straight line explains: r = 0.8 means
+  64%. In a spreadsheet, CORREL does the arithmetic.
+</p>
+
+<h2 id="example">2. Example: ice cream and sunburn</h2>
+<p>
+  Across a year, the days when a beach shop sells the most ice cream are also the days with the most
+  sunburn. Ice cream does not cause sunburn: hot, sunny weather drives both. Banning ice cream would
+  not prevent a single burn. In business data the hidden driver is often the season, the size of the
+  store, or the state of the economy.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: advertising and sales</h2>
+<p class="fine">A made-up company, chosen so every step can be checked with a calculator.</p>
+<p>Five months of advertising spend (x) and sales (y), both in ₹ lakh.</p>
+<section class="tablebox" tabindex="0" aria-label="Correlation calculation">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Month</th>
+        <th scope="col" class="num">
+          x
+        </th>
+        <th scope="col" class="num">
+          y
+        </th>
+        <th scope="col" class="num">
+          x − 6
+        </th>
+        <th scope="col" class="num">
+          y − 9
+        </th>
+        <th scope="col" class="num">
+          Product
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td class="num">2</td>
+        <td class="num">5</td>
+        <td class="num">−4</td>
+        <td class="num">−4</td>
+        <td class="num">16</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td class="num">4</td>
+        <td class="num">9</td>
+        <td class="num">−2</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td class="num">6</td>
+        <td class="num">7</td>
+        <td class="num">0</td>
+        <td class="num">−2</td>
+        <td class="num">0</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td class="num">8</td>
+        <td class="num">13</td>
+        <td class="num">2</td>
+        <td class="num">4</td>
+        <td class="num">8</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td class="num">10</td>
+        <td class="num">11</td>
+        <td class="num">4</td>
+        <td class="num">2</td>
+        <td class="num">8</td>
+      </tr>
+      <tr class="total">
+        <td>Total</td>
+        <td class="num">30</td>
+        <td class="num">45</td>
+        <td class="num"></td>
+        <td class="num"></td>
+        <td class="num">32</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  The means are 30 ÷ 5 = 6 and 45 ÷ 5 = 9. The squared distances add up to 16 + 4 + 0 + 4 + 16 = 40
+  for x and 16 + 0 + 4 + 16 + 4 = 40 for y. So r = 32 ÷ √(40 × 40) = 32 ÷ 40 = <b>0.8</b>, a strong
+  positive correlation, and r² = 0.64.
+</p>
+<p>
+  <b>What it does not tell you.</b> Perhaps advertising lifts sales. Perhaps the company advertises
+  more in months it already expects to be busy, such as festivals. With five months of data, both
+  stories fit. And with only five points, an r of 0.8 could arise by chance (p ≈ 0.10): small
+  samples produce large correlations easily. To find out, the company could vary advertising at
+  random across regions and compare.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> before acting on a correlation, name the possible hidden drivers and ask whether
+  the cause could run the other way.
+</p>
+
+<h2 id="real-company">4. Real company: Google Flu Trends</h2>
+<p>
+  In 2008 Google set out to track flu faster than the US Centers for Disease Control and Prevention
+  (CDC), using nothing but search data.
+</p>
+<ol>
+  <li>
+    <b>The search.</b> Its researchers took weekly counts of the <b>50 million</b> most common US
+    search queries and fitted 450 million models to find those whose ups and downs matched the CDC’s
+    flu figures. They kept the best <b>45</b>.
+  </li>
+  <li>
+    <b>The early success.</b> The paper, published in Nature in 2009, reported a mean correlation of
+    <b>0.90</b> with past CDC data and <b>0.97</b> in a test season, with estimates one to two weeks
+    ahead of official reports. The authors warned that the system remained “susceptible to false
+    alerts”.
+  </li>
+  <li>
+    <b>The failure.</b> In February 2013 it was predicting more than double the CDC’s level of flu
+    doctor visits. A later study found it too high in <b>100 of 108 weeks</b> from August 2011, and
+    worse than simply using three-week-old CDC data.
+  </li>
+  <li>
+    <b>Why.</b> The screening also picked up searches that rise every winter but have nothing to do
+    with flu: the developers had to weed out terms such as high-school basketball. The later study
+    argues that other seasonal terms slipped through, so the model was “part flu detector, part
+    winter detector”. Changes Google made to its own search engine also shifted what people searched
+    for. Google stopped publishing its estimates in 2015.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> screening 50 million candidates against 1,152 data points (128 weeks in 9
+  regions) is bound to find some strong correlations by chance (our reading). Without a reason why x
+  should drive y, a correlation can vanish when conditions change.
+</p>
+<p class="fine">
+  Sources:{' '}
+  <a
+    class="textlink"
+    href="https://static.googleusercontent.com/media/research.google.com/en//archive/papers/detecting-influenza-epidemics.pdf"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Ginsberg and others, “Detecting influenza epidemics using search engine query data”, Nature,
+    2009
+  </a>
+  ,{' '}
+  <a
+    class="textlink"
+    href="https://www.science.org/doi/10.1126/science.1248506"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Lazer and others, “The Parable of Google Flu: Traps in Big Data Analysis”, Science, 2014
+  </a>{' '}
+  and{' '}
+  <a
+    class="textlink"
+    href="https://research.google/blog/the-next-chapter-for-flu-trends/"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Google Research blog, “The Next Chapter for Flu Trends”, August 2015
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>r measures the strength of a straight-line pattern, from −1 to +1.</li>
+  <li>r² is the share of variation the straight line explains.</li>
+  <li>Always plot the data: curves and single extreme points fool r.</li>
+  <li>Correlation does not show causation; confounders and reverse causation are common.</li>
+  <li>Patterns found by searching through many variables often fail to last.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Reading a correlation as proof that one thing causes the other.</li>
+  <li>Concluding there is no relationship because r is near 0, when the pattern is curved.</li>
+  <li>Letting one extreme point drive the result.</li>
+  <li>Trusting a correlation found by testing thousands of variables.</li>
+  <li>Assuming a pattern from the past will hold when conditions change.</li>
+</ol>

@@ -1,0 +1,229 @@
+---
+/** Body of the earnings quality article. */
+import Viz from '../Viz.astro';
+---
+
+<Viz name="earnings-quality" area="acc" />
+<p class="fine">
+  When net profit keeps rising but operating cash flow does not follow, the widening gap is a
+  warning sign.
+</p>
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    Earnings quality is how well reported profit reflects real, repeatable cash-generating
+    performance. High-quality profit turns into cash and comes from the ongoing business. Warning
+    signs include profit far above operating cash flow for years, receivables or stock growing
+    faster than sales, large one-off gains, and frequent changes in accounting estimates.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>Profit involves judgement; cash much less so.</b> Accrual accounting (recording revenue and
+    costs when they are earned or incurred, not when cash moves) needs estimates: when revenue is
+    earned, which debts will be paid, how long assets last. Cash is counted in the bank.
+  </li>
+  <li>
+    <b>Over time, profit and cash should move together.</b> The gap between them (accruals) should
+    stay small and reverse.
+  </li>
+  <li>
+    <b>A gap that keeps widening means profit is not arriving as cash.</b> Often receivables pile up
+    because sales were booked early, or to customers who cannot pay.
+  </li>
+  <li>
+    <b>Repeatable beats one-off.</b> Profit from selling a building or a lucky gain will not come
+    back next year, so it is worth less.
+  </li>
+  <li>
+    <b>Look for estimates doing the work.</b> Longer useful lives, smaller bad-debt allowances and
+    fewer provisions can all lift profit without any change in the business.
+  </li>
+</ol>
+<h3 id="formula">Two quick checks</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Cash conversion = Operating cash flow ÷ Net income (close to or above 1 is healthy)
+  <br />
+  Days sales outstanding (DSO) = Receivables ÷ Sales × 365
+</section>
+
+<h2 id="example">2. Example: a friend’s side business</h2>
+<p>
+  A friend says her online shop “made ₹2 lakh profit” this year. You ask how much is in the bank:
+  almost nothing. Most of the “profit” is orders customers have not paid for, and stock she valued
+  at its selling price (which accounting rules do not allow: stock is valued at cost). Her profit
+  might be real, but until it turns into cash you cannot spend it, and some of it may never arrive.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: three years of warning signs</h2>
+<p class="fine">A made-up company, chosen so every step can be checked with a calculator.</p>
+<section class="tablebox" tabindex="0" aria-label="Earnings quality checks">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">$m</th>
+        <th scope="col" class="num">
+          Year 1
+        </th>
+        <th scope="col" class="num">
+          Year 2
+        </th>
+        <th scope="col" class="num">
+          Year 3
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Sales</td>
+        <td class="num">500</td>
+        <td class="num">550</td>
+        <td class="num">600</td>
+      </tr>
+      <tr>
+        <td>Net income</td>
+        <td class="num">50</td>
+        <td class="num">60</td>
+        <td class="num">70</td>
+      </tr>
+      <tr>
+        <td>Operating cash flow</td>
+        <td class="num">48</td>
+        <td class="num">35</td>
+        <td class="num">12</td>
+      </tr>
+      <tr>
+        <td>Gap (net income − cash)</td>
+        <td class="num">2</td>
+        <td class="num">25</td>
+        <td class="num">58</td>
+      </tr>
+      <tr>
+        <td>Cash conversion</td>
+        <td class="num">0.96</td>
+        <td class="num">0.58</td>
+        <td class="num">0.17</td>
+      </tr>
+      <tr>
+        <td>Receivables at year end</td>
+        <td class="num">60</td>
+        <td class="num">110</td>
+        <td class="num">180</td>
+      </tr>
+      <tr class="total">
+        <td>Days sales outstanding</td>
+        <td class="num">43.8</td>
+        <td class="num">73.0</td>
+        <td class="num">109.5</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  Profit rises 20% and then 17% a year, which looks good. But operating cash flow falls from 48 to
+  12: by Year 3 only 17 cents of each dollar of profit arrives as cash. Receivables triple while
+  sales rise only 20%, so customers now take about 110 days to pay instead of 44 (for example, 180 ÷
+  600 × 365 = 109.5). Either sales are being booked before customers have committed to pay, or the
+  company is selling to customers who cannot pay. Either way, the profit is low quality.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> read the cash flow statement before the income statement. If cash keeps lagging
+  profit, find out why.
+</p>
+
+<h2 id="real-company">4. Real company: Carillion</h2>
+<p>
+  Carillion was one of Britain’s largest construction and services companies, building hospitals and
+  roads and running public services. It collapsed in January 2018.
+</p>
+<ol>
+  <li>
+    <b>Profit without cash.</b> For 2016 Carillion reported profit of <b>£129.5m</b> after tax
+    (£146.7m before tax), but its net cash from operations was only <b>£73.3m</b>: cash conversion
+    of about 0.57 (our calculation). Receivables rose by £290.6m, and the cash flow statement only
+    looks as good as it does because Carillion also paid its suppliers more slowly: payables rose by
+    £301.5m. The MPs’ committee called its 120-day payment terms, with early payment for a fee, “a
+    wheeze … to effectively borrow more, under the radar”. Its net borrowing at the year end was
+    £218.9m, but it averaged £586.5m over the year (our reading: debt was low on the day the balance
+    sheet was drawn up but much higher the rest of the year).
+  </li>
+  <li>
+    <b>The warning.</b> On 10 July 2017 Carillion announced an <b>£845m</b> provision against its
+    contracts, raised to £1,045m in September: profit it had already counted, and more, would not
+    arrive (our reading).
+  </li>
+  <li>
+    <b>The collapse.</b> On 15 January 2018 it went into liquidation with only £29m of cash and
+    liabilities of nearly £7 billion.
+  </li>
+  <li>
+    <b>The verdict.</b> A joint committee of MPs called it a story of “recklessness, hubris and
+    greed” and found its accounts had been “systematically manipulated”. In 2023 the audit regulator
+    fined its auditor, KPMG, about £21m over its Carillion audits, and in 2026 the Financial Conduct
+    Authority publicly censured Carillion for misleading the market in 2016–17 announcements built
+    on “overly aggressive contract accounting judgements” (it would have fined £37.9m, but cut the
+    fine to nil because the company is in liquidation).
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> the gap between profit and cash was there in accounts published about ten
+  months before the collapse. Reading the cash flow statement would have raised the question.
+</p>
+<p class="fine">
+  Sources:{' '}
+  <a
+    class="textlink"
+    href="https://www.rns-pdf.londonstockexchange.com/rns/1423Y_-2017-3-1.pdf"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Carillion, results for 2016, 1 March 2017
+  </a>
+  ,{' '}
+  <a
+    class="textlink"
+    href="https://www.rns-pdf.londonstockexchange.com/rns/5229K_1-2017-7-10.pdf"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Carillion, trading update, 10 July 2017
+  </a>
+  ,{' '}
+  <a
+    class="textlink"
+    href="https://publications.parliament.uk/pa/cm201719/cmselect/cmworpen/769/769.pdf"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    House of Commons committees’ report on Carillion (HC 769), May 2018
+  </a>{' '}
+  and{' '}
+  <a
+    class="textlink"
+    href="https://www.fca.org.uk/publication/final-notices/carillion-plc-in-liquidation-2026.pdf"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Financial Conduct Authority, final notice to Carillion plc (in liquidation), 2026
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>High-quality earnings turn into cash and come from the ongoing business.</li>
+  <li>A persistent, widening gap between profit and operating cash flow is a red flag.</li>
+  <li>Receivables or stock growing faster than sales often explain the gap.</li>
+  <li>One-off gains and changed estimates can lift profit without better performance.</li>
+  <li>Cash conversion and days sales outstanding are quick first checks.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Judging a company on profit growth alone.</li>
+  <li>Ignoring a gap between profit and cash because it is “just timing”.</li>
+  <li>Counting one-off gains as part of normal earnings.</li>
+  <li>Missing changes in accounting estimates buried in the notes.</li>
+  <li>Assuming audited accounts cannot be low quality.</li>
+</ol>

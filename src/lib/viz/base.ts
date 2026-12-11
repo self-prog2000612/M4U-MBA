@@ -124,7 +124,7 @@ function capacity() {
     x += width;
   });
   return svg(
-    T(160, 30, '480,000 practical minutes at $1.20 each') +
+    T(160, 30, '480,000 minutes of practical capacity at $1.20 each') +
       `<rect x="20" y="78" width="280" height="44" rx="8" class="fl"/>` +
       bars +
       T(113, 148, 'Orders 320k min', 'tm') +

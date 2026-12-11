@@ -1,0 +1,177 @@
+---
+/** Body of the normal distribution and z-scores article. */
+---
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    The normal distribution is the symmetric, bell-shaped curve described by just two numbers: its
+    mean (the centre) and its standard deviation (the width). A z-score says how many standard
+    deviations a value lies above or below the mean. Any normal distribution can be turned into the
+    standard normal (mean 0, standard deviation 1) by converting values to z-scores, so one table or
+    spreadsheet function gives every probability.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>Many measurements bunch around an average, with fewer and fewer far away.</b> Heights, the
+    weight of filled bags, errors in a machine’s cut: small independent causes pushing up and down
+    add up to a bell shape.
+  </li>
+  <li>
+    <b>Mean and standard deviation fix the whole curve.</b> Once you know both, you know the chance
+    of any range of values.
+  </li>
+  <li>
+    <b>The 68–95–99.7 rule:</b> about 68% of values lie within 1 standard deviation of the mean,
+    about 95% within 2 and about 99.7% within 3.
+  </li>
+  <li>
+    <b>A z-score puts any value on that common scale.</b> z = 2 means “2 standard deviations above
+    the mean”, whatever the units.
+  </li>
+  <li>
+    <b>z-scores make different things comparable.</b> A score of 72 in one exam and 80 in another
+    cannot be compared directly, but their z-scores can.
+  </li>
+</ol>
+<h3 id="formula">The formula</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  z = (Value − Mean) ÷ Standard deviation
+  <br />
+  Value = Mean + z × Standard deviation
+</section>
+<p class="fine">
+  To turn a z-score into a probability, use a z-table or a spreadsheet: NORM.S.DIST(z, TRUE) in
+  Excel or Google Sheets gives the share of values below z. The probability of a range is the area
+  under the curve over that range; NORM.DIST(value, mean, sd, TRUE) skips the z step.
+</p>
+
+<h2 id="example">2. Example: two exam results</h2>
+<p>
+  Ananya scores 72 in a statistics exam where the class mean is 60 and the standard deviation is 8.
+  Rohan scores 80 in an economics exam where the mean is 70 and the standard deviation is 10.
+  Ananya’s z-score is (72 − 60) ÷ 8 = 1.5; Rohan’s is (80 − 70) ÷ 10 = 1.0. Rohan’s mark is higher,
+  but Ananya did better against her class.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: filling bags of rice</h2>
+<p class="fine">A made-up company, chosen so every step can be checked with a spreadsheet.</p>
+<p>
+  A machine fills bags labelled 490 g. The fill weights are normal with a mean of <b>500 g</b> and a
+  standard deviation of <b>4 g</b>.
+</p>
+<section class="tablebox" tabindex="0" aria-label="Bag weights">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Question</th>
+        <th scope="col" class="num">
+          z-score
+        </th>
+        <th scope="col" class="num">
+          Answer
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Share of bags between 496 g and 504 g</td>
+        <td class="num">−1 to +1</td>
+        <td class="num">68.3%</td>
+      </tr>
+      <tr>
+        <td>Share of bags between 492 g and 508 g</td>
+        <td class="num">−2 to +2</td>
+        <td class="num">95.4%</td>
+      </tr>
+      <tr class="total">
+        <td>Share of bags under the 490 g label</td>
+        <td class="num">(490 − 500) ÷ 4 = −2.5</td>
+        <td class="num">0.62%</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  <b>Underweight bags.</b> A z-score of −2.5 leaves 0.62% of the curve below it, so about 6 bags in
+  every 1,000 are underweight.
+</p>
+<p>
+  <b>Working backwards.</b> The company wants no more than 1 bag in 1,000 (0.1%) under 490 g. The
+  z-score with 0.1% below it is −3.09 (NORM.S.INV(0.001) in a spreadsheet). So the mean must be 490
+  + 3.09 × 4 = <b>502.36 g</b>. Raising the mean costs 2.36 g of rice in every bag. The alternative
+  is a more precise machine: with a standard deviation of 3 g, a mean of 490 + 3.09 × 3 = 499.27 g
+  would be enough.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> before using the normal curve, look at the data. If it is lopsided or has more
+  extreme values than a bell curve allows, the tail probabilities will be wrong.
+</p>
+
+<h2 id="real-company">4. Real company: Motorola</h2>
+<p>In 1986 Motorola launched a quality programme built on the normal curve: Six Sigma.</p>
+<ol>
+  <li>
+    <b>The idea.</b> Treat every process as a normal distribution, and reduce its spread until the
+    limits customers will accept sit six standard deviations (six “sigma”) from the average.
+  </li>
+  <li>
+    <b>The target.</b> The US government’s profile of the company describes Six Sigma as “a target
+    of no more than <b>3.4 defects per million</b> products, customer services included.”
+  </li>
+  <li>
+    <b>Where 3.4 comes from.</b> By convention, a process average is assumed to drift by 1.5
+    standard deviations over time, so a limit set 6 away ends up 4.5 away. The normal curve puts 3.4
+    in a million beyond z = 4.5 (our check). A “three sigma” process with the same drift would
+    produce about 66,800 defects per million (our calculation).
+  </li>
+  <li>
+    <b>Recognition.</b> In 1988 Motorola, with 99,000 employees, was among the first winners of the
+    US Malcolm Baldrige National Quality Award. Six Sigma later spread to many other companies.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> moving from 3 to 6 sigma does not double quality; because the tails of the
+  normal curve thin so fast, with the same 1.5-sigma drift, it cuts defects about 20,000-fold (our
+  calculation).
+</p>
+<p class="fine">
+  Sources:{' '}
+  <a
+    class="textlink"
+    href="https://www.nist.gov/system/files/documents/2017/10/11/1988_Motorola_Inc.pdf"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    US National Institute of Standards and Technology, 1988 Baldrige Award profile of Motorola
+  </a>{' '}
+  and{' '}
+  <a
+    class="textlink"
+    href="https://www.motorolasolutions.com/en_us/about/history/timeline.html"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Motorola Solutions, company history timeline
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>The normal curve is set by its mean and standard deviation alone.</li>
+  <li>About 68%, 95% and 99.7% of values lie within 1, 2 and 3 standard deviations.</li>
+  <li>A z-score is the distance from the mean in standard deviations.</li>
+  <li>z-scores let you compare values measured on different scales.</li>
+  <li>Reducing the spread cuts defects without overfilling every bag.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Assuming data are normal without looking at them.</li>
+  <li>Forgetting to divide by the standard deviation when computing z.</li>
+  <li>Reading the share below z when the question asks for the share above it.</li>
+  <li>Using the normal curve for tails, where real data often have more extreme values.</li>
+  <li>Mixing up the standard deviation of individual values with that of averages.</li>
+</ol>

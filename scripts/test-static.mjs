@@ -8,7 +8,9 @@ import { attributesByTag, decode, visibleText } from './lib/html.mjs';
 import { policyViolations } from './lib/policy.mjs';
 
 const BUDGET_BYTES = 100 * 1024;
-const EXPECTED_PAGES = 37;
+const EXPECTED_PAGES = 93;
+/** Old guide addresses that forward to the article that replaced them. */
+const EXPECTED_REDIRECTS = 10;
 const SITE = TEST_ENV.PUBLIC_SITE_URL;
 const validator = new HtmlValidate(JSON.parse(readFileSync('.htmlvalidate.json', 'utf8')));
 
@@ -28,7 +30,10 @@ for (const { dir, base } of BUILDS) {
     process.exit(1);
   }
   const files = walk(dir);
-  const pages = files.filter((f) => f.endsWith('.html'));
+  const html = files.filter((f) => f.endsWith('.html'));
+  const isRedirect = (f) => /<meta http-equiv="refresh"/.test(read(f));
+  const redirects = html.filter(isRedirect);
+  const pages = html.filter((f) => !isRedirect(f));
   const fail = (file, message) => {
     failures++;
     console.error(`✖ ${relative('.', file)}: ${message}`);
@@ -49,7 +54,7 @@ for (const { dir, base } of BUILDS) {
   };
 
   const ids = new Map(
-    pages.map((p) => [
+    html.map((p) => [
       resolve(p),
       new Set([...read(p).matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])),
     ]),
@@ -176,6 +181,27 @@ for (const { dir, base } of BUILDS) {
     if (bytes > largest.bytes) largest = { bytes, page: relative(dir, page) };
   }
 
+  // A moved page only needs to be valid and to point, the same way twice, at a real article.
+  for (const page of redirects) {
+    const doc = read(page);
+    const report = await validator.validateString(doc, page);
+    for (const result of report.results)
+      for (const m of result.messages)
+        fail(page, `html-validate ${m.ruleId} (line ${m.line}): ${m.message}`);
+    const refresh = /content="0; url=([^"]+)"/.exec(doc)?.[1];
+    const link = /<a href="([^"]+)"/.exec(doc)?.[1];
+    const canonical = /<link rel="canonical" href="([^"]+)"/.exec(doc)?.[1];
+    if (!refresh || refresh !== link) fail(page, 'refresh and link disagree');
+    else if (!refresh.startsWith(`${base}articles/`))
+      fail(page, `forwards to ${refresh}, not an article`);
+    else checkUrl(refresh, page);
+    if (canonical !== SITE + refresh) fail(page, `canonical ${canonical} is not the article`);
+    if (!/<meta name="robots" content="noindex"/.test(doc)) fail(page, 'missing noindex');
+    if (/<script/.test(doc)) fail(page, 'has a script');
+  }
+  if (redirects.length !== EXPECTED_REDIRECTS)
+    fail(dir, `has ${redirects.length} redirects, expected ${EXPECTED_REDIRECTS}`);
+
   for (const css of files.filter((f) => f.endsWith('.css'))) {
     for (const m of read(css).matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/g)) checkUrl(m[1], css);
   }
@@ -218,7 +244,7 @@ for (const { dir, base } of BUILDS) {
     fail(dir, `has ${pages.length} pages, expected ${EXPECTED_PAGES}`);
 
   summary.push(
-    `${dir} (base ${base}): ${pages.length} pages, largest ${(largest.bytes / 1024).toFixed(1)} KB gzipped (${largest.page})`,
+    `${dir} (base ${base}): ${pages.length} pages + ${redirects.length} redirects, largest ${(largest.bytes / 1024).toFixed(1)} KB gzipped (${largest.page})`,
   );
 }
 

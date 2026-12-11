@@ -1,0 +1,244 @@
+---
+/** Body of the football field article. */
+import Viz from '../Viz.astro';
+---
+
+<Viz name="range-ff" area="fin" />
+<p class="fine">
+  Each method gives a range; where the ranges overlap is the most defensible value.
+</p>
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    A football field is a chart that lines up the value ranges from each valuation method as
+    horizontal bars on one scale, usually with a line for the share price or the offer price. It
+    shows at a glance where the methods agree, where they differ, and where a price sits among them.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>No method is perfect.</b> A DCF depends on forecasts; comparables on the market’s mood;
+    precedent deals on past buyers.
+  </li>
+  <li>
+    <b>Each gives a range, not a point.</b> Different discount rates or multiples give a low and a
+    high value.
+  </li>
+  <li>
+    <b>Put them side by side.</b> One bar per method, on the same value-per-share scale. The chart
+    looks like the lines on a sports pitch, hence the name.
+  </li>
+  <li>
+    <b>Look for the overlap.</b> Where several methods agree is the most defensible range.
+  </li>
+  <li>
+    <b>Add the price in question.</b> A vertical line for the current share price or an offer shows
+    whether it is low, fair or high.
+  </li>
+</ol>
+<h3 id="formula">Reading the chart</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  One bar per method: low value → high value
+  <br />
+  Price line inside most bars → fair · Left of most bars → low · Right → high
+</section>
+
+<h2 id="example">2. Example: selling a used car</h2>
+<p>
+  You want to sell your car. An online price guide says ₹400,000–₹450,000, dealers offer
+  ₹380,000–₹420,000, and similar cars on a listings site ask ₹420,000–₹480,000. Draw the three
+  ranges as bars on one line and they overlap at ₹420,000. If a buyer offers ₹440,000, it is above
+  the point where all three ranges meet and above every dealer offer: a good offer. If they offer
+  ₹360,000, it is left of every bar.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: is a $19 offer fair?</h2>
+<p class="fine">A made-up company, chosen so every step can be checked with a calculator.</p>
+<p>
+  The company from the other valuation articles has 100m shares and net debt of $300m. A buyer
+  offers <b>$19 a share</b>. Its methods give these ranges:
+</p>
+<section class="tablebox" tabindex="0" aria-label="Football field ranges">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Method</th>
+        <th scope="col" class="num">
+          Low
+        </th>
+        <th scope="col" class="num">
+          High
+        </th>
+        <th scope="col">How</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>52-week share price range</td>
+        <td class="num">$11</td>
+        <td class="num">$16</td>
+        <td>Lowest and highest prices in the last year</td>
+      </tr>
+      <tr>
+        <td>DCF</td>
+        <td class="num">$12.06</td>
+        <td class="num">$17.22</td>
+        <td>WACC 9–11%, growth 3%</td>
+      </tr>
+      <tr>
+        <td>Trading comparables</td>
+        <td class="num">$13</td>
+        <td class="num">$17</td>
+        <td>8.0–10.0× this year’s EBITDA of $200m, less net debt</td>
+      </tr>
+      <tr>
+        <td>Precedent transactions</td>
+        <td class="num">$17</td>
+        <td class="num">$21</td>
+        <td>10.0–12.0× this year’s EBITDA of $200m, less net debt</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  Each multiple range becomes a share price the same way: at 8.0×, (8 × 200 − 300) ÷ 100 = $13.
+  Reading it:
+</p>
+<ol>
+  <li>
+    The DCF and trading comparables overlap at about <b>$13–$17</b>: the standalone value of a
+    share, without any takeover premium.
+  </li>
+  <li>
+    The $19 offer is above all of that range and above the highest price of the past year, $16: a
+    premium of 19 ÷ 16 − 1 = 18.75% even over the year’s high.
+  </li>
+  <li>
+    It sits in the middle of the precedent range, <b>$17–$21</b>: about what buyers have paid for
+    control of similar companies.
+  </li>
+</ol>
+<p>
+  A board would likely call $19 fair: it pays a full premium over the market value and matches what
+  past buyers paid. It could still push for more, toward $21, if it believed this buyer’s synergies
+  were large.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> a football field is only as good as the ranges in it. Check that each bar uses
+  sensible inputs; a wide, careless bar can make any price look fair.
+</p>
+
+<h2 id="real-company">4. Real company: Twitter</h2>
+<p>
+  Twitter’s 2022 proxy statement gives every range its two banks used to judge Elon Musk’s offer of
+  <b>$54.20 a share</b>. Lined up, they make a football field.
+</p>
+<section class="tablebox" tabindex="0" aria-label="Twitter football field">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Method (bank)</th>
+        <th scope="col" class="num">
+          Low
+        </th>
+        <th scope="col" class="num">
+          High
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>52-week closing share price (Goldman Sachs, for reference)</td>
+        <td class="num">$32.42</td>
+        <td class="num">$71.69</td>
+      </tr>
+      <tr>
+        <td>Premiums paid in past deals (Goldman Sachs)</td>
+        <td class="num">$46.40</td>
+        <td class="num">$56.60</td>
+      </tr>
+      <tr>
+        <td>Future share price, discounted back to today (Goldman Sachs)</td>
+        <td class="num">$45.50</td>
+        <td class="num">$60.10</td>
+      </tr>
+      <tr>
+        <td>DCF (Goldman Sachs)</td>
+        <td class="num">$39.10</td>
+        <td class="num">$60.90</td>
+      </tr>
+      <tr>
+        <td>Precedent transactions (Goldman Sachs)</td>
+        <td class="num">$50.30</td>
+        <td class="num">$62.90</td>
+      </tr>
+      <tr>
+        <td>Trading comparables (J.P. Morgan)</td>
+        <td class="num">$49.70</td>
+        <td class="num">$57.50</td>
+      </tr>
+      <tr>
+        <td>Precedent transactions (J.P. Morgan)</td>
+        <td class="num">$50.00</td>
+        <td class="num">$63.40</td>
+      </tr>
+      <tr>
+        <td>DCF (J.P. Morgan)</td>
+        <td class="num">$36.50</td>
+        <td class="num">$57.60</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<ol>
+  <li>
+    <b>The overlap.</b> Every valuation bar includes $54.20, and all seven valuation bars overlap
+    between $50.30 and $56.60 (our reading).
+  </li>
+  <li>
+    <b>The premium.</b> The offer was 38% above the $39.31 share price on 1 April 2022, before
+    Musk’s stake became public.
+  </li>
+  <li>
+    <b>The exception.</b> Within the past year the shares had closed as high as $71.69, so the offer
+    was 24% below that high. The chart shows this clearly, and shows that it is a reference point,
+    not a valuation.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> with eight bars on one chart, the board could see that $54.20 sat inside every
+  valuation range. In our reading, that is the main evidence behind both banks’ opinions that the
+  price was fair.
+</p>
+<p class="fine">
+  Source:{' '}
+  <a
+    class="textlink"
+    href="https://www.sec.gov/Archives/edgar/data/1418091/000119312522202163/d283119ddefm14a.htm"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Twitter, definitive merger proxy statement (Schedule 14A), 26 July 2022, opinions of Goldman
+    Sachs and J.P. Morgan
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>A football field puts every method’s value range on one chart.</li>
+  <li>The overlap between methods is the most defensible range.</li>
+  <li>A price line shows whether an offer or share price is low, fair or high.</li>
+  <li>Precedent deals usually sit to the right because they include a control premium.</li>
+  <li>It summarises a valuation; it does not replace the work behind each bar.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Making bars so wide that any price looks reasonable.</li>
+  <li>Treating the 52-week range as a valuation rather than a reference.</li>
+  <li>Comparing market values with takeover values without noting the premium.</li>
+  <li>Showing bars built on inconsistent assumptions, such as different net debt figures.</li>
+  <li>Ignoring the method that disagrees instead of explaining why it differs.</li>
+</ol>

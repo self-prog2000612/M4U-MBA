@@ -1,0 +1,253 @@
+---
+/** Body of the leases article. */
+import Viz from '../Viz.astro';
+---
+
+<Viz name="leases" area="acc" />
+<p class="fine">
+  A lease now appears on the balance sheet: a right-of-use asset on one side, and a lease liability
+  for the rent still to pay on the other.
+</p>
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    A lease gives a company the right to use an asset, such as a shop, a plane or a truck, for a
+    period in return for payments. Under IFRS 16 and US ASC 842, most leases go on the balance
+    sheet: the lessee records a right-of-use asset and a lease liability equal to the present value
+    (today’s worth of future payments, after discounting for interest) of the payments still to
+    make. Renting for years is, in substance, borrowing to buy the use of the asset.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>A long lease is a promise to pay.</b> A ten-year shop lease commits the company to ten years
+    of rent, just as a loan commits it to ten years of repayments.
+  </li>
+  <li>
+    <b>So it is a liability.</b> Measure it as the present value of the future payments, discounted
+    at the interest rate in the lease or, if that cannot be found, the company’s borrowing rate.
+  </li>
+  <li>
+    <b>In return the company gets an asset:</b> the right to use the shop for ten years. It usually
+    starts at the same amount as the liability (adjusted for any upfront payments, incentives or
+    set-up costs).
+  </li>
+  <li>
+    <b>Each year the two sides unwind separately.</b> The asset is depreciated; the liability earns
+    interest and is reduced by each payment.
+  </li>
+  <li>
+    <b>Under IFRS 16, rent disappears from operating costs.</b> It is replaced by depreciation and
+    interest, which sit below EBITDA (earnings before interest, tax, depreciation and amortisation),
+    so EBITDA rises. (Under US ASC 842 most leases are “operating leases”: they are on the balance
+    sheet, but the cost stays as one equal lease expense each year inside operating costs, so EBITDA
+    does not change.)
+  </li>
+</ol>
+<h3 id="formula">The formulas</h3>
+<section class="formula" tabindex="0" aria-label="Formula">
+  Lease liability at the start = Present value of the lease payments
+  <br />
+  Each year: Interest = Opening liability × rate · Closing liability = Opening + Interest − Payment
+  <br />
+  Right-of-use asset depreciation = Starting value ÷ the shorter of the lease term and the asset’s
+  useful life
+</section>
+
+<h2 id="example">2. Example: renting a flat on a five-year contract</h2>
+<p>
+  You sign a five-year rental contract at ₹20,000 a month, with no way out. Even though you will
+  never own the flat, you have just committed to pay ₹12 lakh. A lender assessing your finances
+  would count that commitment just like a car loan. The new lease rules ask companies to show their
+  long rental commitments the same way.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: a five-year lease</h2>
+<p class="fine">A made-up lease, chosen so every step can be checked with a calculator.</p>
+<p>
+  A company leases equipment for 5 years at $10,000 a year, paid at the end of each year. Its
+  borrowing rate is 6%.
+</p>
+
+<h3>Step 1 · Put the lease on the balance sheet</h3>
+<p>
+  At 6%, the present value of five payments of $10,000 is <b>$42,123.64</b> (10,000 × 4.2124). The
+  company records a right-of-use asset and a lease liability of that amount.
+</p>
+
+<h3>Step 2 · Unwind it year by year</h3>
+<section class="tablebox" tabindex="0" aria-label="Lease schedule">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Year</th>
+        <th scope="col" class="num">
+          Opening liability
+        </th>
+        <th scope="col" class="num">
+          Interest at 6%
+        </th>
+        <th scope="col" class="num">
+          Payment
+        </th>
+        <th scope="col" class="num">
+          Closing liability
+        </th>
+        <th scope="col" class="num">
+          Depreciation
+        </th>
+        <th scope="col" class="num">
+          Total expense
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td class="num">42,123.64</td>
+        <td class="num">2,527.42</td>
+        <td class="num">10,000</td>
+        <td class="num">34,651.06</td>
+        <td class="num">8,424.73</td>
+        <td class="num">10,952.15</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td class="num">34,651.06</td>
+        <td class="num">2,079.06</td>
+        <td class="num">10,000</td>
+        <td class="num">26,730.12</td>
+        <td class="num">8,424.73</td>
+        <td class="num">10,503.79</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td class="num">26,730.12</td>
+        <td class="num">1,603.81</td>
+        <td class="num">10,000</td>
+        <td class="num">18,333.93</td>
+        <td class="num">8,424.73</td>
+        <td class="num">10,028.53</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td class="num">18,333.93</td>
+        <td class="num">1,100.04</td>
+        <td class="num">10,000</td>
+        <td class="num">9,433.96</td>
+        <td class="num">8,424.73</td>
+        <td class="num">9,524.76</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td class="num">9,433.96</td>
+        <td class="num">566.04</td>
+        <td class="num">10,000</td>
+        <td class="num">0.00</td>
+        <td class="num">8,424.73</td>
+        <td class="num">8,990.77</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<h3>Step 3 · What changes compared with simple rent under IFRS 16</h3>
+<ul>
+  <li>
+    <b>Balance sheet:</b> debt rises by $42,123.64 on day one. Ratios such as debt to equity look
+    worse.
+  </li>
+  <li>
+    <b>EBITDA:</b> the $10,000 rent was an operating cost; now there is none above EBITDA, so EBITDA
+    is <b>$10,000 a year higher</b>.
+  </li>
+  <li>
+    <b>Profit timing:</b> the total expense is $10,952.15 in Year 1 but only $8,990.77 in Year 5,
+    because interest is highest when the liability is largest. Over five years the total is $50,000,
+    the same as the rent.
+  </li>
+  <li>
+    <b>Cash:</b> unchanged in total. The company still pays $10,000 a year. Under IFRS 16, though,
+    the repayment part moves to financing cash flows, so operating cash flow looks higher.
+  </li>
+</ul>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> when comparing EBITDA or debt across years or companies, check whether leases are
+  on the balance sheet in both.
+</p>
+
+<h2 id="real-company">4. Real company: Tesco</h2>
+<p>
+  Tesco rents many of its stores on long leases. When it adopted IFRS 16 in 2019 it restated its
+  accounts for the year to 23 February 2019, showing exactly what the new rule changes.
+</p>
+<ol>
+  <li>
+    <b>Onto the balance sheet.</b> Tesco recognised right-of-use assets of <b>£7,713m</b> and lease
+    liabilities of <b>£10,505m</b>.
+  </li>
+  <li>
+    <b>Debt jumps.</b> Net debt (borrowings and lease liabilities minus cash) rose from £2,863m to{' '}
+    <b>£13,204m</b>, more than four times as much, with no change in what Tesco owed its banks.
+  </li>
+  <li>
+    <b>Operating profit rises.</b> Rent left operating costs and only depreciation took its place
+    (interest sits below operating profit), so operating profit before exceptional items rose by
+    £401m to £2,607m.
+  </li>
+  <li>
+    <b>But profit before tax falls.</b> Statutory profit before tax fell by £57m (rent removed
+    +£1,060m, depreciation −£675m, interest −£550m, other +£108m). In our reading this is the
+    front-loading effect in section 3.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> the business, the stores and the cash were the same. Comparing Tesco’s debt or
+  operating profit across the change without adjusting would be badly misleading.
+</p>
+<p class="fine">
+  Sources:{' '}
+  <a
+    class="textlink"
+    href="https://www.tescoplc.com/media/476339/tesco-plc-financial-statements-on-an-ifrs-16-basis.pdf"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Tesco, financial statements for 2018/19 restated on an IFRS 16 basis, April 2019
+  </a>{' '}
+  and{' '}
+  <a
+    class="textlink"
+    href="https://www.tescoplc.com/media/476156/tesco_ifrs_16_briefing_release.pdf"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Tesco, IFRS 16 briefing release, February 2019
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>Most leases now put a right-of-use asset and a lease liability on the balance sheet.</li>
+  <li>The liability is the present value of the payments still to make.</li>
+  <li>
+    Under IFRS 16, rent is replaced by depreciation and interest, so EBITDA rises; US operating
+    leases keep a single straight-line expense.
+  </li>
+  <li>Expenses are higher early in the lease and lower later; the total is unchanged.</li>
+  <li>Total cash flows do not change; only how they are reported does.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Reading higher EBITDA after the new rules as better performance.</li>
+  <li>Comparing debt across years before and after the change without adjusting.</li>
+  <li>Discounting payments at the wrong rate, or not discounting at all.</li>
+  <li>
+    Forgetting that short leases (and, under IFRS 16, low-value ones) can stay off the balance
+    sheet.
+  </li>
+  <li>Double-counting lease payments in both operating costs and debt when valuing a company.</li>
+</ol>

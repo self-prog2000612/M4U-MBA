@@ -6,75 +6,184 @@
   "type": "Core",
   "mostRequested": false,
   "overview": "Where to compete and how to win.",
+  "searchHint": "Search topics, e.g. five forces, VRIO, game theory",
   "stages": [
     {
-      "name": "Industry",
+      "name": "Foundations",
+      "topics": [
+        {
+          "id": "t-what-is-strategy",
+          "name": "What strategy is",
+          "concept": "Strategy is the set of choices about where a firm competes and how it wins, aimed at earning above-average profit for a sustained period. It means choosing to do some things and not others, not just doing everything better. A good strategy diagnoses the challenge, sets a guiding approach and backs it with coherent actions.",
+          "aliases": "strategy definition strategic choice good strategy rumelt sustainable competitive advantage swot"
+        },
+        {
+          "id": "t-value-creation-and-capture",
+          "name": "Value creation and capture",
+          "concept": "Value created is customers' willingness to pay minus the cost of supplying them. That gap is shared between customers (who keep any surplus over the price), the firm (price minus cost) and suppliers. A firm has a competitive advantage when it creates a larger gap than rivals and keeps a good share of it.",
+          "aliases": "value capture value net added value brandenburger wtp"
+        }
+      ]
+    },
+    {
+      "name": "Industry analysis",
       "topics": [
         {
           "id": "t-five-forces",
           "name": "Five forces",
-          "concept": "Rivalry, buyers, suppliers, new entrants and substitutes decide how profitable an industry is.",
+          "key": "0-0",
+          "concept": "Five forces decide how profitable an industry is: rivalry among competitors, the bargaining power of buyers and of suppliers, the threat of new entrants and the threat of substitutes. Strong forces take profit away from firms unless entry barriers or other protections hold them back.",
+          "aliases": "porter five forces industry structure industry attractiveness entry barriers bargaining power substitutes complements",
           "visual": "forces"
         },
         {
           "id": "t-industry-evolution",
           "name": "Industry evolution",
-          "concept": "How industries change as they mature and as technology shifts."
+          "key": "0-1",
+          "concept": "How industries change as they mature and as technology shifts. Growth, shake-out and maturity usually change who competes and on what basis.",
+          "aliases": "industry life cycle shake-out maturity decline mcgahan s-curve pestel"
+        },
+        {
+          "id": "t-game-theory-and-competitor-reactions",
+          "name": "Game theory and competitor reactions",
+          "concept": "A firm's best move depends on what rivals do in response. Mapping the players, their choices and payoffs shows when price cuts, capacity moves or launches will be matched, and when firms can avoid a damaging price war.",
+          "aliases": "game theory payoff matrix nash equilibrium prisoners dilemma price war oligopoly"
+        },
+        {
+          "id": "t-entry-deterrence-and-commitment",
+          "name": "Entry deterrence and commitment",
+          "concept": "Incumbents can discourage new rivals by making a threat believable, for example by building capacity or taking on costs that cannot be undone. A threat only works if the entrant believes the incumbent will carry it out.",
+          "aliases": "entry deterrence credible threat sunk cost first mover limit pricing predatory pricing"
         }
       ]
     },
     {
-      "name": "Firm",
+      "name": "Firm advantage",
       "topics": [
+        {
+          "id": "t-cost-vs-differentiation",
+          "name": "Cost vs differentiation",
+          "key": "1-2",
+          "concept": "Two routes to advantage: have lower costs than rivals (cost leadership, which is not the same as the lowest price), or offer something customers value enough to pay a premium above the extra cost (differentiation). Either can target a narrow segment (focus). Porter warned that firms with no clear position get stuck in the middle, though some firms combine both well.",
+          "aliases": "generic strategies cost leadership differentiation focus stuck in the middle"
+        },
         {
           "id": "t-value-chain",
           "name": "Value chain",
-          "concept": "The activities a firm performs and where it creates value."
+          "key": "1-0",
+          "concept": "The activities a firm performs, from inbound logistics and operations to marketing and service, and where it creates value or cost. Comparing them with rivals shows where the firm is better or worse.",
+          "aliases": "value chain primary activities support activities activity cost analysis benchmarking"
         },
         {
           "id": "t-resources-and-vrio",
           "name": "Resources and VRIO",
-          "concept": "Advantage lasts when resources are valuable, rare, hard to imitate and well organised."
+          "key": "1-1",
+          "concept": "Advantage lasts when a resource is valuable, rare, costly for rivals to imitate, and the firm is organised to exploit it. Fail value and there is no advantage; fail rarity and it gives only parity; fail imitability and the advantage is temporary; fail organisation and the potential goes unused.",
+          "aliases": "vrio rbv resource based view core competence barney"
         },
         {
-          "id": "t-cost-vs-differentiation",
-          "name": "Cost vs differentiation",
-          "concept": "Win by being cheapest or by being worth paying more for."
+          "id": "t-sustaining-advantage-and-timing",
+          "name": "Sustaining advantage and timing",
+          "concept": "Advantage fades when rivals imitate or substitute. It lasts when something stops them, such as scale, switching costs, scarce assets or learning. Moving first helps only if it creates such barriers; otherwise followers often win by copying more cheaply.",
+          "aliases": "isolating mechanisms first mover advantage follower imitation switching costs rumelt"
+        },
+        {
+          "id": "t-activity-systems-and-fit",
+          "name": "Activity systems and fit",
+          "concept": "Lasting advantage often comes from a set of activities that fit and reinforce one another and involve trade-offs against other choices. Rivals can copy one activity but find it hard to copy the whole system.",
+          "aliases": "activity system strategic fit trade-offs what is strategy operational effectiveness"
+        },
+        {
+          "id": "t-dynamic-capabilities",
+          "name": "Dynamic capabilities",
+          "concept": "The ability to sense change, seize opportunities and reshape the firm's resources as markets shift. Without it, today's advantage can turn into tomorrow's rigidity.",
+          "aliases": "dynamic capabilities teece sensing seizing reconfiguring"
         }
       ]
     },
     {
-      "name": "Corporate",
+      "name": "Corporate strategy",
       "topics": [
         {
           "id": "t-diversification",
           "name": "Diversification",
-          "concept": "Owning several businesses pays only if the parent adds value."
+          "key": "2-0",
+          "concept": "Owning several businesses pays only if the parent adds more value than it costs, because shareholders can diversify on their own. Ways a parent can add value include shared skills, shared assets, better capital allocation or sharper management. Related businesses tend to gain more, but the evidence is mixed.",
+          "aliases": "related diversification conglomerate parenting advantage portfolio bcg matrix ansoff synergy"
         },
         {
           "id": "t-vertical-integration",
           "name": "Vertical integration",
-          "concept": "Make or buy, depending on cost and control."
+          "key": "2-1",
+          "concept": "Make or buy, depending on cost and control. Doing a stage in-house makes sense when relying on the market is risky or costly, for example when it needs specialised assets or the supplier could exploit the firm.",
+          "aliases": "make or buy backward integration forward integration transaction cost hold-up coase williamson"
         },
         {
-          "id": "t-platforms-and-network-effects",
-          "name": "Platforms and network effects",
-          "concept": "A platform grows more valuable as more users join, which can create winner-take-most markets."
+          "id": "t-mergers-acquisitions-and-alliances",
+          "name": "Mergers, acquisitions and alliances",
+          "concept": "Three ways to grow beyond what the firm has: build it, buy it (acquisition) or partner (alliance or joint venture). Deals create value only if the target is worth more to the buyer, after synergies, than the price paid plus the cost of integrating it.",
+          "aliases": "m&a acquisition merger joint venture alliance synergy integration due diligence"
         },
         {
           "id": "t-global-strategy",
           "name": "Global strategy",
-          "concept": "Balance the benefits of global scale against the need to adapt to local markets."
+          "key": "2-3",
+          "concept": "Balance the benefits of global scale against the need to adapt to local markets. Firms choose how much to standardise and how much to localise, and how to enter: export, license, partner or build.",
+          "aliases": "international strategy cage ghemawat localisation localization entry mode"
+        },
+        {
+          "id": "t-non-market-strategy-and-stakeholders",
+          "name": "Non-market strategy and stakeholders",
+          "concept": "Profit also depends on the rules and the wider society a firm operates in. Firms shape regulation, manage stakeholders and weigh social and environmental effects where these affect long-run value.",
+          "aliases": "non-market strategy stakeholder esg sustainability regulation csr shared value"
         }
       ]
     },
     {
-      "name": "Case writing",
+      "name": "Platforms and innovation",
       "topics": [
+        {
+          "id": "t-platforms-and-network-effects",
+          "name": "Platforms and network effects",
+          "key": "2-2",
+          "concept": "A platform grows more valuable as more users join, which can create winner-take-most markets. Same-side effects come from your own group; cross-side effects come from the other side of the market. Network effects can also be negative, for example congestion, and users who join several platforms weaken lock-in.",
+          "aliases": "two-sided market network effects winner take most platform strategy multi-homing"
+        },
+        {
+          "id": "t-disruptive-innovation",
+          "name": "Disruptive innovation",
+          "concept": "New entrants often start with simpler, cheaper offers that existing leaders ignore because their best customers want more. As the entrants improve, they move up-market and displace the leaders.",
+          "aliases": "christensen innovators dilemma disruption incumbent inertia low-end"
+        },
+        {
+          "id": "t-business-models-and-value-innovation",
+          "name": "Business models and value innovation",
+          "concept": "A business model describes who the customers are, what is offered, and how the firm earns money. Rethinking it, for instance by dropping features customers do not value and adding ones they do, can open a new market rather than fighting over an old one.",
+          "aliases": "business model canvas blue ocean value innovation osterwalder"
+        }
+      ]
+    },
+    {
+      "name": "Execution and cases",
+      "topics": [
+        {
+          "id": "t-strategy-under-uncertainty",
+          "name": "Strategy under uncertainty",
+          "concept": "When the future cannot be forecast, firms plan several plausible scenarios and make small, reversible bets that keep options open instead of committing everything to one prediction.",
+          "aliases": "scenario planning real options uncertainty flexibility staged investment"
+        },
+        {
+          "id": "t-strategy-execution-and-metrics",
+          "name": "Strategy execution and metrics",
+          "concept": "A strategy only works if the organisation acts on it. Link goals, measures (such as a balanced scorecard or OKRs), incentives and resources to the strategic choices, and review them as conditions change.",
+          "aliases": "balanced scorecard okr kpi implementation strategy execution"
+        },
         {
           "id": "t-structuring-a-case-answer",
           "name": "Structuring a case answer",
-          "concept": "Lead with the recommendation, then give supporting reasons with evidence.",
+          "key": "3-0",
+          "concept": "Lead with the recommendation, then give supporting reasons with evidence. For a strategy case, use the industry, firm and options analysis to back the recommendation, and say what could prove it wrong.",
+          "aliases": "case analysis case write-up recommendation memo pyramid principle",
           "visual": "tree-case"
         }
       ]

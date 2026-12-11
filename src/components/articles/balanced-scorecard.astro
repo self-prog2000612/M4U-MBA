@@ -1,0 +1,287 @@
+---
+/** Body of the balanced scorecard article. */
+import Viz from '../Viz.astro';
+---
+
+<Viz name="balanced-scorecard" area="acc" />
+<p class="fine">
+  The four perspectives stacked as a chain: learning and growth drives internal processes, which
+  drive customer results, which drive financial results.
+</p>
+
+<h2 id="definition">1. Definition</h2>
+<p class="verdict">
+  <b>
+    A balanced scorecard is a small set of measures, with targets, that turns a strategy into what
+    people track every month. It looks at the business from four linked perspectives: financial,
+    customer, internal processes, and learning and growth.
+  </b>
+</p>
+<h3>Build it from first principles</h3>
+<ol>
+  <li>
+    <b>Financial results are lagging measures.</b> Profit tells you how last quarter went, not
+    whether next year will be good. By the time it falls, the cause happened months ago.
+  </li>
+  <li>
+    <b>Results come from things you can see earlier.</b> Profit comes from customers buying and
+    staying; customers stay because processes deliver quality, speed and price; processes improve
+    because people have the skills, tools and information to improve them.
+  </li>
+  <li>
+    <b>So measure the chain, not just the end of it.</b> Pick a few measures in each link: these are
+    leading measures, early signals of the financial results to come.
+  </li>
+  <li>
+    <b>Tie every measure to the strategy.</b> A scorecard is not a list of everything that can be
+    counted. Each measure should explain how it helps the strategy succeed.
+  </li>
+  <li>
+    <b>Set targets and act on the gaps.</b> Review the scorecard regularly, link it to plans,
+    budgets and pay, and check whether the expected cause-and-effect links actually hold.
+  </li>
+</ol>
+<section class="tablebox" tabindex="0" aria-label="The four perspectives">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Perspective</th>
+        <th scope="col">Question</th>
+        <th scope="col">Typical measures</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <b>Financial</b>
+        </td>
+        <td>How do we look to shareholders?</td>
+        <td>Operating profit, revenue growth, return on capital</td>
+      </tr>
+      <tr>
+        <td>
+          <b>Customer</b>
+        </td>
+        <td>How do customers see us?</td>
+        <td>Satisfaction, repeat rate, market share</td>
+      </tr>
+      <tr>
+        <td>
+          <b>Internal processes</b>
+        </td>
+        <td>What must we excel at?</td>
+        <td>Speed, defect rate, cost per unit, safety</td>
+      </tr>
+      <tr>
+        <td>
+          <b>Learning and growth</b>
+        </td>
+        <td>How do we keep improving?</td>
+        <td>Training, staff turnover, systems in place</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  Robert Kaplan and David Norton introduced the balanced scorecard in the early 1990s. A
+  <b>strategy map</b> draws the cause-and-effect arrows between the objectives in the four
+  perspectives.
+</p>
+
+<h2 id="example">2. Example: the car dashboard</h2>
+<p>
+  Driving with only the trip odometer would tell you how far you have come, not whether you will get
+  there. A dashboard adds speed, fuel and engine temperature: early warnings you can act on before
+  the car stops.
+</p>
+<p>
+  Profit is the odometer. Customer satisfaction is the speed, process quality is the engine
+  temperature, and staff skills are the fuel. A manager with only the profit figure finds out about
+  problems too late; one with a balanced scorecard sees them coming. But a dashboard with 60 dials
+  is as useless as one with none, which is why a scorecard keeps to a few measures.
+</p>
+
+<h2 id="numerical-example">3. Numerical example: Copperline Coffee</h2>
+<p class="fine">
+  Copperline is a made-up chain for teaching; the numbers are chosen so every step can be checked by
+  hand.
+</p>
+<p>
+  Copperline’s strategy is to win on fast, friendly service for commuters, so customers come back
+  every week instead of trying rivals.
+</p>
+
+<p>
+  Each line of a scorecard has four parts: an <b>objective</b> (what we want), a <b>measure</b> (how
+  we track it), a <b>target</b> (the level we want) and an <b>initiative</b> (what we will do to get
+  there).
+</p>
+
+<h3>Step 1 · The scorecard for the quarter</h3>
+<section class="tablebox" tabindex="0" aria-label="Copperline scorecard">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Perspective · measure</th>
+        <th scope="col" class="num">
+          Target
+        </th>
+        <th scope="col" class="num">
+          Actual
+        </th>
+        <th scope="col">On target?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Financial · operating margin</td>
+        <td class="num">12%</td>
+        <td class="num">10%</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Financial · same-store sales growth</td>
+        <td class="num">5%</td>
+        <td class="num">2%</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Customer · monthly repeat rate</td>
+        <td class="num">45%</td>
+        <td class="num">40%</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Customer · satisfaction score (out of 10)</td>
+        <td class="num">8.5</td>
+        <td class="num">8.6</td>
+        <td>Yes</td>
+      </tr>
+      <tr>
+        <td>Process · average wait at peak (minutes)</td>
+        <td class="num">3.0</td>
+        <td class="num">5.0</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Process · orders made right first time</td>
+        <td class="num">98%</td>
+        <td class="num">97%</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Learning · baristas fully trained</td>
+        <td class="num">90%</td>
+        <td class="num">60%</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Learning · staff turnover (a year)</td>
+        <td class="num">40%</td>
+        <td class="num">70%</td>
+        <td>No</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p>
+  Profit alone says “margin is 2 points short”. The scorecard says why, reading from the bottom up:
+  high staff turnover leaves only 60% of baristas fully trained, so peak waits are 5 minutes instead
+  of 3, so commuters who are happy with the coffee (satisfaction 8.6) still don’t come back as often
+  (repeat rate 40%), so sales growth and margin fall short.
+</p>
+
+<h3>Step 2 · Put a value on the chain</h3>
+<p>
+  Copperline serves <b>20,000</b> customers a month. A repeat customer spends <b>$25</b> a month
+  more than a one-off visitor and the contribution margin is <b>60%</b>. Management’s hypothesis is
+  that cutting the peak wait from 5 to 3 minutes would lift the repeat rate from 40% to the 45%
+  target.
+</p>
+<section class="formula" tabindex="0" aria-label="Value of the chain">
+  Extra repeat customers = 20,000 × (45% − 40%) = 1,000
+  <br />
+  Extra revenue = 1,000 × $25 extra = $25,000 a month
+  <br />
+  Extra contribution = $25,000 × 60% = $15,000 a month
+</section>
+<p>
+  If a training programme (the initiative) costing $4,000 a month got the waits down, it would pay
+  for itself almost four times over: $15,000 ÷ $4,000 = 3.75. If, after two quarters, waits fall but
+  the repeat rate does not move, the hypothesis was wrong and the strategy map needs rethinking.
+</p>
+<p class="verdict" data-tone="warn">
+  <b>The test:</b> can you draw an arrow from every measure to the strategy, and from the bottom of
+  the scorecard to the financial results? If not, it is a list of numbers, not a scorecard.
+</p>
+
+<h2 id="real-company">4. Real company: Mobil</h2>
+<p>
+  In their book <i>The Strategy-Focused Organization</i>, Kaplan and Norton describe Mobil’s North
+  American Marketing and Refining division (NAM&amp;R) as perhaps their best example.
+</p>
+<ol>
+  <li>
+    <b>The starting point.</b> When Bob McCool became head of the division in 1992, it was, in the
+    authors’ words, an underperforming organisation that was inwardly focused and bureaucratic.
+  </li>
+  <li>
+    <b>The scorecard.</b> Mobil launched its balanced scorecard project in 1994; 1995 was the first
+    year it operated with one. It linked pay to the scorecard and revised planning and budgeting to
+    support the strategy.
+  </li>
+  <li>
+    <b>Profit.</b> By the end of 1995 Mobil had become the most profitable company in its industry.
+  </li>
+  <li>
+    <b>The measures behind it.</b> The division reported a 20% cut in the cost of refining,
+    marketing and delivering a gallon of gasoline; annual yield losses down 70%; safety incidents
+    with lost work down 80%; environmental incidents down 63%; and gasoline volume growth that
+    exceeded industry averages by more than 2% a year.
+  </li>
+  <li>
+    <b>Understanding.</b> Only 20% of the workforce understood the strategy in 1994; by 1998 more
+    than 80% did.
+  </li>
+</ol>
+<p class="verdict">
+  <b>The lesson:</b> the scorecard worked because it was used to run the business: people understood
+  the strategy, the strategy reached every level, and pay and budgets followed. A scorecard filed in
+  a drawer changes nothing.
+</p>
+<p class="fine">
+  Source:{' '}
+  <a
+    class="textlink"
+    href="https://www.library.hbs.edu/working-knowledge/the-strategy-focused-organization"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Kaplan and Norton, “The strategy-focused organization” (excerpt), Working Knowledge, 23 October
+    2000
+  </a>
+</p>
+
+<h2 id="key-takeaways">5. Key takeaways</h2>
+<ul>
+  <li>Four perspectives: financial, customer, internal processes, learning and growth.</li>
+  <li>
+    Measures lower in the chain tend to lead those above them; each perspective has outcome
+    (lagging) and driver (leading) measures.
+  </li>
+  <li>Every measure should link to the strategy through a chain of cause and effect.</li>
+  <li>Keep it short: a few measures per perspective, each with a target.</li>
+  <li>It only works if it is used: in reviews, plans, budgets and pay.</li>
+</ul>
+
+<h2 id="common-mistakes">6. Common mistakes</h2>
+<ol>
+  <li>Listing every available measure instead of the few that matter for the strategy.</li>
+  <li>Copying another company’s scorecard. The measures should follow your own strategy.</li>
+  <li>Never testing whether the assumed cause-and-effect links actually hold.</li>
+  <li>
+    Collapsing everything into one weighted score, which hides the trade-offs the scorecard was
+    meant to show.
+  </li>
+  <li>Linking pay to measures that are easy to game, such as speed without a quality check.</li>
+</ol>
